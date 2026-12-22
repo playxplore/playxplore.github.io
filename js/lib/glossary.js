@@ -4,6 +4,10 @@ export const GLOSSARY = {
   transformer: ['Transformer', 'A design for language models from 2017. Each word can look directly at the words before it. Today’s well-known chatbots are built on it.', 'Like having the whole page in front of you, instead of remembering it.'],
   'gpt-2': ['GPT-2', 'A Transformer that OpenAI published in 2019. We use its smallest version, because anyone may download it and look inside.', 'Like an older car engine: small enough to take apart, and it works the same way.'],
   chance: ['Chance', 'How likely something is, from 0% (never) to 100% (certain).', 'Like the chance of rain in a weather forecast.'],
+  vector: ['Vector', 'A list of numbers, like (0.2, −1.5, 3). With three numbers you can draw it as an arrow. GPT-2 gives every piece of text a list of 768.', 'Like directions to a treasure: 3 steps right, 1 up, 2 forward.'],
+  'dot product': ['Dot product', 'A way to compare two lists of numbers: multiply them place by place, then add it all up. Arrows pointing the same way score high, opposite ways score below zero.', 'Like checking how much two people’s tastes agree, item by item.'],
+  score: ['Score', 'A number for how well something fits. It can be any size, even below zero. Experts call it a logit.', 'Like points in a game before anyone works out who won.'],
+  softmax: ['Softmax', 'A recipe that turns any scores into chances that are all above zero and add up to 100%. The highest score gets the biggest share.', 'Like sharing out a cake: everyone gets a slice, the biggest score gets the biggest slice.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
 export function wireGlossary() {

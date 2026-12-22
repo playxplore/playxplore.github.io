@@ -1,4 +1,3 @@
-// While ready is false, visitors see the plan for this station.
-// Set it to true once build() fills the page.
-export const ready = false;
-export function build(root) {}
+// Station 2. The page itself is in the basics/ folder, and loads when someone comes here.
+export const ready = true;
+export const build = async (root) => (await import('./basics/page.js')).build(root);
