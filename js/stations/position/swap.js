@@ -8,7 +8,7 @@ export const swap = ({ words, last, change }) => game({
   start({ body, finish, right }) {
     const most = Math.max(...Object.values(change).map((v) => v[1]));
     let order = [0, 1, 2, 3], on = false, moves = 0, picked = null, top = 0;
-    const hud = h('p', { class: 'hud' }), line = h('div', { class: 'swaps' }), say = h('p', { class: 'say', role: 'status' }), meter = h('div', { class: 'meter' }, h('i')), value = h('b', { class: 'big' }), next = h('div', { class: 'row' });
+    const hud = h('p', { class: 'hud' }), line = h('div', { class: 'swaps' }), say = h('p', { class: 'say', role: 'status' }), meter = h('div', { class: 'fill-bar' }, h('i')), value = h('b', { class: 'big' }), next = h('div', { class: 'row' });
     const need = () => (on ? 6 : 3);
     const tap = (i) => {
       if (moves >= need()) return;
