@@ -44,7 +44,7 @@ export function wheel(temps) {
     if (!counts) { tally.replaceChildren(); say.textContent = 'Press the button to let GPT-2 pick 20 times.'; return; }
     const d = dist(), names = [...d.top.map(([w]) => word(w)), 'something else'], most = Math.max(1, ...counts);
     tally.replaceChildren(...names.map((n, i) => (counts[i] ? h('li', { class: i === names.length - 1 ? 'rest' : null }, h('span', { text: n }), h('i', { style: `--w:${counts[i] / most}` }), h('b', { text: `${counts[i]}×` })) : null)).filter(Boolean));
-    say.textContent = `20 picks at temperature ${(+slider.value).toFixed(1)}: “${names[0]}” came up ${counts[0]} times.`;
+    say.textContent = `20 picks at temperature ${(+slider.value).toFixed(1)}: “${names[0]}” came up ${counts[0]} ${counts[0] === 1 ? 'time' : 'times'}.`;
   };
   const spin = () => {
     const d = dist(), w = [...d.top.map(([, v]) => v), d.rest], total = w.reduce((a, b) => a + b, 0);

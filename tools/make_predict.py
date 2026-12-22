@@ -5,7 +5,8 @@
 1. Temperature: GPT-2's chances for the next piece after our sentence, at temperatures 0.1 to 2.0,
    worked out over all 50,257 tokens: the top 10, and everything else together.
 2. A tree for writing piece by piece: from our sentence, GPT-2's 5 likeliest next pieces, then the 5
-   likeliest after each of those, 4 pieces deep (156 runs of GPT-2).
+   likeliest after each of those, 4 pieces deep (156 runs of GPT-2). Pieces that are only part of a
+   character (they show as "\ufffd") are skipped, so every button shows real text; their chances stay real.
 3. GPT-2's own path: always taking its favourite, 12 pieces on.
 """
 import json
@@ -32,10 +33,11 @@ def grow(path, depth):
     global runs
     runs += 1
     p = gpt2.run(ids + path)[-1].softmax(-1)
-    top = p.topk(WIDE)
-    node = {"o": [[gpt2.piece(int(i)), round(float(v) * 100, 2)] for v, i in zip(top.values, top.indices)]}
+    top = p.topk(40)
+    keep = [(float(v), int(i)) for v, i in zip(top.values, top.indices) if "\ufffd" not in gpt2.piece(int(i))][:WIDE]
+    node = {"o": [[gpt2.piece(i), round(v * 100, 2)] for v, i in keep]}
     if depth + 1 < DEEP:
-        node["n"] = [grow(path + [int(i)], depth + 1) for i in top.indices]
+        node["n"] = [grow(path + [i], depth + 1) for _, i in keep]
     return node
 
 
