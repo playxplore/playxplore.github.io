@@ -12,6 +12,8 @@ export const COURSES = [
     intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.',
     sentence: 'The animal didn’t cross the street because it was too',
     folder: 'stations',                      // where its station files are, inside js/
+    // the course page shows the stations as a path in sections: [name, how many stations]
+    sections: [['Words become numbers', 4], ['Inside the machine', 4], ['The answer, and how it was learned', 4]],
     stations: STATIONS,
   },
 ];
