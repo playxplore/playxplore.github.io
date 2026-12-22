@@ -1,0 +1,28 @@
+/* Station 4 only. Loaded by js/stations/embeddings/page.js. */
+.st-embeddings .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+.st-embeddings .flow figure { margin: 0; background: #fff; border-radius: 18px; overflow: hidden; }
+.st-embeddings .flow.em .pic { background: #d6e4f0; } .st-embeddings .flow svg { display: block; width: 100%; }
+.st-embeddings .flow figcaption { padding: 14px 18px 18px; font-size: 17px; } .st-embeddings .flow figcaption b { display: block; font-size: 19px; margin-bottom: 4px; }
+
+.st-embeddings .numrow { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; font-variant-numeric: tabular-nums; }
+.st-embeddings .numrow li { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 600; }
+.st-embeddings .numrow .more { border-style: dashed; color: var(--soft); font-weight: 400; }
+
+.st-embeddings .mapbox { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; }
+.st-embeddings .map3d { height: clamp(380px, 50vw, 560px); background: #d3e8e0; border-radius: 22px; overflow: hidden; } .st-embeddings .map3d canvas { display: block; width: 100%; height: 100%; }
+.st-embeddings .mapside label { display: block; font-weight: 600; margin-bottom: 6px; }
+.st-embeddings .mapside select { width: 100%; min-height: 48px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; padding: 0 12px; font: inherit; }
+.st-embeddings .mapside .readout { margin: 14px 0; font-weight: 400; } .st-embeddings .mapside .readout b { font-weight: 800; }
+.st-embeddings .legend { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 16px; }
+.st-embeddings .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+
+.st-embeddings .ours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.st-embeddings .ours > div { background: #fff; border-radius: 18px; padding: 18px 20px; } .st-embeddings .ours h3 { margin: 0 0 10px; font-size: 22px; }
+.st-embeddings .ours ol { list-style: none; padding: 0; margin: 0; }
+.st-embeddings .ours li { display: grid; grid-template-columns: 7.5em 1fr 2.6em; gap: 8px; align-items: center; padding: 3px 0; font-size: 17px; }
+.st-embeddings .ours li i { height: 10px; border-radius: 99px; background: var(--red); width: calc(var(--w) * 100%); } .st-embeddings .ours li b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.st-embeddings .why3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.st-embeddings .why3 > div { background: #fff; border-radius: 18px; padding: 20px; } .st-embeddings .why3 h3 { margin: 0 0 8px; font-size: 21px; } .st-embeddings .why3 p { font-size: 17px; }
+
+@media (max-width: 820px) { .st-embeddings .mapbox, .st-embeddings .ours, .st-embeddings .why3, .st-embeddings .flow { grid-template-columns: 1fr; } .st-embeddings .flow figure { display: grid; grid-template-columns: 140px 1fr; align-items: center; } .st-embeddings .flow .pic { height: 100%; display: grid; align-items: center; } }
+@media (max-width: 560px) { .st-embeddings .map3d { height: 320px; } .st-embeddings .flow figure { grid-template-columns: 110px 1fr; } .st-embeddings .flow figcaption { padding: 12px 14px; font-size: 16px; } }

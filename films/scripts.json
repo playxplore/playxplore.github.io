@@ -18,5 +18,12 @@
   "A tokenizer cuts the text into pieces from a fixed list. For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.",
   "Common words stay whole. Rare words are cut into smaller pieces that GPT-2 knows well.",
   "Our sentence becomes eleven beads. Didn't is cut in two.",
-  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] }
+  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] },
+ "embeddings": { "ground": "#d6e4f0", "lines": [
+  "A token's number is only a label. Twelve thousand and eight tells GPT-2 nothing about being scared.",
+  "So each token is swapped for a long list of numbers: its embedding. GPT-2 uses seven hundred and sixty-eight.",
+  "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
+  "Words used in similar places got similar lists. Scared floats next to frightened, terrified and afraid.",
+  "Cats find the dogs, colours find each other, and numbers line up together.",
+  "Now our words carry meaning. Next: does the order of the words matter?" ] }
 }
