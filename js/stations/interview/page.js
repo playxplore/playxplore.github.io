@@ -2,6 +2,8 @@
 import '../../lib/words.js';
 import { h, P, btn, shuffle } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
+import { progress } from '../../lib/progress.js';
+import { gate } from '../../boss/gate.js';
 import { STATIONS } from '../../stations.js';
 import raunak from './raunak.js';
 import ghanshyam from './ghanshyam.js';
@@ -19,7 +21,7 @@ export function choose(bank = BANK) {
 export function build(root) {
   const covered = STATIONS.filter((s) => BANK.some((q) => q.from === s.id)), missing = STATIONS.filter((s) => !covered.includes(s) && !['machine', 'interview'].includes(s.id));
   root.append(h('div', { class: 'opening' }, h('h1', { text: 'Your job interview' }), P('Imagine you’re applying to a team that builds language models. Eight questions, from easy to hard, and new ones each time. If one goes wrong, we show you which station to visit again.', 'lede')),
-    h('div', { class: 'block' }, interview()),
+    h('div', { class: 'block' }, interview()), gate(),
     P(`The questions cover: ${covered.map((s) => s.name).join(', ')}.${missing.length ? ` Still to come: ${missing.map((s) => s.name).join(', ')}.` : ''}`, 'source'));
 }
 const interview = () => game({
@@ -49,7 +51,10 @@ const interview = () => game({
       body.replaceChildren(h('p', { class: 'hud', text: `Question ${at + 1} of ${list.length} · ${LEVEL[q.level]}` }), h('h3', { class: 'big-q', text: q.q, tabindex: -1 }), space, out); if (at) body.querySelector('.big-q').focus({ preventScroll: true });
     };
     const end = () => {
-      finish(hits >= 7 ? 3 : hits >= 5 ? 2 : 1, hits >= 7 ? `${hits} of 8. You’re hired!` : hits >= 5 ? `${hits} of 8. They’d like to see you again` : `${hits} of 8. Not this time`, again.size ? 'Have another look at the stations below, then come back. You’ll get new questions.' : 'Every answer was right. Come back for new questions.');
+      const perfect = hits === list.length;
+      finish(hits >= 7 ? 3 : hits >= 5 ? 2 : 1, hits >= 7 ? `${hits} of 8. You’re hired!` : hits >= 5 ? `${hits} of 8. They’d like to see you again` : `${hits} of 8. Not this time`, again.size ? 'Have another look at the stations below, then come back. You’ll get new questions.' : 'Every answer was right. And something opened below …');
+      if (perfect) { progress.unlock('boss'); body.querySelector('.result').append(btn('Face the final boss', () => { const g = document.querySelector('.boss-gate'); g.scrollIntoView({ block: 'center' }); g.querySelector('.btn').focus({ preventScroll: true }); }, 'go')); }
+      else body.querySelector('.result').append(P('**The final boss stays locked** until all eight are right.', 'small'));
       if (again.size) body.querySelector('.result').append(h('ul', { class: 'again' }, [...again].map((id) => h('li', {}, h('a', { href: `#transformer/${id}`, text: nameOf(id) })))));
     };
     ask();
