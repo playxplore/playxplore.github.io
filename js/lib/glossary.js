@@ -14,6 +14,11 @@ export const GLOSSARY = {
   embedding: ['Embedding', 'The list of numbers a token is turned into, so the model can work with it. GPT-2 uses 768 numbers per token. Tokens used in similar ways get similar lists.', 'Like a map position: towns close together on the map have a lot in common.'],
   temperature: ['Temperature', 'A dial applied to the scores before softmax. Low makes the model pick its favourite almost every time; high spreads the chances out, so its text gets more surprising.', 'Like a cook who follows the recipe exactly when cold, and improvises more and more when warm.'],
   sampling: ['Sampling', 'Picking the next token at random, but following the chances: a token with 60% gets picked about 6 times in 10.', 'Like drawing a raffle ticket when some people bought more tickets than others.'],
+  training: ['Training', 'Showing a model lots of text, letting it guess each next token, measuring how wrong it was, and nudging its numbers so it does a little better next time. Then again, millions of times.', 'Like learning to throw darts: throw, see how far off you were, adjust, throw again.'],
+  parameter: ['Parameter', 'One of the numbers inside a model that training adjusts. GPT-2 small has about 124 million; our tiny model has 120,317.', 'Like one of thousands of little knobs on a mixing desk.'],
+  loss: ['Loss', 'A number for how wrong the model’s guesses were. 0 would be perfect. Training tries to make it smaller.', 'Like your score in golf: lower is better.'],
+  gradient: ['Gradient', 'For each parameter, which way and how steeply the loss goes up. Training steps the other way, downhill.', 'Like feeling the slope under your feet in the dark, to find the way down.'],
+  'learning rate': ['Learning rate', 'How big each training step is. Too small and learning crawls; too big and it overshoots and never settles.', 'Like the size of your steps walking down a hill in fog.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
 // A station can bring its own words, so two people don't have to edit this file at once.
