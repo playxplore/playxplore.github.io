@@ -3,6 +3,7 @@ import { COURSES } from './courses.js';
 import { wireGlossary } from './lib/glossary.js';
 import { progress } from './lib/progress.js';
 import { toggle } from './lib/sound.js';
+import { LOADS } from './loads.js';
 import * as front from './home.js';      // the home page and the course path (css/home.css)
 
 const app = document.querySelector('#app');
@@ -25,6 +26,13 @@ function plan(s) {
   ];
 }
 
+// ask for all of a station's files at once, instead of finding them one after another (tools/loads.py makes the lists)
+function ahead(c, s) {
+  const list = LOADS[`${c.folder}/${s.id}`] || [];
+  delete LOADS[`${c.folder}/${s.id}`];      // once is enough
+  document.head.append(...list.map((f) => h('link', f.endsWith('.js') ? { rel: 'modulepreload', href: f } : f.endsWith('.css') ? { rel: 'preload', as: 'style', href: f } : { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: f })));
+}
+
 // Edulater was updated while this page was open: its old code can't load the new station. Reload once, never in a loop.
 function startAgain() {
   const KEY = 'edulater-reloaded';
@@ -40,6 +48,7 @@ async function station(c, i) {
   const s = c.stations[i], prev = c.stations[i - 1], next = c.stations[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
   let mod = {};
   try {
+    ahead(c, s);
     mod = await load(c, s);
     if (mod.ready) { await mod.build(body); progress.see(s.id); } else body.append(...plan(s));
   } catch (err) {
