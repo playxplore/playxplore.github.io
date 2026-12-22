@@ -12,11 +12,13 @@ export function wordMap(map) {
   const legend = h('ul', { class: 'legend' }, groups.map((g, i) => h('li', {}, h('i', { style: `background:${CSS[i]}` }), g)));
   let choose = () => {};
   const say = (i) => {
+    if (i == null) { read.textContent = 'Tap a bead, or pick a word, to see its closest words on the map.'; return; }
     const w = words[i];
-    read.replaceChildren(`Closest to “${w.w}” in all 768 numbers: `, ...w.near.flatMap((j, k) => [k ? ', ' : '', h('b', { text: words[j].w })]), '.');
+    read.replaceChildren(`Closest to “${w.w}” among the 64 words on this map: `, ...w.near.flatMap((j, k) => [k ? ', ' : '', h('b', { text: words[j].w })]), '. (Worked out from all 768 numbers. Among all of GPT-2’s words there can be closer ones; see below.)');
   };
-  pickList.addEventListener('change', () => { if (pickList.value !== '') { choose(+pickList.value); say(+pickList.value); } });
-  read.textContent = 'Tap a bead, or pick a word, to see its closest words.';
+  // "Pick a word …" again goes back to the overview
+  pickList.addEventListener('change', () => { const i = pickList.value === '' ? null : +pickList.value; choose(i); say(i); });
+  say(null);
 
   const near = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting)) return; near.disconnect();
@@ -45,21 +47,16 @@ export function wordMap(map) {
       m.position.set(...at(w.p)); m.userData.i = i; world.add(m); beads.push(m);
       const l = label(w.w); l.position.copy(m.position); l.visible = false; world.add(l); labels.push(l);
     });
-    // until a word is picked, each group shows its name in the middle of its beads
-    const names = groups.map((g, gi) => {
-      const mine = beads.filter((_, i) => words[i].g === gi), mid = new THREE.Vector3();
-      mine.forEach((b) => mid.add(b.position)); mid.divideScalar(mine.length);
-      const l = label(g, 0.4, CSS[gi]); l.position.copy(mid).add(new THREE.Vector3(0, 0.35, 0)); world.add(l); return l;
-    });
     const up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
     const threads = [0, 1, 2, 3].map(() => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 8), new THREE.MeshStandardMaterial({ color: 0xd42f4a })); r.visible = false; world.add(r); return r; });
+    // Only the picked word gets a name on the map, so names never pile up; its neighbours are named beside the map.
     choose = (i) => {
+      if (i == null) { beads.forEach((b, j) => { b.material.opacity = 1; b.scale.setScalar(1); labels[j].visible = false; }); threads.forEach((t) => { t.visible = false; }); return; }
       const w = words[i];
-      names.forEach((n) => { n.visible = false; });
-      beads.forEach((b, j) => { const on = j === i || w.near.includes(j); b.material.opacity = on ? 1 : 0.25; b.scale.setScalar(j === i ? 1.6 : on ? 1.25 : 1); labels[j].visible = on; });
+      beads.forEach((b, j) => { const on = j === i || w.near.includes(j); b.material.opacity = on ? 1 : 0.25; b.scale.setScalar(j === i ? 1.6 : on ? 1.3 : 1); labels[j].visible = j === i; });
       threads.forEach((t, k) => { const a = beads[i].position, b = beads[w.near[k]].position; d.subVectors(b, a); t.position.addVectors(a, b).multiplyScalar(0.5); t.scale.y = d.length(); t.quaternion.setFromUnitVectors(up, d.normalize()); t.visible = true; });
     };
-    if (pickList.value !== '') choose(+pickList.value);      // a word picked before the map was ready
+    choose(pickList.value === '' ? null : +pickList.value);      // a word picked before the map was ready
     // drag to turn; a short tap on a bead picks it
     const c = s.canvas; c.style.touchAction = 'pan-y'; c.style.cursor = 'grab';
     let drag = null;
@@ -79,5 +76,5 @@ export function wordMap(map) {
 
   return h('div', { class: 'mapbox' }, box,
     h('div', { class: 'mapside' }, h('label', { for: 'map-word', text: 'Or pick a word' }), pickList, read, legend,
-      P(`Drag to turn the map. Picture, simplified: GPT-2 gives each word 768 numbers, and squeezing them into 3 keeps only about ${Math.round(map.kept * 100)}% of the differences. The closest words listed are worked out from all 768.`, 'small')));
+      P(`Drag to turn the map. Picture, simplified: GPT-2 gives each word 768 numbers, and squeezing them into 3 keeps only about ${Math.round(map.kept * 100)}% of the differences. We also stretched each direction to the same size and pulled the few furthest words in a little, so everything fits. The closest words listed are worked out from all 768.`, 'small')));
 }

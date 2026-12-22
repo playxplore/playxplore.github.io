@@ -16,6 +16,7 @@ const num = (x) => x.toFixed(3).replace('-', '−');
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
+  root.classList.add('st-embeddings');      // css/embeddings.css only applies inside this page
   const first = data.first;
   root.append(
     P(`A token’s number is only a label. So GPT-2 swaps each number for a long list of numbers, its [[embedding]]. Similar words get similar lists, and that is where meaning starts.`),
