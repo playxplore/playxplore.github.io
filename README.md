@@ -5,8 +5,7 @@ Each subject is a course. The first course is **How a Transformer works**, about
 
 **Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
 
-**Ready to play in course 1:** stations 1 to 10, and 12 The interview.
-Station 11, The whole machine, is still to come. Stations 1 and 5 to 8 have a film so far.
+**Ready to play in course 1:** all 12 stations. Stations 1 and 5 to 8 have a film so far.
 
 ## Run it
 
@@ -28,10 +27,11 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/main.js` | Shows the home page, a course or a station (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared) |
 | `css/site.css`, `css/play.css` | The look, and the look of the ready-made parts (shared) |
-| `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8 and 12) |
+| `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8, 12 and part of 11) |
 | `data/` | Real model results the pages show |
 | `tools/make_problem.py` | Asks GPT-2 small and writes `data/problem.json` |
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
+| `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT), Barlow (OFL), with their licences |
 
