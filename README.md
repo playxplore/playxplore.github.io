@@ -25,6 +25,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/courses.js` | The list of courses: name, cover, opening and stations of each (shared) |
 | `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
 | `js/main.js` | Shows the home page, a course or a station (shared) |
+| `sw.js` | Makes browsers check for new files on every visit, so nobody gets half an update (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared) |
 | `css/site.css`, `css/play.css` | The look, and the look of the ready-made parts (shared) |
 | `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8, 12 and part of 11) |
