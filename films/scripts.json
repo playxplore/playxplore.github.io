@@ -5,5 +5,12 @@
   "Many older models worked like a whisper line. They read one word at a time, and squeezed everything into one small memory.",
   "By the end, the first words had often faded away.",
   "In 2017 came the Transformer. Now the last word can look straight back at every word before it.",
-  "But how does it know which words matter? Follow this sentence, and find out." ] }
+  "But how does it know which words matter? Follow this sentence, and find out." ] },
+ "basics": { "ground": "#d3e8e0", "lines": [
+  "A computer can't hold the meaning of a word. But it can hold numbers.",
+  "So every word becomes a list of numbers. With three numbers, you can draw the list as an arrow.",
+  "To compare two arrows, multiply their numbers place by place, and add it all up. That's the dot product.",
+  "Same direction: a high score. A right angle: zero. Opposite ways: below zero.",
+  "Scores can be any size. Softmax turns them into shares that add up to one hundred percent.",
+  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] }
 }
