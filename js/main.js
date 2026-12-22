@@ -3,7 +3,7 @@ import { COURSES } from './courses.js';
 import { wireGlossary } from './lib/glossary.js';
 import { progress } from './lib/progress.js';
 import { toggle } from './lib/sound.js';
-import * as front from './home.js';      // the game-style home page and course path (css/home.css)
+import * as front from './home.js';      // the home page and the course path (css/home.css)
 
 const app = document.querySelector('#app');
 
@@ -14,8 +14,6 @@ function h(tag, attrs = {}, ...kids) {
   return el;
 }
 const thread = (i) => `t${(i % 3) + 1}`;
-const string = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blank` },
-  ...text.split(' ').map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
 const load = (c, s) => import(`./${c.folder}/${s.id}.js`);
 const crumbs = (...links) => h('nav', { class: 'crumbs', 'aria-label': 'Where you are' }, h('ol', {}, ...links.map(([text, to]) => h('li', {}, h('a', { href: to }, text)))));
 
@@ -61,7 +59,7 @@ function where() {
 let turn = 0;
 async function show(moved) {
   if (location.hash === '#app') return;                      // the "skip to content" link
-  const mine = ++turn, { c, i } = where(), page = !c ? front.home() : i < 0 ? front.course(c, crumbs(['Courses', '#home']), string(c.sentence)) : await station(c, i);
+  const mine = ++turn, { c, i } = where(), page = !c ? front.home() : i < 0 ? front.course(c) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   app.replaceChildren(...page);
   document.body.classList.toggle('hp', !c || i < 0);      // the home page and course pages have their own look

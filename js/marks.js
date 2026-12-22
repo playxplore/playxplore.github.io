@@ -1,0 +1,33 @@
+// One drawing for every station, shown on its coin on the course path. Flat shapes on a 64 x 64 grid.
+// "currentColor" is the main ink; var(--k) is the coin's own colour, for cut-outs; var(--m) is the accent.
+const wrap = (inside) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">${inside}</svg>`;
+const line = (d, w = 5, c = 'currentColor') => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
+const fill = (d, c = 'currentColor') => `<path d="${d}" fill="${c}"/>`;
+const dot = (x, y, r, c = 'currentColor') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+
+export const MARKS = {
+  // a sentence that breaks off: two beads and an empty one
+  problem: wrap(line('M2 32H62', 4) + dot(12, 32, 9) + dot(32, 32, 9) + '<circle cx="52" cy="32" r="8" fill="var(--k)" stroke="currentColor" stroke-width="4"/>'),
+  // two arrows from one point, and the angle between them
+  basics: wrap(line('M14 50L48 14M14 50H54') + fill('M53 8l-2 15-12-11z') + fill('M61 50l-13 7.5V42.5z') + line('M31 50a17 17 0 0 0-5.2-12.3', 4, 'var(--m)')),
+  // scissors, open, about to cut
+  tokens: wrap(line('M22 41L46 8M42 41L18 8', 6) + '<circle cx="18" cy="48" r="8" stroke="currentColor" stroke-width="5"/><circle cx="46" cy="48" r="8" stroke="currentColor" stroke-width="5"/>' + dot(32, 27.5, 2.6, 'var(--k)')),
+  // words as places: one close group, one far away
+  embeddings: wrap(line('M14 18l13-6 4 14zM44 50l8-10', 3) + dot(14, 18, 7) + dot(28, 11, 5.5) + dot(31, 27, 6.5, 'var(--m)') + dot(43, 51, 7) + dot(53, 38, 5)),
+  // seats in a row: first, second, third
+  position: wrap(fill('M6 40h16v16H6z') + fill('M24 26h16v30H24z') + fill('M42 10h16v46H42z', 'var(--m)')),
+  // one word pulling threads to four others, one thread thicker
+  attention: wrap(line('M32 52L8 16M32 52L48 13M32 52L58 24', 3) + line('M32 52L27 12', 8, 'var(--m)') + dot(8, 15, 6) + dot(27, 11, 7) + dot(47, 12, 6) + dot(57, 25, 6) + dot(32, 52, 9)),
+  // three threads woven into one cloth
+  heads: wrap(line('M12 6C12 26 52 24 52 58', 7) + line('M52 6C52 26 12 24 12 58', 11, 'var(--k)') + line('M52 6C52 26 12 24 12 58', 7, 'var(--m)') + line('M32 6V20M32 44V58', 7)),
+  // floors of a tower, seen from the corner: a lit top, and two walls
+  block: wrap(fill('M32 60L8 48V20l24 12z') + fill('M32 60l24-12V20L32 32z') + fill('M32 4l24 13-24 13L8 17z', 'var(--m)') + line('M8 30.5l24 12 24-12M8 41l24 12 24-12M32 31V60', 3, 'var(--k)')),
+  // a wheel: one big slice, many small ones
+  predict: wrap(dot(32, 34, 25) + fill('M32 34V9a25 25 0 0 1 23.5 33.5z', 'var(--m)') + line('M32 34V9M32 34l23.5 8.5M32 34L15 52M32 34L7.5 30', 3, 'var(--k)') + fill('M25 1h14l-7 12z')),
+  // a ball on its way down into the valley
+  training: wrap(fill('M6 20C18 20 22 48 34 48S48 28 58 28a4 4 0 0 1 4 4V54a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z') + dot(25, 18, 8, 'var(--m)')),
+  // text in at the top, one bead out at the bottom
+  machine: wrap(fill('M14 4h36l-9 14H23z') + fill('M8 20h48v26H8z') + dot(22, 33, 6, 'var(--k)') + line('M36 28h12M36 37h12', 4, 'var(--k)') + line('M32 46v6', 5) + dot(32, 56, 7, 'var(--m)')),
+  // a question and an answer
+  interview: wrap(fill('M4 8h36v24H20l-9 9v-9H4z') + fill('M26 26h34v22h-6v10L43 48H26z', 'var(--k)') + fill('M29 29h28v16h-6v7l-8-7H29z', 'var(--m)')),
+};
