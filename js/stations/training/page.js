@@ -30,6 +30,7 @@ function learnToWrite(d) {
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
+  root.classList.add('st-training');      // css/training.css only applies inside this page
   const m = data.model;
   root.append(
     P('Every number you met so far, GPT-2’s embeddings, its attention and its scores, started out random. [[training|Training]] found them: guess the next piece, measure how wrong the guess was, nudge every number a little, and repeat.'),
