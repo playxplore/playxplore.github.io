@@ -1,11 +1,11 @@
 # Edulater
 
-Learn how things work by playing with them: games, 3D models, simulations and short films.
-Topic 1 is the **Transformer**, the kind of AI behind chatbots.
+A learning platform: understand how things work by playing with them, with games, 3D models, simulations and short films.
+Each subject is a course. The first course is **How a Transformer works**, about the kind of AI behind chatbots.
 
 **Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
 
-**Ready to play:** stations 1 to 8, and 12 The interview (so far with questions about stations 1 and 5 to 8).
+**Ready to play in course 1:** stations 1 to 8, and 12 The interview (so far with questions about stations 1 and 5 to 8).
 The other stations show what's planned.
 
 ## Run it
@@ -23,8 +23,9 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | File | What it is |
 |---|---|
 | `js/stations/<id>.js` | One file per station. Work in your own ones |
-| `js/stations.js` | Names, owners and plans of all stations (shared) |
-| `js/main.js` | Shows the home page or a station (shared) |
+| `js/courses.js` | The list of courses: name, cover, opening and stations of each (shared) |
+| `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
+| `js/main.js` | Shows the home page, a course or a station (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared) |
 | `css/site.css`, `css/play.css` | The look, and the look of the ready-made parts (shared) |
 | `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8 and 12) |
@@ -33,6 +34,12 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT), Barlow (OFL), with their licences |
+
+Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
+Older links such as `#attention` still work.
+
+To add a course, add an entry to `js/courses.js` with its own `id`, `folder` and list of stations. Progress is saved for the
+Transformer course only so far (`js/lib/progress.js`), so a second course needs its own storage key there.
 
 To start a station, fill in `build(root)` in its file and set `ready` to `true`. Station 1 is the example to copy from:
 its page is in `js/stations/problem/`. Its parts:
