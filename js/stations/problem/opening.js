@@ -18,8 +18,8 @@ export function opening({ sentence, words, compare }) {
     const hit = Object.hasOwn(words, w) && words[w], top = compare.all;
     const say = /\s/.test(w) ? 'That’s more than one word. GPT-2 adds one piece at a time, so try a single word.'
       : !hit ? `“${w}” isn’t among GPT-2’s 3,000 likeliest words here. It can still be a good answer. GPT-2 just doesn’t expect it.`
-      : hit[1] === 1 ? `You and GPT-2 agree. “${w}” is its number one, with a ${percent(hit[0])} [[chance]].`
-      : `GPT-2 gives “${w}” a ${percent(hit[0])} [[chance]]. That makes it number ${hit[1].toLocaleString('en-US')} on its list.`;
+      : hit[1] === 1 ? `You and GPT-2 agree. “${w}” is its number one, with a [[chance]] of ${percent(hit[0])}.`
+      : `GPT-2 gives “${w}” a [[chance]] of ${percent(hit[0])}. That makes it number ${hit[1].toLocaleString('en-US')} on its list.`;
     out.replaceChildren(P(say), h('p', { class: 'small', text: 'GPT-2’s five favourites:' }), bars(top, w));
   };
   return h('div', { class: 'opening' },
