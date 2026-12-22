@@ -5,8 +5,8 @@ Topic 1 is the **Transformer**, the kind of AI behind chatbots.
 
 **Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
 
-**Ready to play:** 1 The problem, 5 Position, 6 Attention, 7 Many heads, 8 The block, and 12 The interview
-(so far with questions about those five). The other stations show what's planned.
+**Ready to play:** stations 1 to 8, and 12 The interview (so far with questions about stations 1 and 5 to 8).
+The other stations show what's planned.
 
 ## Run it
 

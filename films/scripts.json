@@ -6,6 +6,26 @@
   "By the end, the first words had often faded away.",
   "In 2017 came the Transformer. Now the last word can look straight back at every word before it.",
   "But how does it know which words matter? Follow this sentence, and find out." ] },
+ "basics": { "ground": "#d3e8e0", "lines": [
+  "A computer can't hold the meaning of a word. But it can hold numbers.",
+  "So every word becomes a list of numbers. With three numbers, you can draw the list as an arrow.",
+  "To compare two arrows, multiply their numbers place by place, and add it all up. That's the dot product.",
+  "Same direction: a high score. A right angle: zero. Opposite ways: below zero.",
+  "Scores can be any size. Softmax turns them into shares that add up to one hundred percent.",
+  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] },
+ "tokens": { "ground": "#e8dcc4", "lines": [
+  "GPT-2 can't read letters, or even words. It reads tokens.",
+  "A tokenizer cuts the text into pieces from a fixed list. For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.",
+  "Common words stay whole. Rare words are cut into smaller pieces that GPT-2 knows well.",
+  "Our sentence becomes eleven beads. Didn't is cut in two.",
+  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] },
+ "embeddings": { "ground": "#d6e4f0", "lines": [
+  "A token's number is only a label. Twelve thousand and eight tells GPT-2 nothing about being scared.",
+  "So each token is swapped for a long list of numbers: its embedding. GPT-2 uses seven hundred and sixty-eight.",
+  "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
+  "Words used in similar places got similar lists. Scared floats next to frightened, terrified and afraid.",
+  "Cats find the dogs, colours find each other, and numbers line up together.",
+  "Now our words carry meaning. Next: does the order of the words matter?" ] },
  "position": { "look": "night", "ground": "#070d15", "lines": [
   "Dog bites man. That's a normal day.",
   "Man bites dog. That's news. Same three words, in another order.",
