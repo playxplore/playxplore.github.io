@@ -36,7 +36,7 @@ export function home() {
         h('div', { class: 'f-row' }, press(goOn(c0)), n0 ? h('a', { class: 'f-link', href: `#${c0.id}` }, 'See all stations') : null)),
       look()),
     ...COURSES.map((c) => { const n = opened(c.stations); return h('section', { class: 'f-course' },
-      h('div', { class: 'f-course-top' }, h('div', {}, h('h2', {}, c.name), h('p', {}, c.about)), h('p', { class: 'f-count' }, n ? `${n} of ${c.stations.length} stations, ${many(beadsIn(c), 'bead', 'beads')}` : `${c.stations.length} stations`)),
+      h('div', { class: 'f-course-top' }, h('div', {}, h('h2', {}, h('a', { href: `#${c.id}` }, c.name)), h('p', {}, c.about)), h('p', { class: 'f-count' }, n ? `${n} of ${c.stations.length} stations, ${many(beadsIn(c), 'bead', 'beads')}` : `${c.stations.length} stations`)),
       h('ol', { class: 'f-shelf' }, c.stations.map((s) => h('li', {}, h('a', { href: `#${c.id}/${s.id}` }, coin(c, s), h('span', {}, s.name))))));
     }),
     h('section', { class: 'f-films' }, h('h2', {}, 'Every idea starts with a short film'),
@@ -48,6 +48,9 @@ export const countReady = async () => {};      // nothing to mark on the home pa
 
 /* ---------- a course: its stations as a path ---------- */
 
+// the course's sentence as beads on a string, with its last word missing
+const gapped = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blank` }, text.split(' ').map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
+
 const BEND = [0, 36, 56, 28];
 export function course(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
@@ -57,7 +60,7 @@ export function course(c, crumbs) {
     h('span', {}, h('b', {}, s.name), h('span', { class: 'f-teach' }, s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, many(b, 'bead', 'beads')) : null))); };
   return [
     crumbs,
-    h('header', { class: 'f-head' }, h('h1', {}, c.question), h('p', { class: 'lede' }, c.intro)),
+    h('header', { class: 'f-head' }, h('h1', {}, c.question), gapped(c.sentence), h('p', { class: 'lede' }, c.intro)),
     h('div', { class: 'f-split' },
       h('div', {}, parts.map((p, k) => h('section', { class: 'f-part' }, h('h2', {}, h('small', {}, `Section ${k + 1}`), p.name), h('ol', { class: 'f-path' }, p.list.map((s, j) => stop(s, p.first + j, j)))))),
       h('aside', { class: 'f-side' }, press(goOn(c).map((x, i) => (!n && !i ? `#${c.id}/${c.stations[0].id}` : x))),

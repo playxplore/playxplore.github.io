@@ -20,7 +20,7 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo, .f-she
 .f-say { margin: 12px 0 0; min-height: 1.55em; } .f-say b { font-weight: 800; }
 .f-bars { list-style: none; margin: 0; padding: 0; } .f-bars li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 52px; gap: 12px; align-items: center; font-size: 16px; line-height: 1.6; } .f-bars span { text-align: right; } .f-bars i { height: 16px; border-radius: 5px; background: var(--ink); } .f-bars li:first-child i { background: var(--red); } .f-bars b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.f-course { background: #fff; border-radius: 24px; padding: 34px 34px 30px; } .f-course h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 8px; } .f-course p { margin: 0; color: var(--soft); }
+.f-course { background: #fff; border-radius: 24px; padding: 34px 34px 30px; } .f-course h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 8px; } .f-course h2 a { text-decoration-thickness: 3px; text-underline-offset: 5px; } .f-course h2 a:not(:hover) { text-decoration-color: var(--line); } .f-course p { margin: 0; color: var(--soft); }
 .f-course-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; } .f-course .f-count { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .f-shelf { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 10px; } .f-shelf a { display: grid; justify-items: center; gap: 10px; text-align: center; text-decoration: none; font-weight: 600; font-size: 17px; line-height: 1.2; }
 .f-films { margin-top: 72px; } .f-films h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 20px; } .f-films ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -41,7 +41,7 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo, .f-she
   .f-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .f-say { min-height: 3.1em; } .f-look { padding: 20px 14px 20px; margin: 0 -8px; } .f-look h2, .f-look h3, .f-say, .f-note { padding: 0 4px; } .f-words button { font-size: 12.5px; padding: 14px 2px; } .f-words { margin: 0 -4px; } .f-arcs { padding-top: 96px; } .f-arcs svg { height: 96px; }
+  .f-say { min-height: 3.1em; } .f-look { padding: 20px 14px 20px; margin: 0 -8px; } .f-look h2, .f-look h3, .f-say, .f-note { padding: 0 4px; } .f-words button { font-size: 12.5px; padding: 14px 2px; min-width: 24px; } .f-words { margin: 0 -4px; } .f-arcs { padding-top: 96px; margin-left: -8px; margin-right: -8px; } .f-arcs svg { height: 96px; }
   .f-course { padding: 26px 16px 24px; margin: 0 -8px; } .f-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 4px; } .f-shelf a { font-size: 16px; } .f-films ul { grid-template-columns: 1fr; }
   .f-path { padding-left: 4px; } .f-path li { padding-left: calc(var(--x) * .4); } .f-stop { gap: 16px; } .f-stop .f-coin { width: 70px; height: 63px; } .f-stop b { font-size: 20px; } .f-teach { font-size: 16px; } .f-part h2 { font-size: 22px; padding: 12px 18px 15px; }
 }
