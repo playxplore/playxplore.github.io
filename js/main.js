@@ -114,7 +114,15 @@ async function show(moved) {
   document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${c.stations[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
+// a page that takes a moment says so, instead of leaving the old one standing there
+const busy = h('p', { class: 'busy', role: 'status', hidden: '' }, 'Loading …');
+document.body.append(busy);
+let trips = 0;
+async function go(moved) {
+  const mine = ++trips, late = setTimeout(() => { if (mine === trips) busy.hidden = false; }, 250);
+  try { await show(moved); } finally { clearTimeout(late); if (mine === trips) busy.hidden = true; }
+}
 wireGlossary();
 document.querySelector('.tools').prepend(toggle());
-addEventListener('hashchange', () => show(true));
-show(false);
+addEventListener('hashchange', () => go(true));
+go(false);

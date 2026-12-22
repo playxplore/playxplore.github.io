@@ -1,4 +1,4 @@
-// Game: fact or made up? GPT-2 finishes six sentences, always taking its favourite piece. Is what it says true?
+// Game: fact or made up? GPT-2 finishes eight sentences, always taking its favourite piece. Is what it says true?
 import { h, P, btn, shuffle } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 
