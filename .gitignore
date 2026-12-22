@@ -1,0 +1,9 @@
+.claude/
+node_modules/
+__pycache__/
+.venv/
+.env
+*.onnx
+*.bin
+*.pt
+*.safetensors

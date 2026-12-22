@@ -1,0 +1,47 @@
+/* The weaving workshop: words are beads, attention is thread. */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fonts/barlow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../fonts/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 800; font-display: swap; src: url(../fonts/barlow-latin-800-normal.woff2) format('woff2'); }
+
+:root { --cloth: #e9f1ee; --ink: #0f3b36; --soft: #44645f; --line: #b7cdc7; --red: #d42f4a; --gold: #f2b51d; --blue: #2b6fd6; --plum: #8a3fa0; --c: var(--red); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cloth); color: var(--ink); font: 400 18px/1.55 Barlow, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; outline: none; }
+h1 { font-weight: 800; font-size: clamp(38px, 7vw, 76px); line-height: 1.02; letter-spacing: -.02em; margin: 24px 0 18px; max-width: 14ch; text-wrap: balance; }
+h2 { font-weight: 800; font-size: 28px; line-height: 1.15; margin: 56px 0 12px; }
+p { max-width: 60ch; margin: 0 0 14px; }
+.lede { font-size: 21px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 2; }
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 1040px; margin: 0 auto; padding: 14px 20px; }
+.top a { padding: 8px 0; }
+.logo { font-weight: 800; font-size: 22px; text-decoration: none; }
+
+/* the sentence that travels through every station */
+.string { display: flex; flex-wrap: wrap; row-gap: 14px; margin: 32px 0 14px; padding: 0; list-style: none; }
+.string li { position: relative; padding: 0 5px; }
+.string li::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--red); }
+.string span { position: relative; display: block; background: var(--ink); color: #fff; font-weight: 600; padding: 9px 17px; border-radius: 99px; }
+.string .gap span { background: var(--gold); color: var(--ink); min-width: 74px; text-align: center; }
+
+.stations { list-style: none; margin: 20px 0 0; padding: 0; }
+.stations a { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 4px; text-decoration: none; border-top: 2px solid var(--line); }
+.stations li:last-child a { border-bottom: 2px solid var(--line); }
+.stations a:hover { background: #fff; }
+.num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; }
+.stations b { display: block; font-size: 21px; line-height: 1.25; }
+.stations small, .who { color: var(--soft); font-size: 16px; }
+.t1 { --c: var(--red); } .t2 { --c: var(--blue); } .t3 { --c: var(--plum); }
+
+.note { background: #fff; border-radius: 14px; padding: 18px 22px; margin: 28px 0; }
+.note p:last-child { margin: 0; }
+.plan li { margin-bottom: 8px; max-width: 60ch; }
+.next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 99px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; }
+.btn.go { background: var(--ink); color: #fff; }
+@media (max-width: 560px) {
+  .stations a { grid-template-columns: 44px 1fr; }
+  .who { grid-column: 2; }
+}
