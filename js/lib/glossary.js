@@ -12,6 +12,8 @@ export const GLOSSARY = {
   tokenizer: ['Tokenizer', 'The tool that cuts text into tokens before the model sees it, and swaps each token for its number.', 'Like the person at a cloakroom who swaps your coat for a numbered ticket.'],
   vocabulary: ['Vocabulary', 'The full list of tokens a model knows. GPT-2’s has 50,257, fixed before training.', 'Like the box of letter tiles in a board game: you can only build with what’s in the box.'],
   embedding: ['Embedding', 'The list of numbers a token is turned into, so the model can work with it. GPT-2 uses 768 numbers per token. Tokens used in similar ways get similar lists.', 'Like a map position: towns close together on the map have a lot in common.'],
+  temperature: ['Temperature', 'A dial applied to the scores before softmax. Low makes the model pick its favourite almost every time; high spreads the chances out, so its text gets more surprising.', 'Like a cook who follows the recipe exactly when cold, and improvises more and more when warm.'],
+  sampling: ['Sampling', 'Picking the next token at random, but following the chances: a token with 60% gets picked about 6 times in 10.', 'Like drawing a raffle ticket when some people bought more tickets than others.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
 // A station can bring its own words, so two people don't have to edit this file at once.

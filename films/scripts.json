@@ -54,5 +54,12 @@
   "Together, they make one block.",
   "A shortcut runs past both parts. Each part only adds something, so the word itself isn't lost.",
   "GPT-2 stacks twelve of these blocks, like floors in a tower.",
-  "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] }
+  "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] },
+ "predict": { "ground": "#f3e3c8", "lines": [
+  "After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.",
+  "Softmax turns the scores into chances. For our sentence, scared gets almost fifteen percent.",
+  "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
+  "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
+  "The picked word joins the sentence, and the whole machine runs again for the next one.",
+  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] }
 }
