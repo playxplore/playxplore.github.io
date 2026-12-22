@@ -23,7 +23,11 @@ const style = () => new Promise((ok) => {
 // element it gets. Until the file exists, the page says the part is coming.
 async function theirs(file, title, what) {
   const box = h('div', { class: 'block' });
-  try { const mod = await import(file); await mod.build(box); return box; } catch { return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`))); }
+  try { const mod = await import(file); await mod.build(box); return box; } catch (e) {
+    // a missing file just means "not built yet"; any other error is a bug worth seeing while building
+    if (!/dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(String(e))) console.warn(`station 11, ${file}:`, e);
+    return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`)));
+  }
 }
 const floors = (n, y0 = 150) => Array.from({ length: n }, (_, i) => `<rect x="112" y="${y0 - i * 10}" width="96" height="7" rx="3" fill="${i % 2 ? C.blue : C.red}"/>`).join('');
 

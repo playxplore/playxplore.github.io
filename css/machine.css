@@ -18,7 +18,7 @@
 .st-machine .jfloors li { display: grid; justify-items: center; gap: 4px; background: #fff; border-radius: 12px; padding: 8px 2px; }
 .st-machine .jfloors small { color: var(--soft); font-size: 13px; } .st-machine .jfloors b { font-weight: 600; font-size: 15px; }
 .st-machine .jfloors .jbead { font-size: 14px; padding: 3px 8px; white-space: nowrap; }
-.st-machine .jfloors li.top { outline: 3px solid var(--gold); }
+.st-machine .jfloors li.last { outline: 3px solid var(--gold); }      /* not .top: that's the site header's class */
 .st-machine .jbars { list-style: none; padding: 0; margin: 0; max-width: 620px; }
 .st-machine .jbars li { display: grid; grid-template-columns: 7em 1fr 4em; gap: 4px 12px; align-items: center; padding: 3px 0; }
 .st-machine .jbars span { font-weight: 600; } .st-machine .jbars i { height: 18px; border-radius: 99px; background: var(--red); width: calc(var(--w) * 100%); } .st-machine .jbars b { text-align: right; font-weight: 600; }
@@ -31,6 +31,7 @@
 .st-machine .mtower li.base { background: var(--cloth); color: var(--ink); border: 2px dashed var(--line); }
 .st-machine .mparts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
 .st-machine .mparts .chip { min-height: 48px; }
+.st-machine .mparts .chip:disabled { opacity: .35; text-decoration: line-through; cursor: default; }      /* already placed */
 .st-machine .line b.said { background: #fff6dc; border-radius: 8px; padding: 0 6px; font-weight: 600; }
 .st-machine .opts.two { grid-template-columns: 1fr 1fr; max-width: 520px; margin-top: 16px; }
 .st-machine .opts.two .opt { text-align: center; font-weight: 600; }
