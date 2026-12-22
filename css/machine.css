@@ -1,0 +1,39 @@
+/* Station 11 only. Loaded by js/stations/machine/page.js, and only applies inside the station. */
+.st-machine .journey { background: #fff; border-radius: 22px; padding: 22px 24px; margin-top: 18px; }
+.st-machine .jdots { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; }
+.st-machine .jdots li { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
+.st-machine .jdots li.on { background: var(--red); }
+.st-machine .jhead { font-size: 24px; margin: 6px 0 8px; outline: none; }
+.st-machine .jstage { background: var(--cloth); border-radius: 16px; padding: 18px; margin: 14px 0 6px; min-height: 150px; display: grid; align-items: center; }
+.st-machine .jline { font-size: 21px; margin: 0; max-width: none; }
+.st-machine .jbead { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; padding: 5px 14px; border-radius: 99px; }
+.st-machine .jbead.gold { background: var(--gold); color: var(--ink); }
+.st-machine .jrow { display: flex; flex-wrap: wrap; gap: 10px 6px; }
+.st-machine .jtok { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .st-machine .jtok small { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.st-machine .jsum { display: grid; gap: 10px; } .st-machine .jsum > span { display: grid; grid-template-columns: 7em 1fr; gap: 10px; align-items: center; }
+.st-machine .nums6 { display: flex; flex-wrap: wrap; gap: 6px; font-variant-numeric: tabular-nums; }
+.st-machine .nums6 i { font-style: normal; background: #fff; border: 2px solid var(--line); border-radius: 8px; padding: 3px 8px; font-size: 16px; } .st-machine .nums6 .more { border-style: dashed; color: var(--soft); }
+.st-machine .eq .nums6 i:not(.more) { border-color: var(--ink); font-weight: 600; }
+.st-machine .jfloors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.st-machine .jfloors li { display: grid; justify-items: center; gap: 4px; background: #fff; border-radius: 12px; padding: 8px 2px; }
+.st-machine .jfloors small { color: var(--soft); font-size: 13px; } .st-machine .jfloors b { font-weight: 600; font-size: 15px; }
+.st-machine .jfloors .jbead { font-size: 14px; padding: 3px 8px; white-space: nowrap; }
+.st-machine .jfloors li.top { outline: 3px solid var(--gold); }
+.st-machine .jbars { list-style: none; padding: 0; margin: 0; max-width: 620px; }
+.st-machine .jbars li { display: grid; grid-template-columns: 7em 1fr 4em; gap: 4px 12px; align-items: center; padding: 3px 0; }
+.st-machine .jbars span { font-weight: 600; } .st-machine .jbars i { height: 18px; border-radius: 99px; background: var(--red); width: calc(var(--w) * 100%); } .st-machine .jbars b { text-align: right; font-weight: 600; }
+.st-machine .jbars small { grid-column: 2 / 4; color: var(--soft); font-size: 14px; margin-top: -2px; }
+.st-machine .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.st-machine .mtower { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column-reverse; gap: 6px; max-width: 640px; }
+.st-machine .mtower li { background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 17px; }
+.st-machine .mtower li:nth-child(even) { background: #2a5c55; }
+.st-machine .mtower li.base { background: var(--cloth); color: var(--ink); border: 2px dashed var(--line); }
+.st-machine .mparts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
+.st-machine .mparts .chip { min-height: 48px; }
+.st-machine .line b.said { background: #fff6dc; border-radius: 8px; padding: 0 6px; font-weight: 600; }
+.st-machine .opts.two { grid-template-columns: 1fr 1fr; max-width: 520px; margin-top: 16px; }
+.st-machine .opts.two .opt { text-align: center; font-weight: 600; }
+
+@media (max-width: 720px) { .st-machine .jfloors { grid-template-columns: repeat(3, minmax(0, 1fr)); } .st-machine .jsum > span { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 480px) { .st-machine .journey { padding: 18px 16px; } .st-machine .jbars li { grid-template-columns: 6em 1fr 3.6em; } .st-machine .opts.two { grid-template-columns: 1fr; } }
