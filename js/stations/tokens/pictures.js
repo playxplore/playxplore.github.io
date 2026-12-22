@@ -10,7 +10,7 @@ const scissors = (x, y) => `<g transform="translate(${x},${y})" fill="none" stro
 export const FLOW = [
   { title: 'In: text', text: 'Letters, spaces and signs, as you’d type them.', pic: svg('A ribbon of text: didn’t cross', ribbon(85, 'didn’t cross the street')) },
   { title: 'What happens: cut into tokens', text: 'The tokenizer cuts the text into pieces from GPT-2’s fixed list.', pic: svg('Scissors cutting the ribbon into pieces', ribbon(70, 'didn | ’t | cross | the') + scissors(118, 128) + scissors(200, 128)) },
-  { title: 'Out: numbers', text: 'Each piece becomes its number in the list. That’s all GPT-2 ever sees.', pic: svg('Four beads with numbers under them: 1422, 470, 3272, 262', thread(70) + row(70, [['didn', 62], ['’t', 40], ['cross', 66], ['the', 50]]) + [[1422, 99], [470, 152], [3272, 205], [262, 263]].map(([n, x]) => `<text x="${x}" y="120" fill="${INK}" font-size="15">${n}</text>`).join('')) },
+  { title: 'Out: numbers', text: 'Each piece becomes its number in the list. That’s all GPT-2 ever sees.', pic: svg('Four beads with numbers under them: 1422, 470, 3272, 262', thread(70) + row(70, [['didn', 62], ['’t', 40], ['cross', 66], ['the', 50]]) + [[1422, 70], [470, 129], [3272, 190], [262, 256]].map(([n, x]) => `<text x="${x}" y="120" fill="${INK}" font-size="15">${n}</text>`).join('')) },
 ];
 
 export const QUESTIONS = [

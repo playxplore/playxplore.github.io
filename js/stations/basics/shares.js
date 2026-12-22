@@ -30,7 +30,11 @@ export const shares = (words) => game({
       sliders.push(s); bars.push(h('i')); ghosts.push(h('u', { hidden: true })); outs.push(h('output')); notes.push(h('small'));
       rows.append(h('div', { class: 'share' }, h('span', { class: 'word', text: w }), h('span', { class: 'bar' }, bars[i], ghosts[i]), outs[i], s, notes[i]));
     });
-    const plus = btn('Add 1 to every score', () => { scores = scores.map((x) => Math.min(10, x + 1)); update(true); });
+    // Only when every score has room: a score stuck at the top would change the gaps, and then the shares really move.
+  const plus = btn('Add 1 to every score', () => {
+    if (Math.max(...scores) > 9) { out.replaceChildren(P('**A score is already near the top of its slider** (10), so it can’t go up by 1. Lower the scores a little first, then try again.')); return; }
+    scores = scores.map((x) => x + 1); update(true);
+  });
     const again = btn('Start again', () => { scores = phase === 'try' ? [...START] : [0, 0, 0, 0, 0]; update(); });
     const skip = btn('Skip this one', () => next(false)); skip.hidden = true;
     body.replaceChildren(hud, list, rows, h('div', { class: 'btns' }, plus, again, skip), out);
