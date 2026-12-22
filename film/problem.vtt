@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:01.570
+Read this.
+
+00:00:01.570 --> 00:00:04.274
+The animal didn't cross the street, because it was too...
+
+00:00:04.474 --> 00:00:06.006
+You want to fill the gap.
+
+00:00:06.006 --> 00:00:08.106
+That is what a language model does.
+
+00:00:08.106 --> 00:00:09.498
+It guesses the next word.
+
+00:00:09.698 --> 00:00:12.698
+Many older models worked like a whisper line.
+
+00:00:12.698 --> 00:00:17.123
+They read one word at a time, and squeezed everything into one small memory.
+
+00:00:17.323 --> 00:00:20.399
+By the end, the first words had often faded away.
+
+00:00:20.599 --> 00:00:23.399
+In 2017 came the Transformer.
+
+00:00:23.399 --> 00:00:26.952
+Now the last word can look straight back at every word before it.
+
+00:00:27.152 --> 00:00:29.171
+But how does it know which words matter?
+
+00:00:29.171 --> 00:00:31.196
+Follow this sentence, and find out.
