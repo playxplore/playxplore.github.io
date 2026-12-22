@@ -19,3 +19,14 @@
 .line { display: flex; flex-direction: column-reverse; gap: 6px; list-style: none; padding: 0; margin: 14px 0; max-width: 320px; min-height: 60px; } .line li { background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 600; }
 .again { padding-left: 22px; } .result a { color: inherit; font-weight: 600; }
 @media (max-width: 720px) { .three, .climb, .opts.four { grid-template-columns: 1fr; } .climb .stage3d { height: 420px; } .boards { gap: 8px; } .board { padding: 4px; } .cellrow { gap: 2px; grid-template-columns: 20px repeat(12, 1fr); } .cell { font-size: 12px; border-radius: 5px; aspect-ratio: auto; min-height: 34px; } }
+/* Station 11: find the broken part, encoder and decoder, chatbots */
+.fx { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-top: 18px; } .fx h3 { margin: 0 0 10px; font-size: 20px; }
+.fx-tests { display: flex; flex-wrap: wrap; gap: 8px; } .fx-tests .btn { padding: 9px 15px; }
+.fx-note { background: var(--cloth); border-radius: 14px; padding: 14px 16px; margin-top: 12px; } .fx-note p { margin: 4px 0 0; overflow-wrap: anywhere; } .fx-chart svg { display: block; width: 100%; max-width: 420px; margin-top: 8px; }
+.fx-machine { display: grid; gap: 6px; } .fx-machine small { color: var(--soft); text-align: center; }
+.fx-part { border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; padding: 12px 16px; min-height: 48px; text-align: left; } .fx-part:hover:not(:disabled) { background: var(--red); } .fx-part:disabled { opacity: .45; } .fx-part.right { background: #1c7a5a; opacity: 1; } .fx-part.wrong { background: var(--red); opacity: 1; }
+.fx-rows { display: grid; gap: 14px; margin: 18px 0 6px; } .fx-rows small { color: var(--soft); } .fx-rows .swaps { margin-top: 4px; }
+.fx-line { font-size: 23px; font-weight: 600; margin: 10px 0 6px; } .fx-line b { background: var(--gold); border-radius: 99px; padding: 3px 14px; white-space: nowrap; } .fx-about { margin-top: 16px; }
+.fx-says { background: #fff; border-radius: 18px; padding: 18px 22px; margin: 0 0 14px; white-space: pre-line; max-width: none; } .fx-case { font-size: 21px; font-weight: 600; margin-top: 10px; }
+.fx-adds { list-style: none; counter-reset: a; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; } .fx-adds li { background: #fff; border-radius: 18px; padding: 18px 22px; } .fx-adds h3 { margin: 0 0 6px; } .fx-adds p { margin: 0; }
+@media (max-width: 760px) { .fx { grid-template-columns: 1fr; gap: 20px; } }
