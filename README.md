@@ -5,8 +5,8 @@ Each subject is a course. The first course is **How a Transformer works**, about
 
 **Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
 
-**Ready to play in course 1:** stations 1 to 8, and 12 The interview (so far with questions about stations 1 and 5 to 8).
-The other stations show what's planned.
+**Ready to play in course 1:** stations 1 to 10, and 12 The interview.
+Station 11, The whole machine, is still to come. Stations 1 and 5 to 8 have a film so far.
 
 ## Run it
 
