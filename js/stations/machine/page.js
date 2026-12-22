@@ -19,9 +19,11 @@ const style = () => new Promise((ok) => {
   if (document.querySelector('link[data-station="machine"]')) return ok();
   document.head.append(h('link', { rel: 'stylesheet', href: 'css/machine.css', 'data-station': 'machine', onload: ok, onerror: ok }));
 });
-// a part of the page that Raunak builds in its own file; shown when the file exists
+// A part of the page that Raunak builds in its own file. The file exports build(root), which fills the
+// element it gets. Until the file exists, the page says the part is coming.
 async function theirs(file, title, what) {
-  try { return await (await import(file)).default(); } catch { return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`))); }
+  const box = h('div', { class: 'block' });
+  try { const mod = await import(file); await mod.build(box); return box; } catch { return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`))); }
 }
 const floors = (n, y0 = 150) => Array.from({ length: n }, (_, i) => `<rect x="112" y="${y0 - i * 10}" width="96" height="7" rx="3" fill="${i % 2 ? C.blue : C.red}"/>`).join('');
 
