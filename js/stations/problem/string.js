@@ -34,17 +34,17 @@ export function string(sentence) {
     const group = new THREE.Group(); s.scene.add(group);
     const rod = (r, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, transparent: true })); group.add(m); return m; };
     const up = V(0, 1, 0), d = V(0, 0, 0), join = (m, a, b) => { d.subVectors(b, a); m.position.addVectors(a, b).multiplyScalar(0.5); m.scale.y = Math.max(0.001, d.length()); m.quaternion.setFromUnitVectors(up, d.normalize()); };
-    const face = (w, len) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 66px Barlow'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
+    const face = (w, len, ink) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 66px Barlow'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
 
     const beads = [], threads = []; let n = 0;
     rows.forEach((count, r) => {
       const mine = words.slice(n, n + count), len = mine.map(size), sum = rowWidth(mine), y = ((rows.length - 1) / 2 - r) * gapY;
       let x = -sum / 2; const row = [];
       mine.forEach((w, i) => {
-        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i]);
-        f.position.z = 0.52; f.renderOrder = 2; g.add(body, f); group.add(g);
+        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i], '#fff'), dim = face(w, len[i], '#0f3b36');      // dim: a soft dark label that stays when the bead has faded
+        f.position.z = dim.position.z = 0.52; f.renderOrder = dim.renderOrder = 2; g.add(body, f, dim); group.add(g);
         const home = V(x + len[i] / 2, y - Math.sin((x + len[i] / 2 + sum / 2) / sum * Math.PI) * 0.35, 0);
-        const b = { i: n, g, body, f, home, p: home.clone(), v: V(0, 0, 0), k: 1 }; body.userData.bead = b; beads.push(b); row.push(b); x += len[i] + 0.45; n++;
+        const b = { i: n, g, body, f, dim, home, p: home.clone(), v: V(0, 0, 0), k: 1 }; body.userData.bead = b; beads.push(b); row.push(b); x += len[i] + 0.45; n++;
       });
       const ends = [V(-wide / 2 - 3, y + 0.35, 0), V(wide / 2 + 3, y + 0.35, 0)];
       for (let i = 0; i <= row.length; i++) threads.push({ m: rod(0.045, RED), a: row[i - 1]?.p || ends[0], b: row[i]?.p || ends[1] });
@@ -62,7 +62,7 @@ export function string(sentence) {
         if (b === held && target) { b.v.subVectors(target, b.p).multiplyScalar(14); } else { b.v.addScaledVector(f, dt).multiplyScalar(Math.exp(-3.2 * dt)); }
         b.p.addScaledVector(b.v, dt); b.g.position.copy(b.p); b.g.rotation.z = Math.max(-0.5, Math.min(0.5, -b.v.x * 0.03 + b.v.y * 0.03));
         b.k += (left(b.i) - b.k) * (now ? 1 : Math.min(1, dt * 7)); const o = 0.06 + 0.94 * b.k;
-        b.body.material.opacity = b.f.material.opacity = o; b.g.scale.setScalar(0.72 + 0.28 * b.k);
+        const lit = Math.max(0, Math.min(1, (o - 0.561) / 0.015)); b.body.material.opacity = o; b.f.material.opacity = lit; b.dim.material.opacity = (0.55 + 0.8 * o) * (1 - lit); b.g.scale.setScalar(0.72 + 0.28 * b.k);
       }
       threads.forEach((t) => join(t.m, t.a, t.b));
       links.forEach((l, j) => { l.k += ((mode === 'new' ? 1 : 0) - l.k) * (now ? 1 : Math.min(1, dt * (6 - j * 0.35))); l.m.visible = l.k > 0.01; if (!l.m.visible) return; behind[0].copy(end.p).setZ(-0.65); behind[1].lerpVectors(end.p, l.b.p, l.k).setZ(-0.65); join(l.m, behind[0], behind[1]); });

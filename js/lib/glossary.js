@@ -16,6 +16,8 @@ export const GLOSSARY = {
   sampling: ['Sampling', 'Picking the next token at random, but following the chances: a token with 60% gets picked about 6 times in 10.', 'Like drawing a raffle ticket when some people bought more tickets than others.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
+// A station can bring its own words, so two people don't have to edit this file at once.
+export const addWords = (words) => Object.assign(GLOSSARY, words);
 export function wireGlossary() {
   const pop = document.getElementById('pop');
   let from = null;

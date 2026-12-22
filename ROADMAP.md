@@ -1,6 +1,6 @@
 # Edulater: topic 1, how a Transformer works
 
-Status: proposal. The repo and a starter site exist. The stations get built once Raunak and Ghanshyam both agree to this plan.
+Status: agreed, and being built. Raunak's stations 1, 5, 6, 7 and 8 are built, with their films. So is Raunak's half of station 12.
 
 ## Goal
 
