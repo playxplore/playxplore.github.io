@@ -76,8 +76,9 @@ b.gap { display: inline-block; background: var(--gold); color: var(--ink); font-
 input[type="range"] { accent-color: var(--red); height: 44px; width: min(100%, 420px); }
 
 /* A small 3D bench inside a game (js/lib/bench.js) */
-.bench { position: relative; height: clamp(520px, 62vw, 620px); margin: 14px -28px 0; background: #04141a; overflow: hidden; outline-offset: -4px; } .bench canvas { display: block; width: 100%; height: 100%; } .bench-goal { max-width: none; font-size: 21px; min-height: 2.9em; }
+.bench { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; position: relative; height: clamp(520px, 62vw, 620px); margin: 14px -28px 0; background: #04141a; overflow: hidden; outline-offset: -4px; } .bench canvas { display: block; width: 100%; height: 100%; } .bench-goal { max-width: none; font-size: 21px; min-height: 2.9em; }
 .bench-row { justify-content: space-between; flex-wrap: nowrap; align-items: flex-start; } .bench-row .say { flex: 1; min-height: 4.6em; margin: 0; } .bench-row .btn { flex: none; }
+.bench.low { height: clamp(400px, 48vw, 480px); }
 .bench-pops { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .bench-pops span { position: absolute; left: 0; top: 0; color: #fff; font-weight: 800; font-size: 22px; white-space: nowrap; text-shadow: 0 0 6px #04141a, 0 0 14px #04141a; } .bench-pops .good { color: #ffdf8a; font-size: 28px; }
-@media (max-width: 560px) { .bench { height: min(620px, 82vh); margin: 12px -18px 0; } .bench-goal { font-size: 19px; } .bench-row { flex-wrap: wrap; } .bench-row .say { flex-basis: 100%; } }
+@media (max-width: 560px) { .bench { height: min(620px, 82vh); margin: 12px -18px 0; } .bench.low { height: 330px; } .bench-goal { font-size: 19px; } .bench-row { flex-wrap: wrap; } .bench-row .say { flex-basis: 100%; } }
 @media (prefers-reduced-motion: no-preference) { .bench-pops span { animation: bench-pop 1.7s ease-out forwards; } @keyframes bench-pop { 0% { opacity: 0; scale: .6; } 12% { opacity: 1; scale: 1.1; } 20% { scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; margin-top: -40px; } } }

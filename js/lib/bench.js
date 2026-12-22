@@ -9,7 +9,7 @@ import { world, FZ } from './workbench.js';
 const FOV = 30, TAN = Math.tan(FOV * Math.PI / 360), FAR = 22;
 export function bench(box) {
   const quiet = calm(), renderer = new THREE.WebGLRenderer({ antialias: false }), pops = h('div', { class: 'bench-pops', 'aria-hidden': 'true' }); renderer.toneMapping = THREE.ACESFilmicToneMapping; let ratio = Math.min(devicePixelRatio, 1.75);
-  renderer.domElement.setAttribute('aria-hidden', 'true'); box.prepend(renderer.domElement); box.append(pops);
+  renderer.domElement.setAttribute('aria-hidden', 'true'); box.prepend(renderer.domElement); box.append(pops); box.addEventListener('contextmenu', (e) => e.preventDefault());      // holding a finger down is part of the game
   const scene = new THREE.Scene(), front = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100), time = { value: 0 }, px = { value: 1 }; scene.environment = front.environment = reflections(renderer);
   const key = new THREE.DirectionalLight(0xe4f3ff, 2.6); key.position.set(-4, 9, 12); front.add(key);
   // behind the bench: woven cloth in the dark, with slow light on it
@@ -17,7 +17,7 @@ export function bench(box) {
   const { burst, beam, wave, tick: fly } = effects({ scene: front, camera, time, px }), film = picture(renderer, time), ticks = new Set(), tmp = V(); let W = 0, H = 0, shake = 0, raf = 0, was = 0, seen = false, stopped = false, slowFrames = 0;
   const size = () => { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); film.size(Math.round(W * ratio), Math.round(H * ratio)); px.value = H * ratio / (2 * TAN); cloth.material.uniforms.wide.value = W / H; };
   const halfH = (FAR - FZ) * TAN, under = (x, y) => [(x / W * 2 - 1) * halfH * W / H, (1 - y / H * 2) * halfH];
-  const arena = { front, shift: 0, field: () => { const a = halfH * (W / H || 1); return { l: -a, r: a, t: halfH, b: -halfH, w: a * 2, h: halfH * 2 }; }, under, spot: (x, y) => [(x / (halfH * W / H) + 1) / 2 * W, (1 - y / halfH) / 2 * H],
+  const arena = { front, time, shift: 0, field: () => { const a = halfH * (W / H || 1); return { l: -a, r: a, t: halfH, b: -halfH, w: a * 2, h: halfH * 2 }; }, under, spot: (x, y) => [(x / (halfH * W / H) + 1) / 2 * W, (1 - y / halfH) / 2 * H],
     burst: (x, y, n, color, speed = 4) => burst(V(x, y, FZ), n, color, speed), wave: (x, y, color, big, life) => wave(V(x, y, FZ), color, big, life), zap: (a, b, c, d, color, wide = 0.5, life = 0.45) => beam(V(a, b, FZ), V(c, d, FZ), color, wide, life), jolt: (k) => { shake = Math.max(shake, k); } };
   camera.position.z = FAR; size(); const w = world(arena, box);
   const step = (now) => {

@@ -9,7 +9,7 @@ const slab = (w, hh, r) => { const s = new THREE.Shape(), x = w / 2, y = hh / 2;
 
 export function world(arena, box) {
   const root = new THREE.Group(), things = new Set(), measure = document.createElement('canvas').getContext('2d'), lamp = new THREE.DirectionalLight(0xffffff, 0.7); root.position.z = FZ; lamp.position.set(2, 6, 14); arena.front.add(root, lamp);
-  let F = arena.field(), S = 1, wide = false;
+  let F = arena.field(), S = 1, across = 13.4, up = 15.8;
 
   // a bead with a word. wide / high in units; flat: a square tile instead of a round bead
   const bead = (text, { color = DARK, ink = '#fff', glow = 0.25, high = 1, wide = 0, exact = 0, flat = false, size = 0.62 } = {}) => {
@@ -52,12 +52,13 @@ export function world(arena, box) {
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 32), lit(GOLD, 2)); ring.visible = false; root.add(ring);
 
   const tick = (dt) => {
-    used = 0; F = arena.field(); S = near(Math.min(F.w / 13.4, F.h / (wide ? 12.6 : 15.8)), 0.3, 1.5); root.position.x = arena.shift;
+    used = 0; F = arena.field(); S = near(Math.min(F.w / across, F.h / up), 0.3, 1.5); root.position.x = arena.shift;
     if (byKey) { const v = 9 * S * dt; hand.x = near(hand.x + ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * v, F.l, F.r); hand.y = near(hand.y + ((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * v, F.b, F.t); } ring.visible = byKey && on; ring.position.set(hand.x, hand.y, 1.2); ring.scale.setScalar(S * (hand.down ? 0.8 : 1));
     if (Math.hypot(hand.x - sx, hand.y - sy) > 0.25 * S) moved = true; const hover = !hand.down && on ? find() : null; if (!byKey) box.style.cursor = held ? 'grabbing' : hover ? (hover.drag ? 'grab' : 'pointer') : '';
     for (const t of [...things]) { t.age += dt; if (t.wait > 0) { t.wait -= dt; t.now = 0; place(t); continue; } if (t === held) { t.x += (hand.x - t.x) * Math.min(1, dt * 26); t.y += (hand.y - t.y) * Math.min(1, dt * 26); } else if (t.to) { const k = Math.min(1, dt * (t.ease || 11)); t.x += (t.to[0] - t.x) * k; t.y += (t.to[1] - t.y) * k; } else { t.vy -= (t.fall || 0) * S * dt; t.x += t.vx * dt; t.y += t.vy * dt; } t.a += t.turn * dt;
       t.now += (t.size * (t === held ? 1.14 : t === hover ? 1.07 : 1) - t.now) * Math.min(1, dt * 14); t.tick?.(dt, t); if (things.has(t)) place(t); if (t.y < F.b - 4 * S) drop(t); }
   };
-  return { get F() { return F; }, get S() { return S; }, get held() { return held; }, hand, hear, things, bead, orb, group: () => new THREE.Group(), bench, side: (v) => { wide = v; }, add, drop, line, rope, thread, inside, tick, paint: () => { for (let i = used; i < rays.length; i++) rays[i].visible = false; }, active: (v) => { on = v; if (!v) { held = over = null; hand.down = false; } },
+  return { get F() { return F; }, get S() { return S; }, get held() { return held; }, hand, hear, things, bead, orb, group: () => new THREE.Group(), bench, side: (v) => { up = v ? 12.6 : 15.8; }, fit: (wide, high) => { across = wide; up = high; },      // how many units have to fit
+    add, drop, line, rope, thread, inside, tick, paint: () => { for (let i = used; i < rays.length; i++) rays[i].visible = false; }, active: (v) => { on = v; if (!v) { held = over = null; hand.down = false; } },
     clear: () => { [...things].forEach(drop); hear.down.length = hear.up.length = 0; held = over = null; }, free: () => { listen.forEach(([n, f]) => box.removeEventListener(n, f)); removeEventListener('blur', blur); box.removeEventListener('touchstart', touch); } };
 }
