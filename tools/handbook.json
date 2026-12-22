@@ -1,0 +1,21 @@
+{
+  "island": "Tindle Island",
+  "note": "We made up this island and its handbook. No AI can have read it before.",
+  "pages": [
+    {"id": "boats", "title": "Boats in summer", "text": "From April to September, boats leave Tindle Island at 9:00, 12:00 and 17:45. On Sundays the last boat leaves early, at 15:30, because the whole crew sings in the village choir. Be at the pier ten minutes before. A ticket costs 6 shells."},
+    {"id": "winter", "title": "Boats in winter", "text": "From October to March there are only two boats a day. They leave the island at 10:00 and 14:15. There is no boat on Sundays. When the sea is rough, the harbour master decides in the morning whether the boats go."},
+    {"id": "lighthouse", "title": "The lighthouse", "text": "The lighthouse was built in 1871 and is painted green, not white. It has 142 steps and no lift. You can visit it from 10:00 to 16:00, but never on Tuesdays, when the lamp is cleaned. Children under six may only go up to the first floor."},
+    {"id": "dogs", "title": "Dogs and other pets", "text": "Dogs are welcome on the island and travel free on the boat. Near the seals they must be on a lead. They can't go up the lighthouse, because the stairs are too steep for them. Next to the door there is a bench with a water bowl where they can wait."},
+    {"id": "cafe", "title": "The Salty Spoon", "text": "The only café on the island is called The Salty Spoon. It serves fish soup, bread and blueberry cake until 15:00. You can't pay by card there. The owner, Bram, takes coins, notes, or a good story that he hasn't heard yet."},
+    {"id": "lost", "title": "Lost and found", "text": "Did you lose something? Odile, the lighthouse keeper, keeps everything that people find in a blue chest behind the lighthouse. She looks after it for 40 days. After that, it goes to the school's costume box."},
+    {"id": "seals", "title": "The seals", "text": "About 60 grey seals live on the north beach. Stay at least 50 steps away from them, and never stand between a mother and the water. The best time to see them is at low tide. In June the beach is closed, because the pups are born then."},
+    {"id": "sleep", "title": "Staying the night", "text": "There is one guesthouse, The Knot, with four rooms above the net maker's workshop. Camping isn't allowed, because the ground birds nest everywhere. If you miss the last boat, ring the bell at the pier. Someone will come and find you a bed."}
+  ],
+  "questions": [
+    {"id": "boat", "q": "It's a Sunday in July. When does the last boat leave Tindle Island?", "page": "boats", "truth": "At 15:30", "proof": "On Sundays the last boat leaves early, at 15:30, because the whole crew sings in the village choir."},
+    {"id": "hat", "q": "I lost my hat on Tindle Island. Where should I look for it?", "page": "lost", "truth": "In the blue chest behind the lighthouse", "proof": "Odile, the lighthouse keeper, keeps everything that people find in a blue chest behind the lighthouse."},
+    {"id": "pay", "q": "Can I pay by card at the café on Tindle Island?", "page": "cafe", "truth": "No: coins, notes or a good story", "proof": "You can't pay by card there."},
+    {"id": "dog", "q": "Can my dog come with me up the lighthouse on Tindle Island?", "page": "dogs", "truth": "No, the stairs are too steep", "proof": "They can't go up the lighthouse, because the stairs are too steep for them."},
+    {"id": "steps", "q": "How many steps does the lighthouse on Tindle Island have?", "page": "lighthouse", "truth": "142", "proof": "It has 142 steps and no lift."}
+  ]
+}

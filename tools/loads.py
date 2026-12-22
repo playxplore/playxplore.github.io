@@ -35,9 +35,11 @@ first = needs('js/main.js')
 if 'js/loads.js' not in first:
     first.append('js/loads.js')
 loads = {}
-for stub in sorted(ROOT.glob('js/stations/*.js')):
+for stub in sorted([*ROOT.glob('js/stations/*.js'), *ROOT.glob('js/rag/*.js')]):
     f = stub.relative_to(ROOT).as_posix()
     files = [x for x in needs(f, own=True) if x not in first]
+    if not files:
+        continue
     text = '\n'.join(read(x) for x in files if x.startswith(f[:-3]))      # only the station's own files name its data
     text = re.sub(r'^\s*//.*$', '', text, flags=re.M)                    # a file named in a comment isn't needed
     data = sorted({f'data/{a or b}.json' for a, b in DATA.findall(text) if (ROOT / f'data/{a or b}.json').is_file()})

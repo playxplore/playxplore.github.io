@@ -30,4 +30,20 @@ export const MARKS = {
   machine: wrap(fill('M14 4h36l-9 14H23z') + fill('M8 20h48v26H8z') + dot(22, 33, 6, 'var(--k)') + line('M36 28h12M36 37h12', 4, 'var(--k)') + line('M32 46v6', 5) + dot(32, 56, 7, 'var(--m)')),
   // a question and an answer
   interview: wrap(fill('M4 8h36v24H20l-9 9v-9H4z') + fill('M26 26h34v22h-6v10L43 48H26z', 'var(--k)') + fill('M29 29h28v16h-6v7l-8-7H29z', 'var(--m)')),
+
+  /* ---- How RAG works ---- */
+  // a head with a gap in it
+  memory: wrap(line('M12 34a20 20 0 1 1 40 0c0 8-5 11-7 16H25', 5) + line('M27 26a6 6 0 1 1 8 5.600c-2 1-3 2-3 4.400', 4, 'var(--m)') + dot(32, 43, 2.600, 'var(--m)')),
+  // find, add, write
+  recipe: wrap(dot(12, 32, 9) + fill('M25 23h14v18H25z', 'var(--m)') + line('M46 42l12-20', 6) + line('M21 32h4M39 32h6', 3)),
+  chunks: wrap(fill('M14 6h36v14H14zM14 25h36v14H14z') + fill('M14 44h36v14H14z', 'var(--m)')),
+  vectors: wrap(line('M12 8v48M52 8v48', 4) + line('M22 18h20M22 32h12M22 46h16', 6, 'var(--m)')),
+  index: wrap(fill('M6 10h52v12H6zM6 42h52v12H6z') + fill('M6 26h52v12H6z', 'var(--m)') + dot(14, 16, 2.500, 'var(--k)') + dot(14, 32, 2.500, 'var(--k)') + dot(14, 48, 2.500, 'var(--k)')),
+  search: wrap('<circle cx="27" cy="27" r="17" stroke="currentColor" stroke-width="6"/>' + line('M40 40l16 16', 7) + dot(27, 27, 6, 'var(--m)')),
+  keywords: wrap(line('M6 48L18 14l12 34M10 38h16', 5) + '<circle cx="48" cy="34" r="12" fill="var(--m)"/>'),
+  rerank: wrap(line('M10 14h30M10 32h20M10 50h12', 7) + line('M50 52V14M42 22l8-9 8 9', 5, 'var(--m)')),
+  augment: wrap(line('M10 8h44v48H10z', 5) + fill('M18 17h28v12H18z', 'var(--m)') + line('M20 38h24M20 47h14', 4)),
+  answer: wrap(fill('M6 10h52v34H30L16 56V44H6z') + line('M16 22h32M16 32h18', 4, 'var(--m)')),
+  checks: wrap(line('M10 34l14 14 30-34', 8) + dot(50, 48, 7, 'var(--m)')),
+  exam: wrap(fill('M4 12h36v24H20L10 45v-9H4z') + fill('M26 40h16l10 9v-9h8V22H46v18z', 'var(--m)')),
 };

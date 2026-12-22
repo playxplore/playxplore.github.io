@@ -23,6 +23,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 |---|---|
 | `js/stations/<id>.js` | One file per station. Work in your own ones |
 | `js/courses.js` | The list of courses: name, cover, opening and stations of each (shared) |
+| `js/rag/` | The second course, "How RAG works": `stations.js` is its plan, `words.js` its new words, and every station has its own file, like in `js/stations/` |
 | `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
 | `js/main.js` | Shows the home page, a course or a station (shared) |
 | `js/boss/` | The final boss after the interview: build a Transformer. `model.js` is the big one, `rounds.js` its ten parts,  The voice in `film/boss/` comes from `films/boss_voice.py`: run it again when you change a task or an explanation. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
@@ -34,6 +35,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `data/` | Real model results the pages show |
 | `tools/make_problem.py` | Asks GPT-2 small and writes `data/problem.json` |
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
+| `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs, and writes `data/rag.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT), Barlow (OFL), with their licences |
@@ -41,8 +43,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
 Older links such as `#attention` still work.
 
-To add a course, add an entry to `js/courses.js` with its own `id`, `folder` and list of stations. Progress is saved for the
-Transformer course only so far (`js/lib/progress.js`), so a second course needs its own storage key there.
+To add a course, add an entry to `js/courses.js` with its own `id`, `folder` and list of stations. Give its stations ids that no other
+course uses, because progress is saved by station id. Mark stations that aren't built yet with `soon: true`.
 
 To start a station, fill in `build(root)` in its file and set `ready` to `true`. Station 1 is the example to copy from:
 its page is in `js/stations/problem/`. Its parts:
