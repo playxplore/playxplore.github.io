@@ -1,0 +1,7 @@
+/* The RAG course */
+.rag-asks .btn { padding: 10px 18px; } .rag-chat { margin-top: 18px; max-width: 720px; min-height: 250px; } .rag-chat p { margin: 0; }
+.rag-asked { width: fit-content; margin-left: auto !important; background: var(--gold); border-radius: 20px 20px 4px 20px; padding: 12px 18px; font-weight: 600; } .rag-says { width: fit-content; background: #fff; border-radius: 20px 20px 20px 4px; padding: 14px 18px; margin: 12px 0 16px !important; }
+.rag-truth { background: #d8f0e2; border-left: 5px solid #1c7a5a; border-radius: 0 14px 14px 0; padding: 12px 18px; } .rag-chat .small { margin-top: 10px; }
+.rag-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .rag-two > div { position: relative; background: #fff; border-radius: 18px; padding: 18px 22px 46px; } .rag-two small { color: var(--soft); font-size: 16px; } .rag-two p { margin: 6px 0 0; } .rag-stamp { position: absolute; right: 16px; bottom: 12px; rotate: -4deg; color: #fff; background: var(--red); border-radius: 8px; padding: 2px 12px; } .rag-stamp.yes { background: #1c7a5a; }
+.rag-sheet { max-width: none; margin: 0 -28px; padding: 14px 28px; background: #f4ecd9; min-height: 5.6em; line-height: 1.5; } .rag-sheet:empty { background: #0b1f26; } .rag-sheet mark { background: var(--gold); color: inherit; border-radius: 4px; padding: 1px 3px; } .rag-sheet + .row { margin-top: 18px; }
+@media (max-width: 560px) { .rag-two { grid-template-columns: 1fr; } .rag-sheet { margin: 0 -18px; padding: 12px 18px; min-height: 8.8em; } }

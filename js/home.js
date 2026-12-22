@@ -15,11 +15,11 @@ const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 
 // what the visitor has done, from progress.js
 const seen = (s) => !!progress.get().seen[s.id];
-const nextOf = (c) => c.stations.find((s) => !seen(s));
+const nextOf = (c) => c.stations.find((s) => !seen(s) && !s.soon), built = (c) => c.stations.filter((s) => !s.soon);      // soon: not built yet
 const opened = (list) => list.filter(seen).length;
 const beadsOf = (id) => Object.entries(progress.get().beads).filter(([g]) => g === id || g.startsWith(`${id}-`)).reduce((a, [, n]) => a + n, 0);
 const beadsIn = (c) => c.stations.reduce((a, s) => a + beadsOf(s.id), 0);
-const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : [`#${c.id}/interview`, 'Take the interview again']; };
+const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : c.stations.some((s) => s.soon) ? [`#${c.id}/${built(c).at(-1).id}`, `Visit ${built(c).at(-1).name} again`] : [`#${c.id}/${c.stations.at(-1).id}`, 'Take the interview again']; };
 
 const coin = (c, s) => { const el = h('span', { class: `f-coin ${s === nextOf(c) ? 'f-now' : seen(s) ? 'f-done' : 'f-todo'}`, 'aria-hidden': 'true' }); el.innerHTML = MARKS[s.id] || ''; return el; };      // our own drawings
 const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
@@ -31,7 +31,7 @@ export function home() {
     h('h1', {}, 'Choose a course'),
     h('ul', { class: 'f-courses' }, COURSES.map((c) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'f-course', href: `#${c.id}` },
       h('img', { src: c.cover.src, alt: '', width: 1280, height: 720 }),
-      h('span', {}, h('b', {}, c.name), h('span', { class: 'f-about' }, c.about), h('span', { class: 'f-count' }, n ? `${n} of ${all} stations opened` : `${all} stations`)))); })),
+      h('span', {}, h('b', {}, c.name), h('span', { class: 'f-about' }, c.about), h('span', { class: 'f-count' }, built(c).length < all ? `Being built: ${built(c).length} of ${all} stations ready` : n ? `${n} of ${all} stations opened` : `${all} stations`)))); })),
   ];
 }
 export const countReady = async () => {};      // nothing to mark on the home page
@@ -50,7 +50,7 @@ export function course(c, crumbs) {
     h('span', {}, h('b', {}, s.name), h('span', { class: 'f-teach' }, s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, many(b, 'bead', 'beads')) : null))); };
   return [
     crumbs,
-    h('header', { class: 'f-head' }, h('h1', {}, c.question), gapped(c.sentence), h('p', { class: 'lede' }, c.intro)),
+    h('header', { class: 'f-head' }, h('h1', {}, c.question), c.ask ? h('p', { class: 'f-ask' }, c.ask) : gapped(c.sentence), h('p', { class: 'lede' }, c.intro)),
     h('div', { class: 'f-split' },
       h('div', {}, parts.map((p, k) => h('section', { class: 'f-part' }, h('h2', {}, h('small', {}, `Section ${k + 1}`), p.name), h('ol', { class: 'f-path' }, p.list.map((s, j) => stop(s, p.first + j, j)))))),
       h('aside', { class: 'f-side' }, press(goOn(c).map((x, i) => (!n && !i ? `#${c.id}/${c.stations[0].id}` : x))),

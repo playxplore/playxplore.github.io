@@ -1,5 +1,18 @@
 // Made by tools/loads.py: the files each station needs, so they can load side by side.
 export const LOADS = {
+"rag/answer": ["js/rag/answer.js"],
+"rag/augment": ["js/rag/augment.js"],
+"rag/checks": ["js/rag/checks.js"],
+"rag/chunks": ["js/rag/chunks.js"],
+"rag/exam": ["js/rag/exam.js"],
+"rag/index": ["js/rag/index.js"],
+"rag/keywords": ["js/rag/keywords.js"],
+"rag/memory": ["js/rag/memory.js", "js/rag/memory/page.js", "js/rag/words.js", "js/lib/questions.js", "js/lib/draw.js", "js/rag/memory/library.js", "js/lib/game.js", "js/lib/sfx.js", "js/rag/memory/room.js", "js/lib/bench.js", "js/lib/glow.js", "js/lib/workbench.js", "data/rag.json", "css/rag.css"],
+"rag/recipe": ["js/rag/recipe.js"],
+"rag/rerank": ["js/rag/rerank.js"],
+"rag/search": ["js/rag/search.js"],
+"rag/vectors": ["js/rag/vectors.js"],
+"rag/words": ["js/rag/words.js"],
 "stations/attention": ["js/stations/attention.js", "js/stations/attention/page.js", "js/lib/data.js", "js/lib/words.js", "js/lib/station.js", "js/lib/loom.js", "js/lib/towers.js", "js/lib/questions.js", "js/lib/draw.js", "js/stations/attention/share.js", "js/stations/attention/score.js", "js/stations/attention/cheat.js", "js/lib/film.js", "js/lib/lazy.js", "js/lib/game.js", "js/lib/sfx.js", "js/stations/attention/dials.js", "js/lib/bench.js", "js/lib/glow.js", "js/lib/workbench.js", "data/attention.json", "data/block.json"],
 "stations/basics": ["js/stations/basics.js", "js/stations/basics/page.js", "js/lib/questions.js", "js/lib/film.js", "js/stations/basics/arrows.js", "js/stations/basics/shares.js", "js/stations/basics/pictures.js", "js/lib/game.js", "data/basics.json", "data/problem.json", "css/basics.css"],
 "stations/block": ["js/stations/block.js", "js/stations/block/page.js", "js/lib/data.js", "js/lib/words.js", "js/lib/station.js", "js/lib/questions.js", "js/lib/draw.js", "js/stations/block/tower.js", "js/stations/block/stack.js", "js/stations/block/cut.js", "js/lib/film.js", "js/lib/lazy.js", "js/stations/problem/opening.js", "js/lib/game.js", "data/block.json"],
