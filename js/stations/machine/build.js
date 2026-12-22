@@ -2,13 +2,14 @@
 import { h, P, btn, shuffle } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 
+// [name, what it does, true if the name is plural ("come later", not "comes later")]
 const PARTS = [
   ['Tokenizer', 'cuts the text into tokens, and swaps each for its number'],
-  ['Embeddings', 'turn each number into a list of 768 numbers'],
-  ['Position numbers', 'are added, so the order of the words isn’t lost'],
-  ['12 blocks', 'of attention and a small network: words take in what matters from earlier words'],
+  ['Embeddings', 'turn each number into a list of 768 numbers', true],
+  ['Position numbers', 'are added, so the order of the words isn’t lost', true],
+  ['12 blocks', 'of attention and a small network: words take in what matters from earlier words', true],
   ['Final normalising', 'brings the numbers back to a steady size'],
-  ['Scores', 'for every one of the 50,257 tokens'],
+  ['Scores', 'for every one of the 50,257 tokens', true],
   ['Softmax', 'turns the scores into chances'],
   ['Pick a piece', 'add it to the text, and run everything again'],
 ];
@@ -35,7 +36,7 @@ export const builder = () => game({
         }
       } else {
         wrong(); slips++; draw();
-        out.replaceChildren(P(`**Not yet.** ${PARTS[i][0]} comes later. What does the text need ${placed.length ? `after “${PARTS[placed.length - 1][0]}”` : 'first'}?`));
+        out.replaceChildren(P(`**Not yet.** ${PARTS[i][0]} ${PARTS[i][2] ? 'come' : 'comes'} later. What does the text need ${placed.length ? `after “${PARTS[placed.length - 1][0]}”` : 'first'}?`));
       }
     };
     draw();

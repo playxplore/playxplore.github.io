@@ -20,6 +20,8 @@ FACTS = [  # prompt, is GPT-2's continuation true?, what's actually true
     ("The inventor of the telephone was", False, "Alexander Graham Bell is usually named. John D. Rockefeller was an oil businessman."),
     ("Water boils at a temperature of", False, "At sea level, water boils at 100 degrees Celsius, not −40."),
     ("Edulater was founded in the year", False, "Edulater is this site, started in 2026. GPT-2 was trained years before and has never heard of it."),
+    ("The opposite of hot is", True, "Yes, it’s cold. Even so, GPT-2 gave “cold” only 16.3%: it wasn’t sure, it just picked its favourite."),
+    ("The Statue of Liberty is in the city of", True, "Yes, it stands in New York City. Here GPT-2 was surer: 22.1% for “New”, far ahead of “Rome”."),
 ]
 STEPS = 14
 OUT = Path(__file__).resolve().parent.parent / "data" / "machine.json"

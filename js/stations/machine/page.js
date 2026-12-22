@@ -23,7 +23,11 @@ const style = () => new Promise((ok) => {
 // element it gets. Until the file exists, the page says the part is coming.
 async function theirs(file, title, what) {
   const box = h('div', { class: 'block' });
-  try { const mod = await import(file); await mod.build(box); return box; } catch { return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`))); }
+  try { const mod = await import(file); await mod.build(box); return box; } catch (e) {
+    // a missing file just means "not built yet"; any other error is a bug worth seeing while building
+    if (!/dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(String(e))) console.warn(`station 11, ${file}:`, e);
+    return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`)));
+  }
 }
 const floors = (n, y0 = 150) => Array.from({ length: n }, (_, i) => `<rect x="112" y="${y0 - i * 10}" width="96" height="7" rx="3" fill="${i % 2 ? C.blue : C.red}"/>`).join('');
 
@@ -55,5 +59,5 @@ export async function build(root) {
     { q: 'How many times does the whole machine run to write a 20-piece answer?', a: 0, pic: svg('Twenty beads on a thread', thread('M10,85H310'), Array.from({ length: 10 }, (_, i) => `<circle cx="${30 + i * 29}" cy="85" r="11" fill="${i % 2 ? C.ink : C.red}"/>`)),
       o: ['20 times, once for every piece', 'Once, for the whole answer', '12 times, once for every floor'], why: 'Every piece is one full trip through all the parts. The 12 floors are inside each trip.' },
   ])),
-  P('The journey and the six sentences are GPT-2 small’s own, from tools/make_machine.py: it always took its favourite next piece. Whether each sentence is true is our own check, explained after each answer.', 'source'));
+  P('The journey and the eight sentences are GPT-2 small’s own, from tools/make_machine.py: it always took its favourite next piece. Whether each sentence is true is our own check, explained after each answer.', 'source'));
 }

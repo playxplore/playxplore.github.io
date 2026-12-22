@@ -8,7 +8,7 @@ const TESTS = 3, ROUNDS = 4;
 const n0 = (x) => x.toLocaleString('en-US').replace('-', '−');
 const show = (t) => (t === ' ' ? 'a space' : t === '\n' ? 'a new line' : /[a-z0-9]/i.test(t) ? `“${t.trim()}”` : `the sign “${t.trim()}”`);
 const nice = (t) => `“${t.replace("'", '’')} …”`;
-const pct = (v) => `${n0(v)}%`;
+const pct = (v, bare) => (bare ? n0(v) : `${n0(v)}%`);      // bare: a score that never went through softmax
 
 // from top to bottom, as the machine stands: text goes in below
 const PARTS = [
@@ -30,10 +30,10 @@ function floors(values, healthy, height, label) {
 const CHECKS = [
   ['tokens', 'Look at the tokens', (b, d) => [P(`Our sentence became **${b.tokens.length} tokens**: ${b.tokens.slice(0, 12).map((t) => `“${t}”`).join(' ')}${b.tokens.length > 12 ? ' …' : '.'}`), P(`A healthy GPT-2 makes ${d.breaks.healthy.tokens.length}.`, 'small')]],
   ['swap', 'Swap two words', (b, d) => [P(`We swap “animal” and “street”. What “too” takes in on floor 1 changes by **${b.swap}%**.`), P(`In a healthy GPT-2 it changes by ${d.breaks.healthy.swap}%. Small, but not zero.`, 'small')]],
-  ['other', 'Change the beginning', (b, d) => [P(`Our sentence gives ${show(b.guess[0])} with **${pct(b.guess[1])}**. ${nice(d.other)} gives ${show(b.other[0])} with **${pct(b.other[1])}**.`), P(`A healthy GPT-2 goes from ${show(d.breaks.healthy.guess[0])} (${pct(d.breaks.healthy.guess[1])}) to ${show(d.breaks.healthy.other[0])} (${pct(d.breaks.healthy.other[1])}).`, 'small')]],
+  ['other', 'Change the beginning', (b, d, bare) => [P(`Our sentence gives ${show(b.guess[0])} with ${bare ? 'a score of ' : ''}**${pct(b.guess[1], bare)}**. ${nice(d.other)} gives ${show(b.other[0])} with **${pct(b.other[1], bare)}**.`), P(`A healthy GPT-2 goes from ${show(d.breaks.healthy.guess[0])} (${pct(d.breaks.healthy.guess[1])}) to ${show(d.breaks.healthy.other[0])} (${pct(d.breaks.healthy.other[1])}).`, 'small')]],
   ['size', 'Measure the numbers', (b, d) => { const s = b.size.slice(1), ok = d.breaks.healthy.size.slice(1), top = Math.max(...s); return [P(`How big is the list of numbers for “too”, after each floor? The highest is **${n0(top)}**.`), floors(s, ok, (v) => Math.log10(v) * 20, `Size after floors 1 to 12: ${s.map(n0).join(', ')}`), P(`Red: this machine. Dark lines: a healthy GPT-2, which goes up to ${n0(Math.max(...ok))}. The chart is squeezed: a bit taller means a lot bigger.`, 'small')]; }],
   ['kept', 'Follow the word up', (b, d) => { const low = Math.min(...b.kept.slice(1)), at = b.kept.indexOf(low, 1) + 1; return [P(`How much does the list for “too” still look like itself after each floor? From floor 2 on, the lowest is **${low}** out of 100, on floor ${at}.`), floors(b.kept, d.breaks.healthy.kept, (v) => v * 1.05, `Likeness on floors 1 to 12: ${b.kept.join(', ')}`), P('Red: this machine. Dark lines: a healthy GPT-2.', 'small')]; }],
-  ['sum', 'Add up the chances', (b) => [P(`The top three: ${b.top.map(([w, v]) => `${show(w)} ${pct(v)}`).join(', ')}. All 50,257 together: **${pct(b.sum)}**.`), P('Chances should add up to 100%.', 'small')]],
+  ['sum', 'Add up the chances', (b, d, bare) => [P(`The top three: ${b.top.map(([w, v]) => `${show(w)} ${pct(v, bare)}`).join(', ')}. All 50,257 together: **${pct(b.sum, bare)}**.`), P('Chances should add up to 100%.', 'small')]],
 ];
 
 export async function build(root) {
@@ -47,7 +47,7 @@ export async function build(root) {
         const id = rounds[at], b = d.breaks[id]; let left = TESTS;
         const hud = h('p', { class: 'hud' }), notes = h('div', { class: 'fx-notes', role: 'status' }), out = h('div', { class: 'after', role: 'status' });
         const tell = () => { hud.textContent = `Machine ${at + 1} of ${ROUNDS} · ${left} ${left === 1 ? 'test' : 'tests'} left · ${hits} found`; };
-        const tests = CHECKS.map(([, name, read]) => { const t = btn(name, () => { left--; used++; t.disabled = true; notes.append(h('div', { class: 'fx-note' }, h('b', { text: name }), read(b, d))); if (!left) tests.forEach((x) => { x.disabled = true; }); tell(); }); return t; });
+        const tests = CHECKS.map(([, name, read]) => { const t = btn(name, () => { left--; used++; t.disabled = true; notes.append(h('div', { class: 'fx-note' }, h('b', { text: name }), read(b, d, id === 'softmax'))); if (!left) tests.forEach((x) => { x.disabled = true; }); tell(); }); return t; });
         const parts = PARTS.map(([key, name]) => h('button', { type: 'button', class: 'fx-part', text: name, onclick: (e) => {
           const ok = key === id; if (ok) hits++; (ok ? right : wrong)();
           parts.forEach((p, i) => { p.disabled = true; if (PARTS[i][0] === id) p.classList.add('right'); }); if (!ok) e.currentTarget.classList.add('wrong'); tests.forEach((x) => { x.disabled = true; });
