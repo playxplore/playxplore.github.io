@@ -9,11 +9,11 @@ const s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (c
 
 // The loss curves, drawn up to a given step. Lower is better.
 export function chart(runs, steps, upto = steps) {
-  const W = 640, H = 300, L = 48, B = 36, top = 5.2, X = (st) => L + (st / steps) * (W - L - 10), Y = (v) => 10 + (1 - v / top) * (H - B - 10);
+  const W = 640, H = 320, L = 58, B = 46, F = 22, top = 5.2, X = (st) => L + (st / steps) * (W - L - 10), Y = (v) => 10 + (1 - v / top) * (H - B - 10);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `Loss curves of the three runs up to step ${upto}` });
-  for (const v of [1, 2, 3, 4, 5]) { svg.append(s('line', { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: '#c9dcd6' })); const t = s('text', { x: L - 8, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 14, fill: '#44645f' }); t.textContent = v; svg.append(t); }
-  for (const st of [0, 500, 1000, 1500]) { const t = s('text', { x: X(st), y: H - 12, 'text-anchor': 'middle', 'font-size': 14, fill: '#44645f' }); t.textContent = st; svg.append(t); }
-  const lab = s('text', { x: L, y: H - 12, 'font-size': 14, fill: '#44645f', 'text-anchor': 'start', dx: -44 }); lab.textContent = 'step'; svg.append(lab);
+  for (const v of [1, 2, 3, 4, 5]) { svg.append(s('line', { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: '#c9dcd6' })); const t = s('text', { x: L - 10, y: Y(v) + 7, 'text-anchor': 'end', 'font-size': F, fill: '#44645f' }); t.textContent = v; svg.append(t); }
+  for (const st of [0, 500, 1000, 1500]) { const t = s('text', { x: X(st), y: H - 14, 'text-anchor': st === steps ? 'end' : st ? 'middle' : 'start', 'font-size': F, fill: '#44645f' }); t.textContent = st; svg.append(t); }
+  const lab = s('text', { x: (L + W) / 2, y: H - 14, 'font-size': F, fill: '#44645f', 'text-anchor': 'middle' }); lab.textContent = 'step'; svg.append(lab);
   for (const [k, r] of Object.entries(runs)) {
     const pts = r.curve.filter(([st]) => st <= upto).map(([st, v]) => `${X(st).toFixed(1)},${Y(Math.min(v, top)).toFixed(1)}`).join(' ');
     svg.append(s('polyline', { points: pts, fill: 'none', stroke: COLS[k], 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));

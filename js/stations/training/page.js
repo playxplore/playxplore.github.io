@@ -21,7 +21,7 @@ function learnToWrite(d) {
     const s = at[+slider.value], c = run.curve.find(([st]) => st === s.step);
     label.value = `step ${s.step.toLocaleString('en')}`;
     text.textContent = s.text;
-    lossNow.textContent = `Loss at this step: ${c[1].toFixed(2)}. ${s.step === 0 ? 'Random numbers write random letters.' : ''}`;
+    lossNow.textContent = s.step === 0 ? `Loss at the start: ${c[1].toFixed(2)}. Random numbers write random letters.` : `Loss around this step (the average over the last 25 steps): ${c[1].toFixed(2)}.`;
   };
   slider.addEventListener('input', show); show();
   return h('div', { class: 'learn' }, h('div', { class: 'knob' }, h('label', { for: 'when' }, 'Training so far: ', label), slider), text, lossNow,

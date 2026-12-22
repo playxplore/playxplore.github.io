@@ -36,8 +36,10 @@ export const hill = () => game({
           return;
         }
         if (Math.hypot(p[0] - LOW[0], p[1] - LOW[1]) < NEAR) {
-          right(); stepBtn.disabled = tenBtn.disabled = true; status(); draw(); round++;
-          const go = btn(round < STARTS.length ? 'Next start' : 'See how you did', () => (round < STARTS.length ? reset() : done()), 'go');
+          right(); stepBtn.disabled = tenBtn.disabled = true; status(); draw();
+          // the count moves on only when you press the button, so it never says "start 4 of 3"
+          const more = round + 1 < STARTS.length;
+          const go = btn(more ? 'Next start' : 'See how you did', () => { if (more) { round++; reset(); } else done(); }, 'go');
           out.replaceChildren(P(`**Down in ${steps} steps.** ${steps > 30 ? 'Small, careful steps get there, but slowly.' : 'A good step size: big enough to move, small enough not to bounce out.'}`), go);
           go.focus({ preventScroll: true });
           return;
@@ -57,7 +59,7 @@ export const hill = () => game({
 
     (async () => {
       const { stage, THREE } = await import('../../lib/stage.js');
-      const s = stage(box, { wide: 9.6, height: 5.6, fov: 30 });
+      const s = stage(box, { wide: 10.6, height: 6, fov: 30 });
       const world = new THREE.Group(); world.rotation.set(0.75, -0.3, 0); world.position.y = -0.6; s.scene.add(world);
       const H = (x, y) => Math.min((loss(x, y) - 0.5) * 0.42, 2);      // height on screen, flattened so the valley shows
       const geo = new THREE.PlaneGeometry(8.4, 4.2, 84, 42); geo.rotateX(-Math.PI / 2);
@@ -72,9 +74,9 @@ export const hill = () => game({
       const ring = new THREE.Mesh(new THREE.TorusGeometry(NEAR * 1.1, 0.04, 8, 40), new THREE.MeshStandardMaterial({ color: 0xf2b51d })); ring.rotation.x = Math.PI / 2;
       ring.position.set(LOW[0], H(LOW[0], LOW[1]) + 0.05, LOW[1]); world.add(ring);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x0f3b36, clearcoat: 0.8, roughness: 0.3 })); world.add(ball);
-      const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff })); world.add(trail);
+      const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff })); trail.renderOrder = 1; world.add(trail);
       const place = (x, y) => new THREE.Vector3(x, H(x, y) + 0.16, y);
-      api = (q, ps) => { ball.position.copy(place(...q)); trail.geometry.setFromPoints(ps.map((r) => place(...r))); };
+      api = (q, ps) => { ball.position.copy(place(...q)); const old = trail.geometry; trail.geometry = new THREE.BufferGeometry().setFromPoints(ps.map((r) => place(...r))); old.dispose(); };      // a new line each time: a line can't grow past its first size
       draw();
       const cv = s.canvas; cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab'; let drag = null;
       cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, r: world.rotation.y }; cv.setPointerCapture(e.pointerId); });
