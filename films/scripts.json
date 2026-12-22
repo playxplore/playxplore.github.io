@@ -55,18 +55,25 @@
   "A shortcut runs past both parts. Each part only adds something, so the word itself isn't lost.",
   "GPT-2 stacks twelve of these blocks, like floors in a tower.",
   "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] },
- "predict": { "ground": "#f3e3c8", "lines": [
+ "predict": { "look": "night", "ground": "#070d15", "lines": [
   "After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.",
   "Softmax turns the scores into chances. For our sentence, scared gets almost fifteen percent.",
   "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
   "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
   "The picked word joins the sentence, and the whole machine runs again for the next one.",
   "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] },
- "training": { "ground": "#e4ecd2", "lines": [
+ "training": { "look": "night", "ground": "#070d15", "lines": [
   "Where did GPT-2's numbers come from? At the start, they were random, and so was its writing.",
   "Training is a loop. Guess the next piece. Measure how wrong the guess was: that's the loss.",
   "Then nudge every number a little, in the direction that makes the loss smaller. And again. Millions of times.",
   "Picture the loss as a landscape. Training rolls a ball downhill, one step at a time.",
   "Steps too small, and it crawls. Too big, and it jumps right over the valley.",
-  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] }
+  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] },
+ "machine": { "look": "night", "ground": "#070d15", "lines": [
+  "You've met every part. Now watch the whole machine at work.",
+  "Our sentence is cut into eleven tokens. Each one becomes a list of numbers, with its place added.",
+  "Then it climbs twelve floors. On each floor, attention collects, and a small network works with it.",
+  "At the top, every token gets a score, and softmax turns the scores into chances. Out comes scared.",
+  "But nothing in the machine checks facts. GPT-2 finished this sentence with a man named John D Rockefeller.",
+  "It writes what sounds likely, one piece at a time. And now you know how." ] }
 }

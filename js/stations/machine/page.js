@@ -34,13 +34,14 @@ export async function build(root) {
   root.append(...top({
     title: 'The whole machine', lede: 'You’ve met every part. Now watch them work together on our sentence, from the first letter to the word GPT-2 picks. And find out why a machine that’s this good at text can still make things up.',
     skip: ['What if one kind of part is missing?', `“${b.noattention[0][0]}”`, `“${b.base.top[0][0]}”`, 'Switch off attention on all twelve floors, and GPT-2 guesses **' + b.noattention[0][0] + '**: “too” can no longer reach back to the animal. Every part earns its place.'],
+    movie: ['machine', 'The whole machine', 36],
     flow: [
       ['In: a piece of text', svg('A thread of beads ending in a gap', thread('M10,85H310'), bead(70, 85, 'it'), bead(130, 85, 'was'), bead(194, 85, 'too'), bead(262, 85, '?', { f: C.gold }))],
       ['What happens: tokens, lists, twelve floors, scores', svg('Beads going up into a tower of twelve floors', floors(12), arrow(160, 168, 160, 158, C.ink), text(160, 18, 'scores for every token', { s: 15 }))],
       ['Out: one more piece, then again', svg('The new bead scared joins the thread', thread('M10,85H310'), bead(90, 85, 'was'), bead(160, 85, 'too'), bead(240, 85, 'scared', { f: C.gold }))]],
     ours: `It goes through every station at once: ${j.tokens.length} tokens, ${j.width} numbers each, 12 floors, and out comes “${j.top[0].word}”, with ${j.top[0].chance.toFixed(1)}%.`,
     words: ['token', 'embedding', 'block', 'softmax', 'making things up'],
-  }).filter(Boolean),      // no film yet: Raunak renders it, then add movie: ['machine', 'The whole machine', seconds]
+  }).filter(Boolean),
   block('The sentence’s journey', 'Step through it. Every number here is GPT-2’s own.', ...journey(j)),
   h('div', { class: 'block' }, builder()),
   await theirs('./broken.js', 'Find the broken part', 'A game where one part of the machine is broken, and you work out which.'),

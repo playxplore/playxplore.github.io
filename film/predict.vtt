@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:06.388
+After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.
+
+00:00:06.588 --> 00:00:09.175
+Softmax turns the scores into chances.
+
+00:00:09.175 --> 00:00:12.519
+For our sentence, scared gets almost fifteen percent.
+
+00:00:12.719 --> 00:00:18.357
+Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.
+
+00:00:18.557 --> 00:00:20.587
+Temperature changes the wheel.
+
+00:00:20.587 --> 00:00:23.609
+Cold, and the favourite takes nearly everything.
+
+00:00:23.609 --> 00:00:26.278
+Hot, and every slice gets closer in size.
+
+00:00:26.478 --> 00:00:30.884
+The picked word joins the sentence, and the whole machine runs again for the next one.
+
+00:00:31.084 --> 00:00:34.268
+One piece at a time, that's how a chatbot writes.
+
+00:00:34.268 --> 00:00:36.755
+But how did GPT-2 learn its scores?
+
+00:00:36.755 --> 00:00:37.795
+That's training.
