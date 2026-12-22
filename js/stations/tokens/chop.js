@@ -36,7 +36,7 @@ export const chop = (rounds) => game({
       }, 'go');
       body.replaceChildren(hud, word, h('div', { class: 'btns' }, check), out);
     };
-    const done = () => finish(points >= 9 ? 3 : points >= 5 ? 2 : 1, `You scored ${points} out of ${rounds.length * 2}`,
+    const done = () => finish(points >= rounds.length * 1.5 ? 3 : points >= rounds.length * 0.8 ? 2 : 1, `You scored ${points} out of ${rounds.length * 2}`,
       'GPT-2 doesn’t cut by syllables or meaning. It learned its cuts from how often letters appear together in text: “photos” and “ynthesis” are just pieces it saw a lot.');
     next();
   },

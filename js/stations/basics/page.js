@@ -36,6 +36,7 @@ function real(d) {
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
+  root.classList.add('st-basics');      // css/basics.css only applies inside this page
   root.append(
     P('Before a machine can read our sentence, it needs three simple tools. Every later station is built from them, so get to know them with your hands first.'),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['vector', 'dot product', 'score', 'softmax', 'chance'].map((w) => term(w))),
