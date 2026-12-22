@@ -15,6 +15,7 @@ const pic = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; 
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
+  root.classList.add('st-predict');      // css/predict.css only applies inside this page
   const n = data.vocab.toLocaleString('en'), one = data.temps.find((x) => x.t === 1);
   root.append(
     P(`After all its layers, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then it picks one, adds it to the text, and starts all over again.`),
