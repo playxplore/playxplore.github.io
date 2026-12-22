@@ -1,8 +1,8 @@
-// The sounds of the final boss: a voice (recorded with films/boss_voice.py), effects and a quiet hum, made with Tone.js.
+// Sounds for the 3D games: effects and, if you want them, a voice from a folder and a quiet hum, made with Tone.js.
 // Nothing loads or plays until sound is on. sfx() gives { play(name, strength), say(name), hush(), free() }.
-import { sound } from '../lib/sound.js';
+import { sound } from './sound.js';
 
-export function sfx() {
+export function sfx({ voices = '', hum = false } = {}) {
   let T = null, kit = null, building = null, gone = false, voice = null, last = 0; const kept = {};
   const build = async () => {
     T = await sound.tone(); if (!T || gone) return;
@@ -17,9 +17,9 @@ export function sfx() {
       bell: new T.PolySynth(T.FMSynth, { harmonicity: 3, modulationIndex: 5, envelope: { attack: 0.002, decay: 0.5, sustain: 0, release: 0.6 }, modulationEnvelope: { attack: 0.002, decay: 0.2, sustain: 0, release: 0.1 }, volume: -16 }).connect(bus),
       pad: new T.PolySynth(T.Synth, { oscillator: { type: 'fatsawtooth', count: 3, spread: 18 }, envelope: { attack: 0.5, decay: 0.4, sustain: 0.6, release: 2 }, volume: -24 }).connect(new T.Filter(1400, 'lowpass').connect(bus)),
       hums: [55, 82.4, 110.3].map((f, i) => new T.Oscillator({ frequency: f, type: i ? 'triangle' : 'sawtooth', volume: [-24, -27, -33][i] }).connect(wah).start()), slow: new T.LFO(0.07, 180, 420) };
-    kit.slow.connect(wah.frequency).start(); bed.gain.rampTo(1, 3);
+    kit.slow.connect(wah.frequency).start(); if (hum) bed.gain.rampTo(1, 3);
   };
-  const ready = async () => { if (!sound.on || gone) return false; try { await (building ||= build()); } catch (e) { building = null; console.warn('boss sounds', e); } return !!kit && !gone && sound.on; };
+  const ready = async () => { if (!sound.on || gone) return false; try { await (building ||= build()); } catch (e) { building = null; console.warn('game sounds', e); } return !!kit && !gone && sound.on; };
   const NOTES = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6'], FX = {
     tap: (t) => kit.click.triggerAttackRelease('A4', 0.04, t),
     place: (t) => { kit.click.triggerAttackRelease('D3', 0.06, t); kit.clank.triggerAttackRelease('G5', 0.05, t + 0.01, 0.4); },
@@ -35,8 +35,8 @@ export function sfx() {
   };
   const hush = () => { if (!voice) return; voice.pause(); voice = null; if (kit) kit.bus.gain.rampTo(1, 0.4); };
   // the effects step back a little while the voice speaks
-  const say = (name) => { hush(); if (!sound.on || gone) return; const v = voice = kept[name] ||= new Audio(new URL(`film/boss/${name}.mp3`, document.baseURI).href); v.currentTime = 0; v.onended = () => { if (voice === v) hush(); }; if (kit) kit.bus.gain.rampTo(0.45, 0.3); v.play().catch((e) => { if (e.name !== 'AbortError') console.warn('voice', name, e.message); }); };
-  const off = sound.onChange((on) => { if (on) ready().then((ok) => { if (ok) kit.bed.gain.rampTo(1, 1); }); else { hush(); if (kit) kit.bed.gain.rampTo(0, 0.2); } }); ready();
+  const say = (name) => { hush(); if (!sound.on || gone) return; const v = voice = kept[name] ||= new Audio(new URL(`${voices}/${name}.mp3`, document.baseURI).href); v.currentTime = 0; v.onended = () => { if (voice === v) hush(); }; if (kit) kit.bus.gain.rampTo(0.45, 0.3); v.play().catch((e) => { if (e.name !== 'AbortError') console.warn('voice', name, e.message); }); };
+  const off = sound.onChange((on) => { if (on) ready().then((ok) => { if (ok && hum) kit.bed.gain.rampTo(1, 1); }); else { hush(); if (kit) kit.bed.gain.rampTo(0, 0.2); } }); ready();
   return { hush, say, get talking() { return !!voice; }, async play(name, k) { if (!(await ready())) return; const t = Math.max(T.now(), last + 0.015); last = t; try { FX[name]?.(t, k); } catch (e) { console.warn('sound', name, e.message); } },
     free() { gone = true; off(); hush(); if (kit) { const all = kit; kit = null; all.bed.gain.rampTo(0, 0.3); all.bus.gain.rampTo(0, 0.4); setTimeout(() => Object.values(all).flat().forEach((x) => x.dispose()), 700); } } };
 }

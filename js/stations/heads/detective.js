@@ -1,7 +1,8 @@
-// Game 1: what is this head looking for?
+// Game 1: plug real heads into the loom, see where their threads go, and light the lamps.
+// The shares and habits are GPT-2's own, from data/heads.json. A lamp shines as bright as the share its word gets.
 import { h, P, btn, shuffle } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
-import { loom } from '../../lib/loom.js';
+import { sfx } from '../../lib/sfx.js';
 
 export const KINDS = {
   previous: ['The word just before', 'Every word looks at its neighbour on the left.'],
@@ -9,21 +10,55 @@ export const KINDS = {
   after: ['What came next last time', 'When “and” comes back, it looks at “Mrs”, the word that followed “and” last time. That helps to continue a text that repeats. If nothing repeats, it mostly rests on the first word.'],
   first: ['The very first word', 'Nearly everything goes to the start. GPT-2’s heads often do this when they have nothing to add.'],
 };
+const SHORT = { previous: 'One word back', same: 'Same word, earlier', after: 'What came next', first: 'The first word' };
+const ENOUGH = 45, GOLD = 0xffc21d, INK = '#14262c';      // a lamp is on from 45%
+// at: the word that looks; lamps: words that need light; each level needs one head for every lamp
+const LEVELS = [
+  { at: 10, lamps: [9], goal: '**“Potter” is looking.** Drag a head into the socket and see where its thread goes. Light the lamp at “Mrs”.' },
+  { at: 8, lamps: [2], goal: '**The second “and” wonders: what came after “and” last time?** Light the lamp at the first “Mrs”.' },
+  { at: 10, lamps: [3], goal: '**Have we met this Potter before?** Light the lamp at the first “Potter”.' },
+  { at: 9, lamps: [3, 8], goal: '**Two lamps, two sockets.** One head alone can’t do it. Which two together?' },
+  { at: 9, lamps: [0, 2, 3], goal: '**Three lamps, three sockets, four heads.** One has to stay out.' },
+];
+
 export const detective = (d, words, colors) => game({
-  id: 'heads-detective', title: 'Head detective',
-  how: 'Four real heads from GPT-2, one at a time. Tap different words to see where each one looks. What is this head doing?',
+  id: 'heads-detective', title: 'Plug in a head',
+  how: 'Four real heads from GPT-2. Each one pulls its threads in its own way. Find out how, and use the right ones to light the lamps.',
   start({ body, finish, right, wrong }) {
-    const four = shuffle(d.show.map((s, i) => ({ ...s, color: colors[i] }))); let at = 0, hits = 0;
-    const play = () => {
-      const s = four[at], l = loom(words, { onpick: (i) => show(i), label: (w) => `Where does ${w} look?`, color: s.color }), out = h('div', { class: 'after', role: 'status' });
-      const show = (i) => l.show(i, s.grid[i], (v, j) => (j > i || v < 1 ? '' : `${Math.round(v)}%`)); show(8);
-      const opts = Object.entries(KINDS).map(([k, [name]]) => h('button', { type: 'button', class: 'opt', text: name, onclick: () => {
-        const ok = k === s.kind; if (ok) hits++; (ok ? right : wrong)(); at++; opts.forEach((b, i) => { b.disabled = true; if (Object.keys(KINDS)[i] === s.kind) b.classList.add('right'); }); if (!ok) opts[Object.keys(KINDS).indexOf(k)].classList.add('wrong');
-        const next = btn(at < 4 ? 'Next head' : 'See how you did', () => (at < 4 ? play() : finish(hits === 4 ? 3 : hits >= 2 ? 2 : 1, `${hits} of 4 heads solved`, 'Same words, four different ways of looking. Nobody programmed these patterns. Each [[head]] picked up its own in training.')), 'go'), [f, n] = s.head.split('.');
-        out.replaceChildren(P(`**${ok ? 'Solved.' : `It’s “${KINDS[s.kind][0].toLowerCase()}”.`}** ${KINDS[s.kind][1]} This is head ${n} on [[floor]] ${f}.`), next); next.focus({ preventScroll: true });
-      } }));
-      body.replaceChildren(h('p', { class: 'hud', text: `Head ${at + 1} of 4` }), l, h('p', { class: 'small', text: 'Try the words that come twice: “Mr”, “and”, “Mrs”, “Potter”.' }), h('div', { class: 'opts four' }, opts), out);
-    };
-    play();
+    const box = h('div', { class: 'bench', tabindex: 0, role: 'application', 'aria-label': 'A loom with twelve words. Drag heads into the sockets. With the keyboard: move with the arrow keys, hold space to carry a head.' }), hud = h('p', { class: 'hud' }), goal = h('p', { class: 'bench-goal' }), say = h('p', { class: 'say', role: 'status' }), hint = btn('Hint', () => help()), fx = sfx();
+    const clean = words.map((x) => x.replace('.', '')), hex = colors.map((c) => (typeof c === 'string' ? parseInt(c.slice(1), 16) : c)); let at = 0, plugs = 0, help = () => {}, go = () => {};
+    const tell = (t) => say.replaceChildren(...P(t).childNodes), score = () => { hud.textContent = at < LEVELS.length ? `Level ${at + 1} of ${LEVELS.length} · ${plugs} ${plugs === 1 ? 'head' : 'heads'} plugged in so far` : 'All lamps lit!'; };
+    body.replaceChildren(hud, goal, box, h('div', { class: 'row bench-row' }, say, hint)); score(); goal.replaceChildren(...P(LEVELS[0].goal).childNodes); tell('Loading …');
+    const near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; near.disconnect(); Promise.all([import('../../lib/bench.js'), document.fonts.load('700 40px Barlow')]).then(([{ bench }]) => { if (box.isConnected) build(bench(box)); }).catch((e) => { console.warn('heads game', e); tell('This game needs 3D graphics, and they didn’t start here. The rest of the page works without it.'); }); }, { rootMargin: '300px' }); near.observe(box);
+
+    function build({ w, arena, pop, onTick }) {
+      const heads = shuffle(d.show.map((s, i) => ({ ...s, color: hex[i] }))), N = clean.length; let reader = LEVELS[0].at, held = 0, done = false, t = 0, sockets = [], lamps = [], parade = false, small = false; if (!location.hash.includes('heads')) return;
+      const F = () => w.F, S = () => w.S, mid = () => F().b + (small ? 6.1 : 3.35) * S() + (F().h - (small ? 6.1 : 3.35) * S()) / 2 - 0.1 * S(), ring = (i, more = 0) => { const a = Math.PI / 2 - (i + 0.5) / N * Math.PI * 2, rx = Math.min(7.6, F().w / S() / 2 - (small ? 2.15 : 2.1)) + more, ry = Math.min(small ? 6.2 : 4.4, (F().h / S() - (small ? 6.1 : 3.35)) / 2 - (small ? 1.75 : 1.5)) + more * 0.85; return [Math.cos(a) * rx * S(), mid() + Math.sin(a) * ry * S()]; };
+      const beads = clean.map((x, i) => w.add({ g: w.bead(x, { color: 0x15323a }), i, size: 0.86, wait: i * 0.05, tap() { if (done || reader === i) return; reader = i; fx.play('tap'); const l = LEVELS[at]; tell(i === l.at ? 'Back at the word with the lamps.' : `Now “${clean[i]}” is looking. The lamps wait: tap the gold ring to go back to “${clean[l.at]}”.`); } })), marks = clean.map((_, i) => w.add({ g: w.bead(String(i + 1), { color: 0x0c2026, ink: '#9fc4bd' }), i, size: 0.4, wait: 0.3 }));
+      const place = (n) => { sockets.forEach((s) => w.drop(s)); sockets = Array.from({ length: n }, (_, i) => w.add({ g: w.bead('', { color: 0x0a1a20, exact: 3.3, high: 1.75, flat: true, glow: 0 }), i, n, z: -0.6, head: null })); };
+      const at0 = (s) => { const col = small && s.n > 2 ? 1 : s.n, r = Math.floor(s.i / col), rows = Math.ceil(s.n / col); return [(s.i % col - (col - 1) / 2) * 3.55 * S(), mid() + ((rows - 1) / 2 - r) * 1.95 * S()]; }, home = (c) => { const per = small ? 2 : 4, r = Math.floor(c.i / per); return [(c.i % per - (per - 1) / 2) * (small ? 4.6 : 4.1) * S(), F().b + (small ? (r ? 1.25 : 3.4) : 1.35) * S()]; };
+      // a cartridge: a dark case, a window in the head's own colour, brass contacts
+      const cards = heads.map((x, i) => { const g = w.group(), body = w.bead(x.head, { color: 0x1c2c34, exact: 3.2, high: 1.6, flat: true, size: 0.43, glow: 0 }), glow = w.bead('', { color: x.color, exact: 2.7, high: 0.26, flat: true, glow: 1.4 }); glow.position.set(0, -0.52, 0.1); g.add(body, glow); for (const k of [-1, 0, 1]) { const pin = w.orb(0xf0b445, 0.09, 1.2); pin.position.set(k * 0.7, 0.82, 0.05); g.add(pin); } g.w = 3.2; g.high = 1.6; g.free = () => { body.free(); glow.free(); }; return w.add({ g, x, i, body, drag: true, size: 0.95, wait: 0.4 + i * 0.1, y: F().b,
+        onLift(c) { const s = sockets.find((o) => o.head === c); if (s) s.head = null; fx.play('tap'); }, onDrop(c) { if (done) return; const s = sockets.find((o) => Math.abs(o.x - c.x) < 2.3 * S() && Math.abs(o.y - c.y) < 1.5 * S() && !o.head) || sockets.find((o) => Math.abs(o.x - c.x) < 2.3 * S() && Math.abs(o.y - c.y) < 1.5 * S()); if (!s) return; s.head = c; plugs++; score(); fx.play('place'); arena.burst(s.x, s.y, 26, c.x2, 4); arena.jolt(0.35); const row = c.look.grid[reader], b = row.indexOf(Math.max(...row)); tell(`Head ${c.look.head}: “${clean[reader]}” gives **${Math.round(row[b])}%** to ${b === reader ? 'itself' : `“${clean[b]}”, word ${b + 1}`}.`); } }); });
+      cards.forEach((c, i) => { c.look = heads[i]; c.x2 = heads[i].color; c.x = 0; });
+      const level = () => { done = false; held = 0; const l = LEVELS[at]; reader = l.at; sockets.forEach((s) => { s.head = null; }); place(l.lamps.length); lamps.forEach((o) => { w.drop(o); w.drop(o.tag); }); lamps = l.lamps.map((k, i) => w.add({ g: w.orb(0x33454c, 0.42, 1), k, i, share: 0, size: 1, wait: 0.2 + i * 0.12, z: 0.2, tag: w.add({ g: w.bead('0%', { color: 0x0c2026, ink: '#cfe6df', wide: 1.7 }), size: 0.55, text: '0%' }) })); goal.replaceChildren(...P(l.goal).childNodes); score(); tell(at ? 'The heads are back in the tray.' : 'Drag any head into the socket. There’s no harm in trying.'); };
+      const solved = () => { done = true; right(); fx.play('done'); const l = LEVELS[at], used = sockets.map((s) => s.head); lamps.forEach((o) => { arena.wave(o.x, o.y, GOLD, 3); arena.burst(o.x, o.y, 60, GOLD, 6); }); arena.jolt(0.5); used.forEach((c) => { if (!c.known) { c.known = true; c.body.write(SHORT[c.look.kind], '#ffdf8a'); } }); pop(l.lamps.length > 1 ? 'All lamps at once!' : 'Light!', 0, mid() + 1.6 * S(), 'good'); const c = used.length === 1 ? used[0] : null; tell(c ? `**Found its habit: ${KINDS[c.look.kind][0].toLowerCase()}.** ${KINDS[c.look.kind][1]}` : at === 3 ? '**Together they see more.** One head tells “Mrs” which word came just before. The other, which name came next last time.' : '**Three ways of looking at once.** The word before wasn’t needed here, so that head stays out.');
+        at++; const b = btn(at < LEVELS.length ? 'Next level' : 'All heads together', () => { b.remove(); hint.hidden = false; at < LEVELS.length ? level() : show(); }, 'go'); hint.hidden = true; hint.after(b); b.focus({ preventScroll: true }); score(); };
+      // the end: all four heads work, and every word gets its turn
+      const show = () => { parade = true; done = true; hint.hidden = true; goal.replaceChildren(...P('**All four at once.** Now every word looks back in four ways. GPT-2 has 12 heads like these on each of its 12 floors.').childNodes); tell('Watch the golden word go round.'); lamps.forEach((o) => { w.drop(o); w.drop(o.tag); }); lamps = []; place(4); cards.forEach((c, i) => { c.drag = false; sockets[i].head = c; if (!c.known) { c.known = true; c.body.write(SHORT[c.look.kind], '#ffdf8a'); } }); fx.play('power'); reader = 0; let n = 0; const go2 = setInterval(() => { if (!box.isConnected) return clearInterval(go2); reader = ++n % N; if (n === N) { clearInterval(go2); fx.free(); const extra = plugs - LEVELS.reduce((a, l) => a + l.lamps.length, 0); finish(extra <= 4 ? 3 : extra <= 10 ? 2 : 1, `All lamps lit, with ${plugs} heads plugged in`, 'Same words, four different ways of looking. Nobody programmed these patterns. Each [[head]] picked up its own in training.'); } }, 620); };
+      help = () => { const l = LEVELS[at], c = cards.find((x) => l.lamps.some((k) => x.look.grid[l.at][k] >= ENOUGH) && !sockets.some((s) => s.head === x)); if (!c) return; plugs++; score(); c.shine = 2.5; fx.play('tap'); tell('Try the head that’s glowing now. (A hint counts as one plug.)'); };
+      const flow = (a, b, bow, share, c, speed) => { const wide = 0.03 + share / 480, n = 12, p = (u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + Math.sin(u * Math.PI) * bow * S()]; w.rope(Array.from({ length: n + 1 }, (_, i) => p(i / n)), wide, c, 0.7 + share / 110, -0.42); if (share < 6) return; for (let k = 0; k < 2; k++) { const u = (t * speed * 0.7 + k / 2) % 1; for (let m = 0; m < 3; m++) { const q = p(Math.max(0, u - m * 0.03)), r = p(Math.max(0, u - (m + 1) * 0.03)); w.line(...q, ...r, wide * (1.25 - m * 0.3), 0xffe9c0, 1.5 - m * 0.4, -0.4); } } };
+      level(); onTick((dt) => {
+        t += dt; small = F().w < F().h * 1.15; w.side(!small); const l = LEVELS[Math.min(at, LEVELS.length - 1)], away = !parade && reader !== l.at;
+        w.rope(Array.from({ length: 49 }, (_, i) => ring(i / 48 * N - 0.5)), 0.07, 0xb98a3a, 0.8, -0.3); beads.forEach((b) => { b.to = ring(b.i); const me = b.i === reader; if (b.me !== me) { b.me = me; b.g.tint(me ? 0xe0a010 : 0x15323a, me ? 0.75 : 0.4); b.g.write(clean[b.i], me ? INK : '#fff'); } b.size += ((me ? 1.05 : 0.86) - b.size) * Math.min(1, dt * 9); }); marks.forEach((m) => { m.to = ring(m.i, -0.95); });
+        if (away) { const [x, y] = [beads[l.at].x, beads[l.at].y]; w.rope(Array.from({ length: 25 }, (_, i) => [x + Math.cos(i / 24 * 6.283) * 1.25 * S(), y + Math.sin(i / 24 * 6.283) * 0.8 * S()]), 0.08, GOLD, 1.4 + Math.sin(t * 5) * 0.6, 0.2); }
+        const got = clean.map(() => 0), me = [beads[reader].x, beads[reader].y];
+        sockets.forEach((s) => { s.to = at0(s); if (!s.head) { const k = 0.8 + 0.35 * Math.sin(t * 3 + s.i); for (const [a, b, c, e] of [[-1.6, 0.82, 1.6, 0.82], [-1.6, -0.82, 1.6, -0.82], [-1.6, -0.82, -1.6, 0.82], [1.6, -0.82, 1.6, 0.82]]) w.line(s.x + a * S(), s.y + b * S(), s.x + c * S(), s.y + e * S(), 0.06, GOLD, k, 0); return; } const c = s.head, y = s.y; c.to = [s.x, s.y]; if (c === w.held || Math.hypot(c.x - s.x, c.y - s.y) > 0.5 * S()) return; flow(me, [s.x, y], 0.5, 60, c.x2, 1.6); c.look.grid[reader].forEach((v, j) => { got[j] = Math.max(got[j], v); if (v < 4 || j > reader) return; const b = beads[j]; if (j === reader) { flow([s.x + 0.3 * S(), y], me, -1.3, v, c.x2, 1.1); return; } flow([s.x, y], [b.x, b.y], 0.6 + (s.i - (s.n - 1) / 2) * 0.5, v, c.x2, 1.1); }); });
+        cards.forEach((c) => { if (!sockets.some((s) => s.head === c)) c.to = home(c); c.shine = Math.max(0, (c.shine || 0) - dt); if (c.shine) { const k = 1.2 + Math.sin(t * 12) * 0.8; for (const q of [-1, 1]) { w.line(c.x - 1.7 * S(), c.y + q * 0.9 * S(), c.x + 1.7 * S(), c.y + q * 0.9 * S(), 0.1, GOLD, k, 0.3); w.line(c.x + q * 1.7 * S(), c.y - 0.9 * S(), c.x + q * 1.7 * S(), c.y + 0.9 * S(), 0.1, GOLD, k, 0.3); } } });
+        let all = lamps.length > 0; lamps.forEach((o) => { const v = away ? 0 : got[o.k], on = v >= ENOUGH; o.share += (v - o.share) * Math.min(1, dt * 7); if (!on) all = false; o.to = ring(o.k, small ? 1.1 : 1.35); const k = o.share / 100; o.g.tint(k > 0.03 ? 0xffc860 : 0x33454c, k > 0.03 ? 0.4 + k * 3.4 : 1); o.size = 0.9 + k * 0.4 + (on ? Math.sin(t * 6) * 0.04 : 0); const [x, y] = ring(o.k, small ? 1.1 : 1.35); w.line(x, y, beads[o.k].x, beads[o.k].y, 0.07, GOLD, 0.5 + k * 1.5, -0.1); o.tag.to = [x, y - 0.72 * S()]; const text = `${Math.round(o.share)}%`; if (o.tag.text !== text && Math.abs(v - o.share) < 40) { o.tag.text = text; o.tag.g.write(text, on ? '#ffdf8a' : '#cfe6df'); } if (on && Math.random() < dt * 7) arena.burst(x, y, 2, GOLD, 1.6); });
+        if (!done) { const full = sockets.every((s) => s.head && s.head !== w.held); held = all && full ? held + dt : 0; if (held > 0.75) solved(); else if (full && !all && !away && sockets.some((s) => s.head.fresh !== at * 100 + plugs)) { sockets.forEach((s) => { s.head.fresh = at * 100 + plugs; }); setTimeout(() => { if (!done && sockets.every((s) => s.head) && lamps.some((o) => got[o.k] < ENOUGH)) { wrong(); fx.play('bad'); } }, 500); } }
+      });
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) box.test = { w, arena, cards, state: () => ({ at, reader, plugs, done, sockets, lamps }) };      // only on your own computer, for testing
+    }
   },
 });
