@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.236
+A computer can't hold the meaning of a word.
+
+00:00:03.236 --> 00:00:04.720
+But it can hold numbers.
+
+00:00:04.920 --> 00:00:07.564
+So every word becomes a list of numbers.
+
+00:00:07.564 --> 00:00:10.577
+With three numbers, you can draw the list as an arrow.
+
+00:00:10.777 --> 00:00:15.745
+To compare two arrows, multiply their numbers place by place, and add it all up.
+
+00:00:15.745 --> 00:00:17.166
+That's the dot product.
+
+00:00:17.366 --> 00:00:18.364
+Same direction:
+
+00:00:18.364 --> 00:00:19.342
+a high score.
+
+00:00:19.342 --> 00:00:20.321
+A right angle:
+
+00:00:20.321 --> 00:00:21.092
+zero.
+
+00:00:21.092 --> 00:00:21.991
+Opposite ways:
+
+00:00:21.991 --> 00:00:22.914
+below zero.
+
+00:00:23.114 --> 00:00:24.888
+Scores can be any size.
+
+00:00:24.888 --> 00:00:28.585
+Softmax turns them into shares that add up to one hundred percent.
+
+00:00:28.785 --> 00:00:32.691
+For our sentence, GPT-2's biggest share goes to scared.
+
+00:00:32.691 --> 00:00:33.492
+Next:
+
+00:00:33.492 --> 00:00:35.797
+how it cuts the sentence into pieces.

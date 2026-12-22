@@ -2,7 +2,7 @@
 
 Edulater is a learning platform made of courses. This is the plan for its first one.
 
-Status: agreed, and being built. All 12 stations are built. The films for stations 2, 3, 4, 9, 10 and 11 are still to come.
+Status: agreed, and being built. All 12 stations are built. The films for stations 9, 10 and 11 are still to come.
 
 ## Goal
 
