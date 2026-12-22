@@ -55,5 +55,5 @@ export async function build(root) {
     { q: 'How many times does the whole machine run to write a 20-piece answer?', a: 0, pic: svg('Twenty beads on a thread', thread('M10,85H310'), Array.from({ length: 10 }, (_, i) => `<circle cx="${30 + i * 29}" cy="85" r="11" fill="${i % 2 ? C.ink : C.red}"/>`)),
       o: ['20 times, once for every piece', 'Once, for the whole answer', '12 times, once for every floor'], why: 'Every piece is one full trip through all the parts. The 12 floors are inside each trip.' },
   ])),
-  P('The journey and the six sentences are GPT-2 small’s own, from tools/make_machine.py: it always took its favourite next piece. Whether each sentence is true is our own check, explained after each answer.', 'source'));
+  P('The journey and the eight sentences are GPT-2 small’s own, from tools/make_machine.py: it always took its favourite next piece. Whether each sentence is true is our own check, explained after each answer.', 'source'));
 }

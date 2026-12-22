@@ -19,6 +19,9 @@ p { max-width: 60ch; margin: 0 0 14px; }
 .top a { padding: 8px 0; }
 .logo { font-weight: 800; font-size: 22px; text-decoration: none; }
 
+.busy { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 5; margin: 0; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 22px; border-radius: 99px; box-shadow: 0 4px 16px rgba(15, 59, 54, .25); }
+.busy[hidden] { display: none; }
+
 /* the sentence that travels through every station */
 .string { display: flex; flex-wrap: wrap; row-gap: 14px; margin: 32px 0 14px; padding: 0; list-style: none; }
 .string li { position: relative; padding: 0 5px; }
