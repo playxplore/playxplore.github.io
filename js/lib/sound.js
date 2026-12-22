@@ -1,6 +1,6 @@
 // Small sounds for the games, made with Tone.js. Off until you ask for them, and Tone only loads then.
 import { h } from './ui.js';
-const KEY = 'edulater-sound'; let on = false, T = null, kit = null, loading = null, last = 0;
+const KEY = 'edulater-sound'; let on = false, T = null, kit = null, loading = null, last = 0; const heard = new Set();
 try { on = localStorage.getItem(KEY) === '1'; } catch { /* private window */ }
 const load = () => (loading ||= new Promise((ok, no) => { const s = h('script', { src: new URL('vendor/tone/Tone.js', document.baseURI).href }); s.onload = ok; s.onerror = () => { loading = null; no(new Error('Tone.js didn’t load')); }; document.head.append(s); }).then(() => {
   T = window.Tone; const room = new T.Reverb({ decay: 1.6, wet: 0.22 }).toDestination(), out = new T.Limiter(-6).connect(room);
@@ -17,10 +17,12 @@ export async function play(name, arg) {
   if (!on) return;
   try { if (!T) await load(); await T.start(); const t = Math.max(T.now(), last + 0.012); last = t; PLAY[name](t, arg); } catch (e) { console.warn('sound', e); }
 }
+// for a game with its own sounds: is sound on, tell me when that changes, and Tone.js once it is ready to play
+export const sound = { get on() { return on; }, onChange: (f) => { heard.add(f); return () => heard.delete(f); }, set(v) { if (v === on) return; on = v; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* fine */ } heard.forEach((f) => f(on)); }, async tone() { if (!on) return null; if (!T) await load(); await T.start(); return T; } };
 const drawing = (yes) => `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5z" fill="currentColor"/>${yes ? '<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 export function toggle() {
-  const b = h('button', { type: 'button', class: 'sound', onclick: () => { on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* fine */ } show(); play('win', 1); } });
+  const b = h('button', { type: 'button', class: 'sound', onclick: () => { sound.set(!on); play('win', 1); } });
   const show = () => { b.innerHTML = drawing(on) + '<span></span>'; b.lastChild.textContent = on ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Game sounds are on' : 'Game sounds are off'); };
-  show(); return b;
+  show(); heard.add(show); return b;
 }
 addEventListener('click', (e) => { if (on && e.target.closest?.('.game button, .opt')) play('tap'); }, { passive: true });

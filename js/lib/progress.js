@@ -1,6 +1,6 @@
 // What the visitor has finished. Lives only in their own browser.
 const KEY = 'edulater-transformer-v1';
-const EMPTY = () => ({ seen: {}, beads: {}, qa: {} });
+const EMPTY = () => ({ seen: {}, beads: {}, qa: {}, open: {} });
 let mem = EMPTY();
 try { mem = { ...mem, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* private mode: keep it in memory */ }
 const subs = [];
@@ -9,6 +9,7 @@ export const progress = {
   get: () => mem,
   see(id) { mem.seen[id] = 1; save(); },
   bead(id, n) { mem.beads[id] = Math.max(mem.beads[id] || 0, n); save(); },
+  unlock(id) { mem.open[id] = 1; save(); },      // something that opens later, such as the final boss
   answer(key, right) { if (!(key in mem.qa)) { mem.qa[key] = right ? 1 : 0; save(); } },
   reset() { mem = EMPTY(); save(); },
   onChange: (f) => subs.push(f),

@@ -25,6 +25,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/courses.js` | The list of courses: name, cover, opening and stations of each (shared) |
 | `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
 | `js/main.js` | Shows the home page, a course or a station (shared) |
+| `js/boss/` | The final boss after the interview: build a Transformer. `model.js` is the big one, `rounds.js` its ten parts, `world.js` the workbench, `sfx.js` its sounds. The voice in `film/boss/` comes from `films/boss_voice.py`: run it again when you change a task or an explanation. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
 | `js/loads.js` | Which files each station needs, so they load side by side. Made by `tools/loads.py`: run it after adding or renaming a file in `js/` |
 | `sw.js` | Makes browsers check for new files on every visit, so nobody gets half an update (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared) |
