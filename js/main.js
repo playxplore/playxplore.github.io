@@ -1,11 +1,10 @@
-// The shell: shows the home page or one station, depending on the #address.
-import { STATIONS } from './stations.js';
+// The shell: shows the home page, a course or one of its stations, depending on the #address.
+import { COURSES } from './courses.js';
 import { wireGlossary } from './lib/glossary.js';
 import { progress } from './lib/progress.js';
 import { toggle } from './lib/sound.js';
 
 const app = document.querySelector('#app');
-const SENTENCE = 'The animal didn’t cross the street because it was too'.split(' ');
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -14,27 +13,56 @@ function h(tag, attrs = {}, ...kids) {
   return el;
 }
 const thread = (i) => `t${(i % 3) + 1}`;
-const string = () => h('ul', { class: 'string', 'aria-label': `${SENTENCE.join(' ')}, blank` },
-  ...SENTENCE.map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
+const string = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blank` },
+  ...text.split(' ').map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
+const load = (c, s) => import(`./${c.folder}/${s.id}.js`);
+const crumbs = (...links) => h('nav', { class: 'crumbs', 'aria-label': 'Where you are' }, h('ol', {}, ...links.map(([text, to]) => h('li', {}, h('a', { href: to }, text)))));
+const seen = (c) => c.stations.filter((s) => progress.get().seen[s.id]).length;
 
+// Edulater itself: what it is, and its courses
 function home() {
   return [
-    h('h1', {}, 'How does a machine guess the next word?'),
-    string(),
-    h('p', { class: 'lede' }, 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.'),
-    h('div', { class: 'note' }, h('p', {}, h('strong', {}, 'We’re still building this. '), 'Stations marked “Ready to play” are finished. The others show what’s planned.')),
-    h('h2', {}, 'The twelve stations'),
-    h('ol', { class: 'stations' }, ...STATIONS.map((s, i) => h('li', { class: thread(i) }, h('a', { href: `#${s.id}` },
+    h('h1', { class: 'wide' }, 'Learn how things work by playing with them'),
+    h('p', { class: 'lede' }, 'Edulater takes one thing apart at a time. You learn it with games, 3D models, short films and real results, in plain words and small steps.'),
+    h('h2', {}, 'Courses'),
+    h('ul', { class: 'courses' }, ...COURSES.map((c, i) => h('li', {}, h('a', { class: 'course', href: `#${c.id}` },
+      h('img', { src: c.cover.src, alt: c.cover.alt, width: 1280, height: 720 }),
+      h('div', {}, h('p', { class: 'kicker' }, `Course ${i + 1}`), h('h3', {}, c.name), h('p', {}, c.about),
+        h('p', { class: 'count', id: `count-${c.id}` }, `${c.stations.length} stations`),
+        h('span', { class: 'btn go' }, seen(c) ? 'Carry on' : 'Start the course')))))),
+    h('p', { class: 'lede later' }, `${COURSES.length === 1 ? 'This is our first course' : 'These are our first courses'}. More will follow.`),
+  ];
+}
+async function countReady() {
+  for (const c of COURSES) {
+    const n = (await Promise.all(c.stations.map((s) => load(c, s)))).filter((m) => m.ready).length, box = document.querySelector(`#count-${c.id}`), done = seen(c);
+    if (box) box.textContent = `${n < c.stations.length ? `${n} of ${c.stations.length} stations ready to play` : `${n} stations`}${done ? ` · you’ve opened ${done}` : ''}`;
+  }
+}
+
+// one course: its question and its stations
+function course(c) {
+  return [
+    crumbs(['Courses', '#home']),
+    h('p', { class: 'kicker' }, `Course ${COURSES.indexOf(c) + 1}: ${c.name}`),
+    h('h1', {}, c.question),
+    string(c.sentence),
+    h('p', { class: 'lede' }, c.intro),
+    h('div', { class: 'note', id: 'building' }, h('p', {}, h('strong', {}, 'We’re still building this course. '), 'Stations marked “Ready to play” are finished. The others show what’s planned.')),
+    h('h2', {}, `The ${c.stations.length} stations`),
+    h('ol', { class: 'stations' }, ...c.stations.map((s, i) => h('li', { class: thread(i) }, h('a', { href: `#${c.id}/${s.id}` },
       h('span', { class: 'num' }, String(i + 1)), h('span', {}, h('b', {}, s.name), h('small', {}, s.teaches)), h('span', { class: 'who', id: `who-${s.id}` }, s.owner === 'Both' ? 'Raunak and Ghanshyam' : s.owner))))),
   ];
 }
 
-// mark the finished stations on the home page
-async function markReady() {
-  for (const s of STATIONS) {
-    const { ready } = await import(`./stations/${s.id}.js`), who = document.querySelector(`#who-${s.id}`);
-    if (ready && who) { who.textContent = 'Ready to play'; who.classList.add('ready'); }
+// mark the finished stations on the course page
+async function markReady(c) {
+  let all = true;
+  for (const s of c.stations) {
+    const { ready } = await load(c, s), who = document.querySelector(`#who-${s.id}`);
+    if (ready && who) { who.textContent = 'Ready to play'; who.classList.add('ready'); } else all = false;
   }
+  const note = document.querySelector('#building'); if (note) note.hidden = all;
 }
 
 function plan(s) {
@@ -45,34 +73,45 @@ function plan(s) {
   ];
 }
 
-async function station(i) {
-  const s = STATIONS[i], prev = STATIONS[i - 1], next = STATIONS[i + 1], body = h('div');
+async function station(c, i) {
+  const s = c.stations[i], prev = c.stations[i - 1], next = c.stations[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
   let mod = {};
   try {
-    mod = await import(`./stations/${s.id}.js`);
+    mod = await load(c, s);
     if (mod.ready) { await mod.build(body); progress.see(s.id); } else body.append(...plan(s));
   } catch (err) {
     console.error(err);
     body.replaceChildren(h('p', {}, 'This station didn’t load. Please reload the page.'));
   }
   return [
+    crumbs(['Courses', '#home'], [c.name, `#${c.id}`]),
     h('p', { class: `${thread(i)}`, style: 'margin:24px 0 0' }, h('span', { class: 'num' }, String(i + 1))),
     ...(mod.opening ? [] : [h('h1', { style: 'margin-top:12px' }, s.name), h('p', { class: 'lede' }, s.teaches)]), body,
     h('nav', { class: 'next', 'aria-label': 'Stations' },
-      h('a', { class: 'btn', href: prev ? `#${prev.id}` : '#home' }, prev ? `Back to ${prev.name}` : 'All stations'),
-      h('a', { class: 'btn go', href: next ? `#${next.id}` : '#home' }, next ? `Next: ${next.name}` : 'All stations')),
+      h('a', { class: 'btn', href: to(prev) }, prev ? `Back to ${prev.name}` : 'All stations'),
+      h('a', { class: 'btn go', href: to(next) }, next ? `Next: ${next.name}` : 'All stations')),
   ];
+}
+
+// #transformer/attention is a station, #transformer a course, anything else the home page.
+// Addresses from before there were courses, such as #attention, still work.
+function where() {
+  const [a, b] = location.hash.slice(1).split('/'), c = COURSES.find((x) => x.id === a);
+  if (c) return { c, i: c.stations.findIndex((s) => s.id === b) };
+  const old = COURSES[0], i = old.stations.findIndex((s) => s.id === a);
+  if (i < 0) return {};
+  history.replaceState(null, '', `#${old.id}/${a}`);
+  return { c: old, i };
 }
 
 let turn = 0;
 async function show(moved) {
   if (location.hash === '#app') return;                      // the "skip to content" link
-  const mine = ++turn, i = STATIONS.findIndex((s) => `#${s.id}` === location.hash);
-  const page = i < 0 ? home() : await station(i);
+  const mine = ++turn, { c, i } = where(), page = !c ? home() : i < 0 ? course(c) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   app.replaceChildren(...page);
-  if (i < 0) markReady().catch((e) => console.error(e));
-  document.title = `${i < 0 ? 'How a Transformer works' : STATIONS[i].name} · Edulater`;
+  if (!c) countReady().catch((e) => console.error(e)); else if (i < 0) markReady(c).catch((e) => console.error(e));
+  document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${c.stations[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 wireGlossary();

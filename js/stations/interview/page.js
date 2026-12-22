@@ -32,7 +32,7 @@ const interview = () => game({
       const answer = (ok, truth) => {
         if (ok) hits++; else again.add(q.from); (ok ? right : wrong)(); at++;
         const next = btn(at < list.length ? 'Next question' : 'Hear the result', () => (at < list.length ? ask() : end()), 'go');
-        out.replaceChildren(P(`**${ok ? 'Correct.' : 'Not quite.'}** ${!ok && truth ? `${truth} ` : ''}${q.why}`), h('p', { class: 'small' }, 'From the station ', h('a', { href: `#${q.from}`, text: nameOf(q.from) })), next); next.focus({ preventScroll: true });
+        out.replaceChildren(P(`**${ok ? 'Correct.' : 'Not quite.'}** ${!ok && truth ? `${truth} ` : ''}${q.why}`), h('p', { class: 'small' }, 'From the station ', h('a', { href: `#transformer/${q.from}`, text: nameOf(q.from) })), next); next.focus({ preventScroll: true });
       };
       if (q.o) {
         const right0 = q.o[q.a], opts = shuffle(q.o).map((t) => h('button', { type: 'button', class: 'opt', text: t, onclick: (e) => { opts.forEach((b) => { b.disabled = true; if (b.textContent === right0) b.classList.add('right'); }); const ok = t === right0; if (!ok) e.currentTarget.classList.add('wrong'); answer(ok); } }));
@@ -50,7 +50,7 @@ const interview = () => game({
     };
     const end = () => {
       finish(hits >= 7 ? 3 : hits >= 5 ? 2 : 1, hits >= 7 ? `${hits} of 8. You’re hired!` : hits >= 5 ? `${hits} of 8. They’d like to see you again` : `${hits} of 8. Not this time`, again.size ? 'Have another look at the stations below, then come back. You’ll get new questions.' : 'Every answer was right. Come back for new questions.');
-      if (again.size) body.querySelector('.result').append(h('ul', { class: 'again' }, [...again].map((id) => h('li', {}, h('a', { href: `#${id}`, text: nameOf(id) })))));
+      if (again.size) body.querySelector('.result').append(h('ul', { class: 'again' }, [...again].map((id) => h('li', {}, h('a', { href: `#transformer/${id}`, text: nameOf(id) })))));
     };
     ask();
   },

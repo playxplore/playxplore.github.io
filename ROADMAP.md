@@ -1,4 +1,6 @@
-# Edulater: topic 1, how a Transformer works
+# Edulater, course 1: how a Transformer works
+
+Edulater is a learning platform made of courses. This is the plan for its first one.
 
 Status: agreed, and being built. Raunak's stations 1, 5, 6, 7 and 8 are built, with their films. So is Raunak's half of station 12.
 
@@ -70,7 +72,7 @@ stations, as someone seeing them for the first time.
 4. **Middle stations**: 5, 6, 7, 8 (Raunak) and 3, 4, 9, 10 (Ghanshyam), at the same time.
 5. **Join up**: stations 11 and 12, together.
 6. **Test**: every game including wrong answers, desktop and phone (360 px), touch and mouse, reduced motion, every film and link.
-7. **Publish** once both agree, then pick topic 2.
+7. **Publish** once both agree, then pick course 2.
 
 ## Working rules
 
