@@ -34,7 +34,7 @@ body.hp .banner::after { content: ''; position: absolute; z-index: -1; inset: 0;
 body.hp .banner p { font-weight: 800; font-size: 15px; } body.hp .banner h2 { font-size: 23px; line-height: 1.2; color: #fff; }
 body.hp .trail { position: relative; padding: 58px 0 50px; }
 body.hp .trail ol { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; gap: 22px; }
-body.hp .spot { position: relative; display: grid; justify-items: center; gap: 13px; transform: translateX(var(--x)); } body.hp .spot.on { z-index: 1; }
+body.hp .spot { position: relative; display: grid; justify-items: center; gap: 13px; transform: translateX(var(--x)); } body.hp .spot.on { z-index: 1; } body.hp .part:has(.on) { position: relative; z-index: 3; }      /* an open card lies over the next section's banner */
 body.hp .beside { position: absolute; top: 50%; width: 158px; transform: translateY(-46%); } body.hp .beside.right { left: calc(50% + 92px); } body.hp .beside.left { right: calc(50% + 92px); }
 
 /* the buttons you press */
