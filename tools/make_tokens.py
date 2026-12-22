@@ -11,7 +11,7 @@ from pathlib import Path
 import gpt2
 
 SENTENCE = "The animal didn't cross the street because it was too"
-CHOP = ["didn't", "Transformer", "tokenization", "photosynthesis", "hippopotamus", "xylophone"]
+CHOP = ["didn't", "street", "Transformer", "tokenization", "photosynthesis", "hippopotamus", "xylophone"]
 GROUPS = [
     ["elephant", "dinosaur", "Tyrannosaurus", "hippopotamus"],
     ["chocolate", "strawberry", "marshmallow", "raspberry"],

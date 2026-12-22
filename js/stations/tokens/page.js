@@ -39,6 +39,7 @@ function tryIt(sentence) {
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
+  root.classList.add('st-tokens');      // css/tokens.css only applies inside this page
   const n = data.vocab.toLocaleString('en');
   root.append(
     P(`GPT-2 can’t read letters, or even words. Before it sees anything, our sentence is cut into [[token|tokens]]: pieces from a fixed list of ${n}. Then every piece is swapped for its number.`),

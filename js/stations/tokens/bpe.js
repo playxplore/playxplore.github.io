@@ -19,8 +19,9 @@ export const load = () => (loading ||= fetch(new URL('vendor/gpt2/merges.txt', d
   if (!r.ok) throw new Error(`merges.txt: ${r.status}`);
   return r.text();
 }).then((text) => {
+  // split on \r\n too: git on Windows may change the file's line endings
   rank = new Map(); ids = new Map(ORDER.map((c, i) => [c, i]));
-  text.split('\n').slice(1).forEach((line, i) => { if (!line) return; rank.set(line, i); const [a, b] = line.split(' '); ids.set(a + b, 256 + i); });
+  text.split(/\r?\n/).slice(1).forEach((line, i) => { if (!line) return; rank.set(line, i); const [a, b] = line.split(' '); ids.set(a + b, 256 + i); });
 }).catch((e) => { loading = null; throw e; }));
 
 const cache = new Map();
