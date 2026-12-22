@@ -21,6 +21,8 @@ export const GLOSSARY = {
   'learning rate': ['Learning rate', 'How big each training step is. Too small and learning crawls; too big and it overshoots and never settles.', 'Like the size of your steps walking down a hill in fog.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
+// A station can bring its own words, so two people don't have to edit this file at once.
+export const addWords = (words) => Object.assign(GLOSSARY, words);
 export function wireGlossary() {
   const pop = document.getElementById('pop');
   let from = null;
