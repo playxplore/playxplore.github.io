@@ -7,7 +7,7 @@ const pct = (v) => `${v.toFixed(1)}%`;
 
 export const write = ({ sentence, tree, own }) => game({
   id: 'predict-write', title: 'Write it piece by piece',
-  how: 'Four times, GPT-2 offers its five likeliest next pieces, shuffled. Pick the one you think is its favourite. Your pick joins the sentence, and GPT-2 runs again.',
+  how: 'Four times, GPT-2 offers its five likeliest next pieces, shuffled (bits of a letter are left out). Pick the one you think is its favourite. Your pick joins the sentence, and GPT-2 runs again.',
   start({ body, right, wrong, finish }) {
     let node = tree, step = 0, score = 0; const mine = [];
     const line = h('p', { class: 'line' }), hud = h('p', { class: 'hud' }), opts = h('div', { class: 'picks' }), out = h('div', { class: 'after', role: 'status' });

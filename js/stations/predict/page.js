@@ -24,11 +24,11 @@ export async function build(root) {
 
     block('GPT-2’s chances for our gap', `“${one.top[0][0].trim()}” is GPT-2’s favourite with ${one.top[0][1].toFixed(1)}%. But look at the last bar: all the other ${(data.vocab - 10).toLocaleString('en')} tokens together have ${one.rest.toFixed(0)}%. GPT-2 is far from sure.`),
     h('div', { class: 'block' }, dial(data.temps)),
-    block('Spin the wheel', 'GPT-2 doesn’t have to take its favourite. Chatbots usually pick at random, following the chances: that’s [[sampling]]. Try it at different temperatures.', wheel(data.temps)),
+    block('Let GPT-2 pick at random', 'GPT-2 doesn’t have to take its favourite. Chatbots usually pick at random, following the chances: that’s [[sampling]]. Try it at different temperatures.', wheel(data.temps)),
     h('div', { class: 'block' }, write(data)),
 
     block('Why does this matter?', null, h('div', { class: 'why3' },
-      h('div', {}, h('h3', { text: 'One piece at a time' }), P('Every word a chatbot writes is one full run of the model. A long answer is hundreds of runs.'), P('**That’s also why** it can’t take back a word: each pick becomes context for the next.')),
+      h('div', {}, h('h3', { text: 'One piece at a time' }), P('Every piece a chatbot writes is one full run of the model. A long answer is hundreds of runs.'), P('**That’s also why** it can’t take back a word: each pick becomes context for the next.')),
       h('div', {}, h('h3', { text: 'Chances, not facts' }), P('The model gives what’s likely in text, not what’s true.'), P('**So it can sound sure and be wrong,** like the birds that “live in water” in station 1.')),
       h('div', {}, h('h3', { text: 'The temperature dial' }), P('Low: safe and repetitive. High: varied, then nonsense.'), P('**Without sampling,** the same question would always get exactly the same answer.')))),
 
