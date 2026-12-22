@@ -32,5 +32,12 @@
   "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
   "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
   "The picked word joins the sentence, and the whole machine runs again for the next one.",
-  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] }
+  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] },
+ "training": { "ground": "#e4ecd2", "lines": [
+  "Where did GPT-2's numbers come from? At the start, they were random, and so was its writing.",
+  "Training is a loop. Guess the next piece. Measure how wrong the guess was: that's the loss.",
+  "Then nudge every number a little, in the direction that makes the loss smaller. And again. Millions of times.",
+  "Picture the loss as a landscape. Training rolls a ball downhill, one step at a time.",
+  "Steps too small, and it crawls. Too big, and it jumps right over the valley.",
+  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] }
 }
