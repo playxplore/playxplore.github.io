@@ -55,3 +55,22 @@ b.gap { display: inline-block; background: var(--gold); color: var(--ink); font-
   .beads .won { animation: land .45s cubic-bezier(.2, 1.4, .4, 1) backwards; } .beads .won:nth-child(2) { animation-delay: .15s; } .beads .won:nth-child(3) { animation-delay: .3s; }
   @keyframes land { from { transform: translateY(-40px); opacity: 0; } }
 }
+
+/* The top of a station */
+.why-step h2 { margin-top: 32px; } .why-step p { margin-top: 14px; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px; } .versus > div { background: #fff; border-radius: 18px; padding: 16px 20px; } .versus small { display: block; color: var(--soft); font-size: 16px; }
+.versus b { font-size: clamp(21px, 3.4vw, 28px); line-height: 1.2; font-weight: 800; } .versus .with { background: var(--gold); } .versus .with small { color: var(--ink); }
+.flow { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .flow li { background: #fff; border-radius: 18px; overflow: hidden; } .flow .art { background: #d3e8e0; } .flow svg { display: block; width: 100%; }
+.flow b { display: block; padding: 14px 18px 16px; line-height: 1.3; font-weight: 600; }
+.ours { margin-top: 28px; padding: 18px 22px; background: var(--ink); color: #fff; border-radius: 18px; } .ours b { color: #ffdf8a; } .ours p { margin: 4px 0 0; font-size: 20px; }
+@media (max-width: 640px) { .flow { grid-template-columns: 1fr; max-width: 380px; } }
+
+/* Words with threads between them */
+.loom { position: relative; margin: 18px 0; } .loom svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .loom path { fill: none; stroke: var(--thread); stroke-linecap: round; opacity: .85; }
+.loom ul { list-style: none; margin: 0; padding: 44px 0 0; display: flex; flex-wrap: wrap; gap: 26px 10px; } .loom li { text-align: center; }
+.loom button { position: relative; z-index: 1; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--ink), var(--red) calc(var(--glow, 0) * 100%)); color: #fff; font-weight: 600; padding: 9px 16px; min-height: 44px; opacity: 1; } .loom button:disabled { cursor: default; }
+.loom button.from { background: var(--gold); color: var(--ink); } .loom button.later { background: #8fb0a8; color: var(--ink); } .loom button:hover:not(:disabled) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.loom small { position: relative; z-index: 1; display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.5; min-width: 40px; }
+.stage3d { height: clamp(340px, 44vw, 440px); margin: 16px 0; background: #d3e8e0; border-radius: 22px; overflow: hidden; position: relative; } .stage3d canvas { display: block; width: 100%; height: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+input[type="range"] { accent-color: var(--red); height: 44px; width: min(100%, 420px); }

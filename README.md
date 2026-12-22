@@ -5,7 +5,8 @@ Topic 1 is the **Transformer**, the kind of AI behind chatbots.
 
 **Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
 
-**Station 1, The problem, is ready to play.** The other eleven show what's planned.
+**Ready to play:** 1 The problem, 5 Position, 6 Attention, 7 Many heads, 8 The block, and 12 The interview
+(so far with questions about those five). The other stations show what's planned.
 
 ## Run it
 
@@ -26,9 +27,10 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/main.js` | Shows the home page or a station (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared) |
 | `css/site.css`, `css/play.css` | The look, and the look of the ready-made parts (shared) |
-| `css/<id>.css` | Styles for one station only |
+| `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8 and 12) |
 | `data/` | Real model results the pages show |
 | `tools/make_problem.py` | Asks GPT-2 small and writes `data/problem.json` |
+| `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT), Barlow (OFL), with their licences |
 
@@ -41,11 +43,15 @@ film('problem', 'The problem', 33)                                   // plays fi
 questions('problem', [{ q, pic, o: ['...'], a: 0, why }])            // a: index of the right answer
 ```
 
+For the interview, add your questions to `js/stations/interview/ghanshyam.js` or `raunak.js`, in the same form as the ones there.
+
 Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary.js`.
 
 ## The films
 
-Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`. To make one you need
+Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
+Films with `"look": "night"` share one style: dark sets, pools of light, a slow camera. Its ready-made parts (cork board, paper slips,
+beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. To make one you need
 Node, ffmpeg, Python with `kokoro-onnx` and `soundfile`, the two Kokoro model files, and `gsap.min.js` and the sound effects in
 `films/assets/` (they come with HyperFrames and aren't in this repo; Raunak has them).
 

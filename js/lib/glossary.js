@@ -6,6 +6,8 @@ export const GLOSSARY = {
   chance: ['Chance', 'How likely something is, from 0% (never) to 100% (certain).', 'Like the chance of rain in a weather forecast.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
+// A station can bring its own words, so two people don't have to edit this file at once.
+export const addWords = (words) => Object.assign(GLOSSARY, words);
 export function wireGlossary() {
   const pop = document.getElementById('pop');
   let from = null;

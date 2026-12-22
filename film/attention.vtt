@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.928
+The animal didn't cross the street, because it was too scared.
+
+00:00:04.128 --> 00:00:05.154
+Who was scared?
+
+00:00:05.154 --> 00:00:06.260
+You know at once.
+
+00:00:06.260 --> 00:00:07.774
+A model has to work it out.
+
+00:00:07.974 --> 00:00:09.246
+So every word asks:
+
+00:00:09.246 --> 00:00:10.658
+who here matters to me?
+
+00:00:10.658 --> 00:00:11.728
+That's the query.
+
+00:00:11.928 --> 00:00:13.950
+And every word holds up a label.
+
+00:00:13.950 --> 00:00:14.919
+That's the key.
+
+00:00:14.919 --> 00:00:17.086
+The better the match, the stronger the thread.
+
+00:00:17.286 --> 00:00:22.668
+In one part of GPT-2, it sends 85 percent of its attention to animal.
+
+00:00:22.868 --> 00:00:25.353
+Then it collects what those words have to say.
+
+00:00:25.353 --> 00:00:26.374
+That's the value.
+
+00:00:26.574 --> 00:00:27.673
+There's one rule:
+
+00:00:27.673 --> 00:00:29.006
+no looking ahead.
+
+00:00:29.006 --> 00:00:31.431
+The next word is what the model has to guess.
