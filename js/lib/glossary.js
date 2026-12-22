@@ -11,6 +11,7 @@ export const GLOSSARY = {
   token: ['Token', 'One piece of text that GPT-2 reads: a whole word, part of a word, or a sign like a comma. GPT-2 knows 50,257 of them, and each has its own number.', 'Like Lego bricks: a few thousand shapes build anything.'],
   tokenizer: ['Tokenizer', 'The tool that cuts text into tokens before the model sees it, and swaps each token for its number.', 'Like the person at a cloakroom who swaps your coat for a numbered ticket.'],
   vocabulary: ['Vocabulary', 'The full list of tokens a model knows. GPT-2’s has 50,257, fixed before training.', 'Like the box of letter tiles in a board game: you can only build with what’s in the box.'],
+  embedding: ['Embedding', 'The list of numbers a token is turned into, so the model can work with it. GPT-2 uses 768 numbers per token. Tokens used in similar ways get similar lists.', 'Like a map position: towns close together on the map have a lot in common.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
 export function wireGlossary() {
