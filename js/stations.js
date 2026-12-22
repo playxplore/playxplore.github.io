@@ -1,7 +1,7 @@
 // The list of stations. Each one's page is built in its own file: js/stations/<id>.js
 // Shared file: tell the other person in Slack before you change it.
 export const STATIONS = [
-  { id: 'problem', name: 'The problem', owner: 'Raunak', teaches: 'A language model guesses the next word. Older ones read word by word and lost track of the beginning.', games: ['Guess the next word against GPT-2', 'Whisper line: watch a message fade'] },
+  { id: 'problem', name: 'The problem', owner: 'Raunak', teaches: 'A language model guesses the next word. Older ones read word by word and lost track of the beginning.', games: ['Share out marbles over the next word, like GPT-2', 'Whisper line: watch a message fade'] },
   { id: 'basics', name: 'The basics', owner: 'Ghanshyam', teaches: 'Lists of numbers, how to compare two of them, and how to turn scores into percentages.', games: ['Turn a 3D arrow to match another', 'Share out 100% with sliders'] },
   { id: 'tokens', name: 'Tokens', owner: 'Ghanshyam', teaches: 'Text is cut into pieces, and every piece gets a number.', games: ['Chop the sentence like GPT-2 does', 'Find the word that breaks into the most pieces'] },
   { id: 'embeddings', name: 'Embeddings', owner: 'Ghanshyam', teaches: 'Every piece becomes a list of numbers. Similar meanings sit close together.', games: ['Fly through a 3D word map', 'Odd one out'] },
