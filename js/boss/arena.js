@@ -2,10 +2,10 @@
 // arena(box) gives back what the game can do to it. The Transformer stands in the middle, at (0, 0, 0).
 import * as THREE from 'three';
 import { transformer, SPOT } from './model.js';
+import { V, rnd, NOISE, reflections, effects, picture } from '../lib/glow.js';
+import { FZ } from '../lib/workbench.js';
 
-export const FZ = 4;      // how far the workbench stands in front of the Transformer
-const N = 1300, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
-const NOISE = 'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);} float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+7.;a*=.5;}return s;}';
+const N = 1300;
 
 export function arena(box, { calm = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -14,10 +14,7 @@ export function arena(box, { calm = false } = {}) {
   const scene = new THREE.Scene(), front = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 160), time = { value: 0 }, boss = new THREE.Group(); scene.add(boss);
 
   /* ---------- light: a small set of lamps to reflect in the metal ---------- */
-  { const s = new THREE.Scene(); s.background = new THREE.Color(0x07121c);
-    const lamp = (c, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-    lamp(0x9fe8ff, 14, 11, 3, 0, 9, 4); lamp(0xfff0d8, 7, 5, 5, -5, 5, 9); lamp(0xff5a78, 7, 2, 9, -9, 0, 2); lamp(0x5a8cff, 7, 2, 9, 9, 1, 0); lamp(0xffd27a, 4, 6, 2, 0, -8, 6);
-    const p = new THREE.PMREMGenerator(renderer); scene.environment = front.environment = p.fromScene(s, 0.03).texture; p.dispose(); }
+  scene.environment = front.environment = reflections(renderer);
   const key = new THREE.DirectionalLight(0xe4f3ff, 3), under = new THREE.PointLight(0x35a0ff, 40, 30), flash = new THREE.PointLight(0xffc860, 0, 40);
   key.position.set(-7, 13, 11); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = key.shadow.camera.bottom = -9; key.shadow.camera.right = key.shadow.camera.top = 9; key.shadow.camera.far = 40; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 5; under.position.set(0, -4, 5); scene.add(key, under, flash); { const k = new THREE.DirectionalLight(0xe4f3ff, 3); k.position.set(-4, 9, 8); front.add(k); }      // front: the workbench and everything that flies, always drawn over the hall
 
@@ -51,33 +48,11 @@ export function arena(box, { calm = false } = {}) {
 
   const model = transformer(time); boss.add(model.group); 
 
-  /* ---------- sparks, thread beams, shock waves ---------- */
-  const SP = 520, sp = Array.from({ length: SP }, () => ({ p: V(0, -99, 0), v: V(), t: 0, m: 1 })), sg = new THREE.BufferGeometry(), spp = new Float32Array(SP * 3), spc = new Float32Array(SP * 4); sg.setAttribute('position', new THREE.BufferAttribute(spp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(spc, 4)); let spi = 0;
-  const sparks = new THREE.Points(sg, new THREE.ShaderMaterial({ uniforms: { px: lu.px }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'attribute vec4 color;uniform float px;varying vec4 vC;void main(){vC=color;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=px*.2*color.a/-m.z;}', fragmentShader: 'varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.0,d);gl_FragColor=vec4(vC.rgb*2.4*a,a*vC.a);}' })); sparks.frustumCulled = false; front.add(sparks);
-  const burst = (at, n, color, speed = 6) => { const c = new THREE.Color(color); for (let i = 0; i < n; i++) { const s = sp[spi = (spi + 1) % SP]; s.p.copy(at); s.v.set(rnd(1, -1), rnd(1, -1), rnd(1, -0.4)).normalize().multiplyScalar(rnd(speed, speed * 0.15)); s.m = s.t = rnd(1.1, 0.4); s.c = Math.random() < 0.3 ? new THREE.Color(0xfff0c0) : c; } };
-  const live = [], strand = new THREE.CylinderGeometry(1, 1, 1, 8, 60, true).translate(0, 0.5, 0);
-  const beam = (from, to, color, wide = 1, life = 0.55) => {
-    const g = new THREE.Group(), len = from.distanceTo(to), u = { time, life: { value: 0 }, len: { value: len }, wide: { value: wide } }; g.position.copy(from); g.quaternion.setFromUnitVectors(V(0, 1, 0), to.clone().sub(from).normalize());
-    [0, 2.1, 4.2, 9].forEach((ph) => { const core = ph === 9, m = new THREE.Mesh(strand, new THREE.ShaderMaterial({ uniforms: { ...u, ph: { value: ph }, color: { value: new THREE.Color(core ? 0xfff2d0 : color).multiplyScalar(core ? 2.2 : 2.6) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      vertexShader: 'uniform float time,ph,len,wide,life;varying float vY;void main(){vY=position.y;float k=sin(3.1416*min(1.,position.y*1.02));float r=(ph>8.?.05:.035)*wide*(1.-life*.7);vec3 p=vec3(position.x*r,position.y*len,position.z*r);if(ph<8.){float a=position.y*len*1.5-time*16.+ph;p.x+=cos(a)*.2*wide*k*(1.+life);p.z+=sin(a)*.2*wide*k*(1.+life);}gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-      fragmentShader: 'uniform vec3 color;uniform float life;varying float vY;void main(){float head=smoothstep(vY-.02,vY+.12,life*5.);gl_FragColor=vec4(color*head,(1.-smoothstep(.35,1.,life))*head);}' })); m.frustumCulled = false; g.add(m); });
-    front.add(g); live.push({ t: 0, life, step: (k) => { u.life.value = k; }, end: () => { front.remove(g); g.children.forEach((m) => m.material.dispose()); } });
-  };
-  const wave = (at, color, size = 6, life = 0.7) => { const u = { k: { value: 0 }, color: { value: new THREE.Color(color).multiplyScalar(1.6) } }, m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), shade('uniform float k;uniform vec3 color;void main(){float r=length(vUv-.5)*2.;float a=smoothstep(.2,.0,abs(r-.78))*(1.-k)*(1.-k);gl_FragColor=vec4(color*a,a);}', u, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.position.copy(at); front.add(m); live.push({ t: 0, life, step: (k) => { u.k.value = k; m.scale.setScalar(0.3 + size * (1 - (1 - k) ** 3)); m.quaternion.copy(camera.quaternion); }, end: () => { front.remove(m); m.geometry.dispose(); m.material.dispose(); } }); };
-
-  /* ---------- glow, edges and hits on the whole picture ---------- */
-  const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), post = new THREE.Scene(); quad.frustumCulled = false; post.add(quad);
-  const target = (samples = 0) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples, depthBuffer: samples > 0 }), full = target(4), half = [target(), target()], small = [target(), target()];
-  const pass = (fragment, uniforms) => new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 vUv;${fragment}` });
-  const bright = pass('uniform sampler2D map;void main(){vec3 c=clamp(texture2D(map,vUv).rgb,0.,8.);float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.75,1.7,l),1.);}', { map: { value: null } });
-  const blur = pass('uniform sampler2D map;uniform vec2 dir;void main(){vec3 c=texture2D(map,vUv).rgb*.227;c+=(texture2D(map,vUv+dir*1.385).rgb+texture2D(map,vUv-dir*1.385).rgb)*.316;c+=(texture2D(map,vUv+dir*3.231).rgb+texture2D(map,vUv-dir*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}', { map: { value: null }, dir: { value: new THREE.Vector2() } });
-  const last = pass('uniform sampler2D map,glowA,glowB;uniform float split,hurt,white,time;void main(){vec2 d=vUv-.5;float e=dot(d,d);vec2 o=d*(split*.05+e*.006);vec3 c=vec3(texture2D(map,vUv+o).r,texture2D(map,vUv).g,texture2D(map,vUv-o).b);c+=texture2D(glowA,vUv).rgb*.75+texture2D(glowB,vUv).rgb*.95;c*=1.-e*1.15;c+=(fract(sin(dot(vUv*vec2(913.,517.)+fract(time),vec2(12.9898,78.233)))*43758.5453)-.5)*.012;c=mix(c,vec3(1.6,.05,.08),hurt*smoothstep(.02,.5,e));c+=white;gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', { map: { value: full.texture }, glowA: { value: half[0].texture }, glowB: { value: small[0].texture }, split: { value: 0 }, hurt: { value: 0 }, white: { value: 0 }, time });
-  const run = (m, to) => { quad.material = m; renderer.setRenderTarget(to); renderer.render(post, flat); };
-  const soften = (from, pair) => { const { width: w, height: hh } = pair[0]; blur.uniforms.map.value = from.texture; blur.uniforms.dir.value.set(1 / w, 0); run(blur, pair[1]); blur.uniforms.map.value = pair[1].texture; blur.uniforms.dir.value.set(0, 1 / hh); run(blur, pair[0]); };
+  const { burst, beam, wave, tick: fly } = effects({ scene: front, camera, time, px: lu.px }), film = picture(renderer, time), last = { uniforms: film.look };
 
   /* ---------- size and camera ---------- */
   let W = 0, H = 0, below = 0, above = 70, aside = 0, shift = 0, reach = 5.55, dist = 20, shake = 0, slow = 1, slowFor = 0, stopped = false, lift2 = 0;
-  const size = () => { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; const w = Math.round(W * ratio), hh = Math.round(H * ratio); full.setSize(w, hh); mirror.setSize(w >> 1, hh >> 1); half.forEach((t) => t.setSize(w >> 2, hh >> 2)); small.forEach((t) => t.setSize(w >> 4, hh >> 4)); lu.px.value = hh / (2 * Math.tan(18 * Math.PI / 180)); };
+  const size = () => { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; const w = Math.round(W * ratio), hh = Math.round(H * ratio); film.size(w, hh); mirror.setSize(w >> 1, hh >> 1); lu.px.value = hh / (2 * Math.tan(18 * Math.PI / 180)); };
   const far = () => { const t = Math.tan(18 * Math.PI / 180), need = reach + 0.55, room = Math.max(120, H - below - above); return Math.max((need * H / room) / t, (need + 0.75) / t / camera.aspect * W / (W - aside)); };
   const sizer = new ResizeObserver(size); sizer.observe(box); size(); dist = far() * 1.6;
   const mouse = new THREE.Vector2(), move = (e) => { mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }; addEventListener('pointermove', move, { passive: true });
@@ -90,12 +65,11 @@ export function arena(box, { calm = false } = {}) {
     if (slowFor > 0) { slowFor -= real; if (slowFor <= 0) slow = 1; } const dt = real * slow; time.value += dt; const T = time.value;
     ticks.forEach((f) => f(real));
     s.hurt = Math.max(0, s.hurt - dt * 2.2); model.tick(dt, T); for (const f of model.tips()) if (Math.random() < dt * 34) { f.getWorldPosition(tmp); burst(tmp, 5, Math.random() < 0.5 ? 0xffc860 : 0x9fdcff, 4.5); } boss.position.y = Math.sin(T * 0.7) * 0.08 - 0.45; boss.rotation.y = (calm ? 0.3 : Math.sin(T * 0.22) * 0.42 + mouse.x * 0.12) * turnk; boss.rotation.x = 0.13 + mouse.y * -0.03; boss.position.x = calm ? 0 : Math.sin(T * 60) * s.hurt * 0.07;
-    sp.forEach((x, i) => { if (x.t > 0) { x.t -= dt; x.v.y -= dt * 3; x.v.multiplyScalar(1 - dt * 1.4); x.p.addScaledVector(x.v, dt); const k = Math.max(0, x.t / x.m); spc.set([x.c.r, x.c.g, x.c.b, k], i * 4); } else spc[i * 4 + 3] = 0; spp.set([x.p.x, x.p.y, x.p.z], i * 3); }); sg.attributes.position.needsUpdate = sg.attributes.color.needsUpdate = true;
-    for (let i = live.length - 1; i >= 0; i--) { const l = live[i]; l.t += dt; l.step(Math.min(1, l.t / l.life)); if (l.t >= l.life) { l.end(); live.splice(i, 1); } }
-    flash.intensity *= 1 - Math.min(1, dt * 6); ripple.value += dt * 16; const u = last.uniforms; u.split.value *= 1 - Math.min(1, dt * 5); u.hurt.value *= 1 - Math.min(1, dt * 2.6); u.white.value *= 1 - Math.min(1, dt * 2.4);
+    fly(dt);
+    flash.intensity *= 1 - Math.min(1, dt * 6); ripple.value += dt * 16; film.fade(dt);
     dist += (far() - dist) * Math.min(1, real * 1.8); shake = Math.max(0, shake - real * 1.7); kick.set(Math.sin(T * 71), Math.cos(T * 83), 0).multiplyScalar(calm ? 0 : shake * shake * 0.55);
     camera.position.set(Math.sin(T * 0.23) * (calm ? 0 : 0.9) + kick.x, 1.3 + look + Math.sin(T * 0.31) * (calm ? 0 : 0.35) + kick.y, dist); look += (lift2 - look) * Math.min(1, real * 1.5); camera.lookAt(kick.x * 0.5, look, 0); const w = W * ratio, hh = H * ratio; camera.setViewOffset(w, hh, aside * ratio / 2, (below - above) * ratio / 2, w, hh); camera.updateMatrixWorld(); shift = aside ? cast((W - aside / 2) / W * 2 - 1, 0)[0] : 0;
-    if (shiny) { reflect(); floor.visible = false; renderer.setRenderTarget(mirror); renderer.render(scene, lens); floor.visible = true; renderer.shadowMap.autoUpdate = false; } renderer.setRenderTarget(full); renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; renderer.autoClear = false; renderer.clearDepth(); renderer.render(front, camera); renderer.autoClear = true; bright.uniforms.map.value = full.texture; run(bright, half[0]); soften(half[0], half); soften(half[0], small); soften(small[0], small); run(last, null);
+    if (shiny) { reflect(); floor.visible = false; renderer.setRenderTarget(mirror); renderer.render(scene, lens); floor.visible = true; renderer.shadowMap.autoUpdate = false; } film.draw(() => { renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; renderer.autoClear = false; renderer.clearDepth(); renderer.render(front, camera); renderer.autoClear = true; });
   };
   raf = requestAnimationFrame(step);
 
@@ -120,6 +94,6 @@ export function arena(box, { calm = false } = {}) {
     field: () => { const a = cast(aside ? (W - aside) / W * 2 - 1 : -1, 1), b = cast(1, -1); a[0] -= shift; b[0] -= shift; return { l: a[0], t: a[1], r: b[0], b: b[1], w: b[0] - a[0], h: a[1] - b[1] }; }, under: (px, py) => { const a = cast(px / W * 2 - 1, 1 - py / H * 2); return [a[0] - shift, a[1]]; }, top: () => { const p = boss.localToWorld(V(0, 5, 0.4)), k = (FZ - camera.position.z) / (p.z - camera.position.z); return [camera.position.x + (p.x - camera.position.x) * k - shift, camera.position.y + (p.y - camera.position.y) * k]; },
     // where a point in the scene is on the screen, in CSS pixels
     spot: (x, y, z = FZ) => { tmp.set(x + shift, y, z).project(camera); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; },
-    free() { stopped = true; cancelAnimationFrame(raf); sizer.disconnect(); removeEventListener('pointermove', move); for (const s of [scene, front]) s.traverse((o) => { o.geometry?.dispose(); }); [full, mirror, ...half, ...small].forEach((t) => t.dispose()); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
+    free() { stopped = true; cancelAnimationFrame(raf); sizer.disconnect(); removeEventListener('pointermove', move); for (const s of [scene, front]) s.traverse((o) => { o.geometry?.dispose(); }); mirror.dispose(); film.free(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
   };
 }

@@ -1,18 +1,15 @@
 // A Transformer you can look at, about 10 units wide and high. It starts as a blueprint; each finished part becomes solid.
 // From bottom to top: tokens, their lists of numbers, position numbers, arrows, attention, heads, the block, more floors, the chances.
 import * as THREE from 'three';
+import { soft, flow } from '../lib/glow.js';
 
 const WORDS = ['The', 'animal', 'didn', '’t', 'cross', 'the', 'street', 'because', 'it', 'was', 'too'], N = WORDS.length, X = (i) => (i - (N - 1) / 2) * 0.84, OUT = [['scared', 14.8], ['close', 7.1], ['dangerous', 6.8], ['far', 6], ['busy', 5.8]], HUES = [0xff3d5c, 0xffb21d, 0x35e0b8, 0x3f8cff, 0xb45cff, 0xff8a3c];
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), lit = (c, k = 1.6, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), ...o });
 export const SPOT = [-3.95, -2.9, -1.95, -1.45, -0.55, -0.2, 0.4, -2.6, 4.6, 0.4];      // the height of each part, for sparks and light
 
 function plate(text, w, hh, { back = '#1c5fa8', ink = '#fff', size = 0.62 } = {}) { const c = document.createElement('canvas'); c.width = w * 160; c.height = hh * 160; const g = c.getContext('2d'); g.fillStyle = back; g.fillRect(0, 0, c.width, c.height); g.fillStyle = ink; g.font = `700 ${c.height * size}px Barlow, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, c.width / 2, c.height * 0.54, c.width * 0.92); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-// a block with soft edges, so that light catches them
-const soft = (w, hh, d, r = 0.05) => { const s = new THREE.Shape(), x = w / 2 - r, y = hh / 2 - r; s.moveTo(-x, -y); s.lineTo(x, -y); s.lineTo(x, y); s.lineTo(-x, y); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: Math.max(0.01, d - 2 * r), bevelThickness: r, bevelSize: r, bevelSegments: 3, curveSegments: 1 }).translate(0, 0, -Math.max(0.01, d - 2 * r) / 2); };
 // boxes and balls that glow in their own colour but still have light and shadow on them
 const glowing = (k, o) => { const m = new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15, ...o }); m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * ${k.toFixed(2)};`); }; return m; };
-// light that runs along a thread
-const flow = (time, c, k, speed) => new THREE.ShaderMaterial({ uniforms: { time, c: { value: new THREE.Color(c) }, k: { value: k }, v: { value: speed } }, vertexShader: 'varying vec2 vUv;varying vec3 vN;varying vec3 vE;void main(){vUv=uv;vec4 m=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vE=-m.xyz;gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform float time,k,v;uniform vec3 c;varying vec2 vUv;varying vec3 vN,vE;void main(){float f=max(0.,dot(vN/max(length(vN),1e-4),vE/max(length(vE),1e-4)));float p=pow(clamp(.5+.5*sin((vUv.x*2.-time*v)*6.283),0.0001,1.),10.);vec3 o=c*k*(.35+.65*f)+(c+.35)*p*k*1.5+vec3(1.)*pow(max(f,.0001),14.)*.2;gl_FragColor=vec4(o,1.);}' });
 // light that rises in a glass tube
 const fluid = (time, c, k) => new THREE.ShaderMaterial({ uniforms: { time, c: { value: new THREE.Color(c) }, k: { value: k } }, vertexShader: 'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float time,k;uniform vec3 c;varying vec3 vP,vN;void main(){float w=sin(vP.y*9.-time*3.+sin(vP.x*7.+time)*.7)*.5+.5;float b=smoothstep(.93,1.,sin(vP.y*23.-time*5.+vP.x*19.)*.5+.5);float f=.55+.45*max(0.,vN.z);gl_FragColor=vec4(c*k*(.6+.55*w)*f+b*.35,1.);}' });
 // a toothed wheel

@@ -1,8 +1,8 @@
-// The workbench in front of the boss: beads with words on them, threads, and one hand to drag, tap and hold with.
+// A workbench for 3D games: beads with words on them, threads, and one hand to drag, tap and hold with.
 // All positions are [x, y] on one flat plane. S is the size of one "unit" on this screen, so everything fits a phone too.
 import * as THREE from 'three';
-import { FZ } from './arena.js';
 
+export const FZ = 4;      // where the bench stands, in front of what is behind it
 export const RED = 0xff2f50, GOLD = 0xffc21d, TEAL = 0x35e0b8, BLUE = 0x3f8cff, PLUM = 0xb45cff, DARK = 0x15323a;
 const near = (v, a, b) => Math.max(a, Math.min(b, v)), lit = (c, k = 1.8) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) });
 const slab = (w, hh, r) => { const s = new THREE.Shape(), x = w / 2, y = hh / 2; r = Math.min(r, x, y); s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
@@ -26,7 +26,7 @@ export function world(arena, box) {
   const drop = (t) => { if (!things.delete(t)) return; if (held === t) held = null; root.remove(t.g); t.g.free?.(); };
 
   // lines that last one frame
-  const rays = Array.from({ length: 230 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.visible = false; m.frustumCulled = false; root.add(m); return m; }); let used = 0;
+  const rays = Array.from({ length: 420 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.visible = false; m.frustumCulled = false; root.add(m); return m; }); let used = 0;
   const line = (x1, y1, x2, y2, wide, color, k = 1.6, z = -0.12) => { const m = rays[used++]; if (!m) return; m.visible = true; m.position.set(x1, y1, z); m.rotation.z = Math.atan2(y2 - y1, x2 - x1) - Math.PI / 2; m.scale.set(Math.max(0.001, wide * S), Math.hypot(x2 - x1, y2 - y1), 1); m.material.color.set(color).multiplyScalar(k); };
   const rope = (pts, wide, color, k, z) => { for (let i = 1; i < pts.length; i++) line(...pts[i - 1], ...pts[i], wide, color, k, z); };
   // a thread that hangs or arches between two points. bow: how far it bends, in units
@@ -46,6 +46,8 @@ export function world(arena, box) {
   const release = () => { if (!hand.down) return; hand.down = false; const t = held, o = over; held = over = null; if (t) { t.onDrop?.(t, !moved); } else if (o && things.has(o) && inside(o, 0.4)) o.tap(o); hear.up.forEach((f) => f()); };
   const name = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key), listen = [['pointermove', point], ['pointerdown', (e) => { if (e.target.closest('button, a, summary, .b-panel')) return; point(e); press(); }], ['pointerup', (e) => { if (hand.down) point(e); release(); }], ['pointercancel', () => { if (held) { held.to = held.home; } held = over = null; hand.down = false; }],
     ['keydown', (e) => { if (e.target.closest('.b-panel') && e.key === ' ') return; const k = name(e); if (/^Arrow/.test(k)) { if (e.target.closest('.b-panel')) return; e.preventDefault(); keys.add(k); byKey = true; if (e.target !== box) box.focus({ preventScroll: true }); } if (k === ' ' && byKey && !e.target.closest('button')) { e.preventDefault(); if (!e.repeat) press(); } }], ['keyup', (e) => { keys.delete(name(e)); if (e.key === ' ' && byKey) release(); }]];
+  // a finger on something you can grab doesn't scroll the page; anywhere else it does
+  const touch = (e) => { const p = e.touches[0], r = box.getBoundingClientRect(); if (e.target.closest('button, a')) return; [hand.x, hand.y] = arena.under(p.clientX - r.left, p.clientY - r.top); if (on && find()) e.preventDefault(); }; box.addEventListener('touchstart', touch, { passive: false });
   listen.forEach(([n, f]) => box.addEventListener(n, f)); const blur = () => keys.clear(); addEventListener('blur', blur);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 32), lit(GOLD, 2)); ring.visible = false; root.add(ring);
 
@@ -56,6 +58,6 @@ export function world(arena, box) {
     for (const t of [...things]) { t.age += dt; if (t.wait > 0) { t.wait -= dt; t.now = 0; place(t); continue; } if (t === held) { t.x += (hand.x - t.x) * Math.min(1, dt * 26); t.y += (hand.y - t.y) * Math.min(1, dt * 26); } else if (t.to) { const k = Math.min(1, dt * (t.ease || 11)); t.x += (t.to[0] - t.x) * k; t.y += (t.to[1] - t.y) * k; } else { t.vy -= (t.fall || 0) * S * dt; t.x += t.vx * dt; t.y += t.vy * dt; } t.a += t.turn * dt;
       t.now += (t.size * (t === held ? 1.14 : t === hover ? 1.07 : 1) - t.now) * Math.min(1, dt * 14); t.tick?.(dt, t); if (things.has(t)) place(t); if (t.y < F.b - 4 * S) drop(t); }
   };
-  return { get F() { return F; }, get S() { return S; }, get held() { return held; }, hand, hear, things, bead, orb, bench, side: (v) => { wide = v; }, add, drop, line, rope, thread, inside, tick, paint: () => { for (let i = used; i < rays.length; i++) rays[i].visible = false; }, active: (v) => { on = v; if (!v) { held = over = null; hand.down = false; } },
-    clear: () => { [...things].forEach(drop); hear.down.length = hear.up.length = 0; held = over = null; }, free: () => { listen.forEach(([n, f]) => box.removeEventListener(n, f)); removeEventListener('blur', blur); } };
+  return { get F() { return F; }, get S() { return S; }, get held() { return held; }, hand, hear, things, bead, orb, group: () => new THREE.Group(), bench, side: (v) => { wide = v; }, add, drop, line, rope, thread, inside, tick, paint: () => { for (let i = used; i < rays.length; i++) rays[i].visible = false; }, active: (v) => { on = v; if (!v) { held = over = null; hand.down = false; } },
+    clear: () => { [...things].forEach(drop); hear.down.length = hear.up.length = 0; held = over = null; }, free: () => { listen.forEach(([n, f]) => box.removeEventListener(n, f)); removeEventListener('blur', blur); box.removeEventListener('touchstart', touch); } };
 }

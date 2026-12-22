@@ -5,7 +5,7 @@
 // g.run(label, f) shows the big button, g.done() finishes the part, g.fault(text) is a test run that went wrong. See boss.js.
 import { shuffle } from '../lib/ui.js';
 import { PARTS, ORDER } from '../stations/block/stack.js';
-import { RED, GOLD, TEAL, BLUE, PLUM, DARK } from './world.js';
+import { RED, GOLD, TEAL, BLUE, PLUM, DARK } from '../lib/workbench.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)], nice = (t) => t.replace("'", '’'), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), INK = '#14262c', n0 = (x) => x.toLocaleString('en-US').replace('-', '−');
 

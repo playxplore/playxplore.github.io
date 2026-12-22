@@ -4,7 +4,7 @@ import { h, P, calm } from '../lib/ui.js';
 import { load } from '../lib/data.js';
 import { progress } from '../lib/progress.js';
 import { sound, toggle } from '../lib/sound.js';
-import { sfx } from './sfx.js';
+import { sfx } from '../lib/sfx.js';
 import { beads } from '../lib/game.js';
 import { ROUNDS, CORE } from './rounds.js';
 
@@ -17,12 +17,12 @@ const style = () => new Promise((ok) => { if (document.querySelector('link[data-
 
 export async function fight({ from = null } = {}) {
   const names = ['tokens', 'embeddings', 'position', 'attention', 'heads', 'predict', 'machine', 'broken'];
-  const [list, { arena: make }, { world, GOLD, RED, TEAL }] = await Promise.all([Promise.all(names.map(load)), import('./arena.js'), import('./world.js'), style(), document.fonts.load('700 50px Barlow'), document.fonts.load('800 100px Barlow')]), data = Object.fromEntries(names.map((n, i) => [n, list[i]]));
+  const [list, { arena: make }, { world, GOLD, RED, TEAL }] = await Promise.all([Promise.all(names.map(load)), import('./arena.js'), import('../lib/workbench.js'), style(), document.fonts.load('700 50px Barlow'), document.fonts.load('800 100px Barlow')]), data = Object.fromEntries(names.map((n, i) => [n, list[i]]));
 
   const pips = h('ol', { class: 'b-pips' }, ROUNDS.map((r) => h('li', { title: r.name }))), tries = h('p', { class: 'b-tries' }), pops = h('div', { class: 'b-pops', 'aria-hidden': 'true' }), stage = h('div', { class: 'b-stage' });
   const say = h('p', { class: 'b-say', role: 'status' }), how = h('p', { class: 'b-how' }), live = h('p', { class: 'b-live' }), run = h('button', { type: 'button', class: 'b-chip red big' }), hint = h('button', { type: 'button', class: 'b-chip b-hint', text: 'Hint' }), work = h('div', { class: 'b-work' }, how, h('div', { class: 'b-bar' }, live, run, hint)), panel = h('div', { class: 'b-panel' }), foot = h('div', { class: 'b-foot' }, say, work, panel);
   const box = h('dialog', { class: 'boss', tabindex: -1, 'aria-label': 'The final boss' }, stage, pops, h('header', { class: 'b-hud' }, h('div', { class: 'b-name' }, h('b', { text: 'Your Transformer' }), pips), tries, toggle(), h('button', { type: 'button', class: 'b-close', 'aria-label': 'Leave the game', text: '✕', onclick: () => box.close() })), foot);
-  const fx = sfx(), play = (n, k) => fx.play(n, k); document.body.append(box); document.documentElement.classList.add('b-lock'); box.showModal();
+  const fx = sfx({ voices: 'film/boss', hum: true }), play = (n, k) => fx.play(n, k); document.body.append(box); document.documentElement.classList.add('b-lock'); box.showModal();
   let arena, w; try { arena = make(stage, { calm: calm() }); w = world(arena, box); } catch (e) { box.close(); box.remove(); document.documentElement.classList.remove('b-lock'); throw e; }      // the gate says that it didn't load
 
   const st = { ring: 0, on: false, bad: 0, hints: 0, time: 0 }; let gone = false, game = null, later = [], fire = null, show3 = null, B = { l: -5, r: 5, w: 10, t: 0, b: -8 };
