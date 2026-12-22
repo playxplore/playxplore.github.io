@@ -12,5 +12,11 @@
   "To compare two arrows, multiply their numbers place by place, and add it all up. That's the dot product.",
   "Same direction: a high score. A right angle: zero. Opposite ways: below zero.",
   "Scores can be any size. Softmax turns them into shares that add up to one hundred percent.",
-  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] }
+  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] },
+ "tokens": { "ground": "#e8dcc4", "lines": [
+  "GPT-2 can't read letters, or even words. It reads tokens.",
+  "A tokenizer cuts the text into pieces from a fixed list. For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.",
+  "Common words stay whole. Rare words are cut into smaller pieces that GPT-2 knows well.",
+  "Our sentence becomes eleven beads. Didn't is cut in two.",
+  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] }
 }
