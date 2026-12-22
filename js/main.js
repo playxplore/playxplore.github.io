@@ -62,7 +62,7 @@ async function show(moved) {
   const mine = ++turn, { c, i } = where(), page = !c ? front.home() : i < 0 ? front.course(c) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   app.replaceChildren(...page);
-  document.body.classList.toggle('hp', !c || i < 0);      // the home page and course pages have their own look
+  document.body.classList.toggle('hp', !c || i < 0); document.body.classList.toggle('hp-home', !c);      // the home page and course pages have their own look
   if (!c) front.countReady().catch((e) => console.error(e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));
   document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${c.stations[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }

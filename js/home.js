@@ -1,8 +1,9 @@
-// The front of Edulater: you land straight on the course's path of stations, with your progress beside it.
+// The front of Edulater: the home page, and each course as a path of stations with your progress beside it.
 // Styles: css/home.css, which only applies while body has the class "hp" (set by main.js on these pages).
 import { COURSES } from './courses.js';
 import { MARKS } from './marks.js';
 import { hedgehog } from './hedgehog.js';
+import { scene, cheer } from './scene.js';
 import { progress } from './lib/progress.js';
 import { streak } from './lib/streak.js';
 
@@ -105,8 +106,30 @@ export function course(c) {
       gapToy(c),
       h('section', { class: 'box' }, h('h2', {}, 'More courses'), h('p', {}, 'This is our first one. We’re choosing what to take apart next.'))))];
 }
-// with one course, home is that course: you land straight on the path
-export const home = () => course(COURSES[0]);
+/* ---------- the home page ---------- */
+
+export function home() {
+  const c = COURSES[0], next = nextOf(c), n = opened(c.stations), path = `#${c.id}`;
+  const main = !n ? [path, 'Get started'] : next ? [`${path}/${next.id}`, `Continue with ${next.name}`] : [path, 'Open your path'];
+  const row = (cls, title, text, ...pic) => h('section', { class: `tell ${cls}` }, h('div', {}, h('h2', {}, title), h('p', {}, text)), h('div', { class: 'pic' }, pic));
+  return [
+    h('section', { class: 'hello' }, drawn('scene', scene),
+      h('div', {}, h('h1', {}, 'Learn how things work by playing with them'),
+        h('p', {}, 'Games, 3D models and short films, in plain words and small steps. No sign-up needed.'),
+        h('a', { class: 'big', href: main[0] }, main[1]), h('a', { class: 'big pale', href: next && n ? path : `${path}/interview` }, next && n ? 'See your path' : n ? 'Take the interview' : 'I know this already: test me'))),
+    row('s0', 'Play, don’t just read', 'Every station has games. Turn arrows, cut up words, or switch off parts of a real AI and see what breaks. Each game wins you up to three beads.',
+      h('ol', { class: 'mini' }, ['basics', 'tokens', 'heads', 'training'].map((id) => h('li', {}, drawn('mark', MARKS[id]))))),
+    row('s1 flip', 'Ask a real AI', 'The answers come from GPT-2, a real model that we ran ourselves. When we make up an example, we say so. Try it: what comes next?', gapToy(c)),
+    row('s2', 'Watch it happen', 'A short film opens almost every station, made for people who have never seen any of this before.',
+      h('img', { src: c.cover.src, alt: c.cover.alt, width: 1280, height: 720, loading: 'lazy' })),
+    h('section', { class: 'shelf' }, h('h2', {}, 'Your first course'),
+      h('a', { class: 'pack', href: path }, h('span', { class: 'coins' }, c.stations.map((s) => h('i', { class: seen(s) ? 'got' : null }, drawn('mark', MARKS[s.id] || '')))),
+        h('b', {}, c.name), h('span', {}, c.about), h('em', {}, n ? `${n} of ${c.stations.length} stations opened` : `${c.stations.length} stations`)),
+      h('p', {}, 'More courses will follow. We’re choosing what to take apart next.')),
+    h('section', { class: 'off' }, drawn('hog', cheer), h('div', {}, h('h2', {}, 'Ready to cross the street?'), h('a', { class: 'big', href: main[0] }, main[1]))),
+  ];
+}
+export const countReady = async () => {};      // the home page has nothing to mark
 
 // mark stations that aren't built yet
 export async function markReady(c) {
@@ -115,4 +138,3 @@ export async function markReady(c) {
     if (!ready && at) at.querySelector('.press').replaceWith(h('small', {}, 'Not built yet'));
   }
 }
-export const countReady = () => markReady(COURSES[0]);
