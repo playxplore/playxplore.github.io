@@ -1,6 +1,7 @@
 // Station 4: every token becomes a list of numbers, and similar meanings sit close together.
 import { h, P, block, term } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
+import { film } from '../../lib/film.js';
 import { wordMap } from './map.js';
 import { odd } from './odd.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -21,6 +22,7 @@ export async function build(root) {
   root.append(
     P(`A token’s number is only a label. So GPT-2 swaps each number for a long list of numbers, its [[embedding]]. Similar words get similar lists, and that is where meaning starts.`),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['embedding', 'vector', 'token'].map((w) => term(w))),
+    film('embeddings', 'Embeddings', 38),
     h('div', { class: 'flow em' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
 
     block('“scared”, as GPT-2 keeps it', `These are the first ${first.numbers.length} of the ${data.width} numbers GPT-2 keeps for “${first.word}”. Nobody chose them: they started random, and GPT-2 adjusted them while it learned.`,
