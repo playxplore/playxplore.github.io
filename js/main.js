@@ -25,6 +25,17 @@ function plan(s) {
   ];
 }
 
+// Edulater was updated while this page was open: its old code can't load the new station. Reload once, never in a loop.
+function startAgain() {
+  const KEY = 'edulater-reloaded';
+  try {
+    if (!navigator.onLine || Date.now() - Number(sessionStorage.getItem(KEY)) < 60000) return false;
+    sessionStorage.setItem(KEY, String(Date.now()));
+  } catch { return false; }      // private window: show the message instead
+  location.reload();
+  return true;
+}
+
 async function station(c, i) {
   const s = c.stations[i], prev = c.stations[i - 1], next = c.stations[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
   let mod = {};
@@ -32,6 +43,7 @@ async function station(c, i) {
     mod = await load(c, s);
     if (mod.ready) { await mod.build(body); progress.see(s.id); } else body.append(...plan(s));
   } catch (err) {
+    if (/import|export|module/i.test(err) && startAgain()) return new Promise(() => {});      // the page is about to reload
     console.error(err);
     body.replaceChildren(h('p', {}, 'This station didn’t load. Please reload the page.'));
   }
