@@ -9,7 +9,7 @@ export function top({ title, lede, ours, skip: [ask, wrong, right, why], flow, m
       h('div', { class: 'versus' }, h('div', {}, h('small', { text: 'Without this step' }), h('b', { text: wrong })), h('div', { class: 'with' }, h('small', { text: 'With it' }), h('b', { text: right }))), P(why)),
     movie && film(...movie),
     h('ol', { class: 'flow', 'aria-label': 'This step in three pictures' }, flow.map(([label, art]) => { const a = h('div', { class: 'art' }); a.innerHTML = art; return h('li', {}, a, h('b', { text: label })); })),      // our own static drawings
-    h('div', { class: 'ours' }, h('b', { text: 'Our sentence, here' }), P(ours)),
+    h('div', { class: 'our-sentence' }, h('b', { text: 'Our sentence, here' }), P(ours)),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), words.map((w) => term(w))),
   ];
 }
