@@ -14,6 +14,8 @@ export const GLOSSARY = {
   embedding: ['Embedding', 'The list of numbers a token is turned into, so the model can work with it. GPT-2 uses 768 numbers per token. Tokens used in similar ways get similar lists.', 'Like a map position: towns close together on the map have a lot in common.'],
   context: ['Context', 'All the text that comes before the gap. It’s what the model has to go on.', 'Like the start of a story you’re asked to finish.'],
 };
+// A station can bring its own words, so two people don't have to edit this file at once.
+export const addWords = (words) => Object.assign(GLOSSARY, words);
 export function wireGlossary() {
   const pop = document.getElementById('pop');
   let from = null;

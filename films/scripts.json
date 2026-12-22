@@ -1,5 +1,5 @@
 {
- "problem": { "ground": "#bfe3d6", "lines": [
+ "problem": { "look": "night", "ground": "#070d15", "lines": [
   "Read this. The animal didn't cross the street, because it was too...",
   "You want to fill the gap. That is what a language model does. It guesses the next word.",
   "Many older models worked like a whisper line. They read one word at a time, and squeezed everything into one small memory.",
@@ -25,5 +25,34 @@
   "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
   "Words used in similar places got similar lists. Scared floats next to frightened, terrified and afraid.",
   "Cats find the dogs, colours find each other, and numbers line up together.",
-  "Now our words carry meaning. Next: does the order of the words matter?" ] }
+  "Now our words carry meaning. Next: does the order of the words matter?" ] },
+ "position": { "look": "night", "ground": "#070d15", "lines": [
+  "Dog bites man. That's a normal day.",
+  "Man bites dog. That's news. Same three words, in another order.",
+  "But attention alone can't tell them apart. It sees the words as if they lay in a bag.",
+  "So we give every place its own list of numbers, and add it to the word.",
+  "Now the model can tell that dog came first, and man came last.",
+  "Nobody wrote these lists. GPT-2 learned them, one for each of its 1,024 places." ] },
+ "attention": { "look": "night", "ground": "#070d15", "lines": [
+  "The animal didn't cross the street, because it was too scared.",
+  "Who was scared? You know at once. A model has to work it out.",
+  "So every word asks: who here matters to me? That's the query.",
+  "And every word holds up a label. That's the key. The better the match, the stronger the thread.",
+  "In one part of GPT-2, it sends 85 percent of its attention to animal.",
+  "Then it collects what those words have to say. That's the value.",
+  "There's one rule: no looking ahead. The next word is what the model has to guess." ] },
+ "heads": { "look": "night", "ground": "#070d15", "lines": [
+  "One pair of eyes can't follow everything in a text.",
+  "So GPT-2 has twelve heads, side by side, and each one looks in its own way.",
+  "One looks at the word just before. One goes back to the first word. One finds the same word, earlier on.",
+  "Nobody gave them these jobs. They came out of training.",
+  "Then everything they found is joined together, like threads in one cloth.",
+  "Switch one head off, and often you hardly notice. But a few of them matter a lot." ] },
+ "block": { "look": "night", "ground": "#070d15", "lines": [
+  "Attention collects information. But someone has to work with it.",
+  "That's the second part: a small network, that works on each word by itself.",
+  "Together, they make one block.",
+  "A shortcut runs past both parts. Each part only adds something, so the word itself isn't lost.",
+  "GPT-2 stacks twelve of these blocks, like floors in a tower.",
+  "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] }
 }

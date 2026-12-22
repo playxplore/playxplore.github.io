@@ -37,3 +37,19 @@ export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0] }
     point: (e) => { aim(e); return ray.ray.intersectPlane(flat, new THREE.Vector3()); },      // where the pointer is, on the z = 0 plane
   };
 }
+
+// flat text that can stand anywhere in a scene
+export function sign(text, width, height, { ink = '#fff', back = null } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), t = new THREE.CanvasTexture(c); c.width = width * 128; c.height = height * 128; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.write = (s) => { g.clearRect(0, 0, c.width, c.height); if (back) { g.fillStyle = back; g.beginPath(); g.roundRect(0, 0, c.width, c.height, c.height / 2); g.fill(); } g.fillStyle = ink; g.font = `600 ${c.height * 0.56}px Barlow`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, c.width / 2, c.height * 0.54, c.width * 0.94); t.needsUpdate = true; };
+  m.write(text); return m;
+}
+// turn a group by dragging sideways (up and down still scrolls the page on a phone)
+export function turnable(canvas, group, { spin = 0 } = {}) {
+  let x = null, v = spin; canvas.style.touchAction = 'pan-y'; canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', (e) => { x = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (x == null) return; group.rotation.y += (e.clientX - x) * 0.01; x = e.clientX; v = 0; });
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { x = null; });
+  return (dt) => { group.rotation.y += v * dt; };
+}

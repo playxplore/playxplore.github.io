@@ -1,45 +1,30 @@
-// The problem: guess the next word, why older models lost the beginning, and what the Transformer changed.
-const WORDS = ['The', 'animal', 'didn’t', 'cross', 'the', 'street', 'because', 'it', 'was', 'too'];
+// The problem: fill the gap, the whisper line that loses the beginning, and the Transformer that looks straight back.
+const WORDS = ['The', 'animal', 'didn’t', 'cross', 'the', 'street,', 'because', 'it', 'was', 'too'];
 export default {
   titles: (T) => [['What comes next?', T.W(0, 'because'), T.W(1, 'that') - 0.1], ['GPT-2 guesses the next word', T.W(1, 'guesses'), T.E(1)], ['Older models: a whisper line', T.L(2) + 0.2, T.W(2, 'and')], ['One small memory', T.W(2, 'squeezed'), T.E(2)], ['The first words fade', T.W(3, 'first'), T.E(3)], ['2017: the Transformer', T.W(4, 'transformer') - 0.5, T.W(4, 'look')], ['It looks back at every word', T.W(4, 'straight'), T.E(4)], ['Which words matter?', T.W(5, 'which'), T.W(5, 'follow') - 0.1], ['Follow this sentence', T.W(5, 'follow'), T.total - 0.3]],
-  sfx: (T) => [['pop', T.W(0, 'animal'), 0.2], ['pop', T.W(0, 'street'), 0.2], ['pop', T.E(0), 0.3], ['sparkle', T.W(1, 'guesses'), 0.18], ['whoosh', T.L(2), 0.25], ...[0, 1, 2, 3].map((i) => ['whoosh-short', T.W(2, 'read') + i * 0.95, 0.2]), ['whoosh', T.L(4), 0.25], ['chime', T.W(4, 'straight'), 0.22], ['pop', T.W(5, 'follow')]],
+  sfx: (T) => [['pop', T.W(0, 'animal'), 0.2], ['pop', T.W(0, 'street'), 0.2], ['pop', T.E(0), 0.3], ...[0, 1, 2].map((i) => ['pop', T.W(1, 'guesses') + i * 0.16, 0.25]), ['whoosh', T.L(2) - 0.2, 0.25], ...[0, 1, 2, 3].map((i) => ['whoosh-short', T.W(2, 'read') + i * 0.95, 0.2]), ['whoosh', T.L(4) - 0.2, 0.25], ['chime', T.W(4, 'straight'), 0.22], ['whoosh', T.W(5, 'follow') - 0.4, 0.25]],
   scene(S) {
-    const { L, E, W, tl, C } = S, SIZE = 0.44;
-    const wide = (w) => Math.max(0.95, w.length * 0.235 + 0.62);
-    const bead = (w, { color = C.ink, ink = C.white, s = 1 } = {}) => { const g = S.slab(wide(w), 0.86, (c, cw, ch) => S.type(c, w, cw / 2, ch / 2, { size: SIZE, w: 600, color: ink, a: 'center' }), { color, r: 0.43, d: 0.42 }); g.scale.setScalar(s); g.len = wide(w); return g; };
-    const string = (words, x, y, z, make) => { const total = words.reduce((a, w) => a + wide(w) + 0.2, -0.2); let at = x - total / 2; return words.map((w, i) => { const b = make(w, i); S.put(b, at + b.len / 2, y, z); at += b.len + 0.2; return b; }); };
-    const gapBead = (s) => bead('  ?  ', { color: C.lime, ink: C.ink, s });
-
-    // 1. the sentence, word by word, on two threads
-    const spoken = ['the', 'animal', "didn't", 'cross', 'the', 'street', 'because', 'it', 'was', 'too'], when = spoken.map((w, i) => W(0, w, i === 4 ? 1 : 0));
-    const t1 = S.rod([-5.2, 4.1, 0], [5.2, 4.1, 0], 0.05, C.red), t2 = S.rod([-5.2, 2.5, 0], [5.2, 2.5, 0], 0.05, C.red); t1.grow(0.15, 0.7); t2.grow(W(0, 'because') - 0.3, 0.5);
-    const top = string(WORDS.slice(0, 6), 0, 4.1, 0, (w) => bead(w)), low = string([...WORDS.slice(6), '  ?  '], 0, 2.5, 0, (w) => (w.includes('?') ? gapBead() : bead(w)));
-    [...top, ...low.slice(0, 4)].forEach((b, i) => S.pop(b, when[i], 0.45)); const gap = low[4]; S.pop(gap, E(0) + 0.05);
-    tl.to(gap.position, { y: 2.85, duration: 0.24, repeat: 5, yoyo: true, ease: 'sine.inOut' }, W(1, 'fill'));
-    // GPT-2's three likeliest words, from data/problem.json
-    [['scared', '14.8%'], ['close', '7.1%'], ['dangerous', '6.8%']].forEach(([w, n], i) => { const c = S.slab(3.1, 0.82, (g, cw, ch) => { S.type(g, w, 40, ch / 2, { size: 0.38, w: 800 }); S.type(g, n, cw - 40, ch / 2, { size: 0.38, a: 'right' }); }, { color: i ? C.white : C.lime }); S.put(c, (i - 1) * 3.5, 0.75, 1); S.slide(c, { y: -2.4 }, W(1, 'guesses') + i * 0.13); });
-
-    // 2. the whisper line: the message moves on, and its beginning fades
-    const X = 34, xs = [-5.6, -2.8, 0, 2.8, 5.6].map((x) => X + x), people = xs.map((x, i) => S.person([0, 1, 2, 0, 1][i], x, 0, 0.92));
-    S.look(X, L(2) - 0.3, 1.1); people.forEach((p, i) => S.feel(p, { lx: i ? -0.8 : 0.6, smile: 0.6 }, L(2)));
-    const note = S.slab(3.7, 1.72, (g, cw, ch, v = 0) => { const k = Number(v) / 100, ROWS = [WORDS.slice(0, 3), WORDS.slice(3, 6), WORDS.slice(6)]; let n = 0; g.font = '600 74px Barlow'; ROWS.forEach((r, ri) => { S.type(g, '', 0, 0, { size: 0.36 }); const w = r.map((x) => g.measureText(x).width), sum = w.reduce((a, b) => a + b, 0) + (r.length - 1) * 17; let x = cw / 2 - sum / 2; r.forEach((s, j) => { g.globalAlpha = Math.max(0.05, 1 - k * 1.12 * (1 - n / 9)); S.type(g, s, x, 66 + ri * 104, { size: 0.36, w: 600 }); x += w[j] + 17; n++; }); }); g.globalAlpha = 1; }, { r: 0.22, d: 0.2, arg: 0 });
-    const over = (i) => Math.max(X - 4.45, Math.min(X + 4.45, xs[i])); S.put(note, over(0), 4.35, 0.5); S.pop(note, W(2, 'whisper')); const hop = (i) => W(2, 'read') + (i - 1) * 0.95;
-    S.count(note, 0, 100, hop(1), E(2) + 0.3 - hop(1), (v) => String(Math.round(v / 2) * 2), 'none');
-    for (let i = 1; i < 5; i++) { S.arc(note, [over(i), 4.35, 0.5], hop(i), 0.62, 0.2); S.feel(people[i - 1], { lx: 0.9 }, hop(i)); S.nod(people[i], hop(i) + 0.62); S.feel(people[i], { lx: 0, ly: 0.7 }, hop(i) + 0.5); }
-    tl.to(note.scale, { x: 0.8, y: 0.8, z: 0.8, duration: 0.5, ease: 'power2.inOut' }, W(2, 'squeezed'));
-    const last = people[4]; S.cam({ x: X + 2.9, tx: X + 2.9, z: 11, y: 3.6, ty: 3.4 }, L(3) - 0.2, 0.9); tl.to(note.scale, { x: 1, y: 1, z: 1, duration: 0.5 }, L(3)); S.feel(last, { smile: -0.35, brow: -0.05, lx: -0.2, ly: 0.8 }, W(3, 'first')); S.shake(last, W(3, 'faded'));
-
-    // 3. the Transformer: the last word reaches every earlier word at once
-    const Y = 68, nine = WORDS.slice(0, 9), spots = nine.map((_, i) => { const a = Math.PI * (0.985 - i * 0.97 / 8); return [Y + Math.cos(a) * 5.7, 1.05 + Math.sin(a) * 3.75, -0.4]; });
-    S.look(Y, L(4) - 0.3, 1.1); S.floorTo('#f6d98a', L(4) - 0.2);
-    const ring = nine.map((w, i) => { const b = bead(w); S.put(b, ...spots[i]); S.drop(b, L(4) + 0.1 + i * 0.1, 5, 0.6); return b; });
-    const too = bead('too', { color: C.red }); S.put(too, Y, 1.05, 0.7); too.scale.setScalar(1.35); S.pop(too, W(4, 'last'));
-    const threads = spots.map(([x, y, z], i) => { const r = S.rod([Y, 1.05, 0.2], [x, y, z - 0.1], 0.055, C.red); r.grow(W(4, 'straight') + i * 0.13, 0.4); return r; });
-    ring.forEach((b, i) => tl.to(b.scale, { x: 1.14, y: 1.14, z: 1.14, duration: 0.16, repeat: 1, yoyo: true }, W(4, 'straight') + 0.38 + i * 0.13));
-
-    // 4. the question for the rest of the site
-    threads.forEach((r, i) => tl.to(r.scale, { x: 0.35, z: 0.35, duration: 0.25, repeat: 3, yoyo: true, ease: 'sine.inOut' }, W(5, 'which') + (i % 3) * 0.12));
-    const Z = 100; S.look(Z, W(5, 'follow') - 0.4, 0.9); const guide = S.person(1, Z - 4.7, 0, 1.15); S.feel(guide, { lx: 0.8, smile: 1.3 }, W(5, 'follow') - 0.2); S.hop(guide, W(5, 'find'), 2);
-    const th = S.rod([Z - 2.6, 2.7, 0], [Z + 6.4, 2.7, 0], 0.07, C.red); th.grow(W(5, 'follow') - 0.35, 0.5); const end = string(['it', 'was', 'too', '  ?  '], Z + 1.9, 2.7, 0, (w) => (w.includes('?') ? gapBead() : bead(w))); end.forEach((b, i) => { S.pop(b, W(5, 'follow') - 0.1 + i * 0.12, 0.45); }); tl.to(end[3].position, { y: 3.1, duration: 0.26, repeat: 5, yoyo: true, ease: 'sine.inOut' }, W(5, 'find'));
+    const { THREE, C, M, L, E, W, tl, total } = S;
+    // 1. the sentence with a gap
+    const A = S.set(); S.board(A); const wide = S.lamp(A, [-4, 9, 12], [0, 0, 0], { power: 5.5, angle: 0.5 }), say = ['the', 'animal', "didn't", 'cross', 'the', 'street', 'because', 'it', 'was', 'too'], slips = WORDS.map((w) => S.slip(w, { size: 0.66 })), gap = S.slip(' ? ', { size: 0.8, tone: '#f6d14e', ink: '#b3203a' });
+    [...S.row(slips.slice(0, 6), 0, 1.5, 0.06, A, 0.28), ...S.row([...slips.slice(6), gap], 0, -0.4, 0.06, A, 0.28)].forEach((o, i) => { o.rotation.z = Math.sin(i * 7) * 0.045; S.slap(o, i === 10 ? E(0) : W(0, say[i], i === 4 ? 1 : 0) - 0.15); }); const hot = S.lamp(A, [3, 7, 9], [gap.position.x, -0.4, 0], { power: 0, angle: 0.12, color: 0xffe9c4 }); S.dim(wide, 2, L(1)); S.dim(hot, 11, L(1), 0.2);
+    // GPT-2's three likeliest words (data/problem.json)
+    [['scared', '14.8%', '#f6d14e'], ['close', '7.1%'], ['dangerous', '6.8%']].forEach(([w, n, tone], i) => { const c = S.put(S.paper(3.9, 1.15, (g, cw, h) => { S.type(g, w, 34, h * 0.58, { size: 78, font: 'Georgia', w: 700, a: 'left' }); S.type(g, n, cw - 30, h * 0.58, { size: 64, font: 'Courier New', w: 700, a: 'right', color: '#7a1b2c' }); }, { tone }), (i - 1) * 4.25, -2.65, 0.08, A); c.rotation.z = [0.03, -0.02, 0.025][i]; S.slap(c, W(1, 'guesses') + i * 0.16); }); S.dim(wide, 5, W(1, 'guesses') - 0.2);
+    S.shot(A, [[0, [-1.6, 0.9, 20], [0, 0.4, 0]], [E(0), [1, 0.4, 17.6], [0.3, 0.3, 0]], [L(1) + 0.9, [2.4, -0.3, 12.4], [1.8, -0.2, 0]], [W(1, 'guesses') - 0.5, [2.4, -0.4, 12], [1.8, -0.3, 0]], [W(1, 'guesses') + 0.3, [0.4, -0.8, 17.6], [0, -0.35, 0]], [L(2), [-0.4, -0.8, 16.8], [0, -0.35, 0]]]);
+    // 2. five people pass one note along, and its beginning fades
+    const B = S.set(new THREE.Fog(0x070d15, 16, 42)); S.floor(B); S.fill(B, 0x6fa0d8, 0x0a0f16, 0.5); const X = [-6.4, -3.2, 0, 3.2, 6.4]; X.forEach((x, i) => { const p = S.put(S.figure([0x2a3d52, 0x46304a, 0x2d4a42, 0x4a3a2a, 0x2a3d52][i], 1.75), x, 0, 0, B); p.rotation.y = 0.25; S.mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.14, 48), M.dark, x, 0.02, 0, B); });
+    const note = S.put(S.paper(3, 1.9, null, { pin: false, curl: 0.09 }), X[0], 3.75, 0.7, B), k = { v: 0, was: -1 }, hop = (i) => W(2, 'read') + (i - 1) * 0.95; note.sheet.material.emissive = new THREE.Color(0xffffff); note.sheet.material.emissiveMap = note.sheet.material.map; note.sheet.material.emissiveIntensity = 0.28;
+    const ROWS = [WORDS.slice(0, 3), WORDS.slice(3, 6), WORDS.slice(6)]; tl.to(k, { v: 1, duration: E(2) + 0.3 - hop(1), ease: 'none' }, hop(1)); S.each(() => { const q = Math.round(k.v * 50) / 50; if (q === k.was) return; k.was = q; note.redraw((g, w, h) => { g.globalAlpha = 1; g.fillStyle = '#efe6d0'; g.fillRect(0, 0, w, h); let n = 0; ROWS.forEach((r, ri) => { g.font = '700 47px Georgia'; const ws = r.map((x) => g.measureText(x).width), sum = ws.reduce((a, b) => a + b, 0) + (r.length - 1) * 14; let x = w / 2 - sum / 2; r.forEach((s, j) => { g.globalAlpha = Math.max(0.05, 1 - q * 1.12 * (1 - n / 9)); S.type(g, s, x, 68 + ri * 84, { size: 47, font: 'Georgia', w: 700, a: 'left' }); x += ws[j] + 14; n++; }); }); g.globalAlpha = 1; }); });
+    const spot = S.lamp(B, [0, 13, 5], [X[0], 1.8, 0], { power: 9, angle: 0.2, color: 0xffe2b4, cone: 0.1 }); S.lamp(B, [-8, 9, 9], [0, 1, 0], { power: 1.3, angle: 0.6, color: 0x9cc4ff, shadow: false }); for (let i = 1; i < 5; i++) { tl.to(note.position, { x: X[i], duration: 0.62, ease: 'sine.inOut' }, hop(i)); tl.to(note.position, { y: 4.35, duration: 0.31, ease: 'sine.out', repeat: 1, yoyo: true }, hop(i)); tl.to(spot.target.position, { x: X[i], duration: 0.62, ease: 'sine.inOut' }, hop(i)); }
+    tl.to(note.scale, { x: 0.78, y: 0.78, z: 0.78, duration: 0.5 }, W(2, 'squeezed')); tl.to(note.scale, { x: 1, y: 1, z: 1, duration: 0.5 }, L(3)); S.shot(B, [[L(2) - 0.25, [-8, 5.2, 15.5], [-2, 2.5, 0]], [hop(2), [-2, 4.8, 18], [0, 2.6, 0]], [E(2), [4, 4.4, 15], [2.4, 2.5, 0]], [L(3) + 0.6, [7.4, 3.9, 10.4], [5.9, 2.85, 0]], [L(4), [6.6, 3.8, 9.4], [6.1, 2.95, 0]]]);
+    // 3. the Transformer: threads from the last word to every other word
+    const D = S.set(new THREE.Fog(0x070d15, 18, 46)); S.floor(D); S.fill(D, 0x6fa0d8, 0x0a0f16, 0.5); S.lamp(D, [0, 14, 5], [0, 0, 0], { power: 6, angle: 0.5, color: 0xcfe6ff, cone: 0.06 }); const nine = WORDS.slice(0, 9).map((w) => w.replace(',', '')), P = nine.map((_, i) => { const a = Math.PI * (1 - i / 8); return [Math.cos(a) * 7, 0.72, -Math.sin(a) * 5.2 + 1.2]; });
+    nine.forEach((w, i) => { const b = S.put(S.bead(w, { s: 1.05 }), ...P[i], D); b.position.y = 0.72; b.rotation.y = -P[i][0] * 0.05; S.drop(b, L(4) + 0.1 + i * 0.1, 5); }); const too = S.put(S.bead('too', { s: 1.55, color: 0xd42f4a }), 0, 0.95, 3.2, D); S.pop(too, W(4, 'last') - 0.1); const sun = S.glow(0xff5a70, 6, 0, 1, 2.9, D, 0); tl.to(sun.material, { opacity: 0.4, duration: 0.6 }, W(4, 'straight'));
+    P.forEach(([x, y, z], i) => { const th = S.thread([0, 1.55, 3], [x, 1.2, z], D, W(4, 'straight') - 0.1 + i * 0.1, { r: 0.05, sag: -2, bow: 0, shine: 0.9 }); S.pulse(th.curve, D, W(4, 'straight') + 0.7 + i * 0.1, { dur: 0.9 }); if (i % 2) S.pulse(th.curve, D, W(5, 'which') + i * 0.08, { dur: 0.9 }); });
+    S.shot(D, [[L(4) - 0.25, [-6, 6.4, 17.5], [0, 1, 0]], [L(5), [2.5, 7.6, 16.5], [0, 1.1, 0]], [W(5, 'follow') - 0.4, [4, 7, 15.4], [0, 1.1, 0]]]);
+    // 4. follow the red thread
+    const G = S.set(new THREE.Fog(0x070d15, 9, 40)); S.floor(G, 120); S.fill(G, 0x6fa0d8, 0x0a0f16, 0.4); const t0 = W(5, 'follow') - 0.4, man = S.put(S.figure(0x2a3d52, 1.5), -3.6, 0, 5, G); man.rotation.y = Math.PI; tl.to(man.position, { z: 1.2, duration: total - t0, ease: 'none' }, t0); S.each((t) => { man.position.y = Math.abs(Math.sin(t * 6)) * 0.06; man.rotation.z = Math.sin(t * 6) * 0.03; });
+    ['it', 'was', 'too', ' ? '].forEach((w, i) => { const z = 2 - i * 3.6, x = -0.6 + i * 2.7, end = i === 3; S.put(S.bead(w, { s: end ? 2.1 : 1.4, color: end ? 0xf2b51d : 0x17383a, ink: end ? '#1b1503' : '#fff' }), x, end ? 1.3 : 0.9, z, G); S.lamp(G, [x - 2, 9, z + 2], [x, 0.5, z], { power: end ? 12 : 6, angle: 0.24, color: end ? 0xffd890 : 0xcfe6ff, cone: 0.1, shadow: i < 2 }); if (i < 3) S.thread([x + 0.8, 0.95, z - 0.2], [x + 1.62, 1, z - 3.6], G, t0 + 0.1 + i * 0.25, { r: 0.07, sag: 0.35, bow: 0, shine: 0.7 }); }); S.thread([-6, 0.9, 10], [-1.5, 0.95, 2.1], G, t0, { r: 0.07, sag: 0.35, bow: 0, shine: 0.7, dur: 0.4 }); S.glow(0xffc255, 8, 7.5, 1.6, -9.2, G, 0.45);
+    S.shot(G, [[t0, [-5.5, 6, 14], [1.8, 1.3, -3]], [total, [-2.4, 5, 11.5], [2.8, 1.5, -4]]]);
   },
 };
