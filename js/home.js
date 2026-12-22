@@ -1,7 +1,6 @@
 // The front of Edulater: the home page, and each course as a path of stations. Styles: css/home.css.
 import { COURSES } from './courses.js';
 import { MARKS } from './marks.js';
-import { look } from './look.js';
 import { progress } from './lib/progress.js';
 import { streak } from './lib/streak.js';
 
@@ -25,23 +24,14 @@ const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.i
 const coin = (c, s) => { const el = h('span', { class: `f-coin ${s === nextOf(c) ? 'f-now' : seen(s) ? 'f-done' : 'f-todo'}`, 'aria-hidden': 'true' }); el.innerHTML = MARKS[s.id] || ''; return el; };      // our own drawings
 const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 
-/* ---------- the home page ---------- */
+/* ---------- the home page: choose a course, nothing else ---------- */
 
 export function home() {
-  const c0 = COURSES[0], n0 = opened(c0.stations);
   return [
-    h('section', { class: 'f-hero' },
-      h('div', {}, h('h1', {}, 'Learn how things work by playing with them'),
-        h('p', { class: 'lede' }, 'First up: the AI behind chatbots. Take a real one apart, one small game at a time.'),
-        h('div', { class: 'f-row' }, press(goOn(c0)), n0 ? h('a', { class: 'f-link', href: `#${c0.id}` }, 'See all stations') : null)),
-      look()),
-    ...COURSES.map((c) => { const n = opened(c.stations); return h('section', { class: 'f-course' },
-      h('div', { class: 'f-course-top' }, h('div', {}, h('h2', {}, h('a', { href: `#${c.id}` }, c.name)), h('p', {}, c.about)), h('p', { class: 'f-count' }, n ? `${n} of ${c.stations.length} stations, ${many(beadsIn(c), 'bead', 'beads')}` : `${c.stations.length} stations`)),
-      h('ol', { class: 'f-shelf' }, c.stations.map((s) => h('li', {}, h('a', { href: `#${c.id}/${s.id}` }, coin(c, s), h('span', {}, s.name))))));
-    }),
-    h('section', { class: 'f-films' }, h('h2', {}, 'Every idea starts with a short film'),
-      h('ul', {}, [['tokens', 'Tokens'], ['attention', 'Attention'], ['training', 'Training']].map(([id, name]) => h('li', {}, h('a', { href: `#${c0.id}/${id}` }, h('img', { src: `film/${id}.jpg`, alt: '', width: 1280, height: 720, loading: 'lazy' }), h('b', {}, name)))))),
-    h('p', { class: 'f-later' }, 'More courses will follow. You don’t need an account: your progress stays in this browser.'),
+    h('h1', {}, 'Choose a course'),
+    h('ul', { class: 'f-courses' }, COURSES.map((c) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'f-course', href: `#${c.id}` },
+      h('img', { src: c.cover.src, alt: '', width: 1280, height: 720 }),
+      h('span', {}, h('b', {}, c.name), h('span', { class: 'f-about' }, c.about), h('span', { class: 'f-count' }, n ? `${n} of ${all} stations opened` : `${all} stations`)))); })),
   ];
 }
 export const countReady = async () => {};      // nothing to mark on the home page
