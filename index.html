@@ -7,11 +7,15 @@
   <meta name="description" content="Learn how a Transformer, the AI behind chatbots, guesses the next word. Being built in the open, with games, 3D models and short films.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42f4a' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%230f3b36'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/problem.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
-  <header class="top"><a class="logo" href="#home">Edulater</a><a href="https://github.com/raunakpatil/edulater">Code on GitHub</a></header>
+  <header class="top"><a class="logo" href="#home">Edulater</a><span class="tools"><a href="https://github.com/raunakpatil/edulater">Code on GitHub</a></span></header>
   <main id="app" tabindex="-1"><noscript>This site needs JavaScript.</noscript></main>
+  <div id="pop" class="pop" role="status" hidden></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

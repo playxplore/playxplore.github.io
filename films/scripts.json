@@ -1,0 +1,9 @@
+{
+ "problem": { "ground": "#bfe3d6", "lines": [
+  "Read this. The animal didn't cross the street, because it was too...",
+  "You want to fill the gap. That is what a language model does. It guesses the next word.",
+  "Many older models worked like a whisper line. They read one word at a time, and squeezed everything into one small memory.",
+  "By the end, the first words had often faded away.",
+  "In 2017 came the Transformer. Now the last word can look straight back at every word before it.",
+  "But how does it know which words matter? Follow this sentence, and find out." ] }
+}
