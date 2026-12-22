@@ -1,0 +1,20 @@
+/* Station 9 only. Loaded by js/stations/predict/page.js. */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+.flow figure { margin: 0; background: #fff; border-radius: 18px; overflow: hidden; }
+.flow.pr .pic { background: #f3e3c8; } .flow svg { display: block; width: 100%; }
+.flow figcaption { padding: 14px 18px 18px; font-size: 17px; } .flow figcaption b { display: block; font-size: 19px; margin-bottom: 4px; }
+
+.tasks { list-style: none; padding: 0; margin: 0 0 18px; }
+.tasks li { position: relative; padding: 4px 0 4px 36px; }
+.tasks li::before { content: ''; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); box-sizing: border-box; }
+.tasks li.done::before { background: var(--gold); border-color: var(--gold); }
+.knob output { font-weight: 800; font-variant-numeric: tabular-nums; }
+.bars.wide { max-width: 640px; margin: 12px 0; } .bars.wide li { grid-template-columns: 150px 1fr 90px; }
+.bars .rest i { background: var(--line); } .bars .rest span { color: var(--soft); }
+.wheel { margin-top: 18px; } .wheel .btn { margin: 6px 0 10px; }
+.line b.mine { background: #fff6dc; border-radius: 8px; padding: 0 4px; font-weight: 600; white-space: pre-wrap; }
+.why3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.why3 > div { background: #fff; border-radius: 18px; padding: 20px; } .why3 h3 { margin: 0 0 8px; font-size: 21px; } .why3 p { font-size: 17px; }
+
+@media (max-width: 820px) { .why3, .flow { grid-template-columns: 1fr; } .flow figure { display: grid; grid-template-columns: 140px 1fr; align-items: center; } .flow .pic { height: 100%; display: grid; align-items: center; } }
+@media (max-width: 560px) { .bars.wide li { grid-template-columns: 110px 1fr 80px; } .flow figure { grid-template-columns: 110px 1fr; } .flow figcaption { padding: 12px 14px; font-size: 16px; } }

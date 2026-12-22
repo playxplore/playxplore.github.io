@@ -25,5 +25,12 @@
   "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
   "Words used in similar places got similar lists. Scared floats next to frightened, terrified and afraid.",
   "Cats find the dogs, colours find each other, and numbers line up together.",
-  "Now our words carry meaning. Next: does the order of the words matter?" ] }
+  "Now our words carry meaning. Next: does the order of the words matter?" ] },
+ "predict": { "ground": "#f3e3c8", "lines": [
+  "After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.",
+  "Softmax turns the scores into chances. For our sentence, scared gets almost fifteen percent.",
+  "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
+  "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
+  "The picked word joins the sentence, and the whole machine runs again for the next one.",
+  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] }
 }
