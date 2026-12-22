@@ -6,20 +6,20 @@
   "By the end, the first words had often faded away.",
   "In 2017 came the Transformer. Now the last word can look straight back at every word before it.",
   "But how does it know which words matter? Follow this sentence, and find out." ] },
- "basics": { "ground": "#d3e8e0", "lines": [
+ "basics": { "look": "night", "ground": "#070d15", "lines": [
   "A computer can't hold the meaning of a word. But it can hold numbers.",
   "So every word becomes a list of numbers. With three numbers, you can draw the list as an arrow.",
   "To compare two arrows, multiply their numbers place by place, and add it all up. That's the dot product.",
   "Same direction: a high score. A right angle: zero. Opposite ways: below zero.",
   "Scores can be any size. Softmax turns them into shares that add up to one hundred percent.",
   "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] },
- "tokens": { "ground": "#e8dcc4", "lines": [
+ "tokens": { "look": "night", "ground": "#070d15", "lines": [
   "GPT-2 can't read letters, or even words. It reads tokens.",
   "A tokenizer cuts the text into pieces from a fixed list. For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.",
   "Common words stay whole. Rare words are cut into smaller pieces that GPT-2 knows well.",
   "Our sentence becomes eleven beads. Didn't is cut in two.",
   "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] },
- "embeddings": { "ground": "#d6e4f0", "lines": [
+ "embeddings": { "look": "night", "ground": "#070d15", "lines": [
   "A token's number is only a label. Twelve thousand and eight tells GPT-2 nothing about being scared.",
   "So each token is swapped for a long list of numbers: its embedding. GPT-2 uses seven hundred and sixty-eight.",
   "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
@@ -55,18 +55,25 @@
   "A shortcut runs past both parts. Each part only adds something, so the word itself isn't lost.",
   "GPT-2 stacks twelve of these blocks, like floors in a tower.",
   "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] },
- "predict": { "ground": "#f3e3c8", "lines": [
+ "predict": { "look": "night", "ground": "#070d15", "lines": [
   "After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.",
   "Softmax turns the scores into chances. For our sentence, scared gets almost fifteen percent.",
   "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
   "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
   "The picked word joins the sentence, and the whole machine runs again for the next one.",
   "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] },
- "training": { "ground": "#e4ecd2", "lines": [
+ "training": { "look": "night", "ground": "#070d15", "lines": [
   "Where did GPT-2's numbers come from? At the start, they were random, and so was its writing.",
   "Training is a loop. Guess the next piece. Measure how wrong the guess was: that's the loss.",
   "Then nudge every number a little, in the direction that makes the loss smaller. And again. Millions of times.",
   "Picture the loss as a landscape. Training rolls a ball downhill, one step at a time.",
   "Steps too small, and it crawls. Too big, and it jumps right over the valley.",
-  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] }
+  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] },
+ "machine": { "look": "night", "ground": "#070d15", "lines": [
+  "You've met every part. Now watch the whole machine at work.",
+  "Our sentence is cut into eleven tokens. Each one becomes a list of numbers, with its place added.",
+  "Then it climbs twelve floors. On each floor, attention collects, and a small network works with it.",
+  "At the top, every token gets a score, and softmax turns the scores into chances. Out comes scared.",
+  "But nothing in the machine checks facts. GPT-2 finished this sentence with a man named John D Rockefeller.",
+  "It writes what sounds likely, one piece at a time. And now you know how." ] }
 }

@@ -1,6 +1,7 @@
 // Station 9: scores for every token, temperature, sampling, and again.
 import { h, P, block, term } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
+import { film } from '../../lib/film.js';
 import { dial, wheel } from './dial.js';
 import { write } from './write.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -20,6 +21,7 @@ export async function build(root) {
   root.append(
     P(`After all its layers, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then it picks one, adds it to the text, and starts all over again.`),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['temperature', 'sampling', 'softmax', 'chance'].map((w) => term(w))),
+    film('predict', 'Predict', 39),
     h('div', { class: 'flow pr' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
 
     block('GPT-2’s chances for our gap', `“${one.top[0][0].trim()}” is GPT-2’s favourite with ${one.top[0][1].toFixed(1)}%. But look at the last bar: all the other ${(data.vocab - 10).toLocaleString('en')} tokens together have ${one.rest.toFixed(0)}%. GPT-2 is far from sure.`),

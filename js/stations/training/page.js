@@ -1,6 +1,7 @@
 // Station 10: guess, measure the mistake (loss), adjust a little, repeat.
 import { h, P, block, term } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
+import { film } from '../../lib/film.js';
 import { hill } from './hill.js';
 import { race, chart } from './race.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -35,6 +36,7 @@ export async function build(root) {
   root.append(
     P('Every number you met so far, GPT-2’s embeddings, its attention and its scores, started out random. [[training|Training]] found them: guess the next piece, measure how wrong the guess was, nudge every number a little, and repeat.'),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['training', 'loss', 'gradient', 'learning rate', 'parameter'].map((w) => term(w))),
+    film('training', 'Training', 36),
     h('div', { class: 'flow tr' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
 
     h('div', { class: 'block' }, hill()),
