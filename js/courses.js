@@ -3,6 +3,7 @@
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
 import { STATIONS as LEARN } from './learn/stations.js';
+import { STATIONS as RAIL } from './rail/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
@@ -44,5 +45,17 @@ export const COURSES = [
     sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'apis', css: 'css/rail.css', rail: true, hidden: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js. hidden: not on the start page yet
+    name: 'How APIs and MCP work',
+    line: 'Give an AI tools it can use.',
+    question: 'How do APIs and MCP work?',
+    ask: 'Is the 21:40 train on time? If not, tell Mira.',      // this question travels through the course
+    intro: 'An AI can’t do that alone. It has to ask one program and tell another one. Here you’ll build the line that connects them.',
+    folder: 'rail',
+    sections: [['APIs', 5], ['MCP', 5], ['Build it, keep it safe', 3]],
+    stations: RAIL,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Connect the servers, hand out the keys, and stop the wrong calls.', owner: 'Ghanshyam', games: ['An AI wants to answer the train question, and you build everything it needs'], key: 'rail-boss', won: 'talk-boss' },
   },
 ];

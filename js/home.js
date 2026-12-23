@@ -65,6 +65,7 @@ export async function course(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
   if (c.id === 'transformer') return (await import('./transformer/map.js')).chart({ c, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days });
   if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
+  if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), tickets: (n) => many(n, ...c.prize), days, goOn });
   if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), seeds: (n) => many(n, ...c.prize), days, goOn });
   let at = 0; const boss = bossOf(c);
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });
