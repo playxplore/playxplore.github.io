@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.190 --> 00:00:04.270
+Mister Walrus stayed for four nights.
+
+00:00:04.270 --> 00:00:05.541
+That’s what the book says.
+
+00:00:05.731 --> 00:00:08.689
+Then he ordered dinner, champagne, and clean laundry.
+
+00:00:08.909 --> 00:00:13.102
+Join the orders, and his stay appears three times, like in a hall of mirrors.
+
+00:00:13.322 --> 00:00:15.468
+Add up the nights now, and you get twelve.
+
+00:00:15.708 --> 00:00:17.308
+No error, no warning.
+
+00:00:17.308 --> 00:00:19.342
+Just a wrong number that looks quite normal.
+
+00:00:19.592 --> 00:00:22.212
+So count the rows before the join, and after it.
+
+00:00:22.212 --> 00:00:24.094
+And add up first, then join.

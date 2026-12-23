@@ -1,0 +1,11 @@
+// The serenade on the balcony: our own little waltz for a violin and plucked strings, played by Tone.js.
+import { sound } from '../../lib/sound.js';
+// note, beats. Three beats to a bar
+const TUNE = [['F#4', 2], ['A4', 1], ['D5', 2], ['C#5', 1], ['B4', 2], ['G4', 1], ['A4', 3], ['F#4', 2], ['A4', 1], ['E5', 2], ['D5', 1], ['C#5', 1.5], ['B4', 0.5], ['C#5', 1], ['A4', 3], ['F#5', 2], ['E5', 1], ['D5', 2], ['B4', 1], ['G5', 2], ['F#5', 1], ['E5', 3], ['F#5', 1], ['E5', 1], ['D5', 1], ['C#5', 1.5], ['B4', 0.5], ['A4', 1], ['D5', 6]];
+const BASS = [['D3', 'F#3', 'A3'], ['D3', 'F#3', 'B3'], ['G2', 'B3', 'D4'], ['D3', 'F#3', 'A3'], ['D3', 'F#3', 'A3'], ['A2', 'C#4', 'E4'], ['A2', 'G3', 'C#4'], ['D3', 'F#3', 'A3'], ['D3', 'F#3', 'A3'], ['B2', 'F#3', 'D4'], ['G2', 'B3', 'D4'], ['A2', 'G3', 'C#4'], ['D3', 'F#3', 'A3'], ['A2', 'G3', 'C#4'], ['D3', 'F#3', 'A3'], ['D3', 'A3', 'D4']];
+export async function serenade() {
+  let T = null; try { T = await Promise.race([sound.tone(), new Promise((ok) => setTimeout(() => ok(null), 2500))]); } catch { /* silent */ } if (!T) return null;
+  const hall = new T.Reverb({ decay: 3.2, wet: 0.36 }).toDestination(), soft = new T.Filter(2600, 'lowpass').connect(hall), sway = new T.Vibrato(5.4, 0.09).connect(soft), violin = new T.Synth({ oscillator: { type: 'sawtooth' }, envelope: { attack: 0.11, decay: 0.12, sustain: 0.8, release: 0.34 }, portamento: 0.03, volume: -17 }).connect(sway), pluck = new T.PolySynth(T.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: 0.004, decay: 0.42, sustain: 0, release: 0.3 }, volume: -17 }).connect(hall), beat = 0.46, t0 = T.now() + 0.25; let t = t0;
+  for (const [n, d] of TUNE) { violin.triggerAttackRelease(n, d * beat * 0.95, t, 0.75 + Math.random() * 0.2); t += d * beat; } BASS.forEach((c, i) => c.forEach((n, k) => pluck.triggerAttackRelease(n, 0.3, t0 + (i * 3 + k) * beat, k ? 0.45 : 0.8)));
+  const all = [violin, pluck, sway, soft, hall], free = () => all.splice(0).forEach((x) => x.dispose()), late = setTimeout(free, (t - t0 + 6) * 1000), off = sound.onChange((on) => { hall.volume; if (!on) end(); }); const end = () => { off(); clearTimeout(late); try { violin.volume.rampTo(-60, 0.4); pluck.volume.rampTo(-60, 0.4); } catch { /* gone */ } setTimeout(free, 600); }; return { stop: end, seconds: t - t0 };
+}

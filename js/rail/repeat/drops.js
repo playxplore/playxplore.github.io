@@ -13,7 +13,7 @@ const DROPS = [
   [msg('I bought you a ticket'), 0, (s) => `It says so ${s.messages.length} times now, and Mira thinks you bought two. Look first.`], [msg('Platform 4!', { 'Idempotency-Key': 'job-88' }), 1, (s) => `It has an order number. So Mira gets ${s.messages.length} message, no matter how often you send it.`], [{ method: 'DELETE', path: '/messages/1' }, 1, () => 'The second time says 404, because it’s already gone. That’s what you wanted.'],
 ];
 export const drops = () => game({
-  id: 'change-drops', title: 'The line drops', how: 'Choose the right method. Then the line drops, again and again: what may you send a second time?',
+  id: 'repeat-drops', title: 'The line drops', how: 'Choose the right method. Then the line drops, again and again: what may you send a second time?',
   start(g) {
     const f = frame(g, 3); one(0);
     function one(i) {

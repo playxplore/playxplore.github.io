@@ -1,0 +1,9 @@
+// SQL basics: the final boss, on its own page. Shut until the interview went perfectly (js/boss/gate.js). The game is in the boss/ folder.
+import './words.js';
+import { gate } from '../boss/gate.js';
+import { room, sheet, movie, source } from './parts.js';
+export const ready = true;
+export const opening = true;      // this page has its own title
+const boss = () => import('../hotel/boss/night.js');      // written this way so that tools/loads.py doesn't load the game early
+export const build = (root) => root.append(room({ place: 'hall', name: 'The case of suite 312', who: 'heron-key', lede: '“Tonight you’re alone at the desk. A key is missing, and the manager wakes up at half past midnight. The books know everything. Ask them.”', inside: gate({ course: 'sql', interview: 'frontdesk', id: 'frontdesk-boss', key: 'hotel-boss', img: 'art/hotel/suite.webp', text: 'Ten steps, all the books, and only your own questions. Who has the key to 312, and why?', boss }) }),
+  sheet(source('The rooms and the animals were painted with an AI, Nano Banana.')));

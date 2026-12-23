@@ -1,0 +1,22 @@
+// Level 6, "Into piles": GROUP BY floor. Every suitcase rolls onto its pile, and every pile gives one answer.
+export default {
+  use: ['room-luggage', 'room-lobby', 'room-desk', 'piet-boxes', 'piet-salute', 'piet-run', 'heron-point', 'heron-shock', 'heron-key', 'o-case', 'odile-strict'],
+  sfx: (T) => [['whoosh', T.W(0, 'mountain') - 0.1, 0.3], ['impact-bass-2', T.W(0, 'mountain') + 0.4, 0.35], ['error', T.W(1, 'help') - 0.05, 0.16], ...Array.from({ length: 6 }, (_, i) => ['whoosh-short', T.W(2, 'every') + i * 0.3, 0.22]), ...Array.from({ length: 6 }, (_, i) => ['click', T.W(3, 'six') - 0.4 + i * 0.12, 0.3]), ['glitch-3', T.W(4, 'name') - 0.05, 0.14], ['chime', T.W(5, 'whole') - 0.05, 0.4]],
+  music: (T) => ({ root: 60, bpm: 126, parts: [[0, 2], [T.L(1), 1.5], [T.L(2), 3], [T.L(4), 1.6], [T.L(5), 2.8]], hits: [T.W(2, 'group') - 0.05] }),
+  scenes: (K, T) => {
+    const { L, E, W } = T, { C, g, go, pop, who, thing, text, plate, code, table, glow, burst, cross, panel, hash, out, into, ease, mix, clamp } = K, a0 = L(0) - 0.35;
+    const N = [5, 3, 6, 4, 2, 4], ALL = N.flatMap((n, f) => Array.from({ length: n }, (_, i) => [f, i])), mixd = ALL.map((x, i) => [hash(i * 7 + 3), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), col = (f) => 285 + f * 270;
+    const bag = (x, y, h, f, r = 0) => { thing('o-case', x, y, h, { rot: r }); plate(String(f + 1), x + h * 0.07, y + h * 0.12, { size: h * 0.26, look: 'cream', rot: r }); };
+    return [
+      { from: a0, room: 'luggage', light: 0.95, cam: [[a0, 960, 600, 1.2], [E(0) + 0.3, 960, 540, 1.04]], world(t) { who('piet-boxes', t, { x: 1560, y: 1060, h: 700, hop: 26, speed: 6 }); }, front(t) { const m = W(0, 'mountain') - 0.2; mixd.forEach(([f], i) => { const row = i < 9 ? 0 : i < 16 ? 1 : i < 21 ? 2 : 3, base = [0, 9, 16, 21][row], x = 200 + row * 62 + (i - base) * 128, y = 930 - row * 145, q = clamp((t - m - i * 0.03) / 0.5); if (q > 0) bag(x, mix(-200, y, into(q)), 172, f, (hash(i) - 0.5) * 0.18); }); } },
+      { from: L(1) - 0.2, room: 'desk', light: 0.6, soft: 0.5, cam: [[L(1), 960, 540, 1.02], [E(1), 960, 540, 1.1]], world(t) { who([[0, 'heron-point'], [W(1, 'help') - 0.1, 'heron-shock']], t, { x: 1640, y: 1080, h: 820 }); }, front(t) { const o = W(1, 'one') - 0.1, h = W(1, 'help') - 0.05, e = W(1, 'every') - 0.1; if (t < e) { plate('24', 700, 500, { size: 260, k: pop(t, o), look: t > h ? 'dark' : 'gold' }); cross(700, 500, 340, go(t, h, 0.4)); } else N.forEach((n, f) => { const k = pop(t, e + f * 0.06); text(`floor ${f + 1}`, 330 + (f % 3) * 350, 270 + Math.floor(f / 3) * 380, 52, { k, color: C.soft }); plate('?', 330 + (f % 3) * 350, 410 + Math.floor(f / 3) * 380, { size: 120, k }); }); } },
+      { from: L(2) - 0.2, way: 'doors', room: 'luggage', light: 0.42, soft: 0.6, cam: [[L(2), 960, 540, 1.02], [E(5) + 0.3, 960, 540, 1.1]],
+        front(t) { const s = W(2, 'every') - 0.15, c = W(3, 'six') - 0.5, a = W(3, 'answers') - 0.1, q = W(4, 'name') - 0.15, m = W(4, 'many') - 0.1, end = L(5) - 0.1, w = W(5, 'whole') - 0.1; if (t < end) code(['GROUP BY floor'], 660, 130, { size: 80, t, from: L(2) - 0.05, speed: 18 });
+          N.forEach((_, f) => { const k = pop(t, L(2) + 0.1 + f * 0.05), x = col(f); g.fillStyle = C.brass; if (k > 0) g.fillRect(x - 110 * k, 862, 220 * k, 8); if (t < end) text(`floor ${f + 1}`, x, 896, 42, { k, color: C.gold }); });
+          mixd.forEach(([f, i], j) => { const from = s + j * 0.075, u = clamp((t - from) / 0.6), X = -240 - (j % 6) * 60, x = mix(X, col(f), ease(u)), y = 800 - i * 100 - Math.sin(u * Math.PI) * 170; if (t < s && j > 9) return; if (u > 0) { const pick = t > q && t < end && f === 2; bag(x, y, 148, f, (1 - u) * 9); if (pick) glow(x, y, 120, C.light, 0.25); } });
+          if (t > c && t < end) N.forEach((n, f) => { const k = pop(t, c + f * 0.12); plate(String(n), col(f), 984, { size: 60, k, lit: clamp(1 - (t - c - f * 0.12) / 0.5) }); }); void a;
+          if (t > q && t < end) { panel(1190, 330, 700, 230, { k: pop(t, q, 0.4, 1) }); if (t > q + 0.2) { text('whose pile is this?', 1190, 290, 62); text(t > m ? 'Ada, Emil, Vera, Bruno …' : '…', 1190, 375, 54, { color: C.light }); } }
+          if (t > end) { g.fillStyle = 'rgba(4,14,11,.72)'; g.fillRect(0, 0, 1920, 1080); table(960, 170, ['floor', 'pieces'], N.map((n, f) => [f + 1, n]), { w: [360, 360], h: 98, size: 58, k: (t - end) / 0.1, open: go(t, end, 0.25), lit: () => 0 }); if (t > w) { text('one pile = one row', 960, 940, 100, { k: pop(t, w), color: C.light, halo: 0.5 }); burst(960, 940, t, w, { r: 600 }); } } } },
+    ];
+  },
+};
