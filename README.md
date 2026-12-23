@@ -92,6 +92,21 @@ To look at a film without its sound, open `films/forest/index.html?film=rules&t=
 time to understand it before the picture moves on, and something alive in every scene. They follow the guide of
 [Claude Animation Base](https://github.com/JohnHeibel/ClaudeAnimationBase).
 
+The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.
+`films/kitchen.json` has the words, `films/kitchen.js` the cast, the places and the props, and `films/scenes/kitchen-<id>.js` what happens. Paradee reads them,
+the same voice as on the site, and `films/music.py` composes the music for every film. The paintings and sounds are in `films/assets/`, which isn't in this repo
+(Raunak has them). With the site running on port 8770:
+
+```
+node films/paradee.mjs cook
+node films/anime.mjs kitchen-cook
+python films/music.py kitchen-cook
+npx hyperframes render films -c kitchen-cook.html -o films/out/kitchen-cook_hd.mp4 --fps 24 --quality high --workers 2 --browser-gpu
+node films/web.mjs kitchen-cook 20.3
+```
+
+The last number is the second of the film that becomes its poster.
+
 ## Work together
 
 1. `git switch main`, `git pull`, then `git switch -c station/tokens` (your station's id)
