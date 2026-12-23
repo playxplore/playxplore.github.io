@@ -1,8 +1,8 @@
-import { split } from '../../transformer/labs.js';
 // Station 3: text is cut into tokens, and every token gets a number.
-import { h, P, block, term } from '../../lib/ui.js';
+import { split } from '../../transformer/labs.js';
+import { about } from '../../transformer/parts.js';
+import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
-import { film } from '../../lib/film.js';
 import { chop } from './chop.js';
 import { most } from './most.js';
 import { beads } from './beads.js';
@@ -15,7 +15,6 @@ const style = () => new Promise((ok) => {
   if (document.querySelector('link[data-station="tokens"]')) return ok();
   document.head.append(h('link', { rel: 'stylesheet', href: 'css/tokens.css', 'data-station': 'tokens', onload: ok, onerror: ok }));
 });
-const pic = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; return d; };      // our own drawings, never outside text
 
 // Type anything and see GPT-2's tokens. The tokenizer (450 KB) loads when this part comes near.
 function tryIt(sentence) {
@@ -43,14 +42,10 @@ export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-tokens');      // css/tokens.css only applies inside this page
   const n = data.vocab.toLocaleString('en');
-  root.classList.add('first-level');
   root.append(
     split([data.chop[1],data.chop[0],data.chop[2],data.chop[5]]),
-    h('section',{class:'explain'},h('div',{},h('h2',{},'From text to IDs'),
-      P('A [[tokenizer]] cuts text into pieces called [[token|tokens]]. Each piece has its own number in GPT-2’s list of 50,257 tokens.')),
-      film('tokens', 'Tokens', 33, '?v=orbit1')),
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['token', 'tokenizer', 'vocabulary'].map((w) => term(w))),
-    h('div', { class: 'flow tk' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
+    ...about({ title: 'From text to IDs', text: 'A [[tokenizer]] cuts text into pieces called [[token|tokens]]. Each piece has its own number in GPT-2’s list of 50,257 tokens.',
+      movie: ['tokens', 'Tokens', 33], words: ['token', 'tokenizer', 'vocabulary'], flow: FLOW }),
 
     block('Our sentence, as GPT-2 sees it', `Eleven beads, each with its number. Most words are one token. “didn’t” is cut in two, and a space belongs to the word after it (the small dot).`,
       beads(data.sentence, 'Our sentence as GPT-2’s tokens, with their numbers'),

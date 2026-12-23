@@ -47,7 +47,7 @@ const bot = rect(-37,-49,74,52,22,ice)+rect(-23,-33,46,23,10,ink)+dot(0,-22,7,gl
   [-20,20].map(x=>group(x,-77,1,oval(6,11,glow))).join('')+wire('M-7 -67q7 7 14 0',glow,3);
 const question = rect(27,-149,57,51,17,'#ca500e')+path('M40 -108l-4 22 24 -19','#ffa127')+rect(27,-153,57,51,17,gold)+wire('M47 -134c0 -11 18 -12 18 -2 0 8 -10 6 -10 13',ink,6)+dot(55,-114,3.5,ink);
 const cube = (c,label='') => path('M-32 -49L0 -63 32 -49V-12L0 2 -32 -12Z',c)+path('M-32 -49L0 -63 32 -49 0 -34Z','#fff7')+path('M0 -34L32 -49V-12L0 2Z','#24175255')+
-  `<text transform="translate(-16 -15) skewY(23)" text-anchor="middle" font-size="24" font-family="Barlow" font-weight="800" fill="${ink}">${label}</text>`;
+  `<text transform="translate(-16 -15) skewY(23)" text-anchor="middle" font-size="24" font-family="Orbit" font-weight="800" fill="${ink}">${label}</text>`;
 const pair = group(-35,-16,1,cube(teal,'A'))+group(34,-16,1,cube(pink,'B'));
 const tokens = pair+group(0,-65,1,cube(gold,'C'));
 const graph = (pts) => wire('M'+pts.join('L'),ice,6)+pts.map(([x,y],j)=>dot(x,y,14,colors[j%4])).join('');

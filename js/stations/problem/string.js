@@ -25,7 +25,7 @@ export function string(sentence) {
   }, { rootMargin: '300px' }); near.observe(box);
 
   async function make() {
-    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 60px Barlow')]);
+    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 60px Orbit')]);
     const phone = box.clientWidth < 600, rows = phone ? [3, 3, 3, 1] : [6, 4], gapY = phone ? 2 : 3.2;
     const size = (w) => w.length * 0.27 + 0.85, rowWidth = (ws) => ws.reduce((a, w) => a + size(w) + 0.45, -0.45);
     let from = 0; const wide = Math.max(...rows.map((c) => rowWidth(words.slice(from, from += c)))) + 1;
@@ -34,7 +34,7 @@ export function string(sentence) {
     const group = new THREE.Group(); s.scene.add(group);
     const rod = (r, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, transparent: true })); group.add(m); return m; };
     const up = V(0, 1, 0), d = V(0, 0, 0), join = (m, a, b) => { d.subVectors(b, a); m.position.addVectors(a, b).multiplyScalar(0.5); m.scale.y = Math.max(0.001, d.length()); m.quaternion.setFromUnitVectors(up, d.normalize()); };
-    const face = (w, len, ink) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 66px Barlow'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
+    const face = (w, len, ink) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 62px Orbit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
 
     const beads = [], threads = []; let n = 0;
     rows.forEach((count, r) => {

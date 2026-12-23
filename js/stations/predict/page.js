@@ -1,7 +1,8 @@
 // Station 9: scores for every token, temperature, sampling, and again.
-import { h, P, block, term } from '../../lib/ui.js';
+import { h, P, block } from '../../lib/ui.js';
+import { about } from '../../transformer/parts.js';
+import { opening } from './opening.js';
 import { questions } from '../../lib/questions.js';
-import { film } from '../../lib/film.js';
 import { dial, wheel } from './dial.js';
 import { write } from './write.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -12,17 +13,15 @@ const style = () => new Promise((ok) => {
   if (document.querySelector('link[data-station="predict"]')) return ok();
   document.head.append(h('link', { rel: 'stylesheet', href: 'css/predict.css', 'data-station': 'predict', onload: ok, onerror: ok }));
 });
-const pic = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; return d; };      // our own drawings, never outside text
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-predict');      // css/predict.css only applies inside this page
   const n = data.vocab.toLocaleString('en'), one = data.temps.find((x) => x.t === 1);
   root.append(
-    P(`After all its layers, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then it picks one, adds it to the text, and starts all over again.`),
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['temperature', 'sampling', 'softmax', 'chance'].map((w) => term(w))),
-    film('predict', 'Predict', 39),
-    h('div', { class: 'flow pr' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
+    opening(one),
+    ...about({ title: 'From scores to one word', text: `After all its floors, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then one is picked and added to the text, and it all starts over again.`,
+      movie: ['predict', 'Predict', 39], words: ['temperature', 'sampling', 'softmax', 'chance'], flow: FLOW }),
 
     block('GPT-2’s chances for our gap', `“${one.top[0][0].trim()}” is GPT-2’s favourite with ${one.top[0][1].toFixed(1)}%. But look at the last bar: all the other ${(data.vocab - 10).toLocaleString('en')} tokens together have ${one.rest.toFixed(0)}%. GPT-2 is far from sure.`),
     h('div', { class: 'block' }, dial(data.temps)),

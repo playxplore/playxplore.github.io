@@ -2,12 +2,12 @@
 import { h, P, btn } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 
-const shade = (v, base) => (v < base ? `color-mix(in srgb, #d5e6e0, #d42f4a ${Math.min(100, (base - v) / base * 100)}%)` : `color-mix(in srgb, #d5e6e0, #2b6fd6 ${Math.min(100, (v - base) / 6 * 100)}%)`);
+const shade = (v, base) => (v < base ? `color-mix(in srgb, #dedcf5, #d6336c ${Math.min(100, (base - v) / base * 100)}%)` : `color-mix(in srgb, #dedcf5, #0f8fb8 ${Math.min(100, (v - base) / 6 * 100)}%)`);
 export const switches = (d, all) => game({
   id: 'heads-switches', title: 'Pull the plug',
   how: `Our sentence, all 144 heads on: “scared” gets ${d.base.toFixed(1)}%. Tap a head to switch only that one off. You have ten tries. Find one that hurts “scared” the most.`,
   start({ body, finish, right, wrong }) {
-    let left = 10, best = null; const hud = h('p', { class: 'hud' }), say = h('p', { class: 'say', role: 'status', text: 'Red: “scared” gets less likely. Blue: more likely.' }), after = h('div', { class: 'after' });
+    let left = 10, best = null; const hud = h('p', { class: 'hud' }), say = h('p', { class: 'say', role: 'status', text: 'Pink: “scared” gets less likely. Blue: more likely.' }), after = h('div', { class: 'after' });
     const cells = d.off.map((r, L) => r.map(([v, w], H) => h('button', { type: 'button', class: 'cell', 'aria-label': `Floor ${L + 1}, head ${H + 1}`, onclick: (e) => {
       if (!left || e.currentTarget.dataset.off) return; left--; mark(e.currentTarget, v); if (best == null || v < best) best = v;
       say.textContent = `Floor ${L + 1}, head ${H + 1} off: “scared” gets ${v.toFixed(1)}%. ${w === 'scared' ? 'It’s still GPT-2’s favourite.' : `Now the favourite is “${w}”.`}${left === 5 && best > 8 ? ' Hint: try the lowest floors.' : ''}`; (v < d.base - 5 ? right : () => {})(); count(); if (!left) end();

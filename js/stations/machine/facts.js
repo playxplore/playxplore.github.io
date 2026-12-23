@@ -37,7 +37,7 @@ export const facts = (rounds) => game({
     };
     const near = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return; near.disconnect();
-      Promise.all([import('./cut.js'), document.fonts.load('700 40px Barlow')]).then(([{ strand }]) => { if (!box.isConnected) return; table = strand(box, { oncut: (i) => { if (asked) judge(i); }, sound: fx.play }); if (location.hostname === 'localhost') box.test = table.test; ask(); })
+      Promise.all([import('./cut.js'), document.fonts.load('600 40px Orbit')]).then(([{ strand }]) => { if (!box.isConnected) return; table = strand(box, { oncut: (i) => { if (asked) judge(i); }, sound: fx.play }); if (location.hostname === 'localhost') box.test = table.test; ask(); })
         .catch((e) => { console.warn('fact or made up', e); tell('This game needs 3D graphics, and they didn’t start here. The rest of the page works without it.'); });
     }, { rootMargin: '300px' }); near.observe(box);
   },

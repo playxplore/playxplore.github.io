@@ -64,16 +64,16 @@ export const hill = () => game({
       const H = (x, y) => Math.min((loss(x, y) - 0.5) * 0.42, 2);      // height on screen, flattened so the valley shows
       const geo = new THREE.PlaneGeometry(8.4, 4.2, 84, 42); geo.rotateX(-Math.PI / 2);
       const pos = geo.attributes.position, col = [];
-      const c1 = new THREE.Color(0x1c7a5a), c2 = new THREE.Color(0xf6d98a), c3 = new THREE.Color(0xd42f4a), c = new THREE.Color();
+      const c1 = new THREE.Color(0x3f7df0), c2 = new THREE.Color(0xa58cff), c3 = new THREE.Color(0xff6fb0), c = new THREE.Color();
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), y = pos.getZ(i), hgt = H(x, y); pos.setY(i, hgt);
         const t = Math.min(1, hgt / 2); c.copy(c1).lerp(t < 0.5 ? c2 : c3, t < 0.5 ? t * 2 : (t - 0.5) * 2); if (t >= 0.5) c.copy(c2).lerp(c3, (t - 0.5) * 2); col.push(c.r, c.g, c.b);
       }
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
       world.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide })));
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(NEAR * 1.1, 0.04, 8, 40), new THREE.MeshStandardMaterial({ color: 0xf2b51d })); ring.rotation.x = Math.PI / 2;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(NEAR * 1.1, 0.04, 8, 40), new THREE.MeshStandardMaterial({ color: 0xffcf53 })); ring.rotation.x = Math.PI / 2;
       ring.position.set(LOW[0], H(LOW[0], LOW[1]) + 0.05, LOW[1]); world.add(ring);
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x0f3b36, clearcoat: 0.8, roughness: 0.3 })); world.add(ball);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, clearcoat: 0.8, roughness: 0.3 })); world.add(ball);
       const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff })); trail.renderOrder = 1; world.add(trail);
       const place = (x, y) => new THREE.Vector3(x, H(x, y) + 0.16, y);
       api = (q, ps) => { ball.position.copy(place(...q)); const old = trail.geometry; trail.geometry = new THREE.BufferGeometry().setFromPoints(ps.map((r) => place(...r))); old.dispose(); };      // a new line each time: a line can't grow past its first size

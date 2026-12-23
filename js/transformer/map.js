@@ -92,7 +92,8 @@ export function levelHeader(c,i,body) {
     : 'Level '+number(i)+'  ·  '+station.name;
   const shortcuts = [...body.querySelectorAll('.film,.game,.qcards')];
   let game=0;
-  return h('header',{class:'tf-level','data-station':station.id},art(defs,'tf-defs'),art(world(i),'tf-mini'),
+  body.classList.add('first-level');      // the look that began on level 1
+  return h('header',{class:'tf-level','data-station':station.id},art(defs,'tf-defs'),
     h('a',{href:'#transformer'},'← Level map'),
     h('strong',{},banner),
     shortcuts.length>0 && h('nav',{'aria-label':'Jump to activity'},shortcuts.map(el=>{

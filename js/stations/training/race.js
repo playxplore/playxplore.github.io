@@ -3,7 +3,7 @@ import { h, P, btn } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 
 const NAMES = { slow: 'Slow (0.0001)', good: 'Medium (0.003)', fast: 'Fast (0.05)' };
-const COLS = { slow: '#2b6fd6', good: '#1c7a5a', fast: '#d42f4a' };
+const COLS = { slow: '#4853dc', good: '#c98500', fast: '#d6336c' };
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 
@@ -11,12 +11,12 @@ const s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (c
 export function chart(runs, steps, upto = steps) {
   const W = 640, H = 320, L = 58, B = 46, F = 22, top = 5.2, X = (st) => L + (st / steps) * (W - L - 10), Y = (v) => 10 + (1 - v / top) * (H - B - 10);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `Loss curves of the three runs up to step ${upto}` });
-  for (const v of [1, 2, 3, 4, 5]) { svg.append(s('line', { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: '#c9dcd6' })); const t = s('text', { x: L - 10, y: Y(v) + 7, 'text-anchor': 'end', 'font-size': F, fill: '#44645f' }); t.textContent = v; svg.append(t); }
-  for (const st of [0, 500, 1000, 1500]) { const t = s('text', { x: X(st), y: H - 14, 'text-anchor': st === steps ? 'end' : st ? 'middle' : 'start', 'font-size': F, fill: '#44645f' }); t.textContent = st; svg.append(t); }
-  const lab = s('text', { x: (L + W) / 2, y: H - 14, 'font-size': F, fill: '#44645f', 'text-anchor': 'middle' }); lab.textContent = 'step'; svg.append(lab);
+  for (const v of [1, 2, 3, 4, 5]) { svg.append(s('line', { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: '#dcdcf2' })); const t = s('text', { x: L - 10, y: Y(v) + 7, 'text-anchor': 'end', 'font-size': F, fill: '#565989' }); t.textContent = v; svg.append(t); }
+  for (const st of [0, 500, 1000, 1500]) { const t = s('text', { x: X(st), y: H - 14, 'text-anchor': st === steps ? 'end' : st ? 'middle' : 'start', 'font-size': F, fill: '#565989' }); t.textContent = st; svg.append(t); }
+  const lab = s('text', { x: (L + W) / 2, y: H - 14, 'font-size': F, fill: '#565989', 'text-anchor': 'middle' }); lab.textContent = 'step'; svg.append(lab);
   for (const [k, r] of Object.entries(runs)) {
     const pts = r.curve.filter(([st]) => st <= upto).map(([st, v]) => `${X(st).toFixed(1)},${Y(Math.min(v, top)).toFixed(1)}`).join(' ');
-    svg.append(s('polyline', { points: pts, fill: 'none', stroke: COLS[k], 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    svg.append(s('polyline', { points: pts, fill: 'none', stroke: COLS[k], 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
   }
   return svg;
 }

@@ -1,8 +1,8 @@
-import { neighbours } from '../../transformer/labs.js';
 // Station 4: every token becomes a list of numbers, and similar meanings sit close together.
-import { h, P, block, term } from '../../lib/ui.js';
+import { neighbours } from '../../transformer/labs.js';
+import { about } from '../../transformer/parts.js';
+import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
-import { film } from '../../lib/film.js';
 import { wordMap } from './map.js';
 import { odd } from './odd.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -13,21 +13,16 @@ const style = () => new Promise((ok) => {
   if (document.querySelector('link[data-station="embeddings"]')) return ok();
   document.head.append(h('link', { rel: 'stylesheet', href: 'css/embeddings.css', 'data-station': 'embeddings', onload: ok, onerror: ok }));
 });
-const pic = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; return d; };      // our own drawings, never outside text
 const num = (x) => x.toFixed(3).replace('-', '−');
 
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-embeddings');      // css/embeddings.css only applies inside this page
   const first = data.first;
-  root.classList.add('first-level');
   root.append(
     neighbours(data.ours),
-    h('section',{class:'explain'},h('div',{},h('h2',{},'How a word gets its place'),
-      P('Token 12008 is just a label for “scared”. GPT-2 looks up a list of 768 numbers called an [[embedding]]. Words used in similar ways often end up close together.')),
-      film('embeddings', 'Embeddings', 38, '?v=orbit1')),
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['embedding', 'vector', 'token'].map((w) => term(w))),
-    h('div', { class: 'flow em' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
+    ...about({ title: 'How a word gets its place', text: 'Token 12008 is just a label for “scared”. GPT-2 looks up a list of 768 numbers called an [[embedding]]. Words used in similar ways often end up close together.',
+      movie: ['embeddings', 'Embeddings', 38], words: ['embedding', 'vector', 'token'], flow: FLOW }),
 
     block('“scared”, as GPT-2 keeps it', `These are the first ${first.numbers.length} of the ${data.width} numbers GPT-2 keeps for “${first.word}”. Nobody chose them: they started random, and GPT-2 adjusted them while it learned.`,
       h('ol', { class: 'numrow', 'aria-label': `The first ${first.numbers.length} numbers for ${first.word}` }, first.numbers.map((n) => h('li', { text: num(n) })), h('li', { class: 'more', text: `… ${data.width - first.numbers.length} more` }))),

@@ -30,7 +30,7 @@ function halves() {
     })))));
     const w = kind.rows[at[0]][1][at[1]]; say.textContent = words.length ? `Besides itself, “${w}” may look at: ${words.map((x) => `“${x}”`).join(', ')}.` : `“${w}” can only look at itself: nothing comes before it.`;
   };
-  const picks = KINDS.map((k) => h('button', { type: 'button', class: 'key', style: '--c:#d42f4a', text: k.name, onclick: () => choose(k) }));
+  const picks = KINDS.map((k) => h('button', { type: 'button', class: 'key', style: '--c:#6b4ce0', text: k.name, onclick: () => choose(k) }));
   const choose = (k) => { kind = k; at = [...k.start]; picks.forEach((b, i) => b.setAttribute('aria-pressed', String(KINDS[i] === k))); about.replaceChildren(P(k.text)); draw(); };
   choose(KINDS[0]);
   return h('div', { class: 'panel' }, h('div', { class: 'row' }, picks), about, stage, say, P('Tap a word. Gold words are the ones it may look at.', 'small'));
@@ -40,7 +40,7 @@ function halves() {
 function asked(items) {
   const says = h('p', { class: 'fx-says' }), note = h('div');
   const NOTE = ['It knows the answer. But it was never taught to stop, so it says it again and again.', 'It starts to help, and then it asks itself the next question. It’s continuing a text, not talking to you.', 'It doesn’t write a card. It writes what often follows a question like this.'];
-  const picks = items.map((x, i) => h('button', { type: 'button', class: 'key', style: '--c:#2b6fd6', text: x.q, onclick: () => pick(i) }));
+  const picks = items.map((x, i) => h('button', { type: 'button', class: 'key', style: '--c:#0f7fa8', text: x.q, onclick: () => pick(i) }));
   const pick = (i) => { picks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); says.textContent = `${items[i].says.trim().replace(/\n+/g, '\n')} …`; note.replaceChildren(P(NOTE[i])); };
   pick(0); return h('div', { class: 'panel' }, h('div', { class: 'row' }, picks), h('p', { class: 'small fx-about', text: 'GPT-2 writes:' }), says, note);
 }

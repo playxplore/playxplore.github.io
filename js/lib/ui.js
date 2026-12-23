@@ -14,9 +14,9 @@ export function h(tag, attrs = {}, ...children) {
   for (const c of children.flat(3)) if (c != null && c !== false) el.append(c);
   return el;
 }
-// "**bold** and [[term]] or [[term|shown words]]" becomes elements. Terms open a plain explanation.
+// "**bold** and [[term]] or [[term|shown words]]" becomes elements. Terms open a plain explanation. "GPT-2" never breaks over two lines.
 export function rich(text) {
-  return text.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\][.,!?]?)/g).filter(Boolean).map((p) => {
+  return text.replaceAll('GPT-2', 'GPT-\u20602').split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\][.,!?]?)/g).filter(Boolean).map((p) => {
     if (p.startsWith('**')) return h('b', { text: p.slice(2, -2) });
     if (!p.startsWith('[[')) return p;
     const [, key, shown, end] = p.match(/^\[\[([^|\]]+)\|?([^\]]*)\]\](.?)$/), t = term(key.toLowerCase(), shown || key);
