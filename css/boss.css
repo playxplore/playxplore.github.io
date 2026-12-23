@@ -4,7 +4,7 @@
 .boss:focus { outline: none; } .boss::backdrop { background: #04090d; } .boss p { margin: 0; max-width: none; } .boss .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .boss :focus-visible { outline: 3px solid #ffdf8a; outline-offset: 3px; }
 .b-stage { position: absolute; inset: 0; } .b-stage canvas { display: block; width: 100%; height: 100%; }
-.b-hud { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px 26px; align-items: center; padding: 14px 20px; background: linear-gradient(#04090dcc, #04090d00); }
+.b-hud { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; gap: 8px 26px; align-items: center; padding: 14px 20px; background: linear-gradient(#04090dcc, #04090d00); }
 .b-name b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; } .b-pips { list-style: none; display: flex; gap: 4px; margin: 6px 0 0; padding: 0; } .b-pips li { width: 17px; height: 8px; border-radius: 3px; background: #2f454d; transition: background .4s; } .b-pips .now { background: #ffdf8a; } .b-pips .gone { background: #35e0b8; }
 .b-hud .sound { color: #fff; min-width: 44px; justify-content: center; } .b-hud .sound span { display: none; }
 .b-close { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #ffffff1f; color: #fff; font-size: 19px; } .b-close:hover { background: #ffffff3d; }
@@ -26,7 +26,7 @@
 
 .side .b-foot { left: 48%; background: none; padding-left: 0; } .side .b-say:not(:empty), .side .b-how:not(:empty) { background: #04090dd0; border-radius: 12px; padding: 4px 12px; } .side .b-panel { margin: auto 0; } .side .b-card { padding: 6px 2px; }
 @media (max-width: 720px) {
-  .boss { font-size: 17px; } .b-hud { gap: 4px; padding: 10px; } .b-name b { font-size: 19px; } .b-pips li { width: 14px; } .b-close { width: 44px; height: 44px; } .b-tries { font-size: 15px; white-space: nowrap; } .b-tries span { display: none; } .b-live b { white-space: nowrap; }
+  .boss { font-size: 17px; } .b-hud { gap: 2px; padding: 10px 8px; } .b-hud .sound { min-width: 36px; } .b-name b { font-size: 19px; } .b-pips li { width: 14px; } .b-close { width: 44px; height: 44px; } .b-tries { font-size: 15px; white-space: nowrap; } .b-tries span { display: none; } .b-live b { white-space: nowrap; }
   .b-foot { padding: 14px 10px 10px; gap: 6px; } .b-panel { padding: 16px; border-radius: 18px; max-height: 62vh; max-height: 62dvh; } .b-how { font-size: 16px; } .b-say { font-size: 16px; } .b-chip { font-size: 17px; padding: 10px 14px; } .b-chip.big { font-size: 18px; padding: 12px 18px; } .b-next { flex-direction: column; align-items: stretch; } }
 @media (prefers-reduced-motion: no-preference) {
     .b-card { animation: b-in .3s ease-out; } @keyframes b-in { from { opacity: 0; translate: 0 24px; } } .b-pips .now { animation: b-hot .5s infinite alternate; } @keyframes b-hot { to { filter: brightness(1.8); } }

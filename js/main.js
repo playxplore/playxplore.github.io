@@ -3,6 +3,7 @@ import { COURSES } from './courses.js';
 import { wireGlossary } from './lib/glossary.js';
 import { progress } from './lib/progress.js';
 import { toggle } from './lib/sound.js';
+import { start as readAloud, voiceToggle } from './lib/reader.js';
 import { LOADS } from './loads.js';
 import * as front from './home.js';      // the home page and the course path (css/home.css)
 
@@ -100,6 +101,6 @@ async function go(moved) {
   try { await show(moved); } finally { clearTimeout(late); if (mine === trips) busy.hidden = true; }
 }
 wireGlossary();
-document.querySelector('.tools').prepend(toggle());
+document.querySelector('.tools').prepend(voiceToggle(), toggle()); readAloud();
 addEventListener('hashchange', () => go(true));
 go(false);
