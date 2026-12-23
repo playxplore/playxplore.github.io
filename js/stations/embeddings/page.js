@@ -22,7 +22,7 @@ export async function build(root) {
   root.append(
     neighbours(data.ours),
     ...about({ title: 'How a word gets its place', text: 'Token 12008 is just a label for “scared”. GPT-2 looks up a list of 768 numbers called an [[embedding]]. Words used in similar ways often end up close together.',
-      movie: ['embeddings', 'Embeddings', 38], words: ['embedding', 'vector', 'token'], flow: FLOW }),
+      movie: ['embeddings', 'Embeddings', 39], words: ['embedding', 'vector', 'token'], flow: FLOW }),
 
     block('“scared”, as GPT-2 keeps it', `These are the first ${first.numbers.length} of the ${data.width} numbers GPT-2 keeps for “${first.word}”. Nobody chose them: they started random, and GPT-2 adjusted them while it learned.`,
       h('ol', { class: 'numrow', 'aria-label': `The first ${first.numbers.length} numbers for ${first.word}` }, first.numbers.map((n) => h('li', { text: num(n) })), h('li', { class: 'more', text: `… ${data.width - first.numbers.length} more` }))),

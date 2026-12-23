@@ -171,7 +171,7 @@
 /* under the opening: what it's about, the film, the new words, three pictures */
 .explain {display:grid; grid-template-columns:1fr 1.15fr; gap:6%; padding:44px 0 28px; border-bottom:1px solid var(--line); align-items:center}
 .explain h2,.explain .film {margin-top:0}
-.explain .film-play span {font-size:14px; left:10px; bottom:10px; padding:8px 14px}
+.tf-film>p {margin:10px 4px 0; font-size:14px; line-height:1.5; color:#4b4f86} .explain .film-play span {font-size:14px; left:10px; bottom:10px; padding:8px 14px}
 .first-level .words {font-size:16px; margin:10px 0}
 .strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px}
 .strip figure {margin:0; background:white; border-radius:18px; overflow:hidden}

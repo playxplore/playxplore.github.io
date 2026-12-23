@@ -16,7 +16,7 @@ export async function build(root) {
   root.append(
     opening(data),
     ...about({ title: 'One word at a time', text: 'When you filled that gap, you did what a [[language model]] does. A chatbot repeats that step, adding each guess to the sentence before making the next one.',
-      movie: ['problem', 'The problem', 33], words: ['language model', 'gpt-2', 'chance', 'context', 'transformer'] }),
+      movie: ['problem', 'The problem', 35], words: ['language model', 'gpt-2', 'chance', 'context', 'transformer'] }),
     context(data),
     h('div', { class: 'block' }, guess(data.guess)),
     block('How older models lost the beginning', 'Many older models read one word at a time, and squeezed everything so far into one small memory. Every new word pushed the earlier ones out a little. The [[transformer|Transformer]] keeps every word, and lets the last one look straight back.', string(data.sentence)),

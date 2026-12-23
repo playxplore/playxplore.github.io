@@ -1,46 +1,46 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:03.216
+00:00:02.130 --> 00:00:04.616
 Where did GPT-2's numbers come from?
 
-00:00:03.216 --> 00:00:06.679
+00:00:04.616 --> 00:00:08.049
 At the start, they were random, and so was its writing.
 
-00:00:06.879 --> 00:00:08.225
+00:00:08.499 --> 00:00:09.845
 Training is a loop.
 
-00:00:08.225 --> 00:00:09.518
+00:00:09.845 --> 00:00:11.138
 Guess the next piece.
 
-00:00:09.518 --> 00:00:11.033
+00:00:11.138 --> 00:00:12.653
 Measure how wrong the guess was:
 
-00:00:11.033 --> 00:00:11.926
+00:00:12.653 --> 00:00:13.516
 that's the loss.
 
-00:00:12.126 --> 00:00:16.416
+00:00:13.666 --> 00:00:17.956
 Then nudge every number a little, in the direction that makes the loss smaller.
 
-00:00:16.416 --> 00:00:17.408
+00:00:17.956 --> 00:00:18.948
 And again.
 
-00:00:17.408 --> 00:00:18.639
+00:00:18.948 --> 00:00:20.149
 Millions of times.
 
-00:00:18.839 --> 00:00:20.987
+00:00:20.649 --> 00:00:22.797
 Picture the loss as a landscape.
 
-00:00:20.987 --> 00:00:24.182
+00:00:22.797 --> 00:00:25.962
 Training rolls a ball downhill, one step at a time.
 
-00:00:24.382 --> 00:00:26.396
+00:00:26.112 --> 00:00:28.126
 Steps too small, and it crawls.
 
-00:00:26.396 --> 00:00:28.827
+00:00:28.126 --> 00:00:30.527
 Too big, and it jumps right over the valley.
 
-00:00:29.027 --> 00:00:32.437
+00:00:31.027 --> 00:00:34.437
 We trained our own tiny model on Aesop's fables.
 
-00:00:32.437 --> 00:00:34.552
+00:00:34.437 --> 00:00:36.522
 Watch the nonsense turn into words.

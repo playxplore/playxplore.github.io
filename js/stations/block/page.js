@@ -15,7 +15,7 @@ export async function build(root) {
   const d = await load('block');
   root.append(opening(d), ...about({
     title: 'What’s on a floor?', text: ['Attention collects information. Then a small network works with it. Together they form a [[block]], and GPT-2 stacks twelve of them, like floors in a tower.', `A [[shortcut]] carries each word past both parts. We cut a single one, on floor 1, and GPT-2 finished our sentence with “too **${d.cuts.shortcut[0].top[0][0]}**”.`],
-    movie: ['block', 'Twelve floors up', 30], words: ['block', 'feed-forward', 'shortcut', 'normalising'],
+    movie: ['block', 'The block', 32], words: ['block', 'feed-forward', 'shortcut', 'normalising'],
     flow: [
       { title: 'In: words', text: 'Lists of numbers come in from the floor below.', pic: svg('A word enters from below', arrow(160, 96, 160, 34), bead(160, 122, 'too', { f: C.gold })) },
       { title: 'What happens: collect, then work', text: 'Attention, then a small network. The gold shortcut runs past both.', pic: svg('A block with two parts and shortcuts', wall()) },

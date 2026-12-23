@@ -1,31 +1,31 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:04.077
+00:00:02.130 --> 00:00:05.477
 GPT-2 can't read letters, or even words.
 
-00:00:04.077 --> 00:00:05.424
+00:00:05.477 --> 00:00:06.794
 It reads tokens.
 
-00:00:05.624 --> 00:00:09.639
+00:00:07.244 --> 00:00:11.259
 A tokenizer cuts the text into pieces from a fixed list.
 
-00:00:09.639 --> 00:00:14.846
+00:00:11.259 --> 00:00:16.436
 For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.
 
-00:00:15.046 --> 00:00:17.118
+00:00:16.786 --> 00:00:18.858
 Common words stay whole.
 
-00:00:17.118 --> 00:00:21.203
+00:00:18.858 --> 00:00:22.913
 Rare words are cut into smaller pieces that GPT-2 knows well.
 
-00:00:21.403 --> 00:00:23.623
+00:00:23.063 --> 00:00:25.283
 Our sentence becomes eleven beads.
 
-00:00:23.623 --> 00:00:24.935
+00:00:25.283 --> 00:00:26.565
 Didn't is cut in two.
 
-00:00:25.135 --> 00:00:28.079
+00:00:27.015 --> 00:00:29.959
 Then each bead swaps its text for a number.
 
-00:00:28.079 --> 00:00:31.114
+00:00:29.959 --> 00:00:32.964
 From here on, GPT-2 only sees the numbers.

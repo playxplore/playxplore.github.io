@@ -11,7 +11,7 @@ export const COURSES = [
     id: 'transformer', css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
-    cover: { src: 'film/attention.jpg', alt: 'Words pinned to a board. A thick red thread runs from “it” to “animal”.' },
+    cover: { src: 'film/attention.jpg', alt: 'A big lamp in a cave shines on words. A thick golden thread runs from “it” to “animal”.' },
     question: 'How does a machine guess the next word?',
     intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.',
     sentence: 'The animal didn’t cross the street because it was too',

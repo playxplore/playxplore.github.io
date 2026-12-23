@@ -1,37 +1,37 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:02.159
+00:00:02.130 --> 00:00:03.559
 You've met every part.
 
-00:00:02.159 --> 00:00:04.009
+00:00:03.559 --> 00:00:05.379
 Now watch the whole machine at work.
 
-00:00:04.209 --> 00:00:06.853
+00:00:05.879 --> 00:00:08.523
 Our sentence is cut into eleven tokens.
 
-00:00:06.853 --> 00:00:10.190
+00:00:08.523 --> 00:00:11.830
 Each one becomes a list of numbers, with its place added.
 
-00:00:10.390 --> 00:00:12.221
+00:00:12.230 --> 00:00:14.061
 Then it climbs twelve floors.
 
-00:00:12.221 --> 00:00:15.991
+00:00:14.061 --> 00:00:17.801
 On each floor, attention collects, and a small network works with it.
 
-00:00:16.191 --> 00:00:21.451
+00:00:18.201 --> 00:00:23.461
 At the top, every token gets a score, and softmax turns the scores into chances.
 
-00:00:21.451 --> 00:00:22.615
+00:00:23.461 --> 00:00:24.595
 Out comes scared.
 
-00:00:22.815 --> 00:00:25.599
+00:00:25.145 --> 00:00:27.929
 But nothing in the machine checks facts.
 
-00:00:25.599 --> 00:00:29.977
+00:00:27.929 --> 00:00:32.277
 GPT-2 finished this sentence with a man named John D Rockefeller.
 
-00:00:30.177 --> 00:00:33.275
+00:00:32.777 --> 00:00:35.875
 It writes what sounds likely, one piece at a time.
 
-00:00:33.275 --> 00:00:34.553
+00:00:35.875 --> 00:00:37.123
 And now you know how.

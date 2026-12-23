@@ -79,6 +79,16 @@ node films/build.mjs problem
 node films/make.mjs problem
 ```
 
+The films of course 1 play inside the moon base of its level map. `films/lunar.js` is the engine (painted rooms with depth, the robot as a puppet, light, signs), `films/scenes/moon-<level>.js`
+what happens in each film, `films/lunar.py` composes the music. The real numbers are in `films/scenes/moon-data.js`, copied from `data/`. The paintings (`films/assets/moon/`) aren't in this repo; Raunak has them.
+Ghanshyam's earlier films of levels 5 to 11 are in `films/space/`.
+
+```
+node films/lunar.mjs attention && python films/lunar.py attention
+npx hyperframes render films -c moon-attention.html -o films/out/moon-attention_hd.mp4 --quality high
+node films/lunar-web.mjs attention
+```
+
 The films of course 3 (`learn-…`) are drawn with the lessons' own code, so they have the same leaves, flowers and machines. `films/forest/kit.js` has the
 parts (the liana, signs, boards, maps, and the jaguar that looks over a board), `supervised.js` and `others.js` say what happens in each film, and `times.json`
 when each word is spoken (`voice.py` writes these times to `films/assets/voice/times.json`; copy the ones you made again). `films/frames.mjs` takes the pictures,

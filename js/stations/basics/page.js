@@ -41,7 +41,7 @@ export async function build(root) {
   root.append(
     vectors(),
     ...about({ title: 'From numbers to arrows', text: 'A [[vector]] is a list of numbers. Draw two vectors as arrows and you can see how their directions affect the [[dot product]].',
-      movie: ['basics', 'The basics', 37], words: ['vector', 'dot product', 'score', 'softmax', 'chance'], flow: FLOW }),
+      movie: ['basics', 'The basics', 39], words: ['vector', 'dot product', 'score', 'softmax', 'chance'], flow: FLOW }),
 
     block('Lists of numbers', 'A computer can’t hold the meaning of a word, but it can hold numbers. So every word becomes a list of numbers, a [[vector]]. With three numbers you can draw the list as an arrow: how far across, how far up, how far towards you. GPT-2’s lists have 768 numbers each. Nobody can draw that, but the maths is the same, just longer.'),
     block('Comparing two lists', 'To compare two lists, multiply them place by place and add it all up. That’s the [[dot product]]. It gives one number, a [[score]]: high when the arrows point the same way, 0 when they stand at a right angle, below zero when they point apart.'),
