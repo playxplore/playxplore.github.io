@@ -33,7 +33,7 @@ const view = scene('day', [['outpost', 0.74, 0.3, 1.05], ['drums', 0.55, 0.5, 1]
 function desk() {
   const R = ROUNDS[0], out = h('div', { class: 'ag-out', style: 'min-height:236px', role: 'status' }), order = [1, 0, 2]; let run = 0;
   const pick = async (j) => { const mine = ++run, i = order[j], q = cheapest(STATION, R.orders[i][1]), ok = R.right(q.s); out.replaceChildren(P('The agent looks for the quickest way …', 'ag-dim')); await wait(500); if (mine !== run) return; out.replaceChildren(does(q.did), state(R.ends(q.s)), P(ok ? '**That’s it.** There’s only one way to make these words true: mend the station.' : `**“Done!”** ${LOOPHOLE[0][i]}`, 'ag-verdict')); sound(ok ? 'good' : 'bad'); };
-  out.append(P('Pick an order. The agent has four tools: go, switch off, fix and restart.', 'ag-dim')); return [h('b', { class: 'ag-q', text: 'What do you tell the agent?' }), chips('Your order', order.map((i) => R.orders[i][0]), -1, pick), out];
+  out.append(h('b', { text: 'Station 4, right now' }), state(R.ends(STATION.start)), P('The agent has four tools: go, switch off, fix and restart.', 'ag-dim')); return [h('b', { class: 'ag-q', text: 'What do you tell the agent?' }), chips('Your order', order.map((i) => R.orders[i][0]), -1, pick), out];
 }
 function orderGame() {
   return game({ id: 'mend-order', title: 'Say what you mean', how: 'Four wishes. For each one, pick the order that leaves no way around it. The agent then does exactly what you said.', start(api) {

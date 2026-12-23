@@ -1,6 +1,6 @@
 // The levels of the course "How AI agents work". Each one's page is js/agents/<id>.js, like in the other courses.
 // Ids must not be used by another course: progress is saved by id. soon: not built yet.
-const BUILT = ['agent', 'loop', 'goal', 'stop'];
+const BUILT = ['agent', 'loop', 'goal', 'stop', 'context', 'logbook', 'plan', 'proof'];
 const s = (id, name, teaches, ...games) => ({ id, name, owner: 'Ghanshyam', teaches, games });
 export const STATIONS = [
   s('agent', 'What is an agent?', 'A chatbot answers. An agent decides what to do next, does it, and looks at what happened.', 'Who decides the next step? Sort what you see'),
