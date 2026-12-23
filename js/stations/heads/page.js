@@ -17,7 +17,7 @@ export async function build(root) {
   const d = await load('heads'), words = d.text.split(' '), all = d.off.flatMap((r, L) => r.map(([v, w], H) => ({ v, w, L, H }))).sort((a, b) => a.v - b.v), worst = all[0];
   root.append(opening(d, words), ...about({
     title: 'Many looks at once', text: ['One look at a sentence isn’t enough. Who is “it”? Which word came just before? Have we seen this name already? So a Transformer runs many attentions side by side. Each one is called a [[head]].', `GPT-2 has 144 heads. We switched off head ${worst.H + 1} on [[floor]] ${worst.L + 1}, and the chance of “scared” fell from ${d.base.toFixed(1)}% to ${worst.v.toFixed(1)}%. That’s the one that matters most here. Most others you’d hardly miss.`],
-    movie: ['heads', 'Twelve weavers, one cloth', 30], words: ['head', 'floor', 'attention'],
+    movie: ['heads', 'Many heads', 32], words: ['head', 'floor', 'attention'],
     flow: [
       { title: 'In: the same words', text: 'Every head on a floor gets the same words.', pic: svg('A row of words', thread('M0,85H320'), trio(85)) },
       { title: 'What happens: each head looks', text: 'Every head pulls threads of its own.', pic: svg('Threads in three colours', thread('M250,104C230,40 160,40 160,104', 5, C.pink), thread('M250,104C220,-10 70,-10 70,104', 5, C.cyan), thread('M160,104C150,55 80,55 70,104', 5, C.gold), trio(118)) },

@@ -21,7 +21,7 @@ export async function build(root) {
   root.append(
     opening(one),
     ...about({ title: 'From scores to one word', text: `After all its floors, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then one is picked and added to the text, and it all starts over again.`,
-      movie: ['predict', 'Predict', 39], words: ['temperature', 'sampling', 'softmax', 'chance'], flow: FLOW }),
+      movie: ['predict', 'Predict', 42], words: ['temperature', 'sampling', 'softmax', 'chance'], flow: FLOW }),
 
     block('GPT-2’s chances for our gap', `“${one.top[0][0].trim()}” is GPT-2’s favourite with ${one.top[0][1].toFixed(1)}%. But look at the last bar: all the other ${(data.vocab - 10).toLocaleString('en')} tokens together have ${one.rest.toFixed(0)}%. GPT-2 is far from sure.`),
     h('div', { class: 'block' }, dial(data.temps)),
@@ -30,7 +30,7 @@ export async function build(root) {
 
     block('Why does this matter?', null, h('div', { class: 'why3' },
       h('div', {}, h('h3', { text: 'One piece at a time' }), P('Every piece a chatbot writes is one full run of the model. A long answer is hundreds of runs.'), P('**That’s also why** it can’t take back a word: each pick becomes context for the next.')),
-      h('div', {}, h('h3', { text: 'Chances, not facts' }), P('The model gives what’s likely in text, not what’s true.'), P('**So it can sound sure and be wrong,** like the birds that “live in water” in station 1.')),
+      h('div', {}, h('h3', { text: 'Chances, not facts' }), P('The model gives what’s likely in text, not what’s true.'), P('**So it can sound sure and be wrong,** like the birds that “live in water” in level 1.')),
       h('div', {}, h('h3', { text: 'The temperature dial' }), P('Low: safe and repetitive. High: varied, then nonsense.'), P('**Without sampling,** the same question would always get exactly the same answer.')))),
 
     block('Three quick questions', null, questions('predict', QUESTIONS)),

@@ -21,7 +21,7 @@ export async function build(root) {
   root.append(
     opening(data),
     ...about({ title: 'Guess, measure, nudge', text: 'Every number you met so far, GPT-2’s embeddings, its attention and its scores, started out random. [[training|Training]] found them: guess the next piece, measure how wrong the guess was, nudge every number a little, and repeat.',
-      movie: ['training', 'Training', 36], words: ['training', 'loss', 'gradient', 'learning rate', 'parameter'], flow: FLOW }),
+      movie: ['training', 'Training', 38], words: ['training', 'loss', 'gradient', 'learning rate', 'parameter'], flow: FLOW }),
 
     h('div', { class: 'block' }, hill()),
     block('Our own tiny model', `To show training for real, we trained our own small Transformer. It works like GPT-2 but reads one letter at a time and is tiny: ${m.layers} layers, ${m.heads} heads, ${m.width} numbers per letter, and ${m.params.toLocaleString('en')} [[parameter|parameters]] instead of 124 million. It learned from ${data.text.name} (${data.text.letters.toLocaleString('en')} letters), ${data.steps.toLocaleString('en')} steps of ${data.batch} snippets each, in under a minute on a laptop.`,

@@ -3,6 +3,7 @@
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
 import { STATIONS as LEARN } from './learn/stations.js';
+import { STATIONS as KITCHEN } from './kitchen/stations.js';
 import { STATIONS as RAIL } from './rail/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
@@ -11,7 +12,7 @@ export const COURSES = [
     id: 'transformer', css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
-    cover: { src: 'film/attention.jpg', alt: 'Words pinned to a board. A thick red thread runs from “it” to “animal”.' },
+    cover: { src: 'film/attention.jpg', alt: 'A big lamp in a cave shines on words. A thick golden thread runs from “it” to “animal”.' },
     question: 'How does a machine guess the next word?',
     intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.',
     sentence: 'The animal didn’t cross the street because it was too',
@@ -22,7 +23,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
   },
   {
-    id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
+    id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'], stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
     name: 'How RAG works',
     line: 'Teach AI to look things up first.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },
@@ -45,6 +46,18 @@ export const COURSES = [
     sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'kitchen', css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
+    name: 'Python & TypeScript basics',
+    line: 'Code that doesn’t get stuck.',
+    question: 'Why does my code get stuck?',
+    ask: 'One cook, many orders. How does nobody have to wait?',
+    intro: 'An app that talks to an AI mostly waits, and things go wrong all the time. Here you learn to use the waiting, to clean up, to check what comes in, and to never lose an error. All of it in a small ramen kitchen, in Python and TypeScript.',
+    folder: 'kitchen',
+    sections: [['Don’t block', 6], ['Clean up and check', 4], ['Fail loudly', 4], ['The big night', 2]],
+    stations: KITCHEN,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
   {
     id: 'apis', css: 'css/rail.css', rail: true, hidden: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js. hidden: not on the start page yet

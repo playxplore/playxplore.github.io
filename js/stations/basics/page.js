@@ -41,7 +41,7 @@ export async function build(root) {
   root.append(
     vectors(),
     ...about({ title: 'From numbers to arrows', text: 'A [[vector]] is a list of numbers. Draw two vectors as arrows and you can see how their directions affect the [[dot product]].',
-      movie: ['basics', 'The basics', 37], words: ['vector', 'dot product', 'score', 'softmax', 'chance'], flow: FLOW }),
+      movie: ['basics', 'The basics', 39], words: ['vector', 'dot product', 'score', 'softmax', 'chance'], flow: FLOW }),
 
     block('Lists of numbers', 'A computer can’t hold the meaning of a word, but it can hold numbers. So every word becomes a list of numbers, a [[vector]]. With three numbers you can draw the list as an arrow: how far across, how far up, how far towards you. GPT-2’s lists have 768 numbers each. Nobody can draw that, but the maths is the same, just longer.'),
     block('Comparing two lists', 'To compare two lists, multiply them place by place and add it all up. That’s the [[dot product]]. It gives one number, a [[score]]: high when the arrows point the same way, 0 when they stand at a right angle, below zero when they point apart.'),
@@ -55,7 +55,7 @@ export async function build(root) {
 
     block('Why does this matter?', null, h('div', { class: 'why3' },
       h('div', {}, h('h3', { text: 'Lists of numbers' }), P('They let a computer work with meaning: similar words can get similar lists.'), P('**Without them,** words would be bare labels, and “cat” would be as far from “kitten” as from “tax”.')),
-      h('div', {}, h('h3', { text: 'Dot product' }), P('It’s how one word asks another “how much do you matter to me?”. Attention, station 6, runs on it.'), P('**Without it,** the model would have no quick way to measure how well two things fit.')),
+      h('div', {}, h('h3', { text: 'Dot product' }), P('It’s how one word asks another “how much do you matter to me?”. Attention, level 6, runs on it.'), P('**Without it,** the model would have no quick way to measure how well two things fit.')),
       h('div', {}, h('h3', { text: 'Softmax' }), P('It turns scores into shares, both when a word shares out its attention and when the model picks the next word.'), P('**Without it,** scores could be below zero or add up to anything, so “how likely” would mean nothing.')))),
 
     block('Three quick questions', null, questions('basics', QUESTIONS)),

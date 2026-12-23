@@ -1,34 +1,34 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:01.951
+00:00:02.130 --> 00:00:03.351
 Dog bites man.
 
-00:00:01.951 --> 00:00:03.245
+00:00:03.351 --> 00:00:04.615
 That's a normal day.
 
-00:00:03.445 --> 00:00:04.680
+00:00:05.115 --> 00:00:06.350
 Man bites dog.
 
-00:00:04.680 --> 00:00:05.654
+00:00:06.350 --> 00:00:07.324
 That's news.
 
-00:00:05.654 --> 00:00:07.651
+00:00:07.324 --> 00:00:09.291
 Same three words, in another order.
 
-00:00:07.851 --> 00:00:10.541
+00:00:09.841 --> 00:00:12.531
 But attention alone can't tell them apart.
 
-00:00:10.541 --> 00:00:13.016
+00:00:12.531 --> 00:00:14.976
 It sees the words as if they lay in a bag.
 
-00:00:13.216 --> 00:00:17.283
+00:00:15.376 --> 00:00:19.413
 So we give every place its own list of numbers, and add it to the word.
 
-00:00:17.483 --> 00:00:21.244
+00:00:19.563 --> 00:00:23.294
 Now the model can tell that dog came first, and man came last.
 
-00:00:21.444 --> 00:00:23.444
+00:00:23.694 --> 00:00:25.694
 Nobody wrote these lists.
 
-00:00:23.444 --> 00:00:28.107
+00:00:25.694 --> 00:00:30.327
 GPT-2 learned them, one for each of its 1,024 places.

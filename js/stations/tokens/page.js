@@ -45,7 +45,7 @@ export async function build(root) {
   root.append(
     split([data.chop[1],data.chop[0],data.chop[2],data.chop[5]]),
     ...about({ title: 'From text to IDs', text: 'A [[tokenizer]] cuts text into pieces called [[token|tokens]]. Each piece has its own number in GPT-2’s list of 50,257 tokens.',
-      movie: ['tokens', 'Tokens', 33], words: ['token', 'tokenizer', 'vocabulary'], flow: FLOW }),
+      movie: ['tokens', 'Tokens', 34], words: ['token', 'tokenizer', 'vocabulary'], flow: FLOW }),
 
     block('Our sentence, as GPT-2 sees it', `Eleven beads, each with its number. Most words are one token. “didn’t” is cut in two, and a space belongs to the word after it (the small dot).`,
       beads(data.sentence, 'Our sentence as GPT-2’s tokens, with their numbers'),
@@ -57,7 +57,7 @@ export async function build(root) {
     block('Why does this matter?', null, h('div', { class: 'why3' },
       h('div', {}, h('h3', { text: 'A fixed list' }), P(`The model has to know every piece it might meet in advance. GPT-2’s [[vocabulary]] of ${n} is fixed before training.`), P('**Without it,** the model would have no numbers to work with at all.')),
       h('div', {}, h('h3', { text: 'Pieces, not words' }), P('Common words get their own token. Rare and new words are built from smaller pieces.'), P('**With whole words only,** any new name or typo would be unreadable. With letters only, texts would be far longer and slower.')),
-      h('div', {}, h('h3', { text: 'Numbers, not meaning' }), P('A token’s number is just a label, like a locker number.'), P('**So the next step** has to give each number a meaning. That’s station 4.')))),
+      h('div', {}, h('h3', { text: 'Numbers, not meaning' }), P('A token’s number is just a label, like a locker number.'), P('**So the next step** has to give each number a meaning. That’s level 4.')))),
 
     block('Three quick questions', null, questions('tokens', QUESTIONS)),
     P('All tokens and numbers on this page come from GPT-2’s own tokenizer: the games from our script, and “Try any text” from GPT-2’s list of merges, which OpenAI published with GPT-2.', 'source'));

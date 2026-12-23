@@ -22,7 +22,7 @@ export async function build(root) {
   root.append(
     neighbours(data.ours),
     ...about({ title: 'How a word gets its place', text: 'Token 12008 is just a label for “scared”. GPT-2 looks up a list of 768 numbers called an [[embedding]]. Words used in similar ways often end up close together.',
-      movie: ['embeddings', 'Embeddings', 38], words: ['embedding', 'vector', 'token'], flow: FLOW }),
+      movie: ['embeddings', 'Embeddings', 39], words: ['embedding', 'vector', 'token'], flow: FLOW }),
 
     block('“scared”, as GPT-2 keeps it', `These are the first ${first.numbers.length} of the ${data.width} numbers GPT-2 keeps for “${first.word}”. Nobody chose them: they started random, and GPT-2 adjusted them while it learned.`,
       h('ol', { class: 'numrow', 'aria-label': `The first ${first.numbers.length} numbers for ${first.word}` }, first.numbers.map((n) => h('li', { text: num(n) })), h('li', { class: 'more', text: `… ${data.width - first.numbers.length} more` }))),
@@ -34,9 +34,9 @@ export async function build(root) {
       h('div', { class: 'ours' }, data.ours.map((o) => h('div', {}, h('h3', { text: o.word }), h('ol', {}, o.near.map(([w, s]) => h('li', {}, h('span', { text: w }), h('i', { style: `--w:${s}` }), h('b', { text: s.toFixed(2) })))))))),
 
     block('Why does this matter?', null, h('div', { class: 'why3' },
-      h('div', {}, h('h3', { text: 'Numbers with meaning' }), P('A list of numbers can be compared, with the [[dot product]] from station 2. A bare token number can’t.'), P('**Without embeddings,** “scared” and “frightened” would be as different as “scared” and “pizza”.')),
+      h('div', {}, h('h3', { text: 'Numbers with meaning' }), P('A list of numbers can be compared, with the [[dot product]] from level 2. A bare token number can’t.'), P('**Without embeddings,** “scared” and “frightened” would be as different as “scared” and “pizza”.')),
       h('div', {}, h('h3', { text: 'Learned, not written' }), P('Nobody could write 768 good numbers for 50,257 tokens by hand. Training finds them.'), P('**That’s also a risk:** whatever patterns were in the text, good or bad, end up in the lists.')),
-      h('div', {}, h('h3', { text: 'Only a start' }), P('Here “it” has the same list in every sentence. It can’t yet know that our “it” means the animal.'), P('**The next stations** mix in position and the other words, until each list fits its sentence.')))),
+      h('div', {}, h('h3', { text: 'Only a start' }), P('Here “it” has the same list in every sentence. It can’t yet know that our “it” means the animal.'), P('**The next levels** mix in position and the other words, until each list fits its sentence.')))),
 
     block('Three quick questions', null, questions('embeddings', QUESTIONS)),
     P('Every list, map position, closeness and odd one out on this page comes from GPT-2 small’s embedding table. The 3D map is squeezed from 768 numbers to 3 with a method called PCA, so it’s a simplified picture.', 'source'));

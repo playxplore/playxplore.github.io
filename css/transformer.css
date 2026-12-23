@@ -32,78 +32,62 @@
 .tf-info::backdrop {background:#070933ac}
 .tf-info h2 {margin:0 0 20px}
 .tf-info button {float:right; border:none; background:none; font-size:28px}
-.tf-map {max-width:960px; margin:auto; --row:clamp(210px,30vw,278px); --gap:116px; --span:48%; --size:clamp(158px,31vw,289px); padding-bottom:90px}
-.tf-sector {position:relative; padding-top:var(--gap); scroll-margin-top:80px}
-.tf-sector h2 {position:absolute; left:0; top:25px; margin:0; padding:12px 44px 13px 24px; font-size:clamp(19px,3vw,25px); background:linear-gradient(110deg,#5933bc,#8051ed); border-left:9px solid #ffce57; clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%); max-width:70%; line-height:1.08}
-.tf-sector small {display:block; font:600 14px Orbit; color:#ffe496; margin-bottom:3px; text-transform:uppercase; letter-spacing:1.6px}
-.tf-meter {display:flex; gap:5px; margin-top:10px}
-.tf-meter i {width:26px; height:6px; background:#291a7599; border-radius:3px}
-.tf-meter .on {background:#79ffeb}
-.tf-planet {position:absolute; width:18%; top:45px; right:3%; filter:drop-shadow(0 0 30px #c582ff42)}
-.tf-sector:nth-child(2) .tf-planet {filter:hue-rotate(-70deg)}
-.tf-sector:nth-child(3) .tf-planet {filter:hue-rotate(90deg)}
-.tf-map ol {margin:0; padding:0; list-style:none}
-.tf-map li {position:relative; height:var(--row)}
-.tf-trail {position:absolute; width:var(--span); left:calc(50% - var(--span)/2); top:94%; height:100%; pointer-events:none}
-.tf-trail svg {width:100%; height:100%; overflow:visible; fill:none; stroke:#c6dcff; stroke-width:5; stroke-dasharray:9 14; stroke-linecap:round}
-.tf-map li:nth-child(even) .tf-trail {transform:scaleX(-1)}
-.tf-map li:last-child .tf-trail {height:calc(100% + var(--gap))}
-.tf-stop {position:absolute; display:block; height:100%; width:var(--size); left:calc(50% - var(--span)/2); transform:translateX(-50%); text-decoration:none; border-radius:40%}
-.tf-map li:nth-child(even) .tf-stop {left:calc(50% + var(--span)/2)}
-.tf-world {display:block; position:absolute; width:100%; bottom:7%; filter:drop-shadow(0 10px 10px #08093866); transition:transform .25s}
-.tf-map svg,.tf-mini svg {display:block; overflow:visible}
-.tf-pad {position:absolute; left:50%; top:94%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(52px,8vw,74px); aspect-ratio:1.35; font:var(--display); font-size:clamp(23px,3.6vw,33px); color:var(--ink); background:linear-gradient(white,#e3eeff); border-radius:50%; box-shadow:0 6px #908ace,0 9px #151746; border:3px solid white}
-.tf-lock {width:24px}
-.tf-sign,.tf-hint {position:absolute; left:98%; top:43%; transform:translateY(-50%); color:var(--ink); width:max-content; max-width:min(37vw,340px)}
-.tf-map li:nth-child(even) :is(.tf-sign,.tf-hint) {left:auto; right:98%; text-align:right}
-.tf-sign b {display:block; background:#fffdf6; padding:10px 20px; font:var(--display); font-size:clamp(20px,3.6vw,32px); clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
-.tf-sign em {display:inline-block; background:#75f8e1; font:600 16px/1.25 Orbit; padding:4px 12px; margin:0 10px; border-radius:0 0 9px 9px}
-.tf-stop[aria-current] .tf-sign b,.tf-stop[aria-current] .tf-pad {background:linear-gradient(#ffe679,#ffab28); border-color:#ffed91}
-.tf-stop[aria-current] .tf-sign em {background:#ff932b}
-.tf-stop[aria-current] .tf-pad {box-shadow:0 6px #cb5c14,0 0 0 10px #ffad3940,0 0 0 13px #ffcc58,0 0 34px #ffa530}
-.tf-rocket {position:absolute; width:19%; bottom:-14%; left:4%; transform:rotate(40deg)}
-.tf-hint {display:none; background:#10133a; color:white; top:66%; transform:none; padding:12px 16px; border-radius:14px; font-size:16px; line-height:1.35; box-shadow:0 4px 20px #08082488}
-.tf-stop:focus-visible .tf-hint {display:block}
-@media (hover:hover) {
-  .tf-stop:hover .tf-world {transform:translateY(-7px) scale(1.055)}
-  .tf-stop:hover .tf-hint {display:block}
-}
-.tf-stop:is(:hover,:focus-visible) {z-index:2}
+/* ---------- the level map: a cut through the moon (js/transformer/map.js, moon.js) ---------- */
+[data-course=transformer]:has(.mo) {background:#0d1026} [data-course=transformer] body:has(.mo) {background:#0d1026; overflow-x:clip} body:has(.mo) .top {position:absolute; z-index:4; left:0; right:0} body:has(.mo) #app {padding-top:58px; margin-bottom:-54px}
+.mo {--w:min(54vw,820px); --step:calc(var(--w)*.56); --strata:clamp(120px,11vw,170px); --wide:min(100vw - 116px,1480px); position:relative; margin-top:-124px; overflow:clip; color:#fff}
+.tf-bar:has(+ .mo) {margin-top:0; background:#12153ae8; backdrop-filter:blur(10px); border-radius:18px; box-shadow:0 4px 0 #080a20,0 12px 40px #0009} .tf-name {font:var(--display); font-size:clamp(18px,2.2vw,24px)}
+
+/* on top: the surface */
+.mo-top {position:relative; min-height:min(1240px,max(910px,73vw)); display:flex; background:radial-gradient(60% 50% at 22% 30%,#3b2a7c66,transparent),linear-gradient(#0a0d22,#151a3d 45%,#1a1c40)} .mo-top::before {content:''; position:absolute; inset:0; background:url(stars.svg) 0 0/820px 730px; opacity:.8; mask-image:linear-gradient(#000 45%,transparent 72%)}
+.mo-top::after {content:''; position:absolute; inset:auto 0 0; height:17vw; background:linear-gradient(90deg,#0b0d22d9,transparent 15% 85%,#0b0d22d9),linear-gradient(#3a2a7a30,#3a2a7a30),url(../art/moon/rock.webp) 50% 100%/870px; mask-image:linear-gradient(transparent,#000 45%)} .mo-top picture {position:absolute; z-index:1; inset:auto 0 0; display:block} .mo-top img {display:block; width:100%; height:auto}
+.mo-hello {position:relative; z-index:2; width:min(1240px,100% - 48px); margin:0 auto; padding-top:clamp(176px,13.500vw,250px)} .mo-hello h1 {font-size:clamp(38px,4.7vw,72px); line-height:1.02; margin:0 0 16px; max-width:14em; text-shadow:0 4px 0 #0a0d22,0 10px 40px #0a0d22} .mo-hello .mo-gap {margin:0 0 12px; max-width:33em; font:600 clamp(18px,1.55vw,23px)/1.5 Orbit; color:#ffe9a8; text-shadow:0 1px 10px #0a0d22,0 0 3px #0a0d22} .mo-gap b {display:inline-grid; place-items:center; width:3.1em; height:1.5em; border:2px dashed #ffc93d; border-radius:9px; color:#ffc93d; background:#ffc93d1c; vertical-align:middle} .mo-hello .mo-intro {max-width:35em; font-size:clamp(17px,1.35vw,20px); line-height:1.5; color:#dfe2ff; margin:0; text-shadow:0 1px 10px #0a0d22,0 0 3px #0a0d22}
+.mo-start {display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center; margin-top:24px} .mo-go {display:inline-flex; align-items:center; gap:20px; padding:12px 24px 13px; border-radius:18px; text-decoration:none; color:#3b1b00; background:linear-gradient(#ffe27a,#ffab28); box-shadow:0 6px 0 #b9540f,0 14px 44px #ffab2866; font:var(--display); font-size:25px} .mo-go small {display:block; font:600 14px/1.2 Orbit; opacity:.82; margin-bottom:2px} .mo-go i {font:600 26px/1 Orbit; transition:transform .2s} .mo-go:hover i {transform:translateX(6px)} .mo-go:active {transform:translateY(4px); box-shadow:0 2px 0 #b9540f}
+.mo-down {display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:10px 20px; border-radius:16px; border:2px solid #ffffff55; background:#12153abf; color:#fff; font:600 17px Orbit} .mo-down:hover {background:#2b2f6e} .mo-down i {font-style:normal; font-size:20px}
+
+.mo-sky {position:absolute; inset:0; width:100%; height:100%; mix-blend-mode:screen; pointer-events:none}
+
+/* the rock, from violet to blue to red to glowing */
+.mo-body {position:relative; background:url(../art/moon/rock.webp) 50% 0/870px; margin-top:-1px} .mo-body::before {content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0b0d22d9,transparent 15% 85%,#0b0d22d9),linear-gradient(#3a2a7a30,#1f4a8a3d 38%,#14608a3d 54%,#6a2a7a42 70%,#7a2a4a55 86%,#a03a1080 97%)} .mo-body::after {content:''; position:absolute; inset:auto 0 0; height:26vw; background:radial-gradient(60% 100% at 50% 100%,#ff7a2a55,transparent); pointer-events:none}
+.mo-rock {position:relative; z-index:1; list-style:none; margin:0 auto; padding:0; width:var(--wide); height:calc(12*var(--step) + 3*var(--strata) + var(--w)*1.52 + 60px)} .mo-rock ol {list-style:none; margin:0; padding:0} .mo-hold {position:absolute; inset:0} .mo-pipes {position:absolute; inset:0}
+.mo-layer h2 {position:absolute; z-index:3; margin:0; top:calc(var(--k)*4*var(--step) + (var(--k) + 1)*var(--strata) - var(--strata)*.62 - 8px); left:clamp(20px,3vw,60px); max-width:calc(var(--w)*.52); font-size:clamp(28px,3.3vw,50px); line-height:1.05; text-shadow:0 3px 0 #0a0c22,0 0 26px #0a0c22; scroll-margin-top:110px; outline:none} .mo-layer h2 small {display:block; font:600 17px Orbit; letter-spacing:.04em; color:var(--lamp); margin-bottom:7px}
+.mo-layer {--lamp:#ffd166} .mo-layer:nth-child(3) {--lamp:#5ce1ff} .mo-layer:nth-child(4) {--lamp:#ff8fdc} .mo-end {--lamp:#ff9d4d}
+.mo-meter {display:flex; gap:7px; margin-top:13px} .mo-meter i {width:34px; height:9px; border-radius:5px; background:#0a0c22; box-shadow:inset 0 0 0 2px #ffffff30} .mo-meter .on {background:var(--lamp); box-shadow:0 0 14px var(--lamp)}
+
+/* a room */
+.mo-rock ol li {position:absolute; top:calc(var(--i)*var(--step) + (var(--k) + 1)*var(--strata)); width:var(--w)} .mo-rock ol li:nth-child(odd) {left:0} .mo-rock ol li:nth-child(even) {right:0}
+.mo-room {display:block; position:relative; text-decoration:none; color:#fff; border-radius:26% / 32%} .mo-cave {display:block; position:relative; aspect-ratio:4/3} .mo-cave::before {content:''; position:absolute; inset:9% 7%; border-radius:46%; background:var(--lamp); opacity:0; filter:blur(46px); transition:opacity .6s} .mo-cave img,.mo-live {position:absolute; inset:0; width:100%; height:100%; display:block} .mo-live {mix-blend-mode:screen; opacity:.35; transition:opacity .7s; pointer-events:none}
+.mo-cave img {filter:brightness(.5) saturate(.5); transition:filter .7s,transform .5s cubic-bezier(.2,.8,.3,1)} .mo-room.lit img {filter:brightness(.84) saturate(.86)} .mo-room.lit .mo-live {opacity:.85} .mo-room:is(.done,.now) img {filter:none} .mo-room:is(.done,.now) .mo-live {opacity:1} .mo-room.now .mo-cave::before {opacity:.34} .mo-room.done .mo-cave::before {opacity:.13}
+.mo-room:is(:hover,:focus-visible) img {filter:brightness(1.1)} .mo-room:is(:hover,:focus-visible) .mo-live {opacity:1} .mo-room:is(:hover,:focus-visible) .mo-cave::before {opacity:.5} @media (hover:hover) and (prefers-reduced-motion:no-preference) {.mo-room:hover :is(img,.mo-live) {transform:scale(1.025)}} .mo-live {transition:opacity .7s,transform .5s cubic-bezier(.2,.8,.3,1)}
+.mo-plate {position:absolute; z-index:2; left:9%; right:9%; top:89%; display:flex; gap:16px; align-items:flex-start; padding:13px 20px 15px 14px; border-radius:18px; background:linear-gradient(#262b63f2,#171b48f2); border:2px solid #7078c855; box-shadow:0 5px 0 #0a0c24,0 16px 34px #0008; transition:transform .25s,border-color .25s} .mo-room:is(:hover,:focus-visible) .mo-plate {transform:translateY(-6px); border-color:var(--lamp)}
+.mo-num {flex:none; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; font:var(--display); font-size:27px; background:#0e1133; color:#c8cdf6; box-shadow:inset 0 0 0 3px #7078c877} .done .mo-num {background:var(--lamp); color:#12153a; box-shadow:0 0 20px color-mix(in srgb,var(--lamp) 55%,transparent)} .mo-lock svg {display:block; width:26px} 
+.mo-text {display:grid; gap:4px; min-width:0} .mo-text b {font:var(--display); font-size:clamp(22px,2vw,30px)} .mo-teach {font-size:16.5px; line-height:1.36; color:#ccd1f5; text-wrap:pretty} .mo-facts {display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center} .mo-facts:empty {display:none} .mo-facts em {font:600 16px Orbit; color:var(--lamp)} .mo-beads {font:600 16px Orbit; color:#ffdf81; display:inline-flex; align-items:center; gap:7px} .mo-beads::before {content:''; width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff,#ffdc4e 27%,#fa8a0c 72%)}
+.now .mo-plate {background:linear-gradient(#ffe27a,#ffb02e); border-color:#fff0b0; box-shadow:0 6px 0 #a94a0c,0 0 0 7px #ffc24a2e,0 0 60px #ffb02e66} .now .mo-teach {color:#4a2500} .now :is(b,.mo-facts em) {color:#3b1b00} .now .mo-beads {color:#5a2c00} .now .mo-num {background:#3b1b00; color:#ffd766; box-shadow:none}
+.mo-room.locked .mo-plate {background:linear-gradient(#3d1c2ef2,#24112af2); border-color:#ff9d4d55} .mo-end {position:absolute; bottom:calc(var(--w)*.2); left:50%; width:calc(var(--w)*1.3); translate:-50% 0} .mo-end .mo-plate {left:16%; right:16%; top:88%}
+.mo-room:focus-visible {outline:none} .mo-room:focus-visible .mo-plate {outline:4px solid #ffd055; outline-offset:4px}
+
+/* the tubes */
+.mo-tube {position:absolute; left:0; top:0; overflow:visible; pointer-events:none} .mo-tube path {fill:none; stroke-linecap:butt} .mo-tube .out {stroke:#090b20; stroke-width:50} .mo-tube .glass {stroke:#565fb4; stroke-width:43} .mo-tube .in {stroke:#10133a; stroke-width:35} .mo-tube .flow {stroke:#3d49b8; stroke-width:29; opacity:.32} .mo-tube .round {stroke:#aab6ff; stroke-width:17; opacity:.13} .mo-tube .shine {stroke:#fff; stroke-width:7; opacity:.14} .mo-tube .band {stroke:#0a0c24; stroke-width:52; stroke-dasharray:15 125; stroke-dashoffset:-62} .mo-tube .brass {stroke:#b9843c; stroke-width:47; stroke-dasharray:9 131; stroke-dashoffset:-65} .mo-tube.go .glass {stroke:#9fabff} .mo-tube.go .flow {stroke:#5f7dff; opacity:.6}
+.mo-tile rect {fill:#fffaf0; stroke:#0a0c24; stroke-width:3} .mo-tile text {font-family:Orbit,sans-serif; font-weight:600; fill:#1f2153; text-anchor:middle} .mo-tile.gold rect {fill:#ffc93d} .mo-tile rect.c0 {fill:#ff8a3d; stroke:none} .mo-tile rect.c1 {fill:#e0559f; stroke:none} .mo-tile rect.c2 {fill:#3aa6e8; stroke:none} .mo-tile rect.c3 {fill:#6b4ce0; stroke:none} .mo-bead circle {fill:#ffb52e; stroke:#0a0c24; stroke-width:3} .mo-tube:not(.go) :is(.mo-tile,.mo-bead) {opacity:.45} .mo-ring rect {fill:#b9843c; stroke:#0a0c24; stroke-width:4} .mo-ring .l {fill:#f3cf86; stroke:none}
+
+/* the lift at the side shows how deep you are */
+.mo-lift {position:fixed; z-index:4; right:18px; top:50%; translate:90px -50%; opacity:0; transition:translate .35s,opacity .35s; visibility:hidden} .mo-lift.show {translate:0 -50%; opacity:1; visibility:visible} .mo-lift div {position:relative; display:grid; padding:8px 0} .mo-lift div::before {content:''; position:absolute; left:50%; top:20px; bottom:20px; width:6px; margin-left:-3px; border-radius:3px; background:#0a0c24; box-shadow:0 0 0 2px #7078c866}
+.mo-lift button {position:relative; width:44px; height:min(44px,5.6vh); border:0; background:none; padding:0} .mo-lift button::before {content:''; position:absolute; left:50%; top:50%; width:15px; height:15px; margin:-8px; border-radius:50%; background:#252a63; box-shadow:0 0 0 3px #0a0c24,0 0 0 4.500px #7078c8aa} .mo-lift .done::before {background:#5ce1ff} .mo-lift .now::before {background:#ffb02e; box-shadow:0 0 0 3px #0a0c24,0 0 0 5px #ffd766,0 0 18px #ffb02e} .mo-lift span {position:absolute; right:52px; top:50%; translate:8px -50%; padding:6px 13px; border-radius:11px; white-space:nowrap; font:600 16px Orbit; color:#fff; background:#12153af2; border:1px solid #7078c877; opacity:0; pointer-events:none; transition:.2s} .mo-lift button:is(:hover,:focus-visible) span {opacity:1; translate:0 -50%}
+.mo-cabin {position:absolute; z-index:1; left:50%; top:calc(8px + min(44px,5.6vh)/2 + var(--at,0)*12*min(44px,5.6vh)); width:30px; height:26px; margin:-13px -15px; border-radius:10px; background:#eef2ff; box-shadow:0 0 0 3px #0a0c24,inset 0 -5px 0 #a9b6ee; pointer-events:none} .mo-cabin::before {content:''; position:absolute; inset:5px 4px 8px; border-radius:6px; background:radial-gradient(circle at 30% 50%,#67ffff 22%,transparent 26%),radial-gradient(circle at 70% 50%,#67ffff 22%,transparent 26%),#191c54}
 .tf-map :focus-visible,.tf-bar :focus-visible,.tf-level :focus-visible {outline-color:#ffd055}
-@media (prefers-reduced-motion:no-preference) {
-  .tf-object,.tf-planet {animation:tf-float 3s ease-in-out infinite alternate}
-  .tf-map li:nth-child(even) .tf-object {animation-delay:-2s}
-  .tf-rocket svg {animation:tf-float .85s ease-in-out infinite alternate}
-  @keyframes tf-float {to {transform:translateY(-7px)}}
-}
 
-@media(max-width:760px) {
-  .tf-bar {display:grid; grid-template-columns:auto 1fr auto; padding:8px 12px; gap:6px; border-radius:16px}
-  .tf-bar .tf-back {grid-area:1/1}
-  .tf-bar h1 {grid-column:2/4; grid-row:1; padding-right:30px; font-size:clamp(16px,5.3vw,24px)}
-  .tf-bar .tf-progress {grid-column:1/3; grid-row:2; justify-self:start; margin:0}
-  .tf-score {grid-column:2/4; grid-row:2; justify-self:center; margin-right:38px}
-  .tf-bar :is(.tf-progress,summary),.tf-score {font-size:14px; padding:4px 8px; min-height:34px}
-  .tf-bar .tf-about {grid-column:3; grid-row:1; justify-self:end}
-  .tf-menu {grid-column:3; grid-row:2; justify-self:end}
-  .tf-sector {scroll-margin-top:110px}
-  .tf-map {--size:42vw; --row:clamp(177px,40vw,274px); --span:51%}
-  .tf-sector h2 {padding:10px 26px 10px 14px}
-  .tf-sign,.tf-hint {max-width:49vw}
-  .tf-map {--gap:136px}
-  .tf-map li:has([aria-current]) .tf-rocket {left:0}
-  .tf-sign b {font-size:clamp(17px,4.9vw,28px); padding:9px 14px}
-  .tf-sign em {font-size:14px; padding:4px 8px}
-  .tf-hint {font-size:14px; top:68%}
-  .tf-trail svg {stroke-width:4; stroke-dasharray:6 11}
+/* small windows and phones: one room below the other, the tubes at the sides */
+@media (max-width:1180px) {.mo-teach {font-size:15.5px} .mo-num {width:46px; height:46px; font-size:23px} .mo-plate {left:5%; right:5%; gap:12px; padding:11px 15px 12px 11px}}
+@media (max-width:1040px) {.mo-lift {display:none} .mo-layer h2 {font-size:25px; max-width:calc(var(--w)*.44)}}
+@media (max-height:480px) {.tf-bar:has(+ .mo) {position:relative}}
+@media (max-width:760px) {
+  .tf-bar {display:grid; grid-template-columns:auto 1fr auto; padding:8px 12px; gap:6px; border-radius:16px} .tf-bar .tf-back {grid-area:1/1} .tf-bar .tf-progress {grid-column:1/3; grid-row:2; justify-self:start; margin:0} .tf-score {grid-column:2/4; grid-row:2; justify-self:center; margin-right:38px} .tf-bar :is(.tf-progress,summary),.tf-score {font-size:14px; padding:4px 8px; min-height:34px} .tf-bar .tf-about {grid-column:3; grid-row:1; justify-self:end} .tf-menu {grid-column:3; grid-row:2; justify-self:end}
+  .mo {--w:min(112vw,640px); --step:calc(var(--w)*.7 + 196px); --strata:158px; --wide:100vw; margin-top:-156px} .mo-top {min-height:0; display:flex; flex-direction:column; background:linear-gradient(#0a0d22,#171a40 60%)} .mo-hello {order:-1; width:auto; margin:0; padding:186px 20px 0} .mo-hello h1 {font-size:clamp(34px,10vw,46px)} .mo-hello .mo-intro {font-size:16.5px} .mo-top picture {position:relative; margin-top:-38%} .mo-start {gap:12px} .mo-go {font-size:22px} .mo-down {font-size:16px; min-height:48px}
+  .mo-rock {height:calc(12*var(--step) + 3*var(--strata) + var(--w)*1.12 + 190px)} .mo-rock ol li:nth-child(n) {left:50%; right:auto; margin-left:calc(var(--w)/-2)} .mo-layer h2 {left:14px; right:14px; max-width:none; font-size:27px; top:calc(var(--k)*4*var(--step) + (var(--k) + 1)*var(--strata) - var(--strata) + 22px); padding:13px 18px 16px; border-radius:18px; border:2px solid color-mix(in srgb,var(--lamp) 55%,transparent); background:linear-gradient(#232860,#151943); box-shadow:0 5px 0 #0a0c24,0 14px 30px #0008} .mo-meter {margin-top:10px}
+  .mo-plate {left:calc(var(--w)/2 - 50vw + 14px); right:calc(var(--w)/2 - 50vw + 14px); top:87%; padding:11px 14px 13px 11px} .mo-text b {font-size:23px} .mo-end {width:var(--w); bottom:170px} .mo-end .mo-plate {left:calc(var(--w)/2 - 50vw + 14px); right:calc(var(--w)/2 - 50vw + 14px); top:90%}
+  .mo-tube .out {stroke-width:41} .mo-tube .glass {stroke-width:35} .mo-tube .in {stroke-width:28} .mo-tube .flow {stroke-width:23} .mo-tube .round {stroke-width:13} .mo-tube .band {stroke-width:43} .mo-tube .brass {stroke-width:38}
 }
-
-@media(max-width:360px) {
-  .tf-bar {padding:6px}
-  .tf-bar :is(.tf-progress,summary),.tf-score {padding:3px 5px; font-size:12px}
-  .tf-score {gap:4px}
-}
-
+@media (max-width:360px) {.tf-bar {padding:6px} .tf-bar :is(.tf-progress,summary),.tf-score {padding:3px 5px; font-size:12px} .tf-score {gap:4px}}
+@media (prefers-reduced-motion:reduce) {.mo * {transition:none !important}}
 
 /* ---------- Level pages: words on a light page, and every picture is a window into the map's night sky. ---------- */
 [data-course=transformer] {
@@ -187,7 +171,7 @@
 /* under the opening: what it's about, the film, the new words, three pictures */
 .explain {display:grid; grid-template-columns:1fr 1.15fr; gap:6%; padding:44px 0 28px; border-bottom:1px solid var(--line); align-items:center}
 .explain h2,.explain .film {margin-top:0}
-.explain .film-play span {font-size:14px; left:10px; bottom:10px; padding:8px 14px}
+.tf-film>p {margin:10px 4px 0; font-size:14px; line-height:1.5; color:#4b4f86} .explain .film-play span {font-size:14px; left:10px; bottom:10px; padding:8px 14px}
 .first-level .words {font-size:16px; margin:10px 0}
 .strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px}
 .strip figure {margin:0; background:white; border-radius:18px; overflow:hidden}
@@ -230,7 +214,10 @@
 
 /* the openings of levels 5 to 8 */
 .lab .say {font-size:21px; font-weight:600; max-width:none; margin:18px 0 6px}
-.first-guess .loom small {color:var(--lilac)}
+/* the threads pass under the numbers */
+[data-course=transformer] .loom small {width:max-content; min-width:0; margin:5px auto 0; padding:0 7px; border-radius:99px; background:#fff; line-height:1.35}
+[data-course=transformer] .first-guess .loom small {background:#14163f; color:var(--lilac)}
+[data-course=transformer] .loom small.none {background:none}
 [data-course=transformer] .first-guess .loom button {box-shadow:0 4px #5a5cae; background:color-mix(in srgb,#3b3d8a,#8f6dff calc(var(--glow,0) * 100%))}
 [data-course=transformer] .first-guess .loom button.from {background:var(--sun); box-shadow:0 4px #df9a38}
 [data-course=transformer] .first-guess .loom button.later {background:#2a2c66; color:#a5a8e0; box-shadow:none}

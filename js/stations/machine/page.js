@@ -37,7 +37,7 @@ export async function build(root) {
   root.append(lab({ title: 'Follow one sentence', wide: true, text: 'You’ve met every part. Now step through the whole machine. Every number here is GPT-2’s own.', plot: h('div', {}, journey(j)) }),
   ...about({
     title: 'All the parts together', text: ['From the first letter to the word GPT-2 picks, every part has its job.', `Switch off just attention, and GPT-2 guesses “${b.noattention[0][0]}” instead of “${b.base.top[0][0]}”: “too” can no longer reach back to the animal.`],
-    movie: ['machine', 'The whole machine', 36], words: ['token', 'embedding', 'block', 'softmax', 'making things up'],
+    movie: ['machine', 'The whole machine', 39], words: ['token', 'embedding', 'block', 'softmax', 'making things up'],
     flow: [
       { title: 'In: a piece of text', text: `${j.tokens.length} tokens, with ${j.width} numbers each.`, pic: svg('A thread of beads ending in a gap', thread('M10,85H310'), bead(66, 85, 'it'), bead(130, 85, 'was'), bead(198, 85, 'too'), bead(268, 85, '?', { f: C.gold, w: 50 })) },
       { title: 'What happens: twelve floors', text: 'Attention and a small network on each. At the top, every token gets a score.', pic: svg('A tower of twelve floors', floors(160, 139, { lit: 11 })) },

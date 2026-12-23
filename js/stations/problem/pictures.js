@@ -13,5 +13,5 @@ export const QUESTIONS = [
   { q: 'What did the Transformer change?', a: 0,
     pic: svg('The word too has a thread to four earlier words', [46, 126, 204, 278].map((x) => thread(`M${x},44C${x},90 160,80 160,130`, 4, C.cyan)), bead(46, 40, 'animal'), bead(126, 40, 'cross'), bead(204, 40, 'street'), bead(278, 40, 'was'), bead(160, 132, 'too', { f: C.gold, w: 66 })),
     o: ['A word can look straight at every earlier word', 'It only reads the last few words', 'It reads the text twice'],
-    why: 'Nothing has to survive a long whisper line any more. How a word decides where to look is called attention. That’s station 6.' },
+    why: 'Nothing has to survive a long whisper line any more. How a word decides where to look is called attention. That’s level 6.' },
 ];
