@@ -1,0 +1,19 @@
+The voice of Edulater
+
+paradee-8m.onnx
+  Paradee-8M v1.3 (int8) by Sahil Mahendrakar, Apache License 2.0
+  https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.3
+  Its voices are learned from Kokoro-82M by hexgrad, Apache License 2.0.
+  Changed: the length of every sound (/Clip_output_0) is an output too, so that words can light up as they are spoken.
+
+misaki-en.js, tags.json
+  From Chickadee by Sahil Mahendrakar, Apache License 2.0
+  https://github.com/sahilmahendrakar/chickadee
+  A JavaScript version of misaki by hexgrad, Apache License 2.0. Changed: see the first line of the file.
+
+us.json, us-more.json, gb.json, gb-more.json
+  The English dictionaries of misaki 0.9.4 by hexgrad, Apache License 2.0
+  https://github.com/hexgrad/misaki
+  Changed: put together in other files. The entries are the same.
+
+The full text of the Apache License 2.0 is in the file LICENSE.

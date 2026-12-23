@@ -1,5 +1,6 @@
 // Things that more than one station of the RAG course shows: a page of the handbook, and the model as an old typewriter.
 import * as THREE from 'three';
+export { THREE };
 import { soft } from '../lib/glow.js';
 import { FZ } from '../lib/workbench.js';
 import { DAY } from './day.js';
@@ -10,7 +11,7 @@ const dim = new THREE.Color(0x8fb6cd), white = new THREE.Color(0xffffff), shade 
 // a sheet of paper with a title and the first lines of its text
 export function paper({ title, text }) {
   const g = new THREE.Group(), geo = soft(W, H, 0.12, 0.05), mat = new THREE.MeshStandardMaterial({ color: 0xfdfcf5, roughness: 0.9 }), c = document.createElement('canvas'), k = c.getContext('2d'); c.width = 620; c.height = 324;
-  k.fillStyle = '#fdfcf5'; k.fillRect(0, 0, 620, 324); k.fillStyle = '#ef6a22'; k.fillRect(0, 0, 14, 324); k.fillStyle = '#14275a'; let s = 70; do k.font = `400 ${s}px Harbour, sans-serif`; while (k.measureText(title).width > 560 && (s -= 3)); k.fillText(title, 38, 84); k.font = '400 31px Outfit, sans-serif'; k.fillStyle = '#2c3a63'; let line = '', y = 142; for (const w of text.replaceAll("'", '’').split(' ')) { if (k.measureText(line + w).width > 540) { k.fillText(line, 38, y); line = ''; y += 43; if (y > 300) break; } line += `${w} `; }
+  k.fillStyle = '#fdfcf5'; k.fillRect(0, 0, 620, 324); k.fillStyle = '#ef6a22'; k.fillRect(0, 0, 14, 324); k.fillStyle = '#14275a'; let s = 70; do k.font = `400 ${s}px Harbour, sans-serif`; while (k.measureText(title).width > 560 && (s -= 3)); k.fillText(title, 38, 84); k.font = '400 31px Outfit, sans-serif'; k.fillStyle = '#2c3a63'; let line = '', y = 142; for (const w of text.replaceAll("'", '’').split(' ')) { if (k.measureText(line + w).width > 540) { k.fillText(line, 38, y); line = ''; y += 43; if (y > 300) break; } line += `${w} `; } if (y <= 300) k.fillText(line, 38, y);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const face = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.08, H - 0.08), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); face.position.z = 0.068; g.add(new THREE.Mesh(geo, mat), face); g.w = W; g.high = H; g.lit = (v) => shade(face.material.color, mat.color, v); g.free = () => { geo.dispose(); mat.dispose(); t.dispose(); face.geometry.dispose(); face.material.dispose(); }; return g;
 }
 
@@ -45,3 +46,9 @@ export const box = (w, h, d, mat, x, y, z) => solid(soft(w, h, d, Math.min(0.05,
 export const rod = (r, long, mat, x, y, z) => solid(new THREE.CylinderGeometry(r, r, long, 24), mat, x, y, z);
 export const lathe = (pts, mat) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 72), mat);
 export function place(g) { const root = new THREE.Group(); root.position.z = FZ; g.arena.front.add(root); g.onTick(() => root.scale.setScalar(g.w.S)); return root; }
+// a sheet of the chart on a wooden frame, for things to lie on. Stands behind the parts; frame says its colour
+export function board(w, h, { frame = 0xe3bf82, face = 0xf6f3e6, x = 0, y = 0, z = -0.75 } = {}) {
+  const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: frame, roughness: 0.8 }), paper = new THREE.MeshStandardMaterial({ color: face, roughness: 0.95 }), bar = (a, b, c, d) => { const m = solid(soft(a, b, 0.3, 0.05), wood, c, d, 0.1); g.add(m); };
+  g.add(solid(new THREE.BoxGeometry(w, h, 0.08), paper)); bar(w + 0.3, 0.22, 0, h / 2); bar(w + 0.3, 0.22, 0, -h / 2); bar(0.22, h, -w / 2, 0); bar(0.22, h, w / 2, 0); g.position.set(x, y, z); return g;
+}
+export const wipe = (room) => { room.traverse((o) => { o.geometry?.dispose(); }); room.clear(); };

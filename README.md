@@ -27,10 +27,12 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
 | `js/main.js` | Shows the home page, a course or a station (shared) |
 | `js/rag/map/` | The course page of the RAG course as a 3D sea map: `plan.js` says where the islands are for a landscape screen, a phone on its side and a portrait screen, `sights.js` has the landmark of every station, `land.js` the islands, `sea.js` the water, `map.js` puts it together. `js/rag/chart.js` makes the links on top, and a flat chart for browsers without 3D. |
-| `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts,  The voice in `film/boss/` comes from `films/boss_voice.py`: run it again when you change a task or an explanation. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
+| `js/rag/*/` small games | Besides its main game, a RAG station can have a short second one about a point that is hard to grasp: `vectors/votes.js`, `index/shifts.js`, `search/follow.js`, `augment/customs.js`, `answer/tip.js` and `checks/room.js`. Their numbers and answers come from `tools/rag_more.py`. |
+| `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
+| `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
 | `js/loads.js` | Which files each station needs, so they load side by side. Made by `tools/loads.py`: run it after adding or renaming a file in `js/` |
 | `sw.js` | Makes browsers check for new files on every visit, so nobody gets half an update (shared) |
-| `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared). For bigger 3D games: `workbench.js` (beads, threads, dragging), `glow.js` (sparks, beams, glow), `sfx.js` (effects, voice), `bench.js` (a small 3D bench inside a page) |
+| `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared). For bigger 3D games: `workbench.js` (beads, threads, dragging), `glow.js` (sparks, beams, glow), `sfx.js` (effects), `bench.js` (a small 3D bench inside a page) |
 | `css/site.css`, `css/play.css` | The look, and the look of the ready-made parts (shared) |
 | `css/<id>.css` | Styles for one station only (`css/inside.css`: stations 5 to 8, 12 and part of 11) |
 | `data/` | Real model results the pages show |
@@ -64,7 +66,7 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 Films with `"look": "night"` share one style: dark sets, pools of light, a slow camera. Its ready-made parts (cork board, paper slips,
-beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games; the voice of their boss comes from `films/rag_voice.py`. To make one you need
+beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games. To make one you need
 Node, ffmpeg, Python with `kokoro-onnx` and `soundfile`, the two Kokoro model files, and `gsap.min.js` and the sound effects in
 `films/assets/` (they come with HyperFrames and aren't in this repo; Raunak has them).
 

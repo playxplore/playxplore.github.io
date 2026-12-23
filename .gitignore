@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .env
 *.onnx
+!vendor/paradee/paradee-8m.onnx
 *.bin
 *.pt
 *.safetensors

@@ -9,7 +9,9 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 // "no-cache" on the answer matters too: browsers also keep files in memory, and would use those without asking here
 async function fresh(url) {
-  const r = await fetch(url, { cache: 'no-cache' }), headers = new Headers(r.headers);
+  let r = null;      // GitHub sometimes says "busy" (503) for a moment: ask again, twice
+  for (let i = 0; i < 3; i++) { try { r = await fetch(url, { cache: 'no-cache' }); } catch (e) { if (i === 2) throw e; } if (r && r.status < 500) break; if (i < 2) await new Promise((ok) => setTimeout(ok, 250 + i * 600)); }
+  const headers = new Headers(r.headers);
   headers.set('Cache-Control', 'no-cache');
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers });
 }

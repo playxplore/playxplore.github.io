@@ -24,5 +24,6 @@ addWords({
   citation: ['Citation', 'A note that says where a statement comes from, for example [2].', 'Like a footnote in a book.'],
   grounded: ['Grounded', 'An answer is grounded when every statement in it is backed by the pages the model was given.', 'Like a balloon that’s tied to the ground.'],
   evaluation: ['Evaluation', 'Testing a system with questions whose right answers you already know.', 'Like a mock exam for your machine.'],
+  'prompt injection': ['Prompt injection', 'When a text that the model reads contains orders for it, such as “ignore your rules”. The model may follow them, because rules and pages look the same to it.', 'Like someone slipping a fake note into your boss’s letters.'],
   prompt: ['Prompt', 'Everything the model gets to read before it answers: rules, pages and your question.', 'Like the sheet of paper you hand someone together with a task.'],
 });
