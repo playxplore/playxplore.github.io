@@ -1,10 +1,10 @@
-// Sounds for the 3D games: effects and, if you want them, a voice from a folder and a quiet hum, made with Tone.js.
-// Nothing loads or plays until sound is on. sfx() gives { play(name, strength), say(name), hush(), free() }.
+// Sounds for the 3D games: effects and, if you want it, a quiet hum, made with Tone.js. (The voice is in voice.js.)
+// Nothing loads or plays until sound is on. sfx() gives { play(name, strength), free() }.
 import { sound } from './sound.js';
 
 // wood: marimba, wood blocks and an accordion instead of bells and metal (the RAG course)
-export function sfx({ voices = '', hum = false, wood = false } = {}) {
-  let T = null, kit = null, building = null, gone = false, voice = null, last = 0; const kept = {};
+export function sfx({ hum = false, wood = false } = {}) {
+  let T = null, kit = null, building = null, gone = false, last = 0;
   const build = async () => {
     T = await sound.tone(); if (!T || gone) return;
     const out = new T.Limiter(-4).toDestination(), room = new T.Reverb({ decay: 2.4, wet: 0.28 }).connect(out), bus = new T.Gain(1).connect(room), sweep = new T.Filter(800, 'bandpass').connect(bus), low = new T.Filter(320, 'lowpass').connect(bus), bed = new T.Gain(0).connect(room), wah = new T.Filter(260, 'lowpass').connect(bed);
@@ -37,10 +37,7 @@ export function sfx({ voices = '', hum = false, wood = false } = {}) {
     power: (t) => { NOTES.forEach((n, i) => kit.bell.triggerAttackRelease(n, 0.3, t + i * 0.13, 0.7)); kit.pad.triggerAttackRelease(['C3', 'G3', 'E4'], 2.6, t); kit.thud.triggerAttackRelease('C1', 0.8, t + 1.75); },
     finale: (t) => { kit.thud.triggerAttackRelease('C1', 1, t); [['C3', 'G3', 'E4', 'C5'], ['F3', 'A3', 'F4', 'C5'], ['C3', 'G3', 'G4', 'E5']].forEach((c, i) => kit.pad.triggerAttackRelease(c, 1.5, t + i * 1.05)); ['E5', 'G5', 'C6', 'E6'].forEach((n, i) => kit.bell.triggerAttackRelease(n, 0.6, t + 2.2 + i * 0.12)); },
   };
-  const hush = () => { if (!voice) return; voice.pause(); voice = null; if (kit) kit.bus.gain.rampTo(1, 0.4); };
-  // the effects step back a little while the voice speaks
-  const say = (name) => { hush(); if (!sound.on || gone) return; const v = voice = kept[name] ||= new Audio(new URL(`${voices}/${name}.mp3`, document.baseURI).href); v.currentTime = 0; v.onended = () => { if (voice === v) hush(); }; if (kit) kit.bus.gain.rampTo(0.45, 0.3); v.play().catch((e) => { if (e.name !== 'AbortError') console.warn('voice', name, e.message); }); };
-  const off = sound.onChange((on) => { if (on) ready().then((ok) => { if (ok && hum) kit.bed.gain.rampTo(1, 1); }); else { hush(); if (kit) kit.bed.gain.rampTo(0, 0.2); } }); ready();
-  return { hush, say, get talking() { return !!voice; }, async play(name, k) { if (!(await ready())) return; const t = Math.max(T.now(), last + 0.015); last = t; try { FX[name]?.(t, k); } catch (e) { console.warn('sound', name, e.message); } },
-    free() { gone = true; off(); hush(); if (kit) { const all = kit; kit = null; all.bed.gain.rampTo(0, 0.3); all.bus.gain.rampTo(0, 0.4); setTimeout(() => Object.values(all).flat().forEach((x) => x.dispose()), 700); } } };
+  const off = sound.onChange((on) => { if (on) ready().then((ok) => { if (ok && hum) kit.bed.gain.rampTo(1, 1); }); else { if (kit) kit.bed.gain.rampTo(0, 0.2); } }); ready();
+  return { async play(name, k) { if (!(await ready())) return; const t = Math.max(T.now(), last + 0.015); last = t; try { FX[name]?.(t, k); } catch (e) { console.warn('sound', name, e.message); } },
+    free() { gone = true; off(); if (kit) { const all = kit; kit = null; all.bed.gain.rampTo(0, 0.3); all.bus.gain.rampTo(0, 0.4); setTimeout(() => Object.values(all).flat().forEach((x) => x.dispose()), 700); } } };
 }

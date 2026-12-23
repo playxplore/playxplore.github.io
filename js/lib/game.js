@@ -2,6 +2,7 @@
 import { h, P, btn, calm } from './ui.js';
 import { progress } from './progress.js';
 import { play } from './sound.js';
+import { guide } from './guide.js';
 
 // what you win: beads, or what the course says (see prize in js/courses.js)
 const prize = () => (document.documentElement.dataset.prize || 'bead,beads').split(',')[1];
@@ -9,7 +10,7 @@ export const beads = (n) => h('div', { class: 'beads', role: 'img', 'aria-label'
 
 export function game({ id, title, how, start }) {
   const best = h('p', { class: 'game-best' }), body = h('div', { class: 'game-body' });
-  const root = h('section', { class: 'game', 'data-game': id, 'aria-label': `Game: ${title}` }, h('div', { class: 'game-head' }, h('h2', { text: title }), best, P(how)), body);
+  const root = h('section', { class: 'game', 'data-game': id, 'aria-label': `Game: ${title}` }, h('div', { class: 'game-head' }, h('h2', { text: title }), best, P(how)), h('div', { class: 'game-stage' }, body)), talk = guide(root, body, root.querySelector('.game-head > p:last-child')); body.after(talk.cover);
   const showBest = () => { const n = progress.get().beads[id]; best.textContent = n ? `Best: ${n} of 3 ${prize()}` : 'Not played yet'; };
   showBest(); progress.onChange(showBest);
   const api = {
