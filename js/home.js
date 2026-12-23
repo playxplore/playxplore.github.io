@@ -3,6 +3,7 @@ import { COURSES } from './courses.js';
 import { MARKS } from './marks.js';
 import { progress } from './lib/progress.js';
 import { streak } from './lib/streak.js';
+import { wall } from './home/wall.js';
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -28,21 +29,28 @@ const bossCoin = (b) => { const el = h('span', { class: `f-coin f-${b.state}`, '
 const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 
 /* ---------- the home page: choose a course, nothing else ---------- */
-const SHOWN = COURSES.filter((c) => !c.hidden);      // hidden: still being built
 
+const shown = () => COURSES.filter((c) => !c.hidden);      // hidden: not finished yet, but its address already works
 export function home() {
-  const two = (n) => String(n).padStart(2, '0');
+  const list = shown();
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
-    h('ul', { class: 'hm-list' }, SHOWN.map((c, i) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
+    h('ul', { class: 'hm-list', style: `--n:${Math.min(3, list.length)}` }, list.map((c) => h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
       h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high' }),
-        h('span', { class: 'hm-text' }, h('small', {}, `${two(i + 1)} / ${two(SHOWN.length)}${n ? `  ·  ${n} of ${all} opened` : ''}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))); })))];
+        h('span', { class: 'hm-text' }, h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))))))];
 }
-// The ribbon and the 3D scenes draw everything, the names too. If they need longer than a moment, or if a device has no 3D graphics, stills of the same
-// scenes take their place. (A new still: open the page on localhost and save what document.querySelector('.hm-3d').test.still(0) returns.)
+// The posters are drawn by js/home/stage.js, the names too. If that needs longer than a moment, or if a device has no 3D graphics, stills of the same
+// posters take their place. (A new still: open the page on localhost and save what document.querySelector('.hm-3d').test.still(0) returns.)
+let art = null;
 export async function lively() {
-  const root = document.querySelector('.hm'); if (!root) return;
+  const root = document.querySelector('.hm'); if (!root) return; const { lay } = wall(root);
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
-  try { const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, SHOWN, stills); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
+  try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
+  // the course pages wait in the background, so that they are there at once
+  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js']) import(f).catch(() => {}); });
+}
+// Called before the page changes. From a course back to the selection, the drawing takes over, and says when the page may change. In a station it is put away
+export function passage(from, to, deep) {
+  const kept = art?.passage(); if (!kept) return null; if (deep) { kept.end(); return null; } return from && !to ? kept.back(from) : null;
 }
 
 /* ---------- a course: its stations as a path ---------- */
