@@ -24,7 +24,7 @@ export function loom(words, { onpick, label = (w) => w, color = 'var(--red)' } =
   // show(which word looks, [percent for every word], note for a word)
   root.show = (f, r, note = (v, i) => (v == null ? '' : `${Math.round(v)}%`)) => {
     from = f; row = r;
-    beads.forEach((b, i) => { b.classList.toggle('from', i === f); b.classList.toggle('later', i > f); b.style.setProperty('--glow', Math.min(1, (r[i] || 0) / 60)); notes[i].textContent = note(r[i], i) || '\u00a0'; });
+    beads.forEach((b, i) => { b.classList.toggle('from', i === f); b.classList.toggle('later', i > f); b.style.setProperty('--glow', Math.min(1, (r[i] || 0) / 60)); const text = note(r[i], i); notes[i].textContent = text || '\u00a0'; notes[i].classList.toggle('none', !text); });
     draw();
   };
   root.beads = beads;

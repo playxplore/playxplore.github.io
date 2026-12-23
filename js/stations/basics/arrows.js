@@ -120,7 +120,7 @@ export const arrows = () => game({
         picks.replaceChildren(...opts); out.replaceChildren();
       };
       const done = () => finish(score === 4 ? 3 : score === 3 ? 2 : 1, `You read ${score} of ${rounds.length} pairs right`,
-        'Same way scores 1, a right angle 0, opposite ways −1, and anything in between lands in between. The [[dot product]] measures how much two lists agree. Attention, station 6, runs on it.');
+        'Same way scores 1, a right angle 0, opposite ways −1, and anything in between lands in between. The [[dot product]] measures how much two lists agree. Attention, level 6, runs on it.');
       ask();
     };
     learn();

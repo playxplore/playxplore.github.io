@@ -55,7 +55,7 @@ export async function build(root) {
 
     block('Why does this matter?', null, h('div', { class: 'why3' },
       h('div', {}, h('h3', { text: 'Lists of numbers' }), P('They let a computer work with meaning: similar words can get similar lists.'), P('**Without them,** words would be bare labels, and “cat” would be as far from “kitten” as from “tax”.')),
-      h('div', {}, h('h3', { text: 'Dot product' }), P('It’s how one word asks another “how much do you matter to me?”. Attention, station 6, runs on it.'), P('**Without it,** the model would have no quick way to measure how well two things fit.')),
+      h('div', {}, h('h3', { text: 'Dot product' }), P('It’s how one word asks another “how much do you matter to me?”. Attention, level 6, runs on it.'), P('**Without it,** the model would have no quick way to measure how well two things fit.')),
       h('div', {}, h('h3', { text: 'Softmax' }), P('It turns scores into shares, both when a word shares out its attention and when the model picks the next word.'), P('**Without it,** scores could be below zero or add up to anything, so “how likely” would mean nothing.')))),
 
     block('Three quick questions', null, questions('basics', QUESTIONS)),
