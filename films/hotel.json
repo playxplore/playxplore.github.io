@@ -1,0 +1,206 @@
+{
+ "keyrack": {
+  "n": 1,
+  "title": "The key rack",
+  "lines": [
+   "Welcome to the grand hotel. Tonight, seventy two keys hang behind the front desk.",
+   "Every hook has a number. And every number is there only once.",
+   "A database keeps things in the same way: in tables.",
+   "One row is one room. One column says one thing about it, such as the price.",
+   "And the column that tells them all apart is the primary key.",
+   "But look. One hook is empty. Who has the key to three twelve?"
+  ]
+ },
+ "showme": {
+  "n": 2,
+  "title": "Show me",
+  "lines": [
+   "This hotel writes everything down. So how do you get an answer out of it?",
+   "You ask in a language called SQL. And the first word is always: select.",
+   "Select room, price, from rooms. Say what you want, and from which book.",
+   "The database brings exactly these columns, and leaves the rest behind.",
+   "You don’t say how to find it. You only say what you’d like to see.",
+   "Add order by price, and the cheapest room comes first."
+  ]
+ },
+ "only": {
+  "n": 3,
+  "title": "Only these",
+  "lines": [
+   "Seventy two rooms. But this guest wants one for less than fifteen coins.",
+   "Don’t read the whole list. Use the word where.",
+   "Where price is less than fifteen. Now every room has to answer: true, or false?",
+   "Only the true ones keep their light on.",
+   "With and, both conditions have to be true. With or, one of them is enough.",
+   "So mix them with care, and put brackets around what belongs together."
+  ]
+ },
+ "emptyhook": {
+  "n": 4,
+  "title": "The empty hook",
+  "lines": [
+   "One hook is empty. What does the hotel know about this key?",
+   "In the column for its return, there is nothing. Not zero, not a dash. Nothing at all.",
+   "The database calls this null. It means: nobody wrote it down.",
+   "Is nothing equal to nothing? The database shrugs, and says: unknown.",
+   "So never ask: equals null. Ask: is null.",
+   "And there it is. Room three twelve, taken at eleven forty, and never returned."
+  ]
+ },
+ "howmany": {
+  "n": 5,
+  "title": "How many?",
+  "lines": [
+   "It’s closing time, and the manager wants one number, not a thousand slips.",
+   "Count tells you how many rows there are. Sum adds them up.",
+   "Average, minimum, maximum: many rows go in, and one value comes out.",
+   "But be careful with empty fields. They aren’t counted, and they don’t weigh anything.",
+   "Four guests, two tips: the average is taken from two, not from four.",
+   "So always ask: what exactly am I counting?"
+  ]
+ },
+ "piles": {
+  "n": 6,
+  "title": "Into piles",
+  "lines": [
+   "The night train is here, and with it a mountain of luggage. How much of it goes to each floor?",
+   "One total doesn’t help here. We need one for every floor.",
+   "Group by floor. And every suitcase rolls onto its own pile.",
+   "Now count works once for each pile. Six floors, six answers.",
+   "But don’t ask a pile for the name of its owner. A pile has many.",
+   "In the answer, there’s only room for what the whole pile shares."
+  ]
+ },
+ "sieve": {
+  "n": 7,
+  "title": "Which piles?",
+  "lines": [
+   "In this hotel, a question travels by air, from station to station.",
+   "You write select first. But it isn’t read first.",
+   "First comes from: fetch the book. Then where: throw out single rows.",
+   "Then group by makes piles, and having throws out whole piles.",
+   "Only now does select pick the columns, and order by puts them in line.",
+   "That’s why where doesn’t know any totals yet. But having does."
+  ]
+ },
+ "registers": {
+  "n": 8,
+  "title": "Why many books?",
+  "lines": [
+   "The old porter wrote everything into one single book.",
+   "Then Ada moved to Oslo. He changed one line, and forgot the others.",
+   "Now the book says Paris, and it says Oslo. Which one is true?",
+   "So take it apart. One book for guests, one for rooms, and one for stays.",
+   "Every fact is written down once. And numbers lead from one book to the next.",
+   "If Ada moves again, you change one line, and it’s right everywhere."
+  ]
+ },
+ "match": {
+  "n": 9,
+  "title": "The match",
+  "lines": [
+   "Two books, one dance floor. The guests are on the left, the stays on the right.",
+   "How do they find each other? By the number on their card.",
+   "Join lays the books side by side, and on says which numbers have to fit.",
+   "Every pair becomes one row. Whoever came twice dances twice.",
+   "But if you forget the on, everybody dances with everybody.",
+   "That’s more than a hundred thousand pairs, and hardly one of them is right."
+  ]
+ },
+ "noshow": {
+  "n": 10,
+  "title": "Who never came?",
+  "lines": [
+   "Dinner for everybody in the guest book. But some of them never came.",
+   "An ordinary join doesn’t mention them. It only shows pairs.",
+   "Left join sets a chair for every guest, with or without a partner.",
+   "Where nobody sits, the database writes null.",
+   "And now the trick: keep only the empty chairs.",
+   "That’s how you find what isn’t there."
+  ]
+ },
+ "double": {
+  "n": 11,
+  "title": "Counted twice",
+  "lines": [
+   "Mister Walrus stayed for four nights. That’s what the book says.",
+   "Then he ordered dinner, champagne, and clean laundry.",
+   "Join the orders, and his stay appears three times, like in a hall of mirrors.",
+   "Add up the nights now, and you get twelve.",
+   "No error, no warning. Just a wrong number that looks quite normal.",
+   "So count the rows before the join, and after it. And add up first, then join."
+  ]
+ },
+ "stepwise": {
+  "n": 12,
+  "title": "One step at a time",
+  "lines": [
+   "Who spent more than the average guest? That’s too much for one step.",
+   "So build a staircase. The word with gives every step a name.",
+   "Step one: the bill for each stay.",
+   "Step two: the average of all bills. It stands on step one.",
+   "Step three: keep the bills above it. And at the top, the names.",
+   "Four small questions, and you can check each of them on its own."
+  ]
+ },
+ "ranking": {
+  "n": 13,
+  "title": "Ranking",
+  "lines": [
+   "Ladies and gentlemen, the prize for the most popular room!",
+   "Group by would only send us the winner. All the others would have to leave.",
+   "A window function keeps everybody on stage, and writes a place beside each name.",
+   "Over says who competes with whom. Partition by floor: six small contests.",
+   "If two are equal, rank gives both the same place, and leaves out the next.",
+   "Then keep place one, and you have the best room on every floor."
+  ]
+ },
+ "change": {
+  "n": 14,
+  "title": "Changing things",
+  "lines": [
+   "So far, we’ve only looked. Now you get the pen.",
+   "Update rooms, set price to one. Oh no. Somebody forgot the where!",
+   "Seventy two rooms, and each of them costs one coin.",
+   "Luckily, we had said begin. So it’s only written in pencil.",
+   "Rollback! The clock turns back, and every price is as it was.",
+   "Look first, change second. And only then, commit."
+  ]
+ },
+ "fast": {
+  "n": 15,
+  "title": "Fast",
+  "lines": [
+   "Find every entry for room three twelve. And quick, please!",
+   "Piet starts on page one, and reads all one thousand eight hundred and seventy seven lines.",
+   "Mister Heron opens a drawer. The cards in it are sorted by room.",
+   "Too high? Half of them are out. Too low? Half of the rest.",
+   "Eleven looks, and he’s there. That’s an index.",
+   "For a billion lines, he’d need about thirty. Piet is still reading."
+  ]
+ },
+ "wary": {
+  "n": 16,
+  "title": "SQL and AI",
+  "lines": [
+   "A new automaton sits at the desk. It writes SQL faster than anybody.",
+   "It never hesitates. But it doesn’t know your books.",
+   "How many guests aren’t from Vienna? A hundred and ninety one, it says.",
+   "It forgot the twenty seven who never told us their city.",
+   "So check every answer in a second way. And let it read, but never write.",
+   "Whatever a guest types goes into a sealed envelope. It’s a value, never a command."
+  ]
+ },
+ "frontdesk": {
+  "n": 17,
+  "title": "The interview",
+  "lines": [
+   "The manager is waiting. Eight questions, from easy to hard.",
+   "Don’t guess. Read each question twice, like a good porter.",
+   "What is one row? Can anything be empty? Can anything be there twice?",
+   "If you don’t know, say how you’d find out. That’s worth a lot.",
+   "And if all eight are right, there’s a key waiting for you.",
+   "It belongs to suite three twelve. Somebody should really look into that."
+  ]
+ }
+}

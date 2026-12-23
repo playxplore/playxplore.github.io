@@ -1,0 +1,3 @@
+// When does each line of a film begin, and when is a word said? Used by films/hotel.mjs.
+export const clock = (t, { lead = 2.1, gap = 0.36, gaps = {}, tail = 1.7 } = {}) => { const at = []; let x = lead; t.forEach((l, i) => { x += gaps[i] || 0; at.push(x); x += l.d + gap; }); return { at, total: Math.ceil((x - gap + tail) * 30) / 30 }; };
+export const watch = (at, row, total) => ({ total, L: (i) => at[i], E: (i) => at[i] + row[i].d, W: (i, w, n = 0) => { const h = row[i].w.filter(([y]) => y === w)[n]; if (!h) throw new Error(`line ${i} has no "${w}": ${row[i].w.map((x) => x[0]).join(' ')}`); return at[i] + h[1]; } });

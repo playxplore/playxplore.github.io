@@ -25,8 +25,12 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 .hm-leaving h1 { opacity: 0; }
 @media (min-width: 1121px) and (orientation: landscape) { .hm-list[style*="4"] { margin-top: max(26px, calc((100vh - 26vw) / 2 - 116px)); } }
 @media (max-width: 1120px) and (orientation: landscape) { .hm-list[style*="4"] { --n: 2 !important; } }      /* four posters: one row, or two rows of two */
+/* more than four posters: rows of three. A last row with one or two stands in the middle. On a wide screen, two rows fit into one window */
+.hm-list.hm-many { --gap: clamp(30px, 4vw, 76px); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(34px, 5vh, 58px) var(--gap); margin-top: clamp(14px, 2.4vh, 30px); max-width: min(100%, calc(max(250px, (100vh - 258px) / 2 * .807) * 3 + var(--gap) * 2)); } .hm-many > li { grid-column: span 2; } .hm-many > li:last-child:nth-child(3n + 2) { grid-column: 4 / span 2; } .hm-many > li:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; } .hm-many > li:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
 @media (orientation: portrait), (max-width: 560px) { .hm-list { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } }
-@media (max-width: 560px) { .hm-list { max-width: none; gap: 46px; margin-top: 26px; padding: 0 6px; } }
+@media (orientation: portrait) and (min-width: 700px) { .hm-list.hm-many { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 88vw; gap: 48px 44px; } .hm-many > li, .hm-many > li:nth-last-child(2):nth-child(3n + 1), .hm-many > li:last-child:nth-child(3n + 2), .hm-many > li:last-child:nth-child(3n + 1) { grid-column: span 2; } .hm-many > li:last-child:nth-child(odd) { grid-column: 2 / span 2 !important; } }
+@media (orientation: portrait) and (max-width: 699px), (max-width: 560px) { .hm-list.hm-many { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } .hm-many > li:nth-child(n):nth-child(n) { grid-column: auto !important; } }
+@media (max-width: 560px) { .hm-list, .hm-list.hm-many { max-width: none; gap: 46px; margin-top: 26px; padding: 0 6px; } }
 @media (prefers-reduced-motion: reduce) { .hm-3d, .hm-screen { transition: none; } }
 
 /* ---------- a course ---------- */

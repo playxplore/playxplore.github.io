@@ -1,0 +1,49 @@
+// SQL basics, level 11: a join can multiply rows. In the hall of mirrors, one stay appears once for every order.
+import { h, room, sheet, newWords, block, flow, movie, game, questions, bench, code, sql, grid, rounds, several, sorter, dialer, choice, source, pair, live } from '../parts.js';
+import { ask } from '../desk.js';
+import { pic, table, at, words, arrow, plate, face, coin, C } from '../draw.js';
+import { play } from '../../lib/sound.js';
+
+export async function build(root) {
+  const [a, b] = await Promise.all([ask('SELECT SUM(nights) AS nights FROM stays'), ask('SELECT SUM(s.nights) AS nights FROM stays s JOIN orders o ON o.stay_id = s.stay_id')]);
+  root.append(top(), sheet(
+    newWords('fan-out', 'join', 'cte'),
+    movie('double', 'Counted twice', 26),
+    block('One row becomes many', ['A join makes one row for each pair. If a stay has three orders, the stay is there three times afterwards, with all its nights. If you now add up the nights, you count them three times. That’s called [[fan-out]].', 'The nasty thing is: nothing breaks. No error, no warning. Only a number that’s too big, and that looks quite normal.'],
+      pair(live('SELECT SUM(nights) AS nights\nFROM stays', a), live('SELECT SUM(s.nights) AS nights\nFROM stays s\nJOIN orders o\n  ON o.stay_id = s.stay_id', b))),
+    game({ id: 'double-mirrors', title: 'Which number is lying?', how: 'In the hall of mirrors, some things are there several times. Find the totals that are too high, and repair them.', start: mirrors }),
+    block('Three ways out', null, flow('How to count right', [
+      ['First add up, then join', pic('Orders are squeezed into one row first', table(16, 40, ['stay', 'amount'], [['7', '6'], ['7', '3'], ['7', '11']], { w: 58, h: 24 }), arrow(144, 88, 176, 88), table(186, 64, ['stay', 'total'], [['7', '20']], { w: 56, h: 26, lit: [0] }))],
+      ['Count each thing once: DISTINCT', pic('COUNT DISTINCT', plate(160, 74, 'COUNT(DISTINCT', { s: 22, w: 220 }), plate(160, 116, 'stay_id)', { s: 22, w: 140 }))],
+      ['Ask two questions instead of one', pic('Two slips', plate(90, 88, 'nights', { s: 24, w: 116 }), plate(230, 88, 'orders', { s: 24, w: 116, c: '#cf8a6a' }))],
+    ]), code('WITH bill AS (\n  SELECT stay_id, SUM(amount) AS total\n  FROM orders\n  GROUP BY stay_id\n)\nSELECT SUM(s.nights), SUM(bill.total)\nFROM stays s\nLEFT JOIN bill ON bill.stay_id = s.stay_id')),
+    bench({ tries: [['Right: only stays', 'SELECT SUM(nights)\nFROM stays'], ['Wrong: with orders', 'SELECT SUM(s.nights)\nFROM stays s\nJOIN orders o ON o.stay_id = s.stay_id'], ['Look at the copies', 'SELECT s.stay_id, s.nights, o.item\nFROM stays s\nJOIN orders o ON o.stay_id = s.stay_id\nORDER BY s.stay_id'], ['The test: do rows grow?', 'SELECT (SELECT COUNT(*) FROM stays) AS before_join,\n       COUNT(*) AS after_join\nFROM stays s\nJOIN orders o ON o.stay_id = s.stay_id'], ['Repaired with WITH', 'WITH bill AS (\n  SELECT stay_id, SUM(amount) AS total\n  FROM orders\n  GROUP BY stay_id\n)\nSELECT SUM(s.nights), SUM(bill.total)\nFROM stays s\nLEFT JOIN bill ON bill.stay_id = s.stay_id']], tables: ['stays', 'orders', 'luggage'] }),
+    block('Three quick questions', null, questions('double', [
+      { q: 'You join guests with stays and luggage. A guest has 3 stays and 2 pieces. How many rows?', a: 2, pic: pic('Three times two', words(160, 108, '3 × 2', { s: 56 })), o: ['3', '5', '6'], why: 'Every stay is paired with every piece. Two fan-outs multiply each other, and both totals become wrong.' },
+      { q: 'What’s the quickest test for fan-out?', a: 0, pic: pic('Count before and after', plate(84, 88, '520', { s: 34, w: 104 }), arrow(144, 88, 176, 88), plate(240, 88, '968', { s: 34, w: 104, c: '#e0566b' })), o: ['Compare COUNT(*) before and after the join', 'Sort the table', 'Run it twice'], why: 'If there are suddenly more rows than stays, then stays were copied.' },
+      { q: 'You join orders with stays, to see the room. Is SUM(o.amount) wrong now?', a: 1, pic: pic('Many orders, one stay', table(20, 42, ['order', 'stay'], [['1', '7'], ['2', '7'], ['3', '8']], { w: 56, h: 26 }), table(196, 56, ['stay', 'room'], [['7', '204'], ['8', '610']], { w: 54, h: 26 })), o: ['Yes, always', 'No, each order still appears once', 'Only with LEFT JOIN'], why: 'An order has exactly one stay, so orders aren’t copied. Only the “one” side multiplies, never the “many” side.' },
+    ])),
+    source()));
+}
+const ITEMS = [['dinner', 6], ['champagne', 11], ['laundry', 3], ['breakfast', 2], ['theatre tickets', 8]];
+function top() {
+  let n = 3; const hall = h('div', { class: 'hh-mirrors no-voice' }), out = h('div', { class: 'hh-two up' }), dial = dialer('Orders for this stay', 0, 5, 1, n, (v) => String(v), (v) => { n = v; draw(); });
+  const draw = () => { hall.replaceChildren(...Array.from({ length: Math.max(1, n) }, (_, i) => h('div', { class: `hh-copy ${n === 0 ? 'gone' : ''}`, style: `--i:${i}` }, h('img', { src: 'art/hotel/g-walrus.webp', alt: '' }), h('b', { text: n === 0 ? 'no row' : '4 nights' })))); const rows = ITEMS.slice(0, n).map(([i, a]) => ['stay 7', 4, i, a]); out.replaceChildren(grid({ columns: ['stay', 'nights', 'item', 'amount'], rows }, { most: 5, name: 'After the join' }), h('div', { class: 'hh-verdict' }, h('small', { text: 'SUM(nights) says' }), h('b', { class: n === 1 ? 'ok' : 'bad', text: n ? 4 * n : 'NULL' }), h('small', { text: 'Mr. Walrus really stayed 4 nights.' }))); play('tap'); scene?.says(n === 0 ? 'No order, no pair, no row. Now even the four nights have disappeared.' : n === 1 ? 'With one order it happens to be right. That’s why this mistake is so rarely found while testing.' : `${n} orders, ${n} mirror images, and ${4 * n} nights instead of 4.`); scene?.man.mood(n > 1 ? 'heron-shock' : 'heron-strict'); };
+  let scene = null; scene = room({ place: 'mirror', name: 'Counted twice', who: 'heron-shock', lede: '“In this hall you see yourself once in every mirror. Funny for guests. For a bill, it’s a disaster.”', inside: h('div', { class: 'hh-tools' }, dial, hall, out) }); draw(); return scene;
+}
+function mirrors(api) {
+  const r = rounds(api, 3), Q = (t) => () => code(t);
+  const one = () => { r.part(1, 'Is this number right, or too high?'); sorter(r, [
+    [Q('SELECT SUM(nights)\nFROM stays'), 0, 'One book, no join, no copies.'], [Q('SELECT SUM(s.nights)\nFROM stays s\nJOIN orders o USING (stay_id)'), 1, 'Every stay appears once per order, and its nights too.'], [Q('SELECT SUM(o.amount)\nFROM orders o\nJOIN stays s USING (stay_id)'), 0, 'Each order has exactly one stay. Nothing is copied on the side of the orders.'], [Q('SELECT SUM(s.nights)\nFROM stays s\nJOIN rooms r USING (room)'), 0, 'Each stay has exactly one room, so no stay is doubled.'], [Q('SELECT COUNT(*)\nFROM guests g\nJOIN stays s USING (guest_id)'), 1, 'As a number of guests it’s too high: whoever comes three times counts three times. `COUNT(DISTINCT g.guest_id)` would be right.'], [Q('SELECT SUM(r.price)\nFROM rooms r\nJOIN stays s USING (room)'), 1, 'As the price of all rooms it’s far too high: every room appears once per stay.'],
+  ], [['Right', pic('One guest', face(160, 88, '#7fd6a0'))], ['Too high', pic('Copies of a guest', ...[0, 1, 2, 3].map((i) => `<g opacity="${1 - i * 0.22}">${face(86 + i * 50, 88, '#e0566b')}</g>`))]], two, { head: 'The question' }); };
+  const two = () => { r.part(2, ''); r.tasks([
+    { goal: 'How many different guests ordered champagne at least once? One number, and nobody counted twice.', sql: "SELECT ¦COUNT( ¦DISTINCT ¦s.guest_id ¦) ¦FROM ¦orders o ¦JOIN ¦stays s ¦ON ¦s.stay_id ¦= ¦o.stay_id ¦WHERE ¦o.item ¦= ¦'champagne'", extra: ['COUNT(*)', 'o.order_id', 'SUM(o.amount)'], hint: 'Count guests, not orders. DISTINCT inside the brackets.', why: 'Some guests ordered champagne several times. DISTINCT counts each of them once.' },
+    { goal: 'The honest total: the sum of all nights, and the sum of all orders, in one row. Add up each book on its own.', sql: 'SELECT ¦(SELECT SUM(nights) FROM stays) ¦, ¦(SELECT SUM(amount) FROM orders)', extra: ['FROM stays s JOIN orders o', 'SUM(nights)', 'SUM(amount)'], hint: 'Two questions in brackets, with a comma in between. No join at all.', why: 'If two things have nothing to do with each other, don’t join them. Two small questions are safer than one big one.' },
+  ], three); };
+  const three = () => { r.part(3, ''); several(r, [
+    [() => grid({ columns: ['month', 'nights', 'nights after a join'], rows: [['October', 720, 1310], ['November', 460, 455]] }, { name: 'Made-up numbers' }), 'In November the number is smaller after the join. How can that be?', [['Stays without an order dropped out', true], ['The database rounds down', false], ['That’s impossible', false]], 'Two mistakes at once: some stays are doubled, others are missing. Sometimes they almost cancel each other out, and that’s the most dangerous case.'],
+    [() => code('SELECT g.name, COUNT(s.stay_id), COUNT(l.piece_id)\nFROM guests g\nJOIN stays s USING (guest_id)\nJOIN luggage l USING (guest_id)\nGROUP BY g.guest_id'), 'A guest with 3 stays and 2 pieces of luggage. What do both columns say?', [['6 and 6', true], ['3 and 2', false], ['5 and 5', false]], 'Every stay meets every piece: 3 times 2. Both numbers are wrong.'],
+    [() => code('SELECT SUM(DISTINCT nights)\nFROM stays'), 'Somebody “repaired” it with SUM(DISTINCT nights). Is that good?', [['No, now two different stays with 3 nights count only once', true], ['Yes, every stay counts once', false], ['Yes, but it’s slow', false]], 'DISTINCT looks at the value, not at the stay. It’s only safe when you count keys.'],
+  ], 'Finish', () => r.end(14, 'No mirror fools you!', 'You’ve found the way out.', 'A join copies rows from the “one” side. Compare COUNT(*) before and after, and add things up before you join.')); };
+  one();
+}

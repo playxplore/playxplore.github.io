@@ -4,6 +4,7 @@ import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
 import { STATIONS as LEARN } from './learn/stations.js';
 import { STATIONS as KITCHEN } from './kitchen/stations.js';
+import { STATIONS as HOTEL } from './hotel/stations.js';
 import { STATIONS as RAIL } from './rail/stations.js';
 import { STATIONS as ICE } from './agents/stations.js';
 
@@ -61,7 +62,19 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
   {
-    id: 'apis', css: 'css/rail.css', rail: true, hidden: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js. hidden: not on the start page yet
+    id: 'sql', css: 'css/hotel.css', rack: true, prize: ['key', 'keys'],      // rack: its course page is js/hotel/lobby.js
+    name: 'SQL basics',
+    line: 'Ask a database anything.',
+    question: 'Who has the key to 312?',
+    ask: 'The night of 17 November 1928',      // this case travels through the course
+    intro: 'Suite 312 is empty tonight. Still, somebody took its key at 23:40, and it never came back. You’re new at the front desk. The hotel writes everything down, so the answer is in its books. You only have to learn how to ask them. The language for that is called SQL.',
+    folder: 'hotel',
+    sections: [['Ask one book', 4], ['Count and sort', 3], ['Connect the books', 4], ['Think in steps', 2], ['Work with care', 4]],
+    stations: HOTEL,
+    boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the books, and only your own questions.', key: 'hotel-boss', won: 'frontdesk-boss' },
+  },
+  {
+    id: 'apis', css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
     name: 'How APIs and MCP work',
     line: 'Give an AI tools it can use.',
     question: 'How do APIs and MCP work?',
@@ -73,7 +86,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Connect the servers, hand out the keys, and stop the wrong calls.', owner: 'Ghanshyam', games: ['An AI wants to answer the train question, and you build everything it needs'], key: 'rail-boss', won: 'talk-boss' },
   },
   {
-    id: 'agents', css: 'css/agents.css', ice: true, hidden: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js. hidden: not on the start page yet
+    id: 'agents', css: 'css/agents.css', ice: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js
     name: 'How AI agents work',
     line: 'An AI that decides its own next step.',
     question: 'How do AI agents work?',

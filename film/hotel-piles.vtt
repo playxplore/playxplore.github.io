@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.160 --> 00:00:05.480
+The night train is here, and with it a mountain of luggage.
+
+00:00:05.480 --> 00:00:07.303
+How much of it goes to each floor?
+
+00:00:07.533 --> 00:00:09.333
+One total doesn’t help here.
+
+00:00:09.333 --> 00:00:11.002
+We need one for every floor.
+
+00:00:11.212 --> 00:00:12.332
+Group by floor.
+
+00:00:12.332 --> 00:00:14.834
+And every suitcase rolls onto its own pile.
+
+00:00:15.064 --> 00:00:17.144
+Now count works once for each pile.
+
+00:00:17.144 --> 00:00:19.052
+Six floors, six answers.
+
+00:00:19.242 --> 00:00:21.862
+But don’t ask a pile for the name of its owner.
+
+00:00:21.862 --> 00:00:23.133
+A pile has many.
+
+00:00:23.343 --> 00:00:26.664
+In the answer, there’s only room for what the whole pile shares.
