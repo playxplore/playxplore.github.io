@@ -8,12 +8,13 @@ const open = (async () => {
   const db = new SQL.Database(); db.run(await r.text()); first = db.export(); db.close();      // export() closes and reopens the file: the copy is taken once
 })();
 const book = (name) => { if (!books[name]) { books[name] = new SQL.Database(first); books[name].run(name === 'main' ? 'PRAGMA query_only = 1' : 'PRAGMA foreign_keys = 1'); } return books[name]; };
-function ask(name, sql) {
+function ask(name, sql, params) {
   const db = book(name), all = [], t = performance.now();
+  if (params) { const st = db.prepare(sql, params), columns = st.getColumnNames(), rows = []; while (rows.length < CAP && st.step()) rows.push(st.get()); st.free(); return { columns, rows, more: false, changed: 0, all: [], ms: performance.now() - t }; }      // the values travel apart from the question
   for (const st of db.iterateStatements(sql)) { const columns = st.getColumnNames(), rows = []; let n = 0, more = false; while (st.step()) { if (columns.length) rows.push(st.get()); if (++n >= CAP) { more = true; break; } } all.push({ columns, rows, more, changed: columns.length ? 0 : db.getRowsModified() }); }
   const shown = all.filter((x) => x.columns.length).at(-1) || all.at(-1) || { columns: [], rows: [], changed: 0 };
   return { ...shown, all, ms: performance.now() - t };
 }
-onmessage = async ({ data: { id, name = 'main', sql, reset } }) => {
-  try { await open; if (reset) { books[name]?.close(); delete books[name]; } postMessage({ id, ...(sql == null ? {} : ask(name, sql)) }); } catch (e) { postMessage({ id, error: String(e.message || e) }); }
+onmessage = async ({ data: { id, name = 'main', sql, params, reset } }) => {
+  try { await open; if (reset) { books[name]?.close(); delete books[name]; } postMessage({ id, ...(sql == null ? {} : ask(name, sql, params)) }); } catch (e) { postMessage({ id, error: String(e.message || e) }); }
 };

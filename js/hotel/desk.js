@@ -25,6 +25,7 @@ export const write = (list) => list.reduce((s, t, i) => s + (i === 0 ? '' : BREA
 
 /* ---------- a question made of tiles ---------- */
 // task: { goal, sql: 'SELECT ¦room ¦FROM ¦keylog', extra: [tiles that aren't needed], ordered, hint, why, most }. done(points, 0 to 2)
+// task.accept(r): for free questions. Any answer in which the fact can be seen is right; task.needs says what is looked for
 // task.check: for changes. A question that shows if the change was right. Both are tried on a fresh copy of the books
 export function compose(task, { right, wrong, say, done, book = 'main' }) {
   const put = async (text) => { if (!task.check) return ask(text, { book }); await putBack('sand'); const r = await ask(text, { book: 'sand' }); return r.error ? r : ask(task.check, { book: 'sand' }); };
@@ -37,16 +38,16 @@ export function compose(task, { right, wrong, say, done, book = 'main' }) {
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
   const run = async () => {
     const text = typing ? box.value.trim() : write(list); if (!text || over || go.disabled) return; go.disabled = true; const r = await put(text), w = wanted || (wanted = await put(goalSql)); go.disabled = false; if (!root.isConnected || over) return;
-    const ok = same(r, w, task.ordered); yours.replaceChildren(h('h4', { text: task.check ? 'The books after your change' : 'Your answer' }), grid(r, { most: task.most || 5 })); yours.classList.remove('flash'); void yours.offsetWidth; yours.classList.add('flash'); yours.dataset.ok = ok ? 1 : 0;
-    if (ok) { over = true; root.classList.add('solved'); right(); say(`${shown ? 'That’s it.' : miss ? 'Yes, that’s it now!' : 'Exactly right, at the first try!'} ${task.why}`); done(shown ? 0 : miss ? 1 : 2); return; }
-    miss++; wrong(); const n = w.rows.length, m = r.rows?.length; let what = r.error ? r.says : r.columns.length !== w.columns.length ? `You show ${r.columns.length} ${r.columns.length === 1 ? 'column' : 'columns'}. The porter wants ${w.columns.length}: ${w.columns.join(', ')}.` : m !== n ? `You get ${m} ${m === 1 ? 'row' : 'rows'}. The porter wants ${n}.` : same(r, w) ? 'These are the right rows, but in the wrong order.' : 'The number of rows is right, but what’s in them isn’t. Compare the two tables.';
+    const ok = task.accept ? !r.error && r.columns.length > 0 && task.accept(r) : same(r, w, task.ordered); yours.replaceChildren(h('h4', { text: task.check ? 'The books after your change' : task.accept ? 'What the books say' : 'Your answer' }), grid(r, { most: task.most || 5 })); yours.classList.remove('flash'); void yours.offsetWidth; yours.classList.add('flash'); yours.dataset.ok = ok ? 1 : 0;
+    if (ok) { over = true; root.classList.add('solved'); right(); say(`${shown ? 'That’s it.' : miss ? 'Yes, that’s it now!' : task.accept ? 'There it is!' : 'Exactly right, at the first try!'} ${task.why}`); done(shown ? 0 : miss ? 1 : 2); return; }
+    miss++; wrong(); const n = w.rows.length, m = r.rows?.length; let what = r.error ? r.says : task.accept ? (!r.columns.length ? 'That was no question, but a change. Ask with SELECT.' : m === 0 ? 'No rows at all. Something in your condition is too strict.' : m > 12 ? `${m} rows. That’s too many to be a clue. Narrow it down.` : 'It isn’t in there yet, or there’s too much around it.') : r.columns.length !== w.columns.length ? `You show ${r.columns.length} ${r.columns.length === 1 ? 'column' : 'columns'}. The porter wants ${w.columns.length}: ${w.columns.join(', ')}.` : m !== n ? `You get ${m} ${m === 1 ? 'row' : 'rows'}. The porter wants ${n}.` : same(r, w) ? 'These are the right rows, but in the wrong order.' : 'The number of rows is right, but what’s in them isn’t. Compare the two tables.';
     if (miss >= 2 && task.hint) what += ` A hint: ${task.hint}`; say(what); if (miss >= 3) help.hidden = false;
   };
   const go = btn('Ask the books', run, 'go'), help = btn('Show me', () => { shown = true; list = [...need]; at = list.length; box.value = goalSql; draw(); say('This is one way to ask it. Read it once, then press “Ask the books”.'); }, 'quiet'); help.hidden = true;
   const clear = btn('Clear', () => { list = []; at = 0; box.value = ''; draw(); }, 'quiet'), flip = btn('Type it instead', () => { typing = !typing; if (typing) box.value = write(list); box.hidden = !typing; line.hidden = typing; flip.textContent = typing ? 'Use the tiles' : 'Type it instead'; if (typing) box.focus(); }, 'quiet');
   const tray = h('div', { class: 'hh-tray', role: 'group', 'aria-label': 'Tiles' }, all.map((t) => h('button', { type: 'button', class: `hh-t ${kind(t)}`, text: t, onclick: () => add(t) })));
   const root = h('div', { class: 'hh-compose' }, h('div', { class: 'hh-ask no-voice' }, line, box, tray, h('div', { class: 'row' }, go, clear, flip, help)), h('div', { class: 'hh-both no-voice' }, want, yours)); draw();
-  put(goalSql).then((w) => { if (w.error) console.error('task', goalSql, w.error); wanted = w; want.replaceChildren(h('h4', { text: task.check ? 'How the books should look' : 'What the porter wants' }), grid(w, { most: Math.min(4, task.most || 4) })); });
+  put(goalSql).then((w) => { if (w.error) console.error('task', goalSql, w.error); wanted = w; if (task.needs) return want.replaceChildren(h('h4', { text: 'What the case needs' }), h('p', { class: 'hh-needs', text: task.needs })); want.replaceChildren(h('h4', { text: task.check ? 'How the books should look' : 'What the porter wants' }), grid(w, { most: Math.min(4, task.most || 4) })); });
   root.solve = () => { list = [...need]; at = list.length; typing = false; draw(); return run(); }; return root;      // for tests
 }
 

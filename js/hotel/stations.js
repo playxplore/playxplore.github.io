@@ -17,6 +17,6 @@ export const STATIONS = [
   s('ranking', 'Ranking', 'Window functions compare a row with its neighbours, and keep every row.', 'Put the best on the podium, floor by floor'),
   s('change', 'Changing things', 'INSERT, UPDATE and DELETE, and how to take a mistake back.', 'Turn back the clock before the manager comes'),
   s('fast', 'Fast', 'An index finds a row without reading the whole book.', 'Race the card index against the ledger'),
-  s('wary', 'SQL and AI', 'Check what a machine writes, and never let a guest finish your sentence.', 'Four questions from an automaton, and one of them lies'),
+  s('wary', 'SQL and AI', 'Check what a machine writes, and never let a guest finish your sentence.', 'Seven answers from an automaton. Which ones can you trust?'),
   s('frontdesk', 'The interview', 'A practice job interview about everything above.', 'New questions every time, answered in real SQL'),
 ];

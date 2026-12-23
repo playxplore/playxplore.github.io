@@ -12,7 +12,7 @@ const PLAIN = [
   [/FOREIGN KEY/, () => 'Another book still points to this row, so the database refused.'], [/UNIQUE constraint failed: (\S+)/, (m) => `There’s already a row with this ${m[1].split('.').pop()}. The database refused.`], [/NOT NULL constraint failed: (\S+)/, (m) => `${m[1].split('.').pop()} may not stay empty. The database refused.`], [/SELECTs to the left and right/, () => 'Both halves of a UNION need the same number of columns.'],
 ];
 export const plain = (e) => { for (const [re, say] of PLAIN) { const m = e.match(re); if (m) return say(m); } return e; };
-export async function ask(sql, { book = 'main', wait = 9000 } = {}) { const r = await send({ sql, name: book }, wait); return r.error ? { ...r, says: r.stopped ? r.error : plain(r.error) } : r; }
+export async function ask(sql, { book = 'main', wait = 9000, params } = {}) { const r = await send({ sql, name: book, params }, wait); return r.error ? { ...r, says: r.stopped ? r.error : plain(r.error) } : r; }
 export const putBack = (book = 'sand') => send({ reset: true, name: book }, 9000);
 // the same answer? names of columns don't matter, and the order of rows only if ordered
 const cell = (v) => (typeof v === 'number' ? (Math.round(v * 1e6) / 1e6).toString() : v === null ? '\u0000null' : String(v)), line = (r) => r.map(cell).join('\u0001');
