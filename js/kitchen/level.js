@@ -1,6 +1,7 @@
 // The parts that every level of the kitchen course is made of.
 import { h, P, btn, term, shuffle } from '../lib/ui.js';
 import { code, language, onLanguage, tabs } from './code.js';
+import { film } from '../lib/film.js';
 
 export const title = (name, lede) => h('div', { class: 'kn-title' }, h('h1', { text: name }), P(lede, 'lede'));
 export const newWords = (...list) => h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), list.map((w) => term(w)));
@@ -8,6 +9,8 @@ export const flow = (label, list) => h('ol', { class: 'flow', 'aria-label': labe
 // a small painted scene that stands beside a paragraph. Goes into a block() as its first extra
 export const spot = (art) => { const d = h('div', { class: 'kn-spot', 'aria-hidden': 'true' }); d.innerHTML = art; return d; };
 export const sheet = (...parts) => h('div', { class: 'kn-sheet' }, parts);
+// the anime film of a level, on a cinema screen (made with films/anime.mjs)
+export const movie = (id, name, seconds) => h('div', { class: 'kn-cinema' }, film(id, name, seconds));
 // the dark panel under a kitchen: buttons and what happened
 export const panel = (...parts) => h('div', { class: 'kn-under' }, parts);
 export const dial = (label, min, max, step, value, show, change) => { const out = h('output', { text: show(value) }), input = h('input', { type: 'range', min, max, step, value, 'aria-label': label, oninput: () => { out.textContent = show(+input.value); change(+input.value); } }), el = h('label', { class: 'kn-dial' }, h('span', { text: label }), out, input); el.input = input; return el; };

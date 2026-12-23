@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race, language, onLanguage, tabs, code } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, words, arrow, pot } from '../draw.js';
 import { crate } from '../figures.js';
 import { figure, actor } from '../cast.js';
@@ -18,6 +18,7 @@ export async function build(root) {
   const [data, labs] = await Promise.all([load('kitchen'), load('kitchen-labs')]);
   root.append(...film(['store', 'stall', 'cork']), entrance(labs.door), sheet(
     newWords('validation', 'pydantic', 'zod', 'schema', 'json', 'runtime'),
+    movie('kitchen-door', 'Check it at the door', 37),
     block('Someone who looks into the box', 'The inspector of the last level only reads code. At the door, you need someone who opens every box while the program runs. That’s called [[validation]]. In Python, most people use [[pydantic|Pydantic]], in TypeScript [[zod|Zod]]. You write a [[schema]] once, and it checks every delivery.',
       flow('A check at the door in three pictures', [
         ['A box arrives from outside', pic('A closed crate and the doorman', at(84, 92, figure('dog', 'calm'), 0.66), at(224, 96, crate(), 2))],
