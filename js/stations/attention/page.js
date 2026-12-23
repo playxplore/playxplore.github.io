@@ -17,7 +17,7 @@ export async function build(root) {
   const [d, b] = await Promise.all([load('attention'), load('block')]), words = nice(d.looks[0].text).split(' ');
   root.append(opening(d.looks[0], words), ...about({
     title: 'Every word looks back', text: ['The animal didn’t cross the street because **it** was too scared. You know at once what “it” means. A Transformer finds out with [[attention]]: every word looks back, and takes in the words that matter.', `We switched attention off everywhere in GPT-2. Its best guess went from “${b.floors[12][0][0]}” to “${b.noattention[0][0]}”: common in English, but nothing to do with our animal.`],
-    movie: ['attention', 'Who is “it”?', 33], words: ['attention', 'query', 'key', 'value', 'mask'],
+    movie: ['attention', 'Attention', 35], words: ['attention', 'query', 'key', 'value', 'mask'],
     flow: [
       { title: 'In: words on their own', text: 'So far, “it” could be anything.', pic: svg('Three separate words', bead(60, 85, 'animal'), bead(170, 85, 'street'), bead(266, 85, 'it', { f: C.gold })) },
       { title: 'What happens: look back', text: 'Each word picks out the earlier words that matter to it.', pic: svg('A thick thread from it to animal and a thin one to street', look()) },

@@ -8,7 +8,7 @@ export const lab = ({ title, text, tools = [], plot, wide = false, cls = '' }) =
 
 // movie: [file, name, seconds]. flow: three pictures, [{ title, text, pic }]
 export const about = ({ title, text, movie: [id, name, secs], words, flow = [] }) => [
-  h('section', { class: 'explain' }, h('div', {}, h('h2', { text: title }), [text].flat().map((t) => P(t))), film(id, name, secs, '?v=space1')),
+  h('section', { class: 'explain' }, h('div', {}, h('h2', { text: title }), [text].flat().map((t) => P(t))), h('div', { class: 'tf-film' }, film(id, name, secs, '?v=moon1'), h('p', { class: 'no-voice', text: 'In the film, the percentages next to words and the token numbers are GPT-2’s own. Coloured blocks and points of light only show the idea. The paintings were made with an AI, Nano Banana.' }))),
   h('p', { class: 'words no-voice' }, h('b', { text: 'New words here. Tap one: ' }), words.map((w) => term(w))),
   flow.length ? h('div', { class: 'strip', role: 'group', 'aria-label': 'This step in three pictures' }, flow.map((f) => h('figure', {}, art(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))) : null,
 ].filter(Boolean);

@@ -21,7 +21,7 @@ export async function build(root) {
   root.append(
     opening(one),
     ...about({ title: 'From scores to one word', text: `After all its floors, GPT-2 does one last thing: it gives every one of its ${n} tokens a [[score]] for the gap. Softmax turns the scores into [[chance|chances]]. Then one is picked and added to the text, and it all starts over again.`,
-      movie: ['predict', 'Predict', 39], words: ['temperature', 'sampling', 'softmax', 'chance'], flow: FLOW }),
+      movie: ['predict', 'Predict', 42], words: ['temperature', 'sampling', 'softmax', 'chance'], flow: FLOW }),
 
     block('GPT-2’s chances for our gap', `“${one.top[0][0].trim()}” is GPT-2’s favourite with ${one.top[0][1].toFixed(1)}%. But look at the last bar: all the other ${(data.vocab - 10).toLocaleString('en')} tokens together have ${one.rest.toFixed(0)}%. GPT-2 is far from sure.`),
     h('div', { class: 'block' }, dial(data.temps)),

@@ -16,7 +16,7 @@ export async function build(root) {
   const d = await load('position');
   root.append(opening(d), ...about({
     title: 'Who bit whom?', text: ['“Dog bites man” and “man bites dog” have the same words. Only the order is different, and it changes everything.', 'But the heart of a [[transformer|Transformer]] doesn’t see order by itself. So GPT-2 adds a list of [[position numbers]] to every word: one list for place 1, another for place 2, and so on.'],
-    movie: ['position', 'Who bit whom?', 30], words: ['position', 'position numbers'],
+    movie: ['position', 'Position', 32], words: ['position', 'position numbers'],
     flow: [
       { title: 'In: words', text: 'Each one is a list of numbers. Nothing says who came first.', pic: svg('Three words side by side', row(85, ['dog', 'bites', 'man'])) },
       { title: 'What happens: add the place', text: 'Every place has its own list of numbers. It’s added to the word’s list.', pic: svg('Each word gets a place number', [62, 160, 258].map((x) => thread(`M${x},118V58`, 4, C.gold)), row(48, ['dog', 'bites', 'man']), ['1', '2', '3'].map((n, i) => bead(62 + i * 98, 124, n, { f: C.gold, w: 40 }))) },
