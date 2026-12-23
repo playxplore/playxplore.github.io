@@ -1,29 +1,28 @@
-// How machines learn, level 1: rules or examples? The flowers are real (data/iris.json), and the machines learn in the visitor's browser.
+// How supervised and unsupervised learning work, level 1: rules or examples? The flowers are real (data/iris.json), and the machines learn in the visitor's browser.
 import '../words.js';
-import { h, P, block, btn, term, calm } from '../../lib/ui.js';
+import { h, P, block, btn, calm } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { flower } from '../flower.js';
 import { cuts } from '../line.js';
+import { pic, at, tag, arrow, flow, words, sheet, cinema } from '../kit.js';
 import { line } from './line.js';
-import { canopy } from '../jungle.js';
+import { canopy } from '../trail.js';
 
 const PARTS = [['Sepal length', 'If the sepal is longer than', 4.6, 8.2], ['Sepal width', 'If the sepal is wider than', 1.8, 4.1], ['Petal length', 'If the petal is longer than', 2.7, 7.2], ['Petal width', 'If the petal is wider than', 0.8, 2.7]];
-const pic = (label, inside) => `<svg viewBox="0 0 320 170" role="img" aria-label="${label}">${inside}</svg>`;
-const at = (x, y, inside) => `<g transform="translate(${x} ${y})">${inside}</g>`;
-const tag = (x, y, text, w = 88) => `<g transform="translate(${x} ${y})"><rect class="gh-tag" x="${-w / 2}" y="-15" width="${w}" height="30" rx="4"/><text class="gh-tagged" y="6" text-anchor="middle">${text}</text></g>`;
 
 export async function build(root) {
   const { flowers } = await load('iris'), hard = flowers.filter((f) => f[4]), [set, ver, vir] = [flowers[7], flowers[62], flowers[120]];
-  root.append(opening(hard), h('div', { class: 'gh-sheet' },
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['iris', 'machine learning', 'example', 'label', 'learned rule'].map((w) => term(w))),
+  root.append(opening(hard), sheet(
+    cinema('rules', 'Rules or examples?', 34),
+    words('iris', 'machine learning', 'example', 'label', 'learned rule'),
     block('Why not just write the rule?', 'For a door that opens at 8 o’clock, you write a rule and you’re done. But how do you write down what makes a face look like your sister’s? You know it when you see it, and still you can’t say how. [[machine learning|Machine learning]] is for exactly those problems: you collect examples, and the machine looks for the rule.',
-      h('ol', { class: 'flow', 'aria-label': 'Machine learning in three pictures' }, [
+      flow('Machine learning in three pictures', [
         ['Examples: flowers with names', pic('Three flowers with name tags', at(62, 66, flower(set, 7.4)) + at(160, 66, flower(ver, 7.4)) + at(258, 66, flower(vir, 7.4)) + tag(62, 140, 'setosa') + tag(160, 140, 'versicolor') + tag(258, 140, 'virginica'))],
         ['Learning: the machine moves its line', pic('A line between two groups of dots', [[60, 118], [88, 96], [102, 126], [126, 104]].map(([x, y]) => at(x, y, flower(ver, 2.6))).join('') + [[196, 62], [222, 40], [240, 74], [266, 50]].map(([x, y]) => at(x, y, flower(vir, 2.6))).join('') + '<path class="gh-old" d="M58 24L216 152"/><path class="gh-cut" d="M108 18L226 150"/>')],
-        ['A new flower gets its name', pic('A flower without a name, and the answer', at(84, 82, flower(vir, 8.6)) + '<path class="gh-cut" d="M158 82H196M186 72l11 10-11 10"/>' + tag(256, 82, 'virginica', 96))],
-      ].map(([label, art]) => { const a = h('div', { class: 'art' }); a.innerHTML = art; return h('li', {}, a, h('b', { text: label })); }))),      // our own drawings
+        ['A new flower gets its name', pic('A flower without a name, and the answer', at(84, 82, flower(vir, 8.6)) + arrow(154, 82) + tag(256, 82, 'virginica', 96))],
+      ])),
     h('div', { class: 'block' }, line(flowers)),
     block('Four ways to learn', 'You just used the first way. The course shows you all four, with the same flowers.', ways(ver, vir)),
     block('Three quick questions', null, questions('rules', [

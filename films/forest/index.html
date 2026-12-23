@@ -1,0 +1,21 @@
+<!doctype html><html lang="en" data-course="learning"><meta charset="utf-8"><title>Rainforest films</title>
+<link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/learn.css">
+<style>
+* { animation: none !important; transition: none !important; } body { overflow: hidden; }
+#film { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #051a18; }
+.lay { position: absolute; left: 0; top: 0; width: 1280px; will-change: transform; } .lay.gh-wild { inset: 0 auto auto 0; z-index: 0; overflow: visible; } .lay svg { position: absolute; left: 0; top: 0; display: block; } .far { mask: linear-gradient(#000 70%, transparent); }
+.art { position: absolute; inset: 0; font-family: Barlow, sans-serif; text-rendering: geometricPrecision; font-variant-numeric: tabular-nums; }
+.close { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; will-change: transform; }
+.shade, .lid { position: absolute; inset: 0; } .shade { background: radial-gradient(ellipse at 50% 46%, transparent 58%, #02100e8c); } .lid { background: #051a18; }
+</style><div id="film"></div>
+<script type="module">
+import { ready, film, stage, draw } from './kit.js';
+import * as a from './supervised.js';
+import * as b from './others.js';
+const [scripts, times, { flowers }, problem] = await Promise.all(['../scripts.json', './times.json', '../../data/iris.json', '../../data/problem.json'].map(async (f) => (await fetch(f)).json())), box = document.getElementById('film'), plans = { ...a, ...b }, made = {}; await ready();
+const make = (name) => (made[name] ||= film(name, plans[name](times[`learn-${name}`], flowers, problem), scripts[`learn-${name}`].lines, times[`learn-${name}`])); let on = '';
+window.frame = (name, t) => { if (on !== name) { stage(box, make(name)); on = name; } draw(t); return true; };
+window.info = (name) => { const { length, voice, sounds, cues, poster } = make(name); return { length, voice, sounds, cues, poster }; };
+window.films = Object.keys(plans);
+const p = new URLSearchParams(location.search); if (p.get('film')) { const from = performance.now() - 1000 * (+p.get('t') || 0), go = () => { frame(p.get('film'), ((performance.now() - from) / 1000) % info(p.get('film')).length); requestAnimationFrame(go); }; go(); }
+</script></html>

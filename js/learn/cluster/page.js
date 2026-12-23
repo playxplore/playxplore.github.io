@@ -1,4 +1,4 @@
-// How machines learn, level 8: groups without names. The machine is js/learn/groups.js (k-means), and it works live.
+// How supervised and unsupervised learning work, level 8: groups without names. The machine is js/learn/groups.js (k-means), and it works live.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -7,7 +7,7 @@ import { play } from '../../lib/sound.js';
 import { flower } from '../flower.js';
 import { settle, join, spread } from '../groups.js';
 import { shuffle } from '../../lib/ui.js';
-import { pic, at, flow, words, opening, sheet, dial, map, wait, key } from '../kit.js';
+import { pic, at, flow, words, opening, sheet, cinema, dial, map, wait, key } from '../kit.js';
 import { flags } from './flags.js';
 
 export const VIEW = [0.5, 7.2, 0, 2.7];
@@ -20,6 +20,7 @@ export async function build(root) {
   const { flowers } = await load('iris'), a = flowers[7], b = flowers[60], c = flowers[120], plain = (s) => `<g class="gh-plain">${s}</g>`, spots = [[56, 60], [84, 88], [48, 104], [98, 52], [222, 74], [250, 104], [214, 116], [272, 70]];
   const bunch = plain(spots.map(([x, y], i) => at(x, y, flower(i < 4 ? a : c, 3.4))).join('')), lines = (p, q) => `<path class="gh-thread" d="${spots.map(([x, y], i) => `M${x} ${y}L${(i < 4 ? p : q).join(' ')}`).join('')}"/>`;
   root.append(start(flowers), sheet(
+    cinema('cluster', 'No name tags', 40),
     words('unsupervised', 'clustering', 'label', 'supervised'),
     block('Learning without answers', 'Now the name tags are gone. Nobody tells the machine what’s right, so it can’t learn names. But it can still see which flowers are alike. That’s [[unsupervised|unsupervised learning]], and finding groups is called [[clustering]].',
       flow('How the machine finds groups in three pictures', [
@@ -38,7 +39,7 @@ export async function build(root) {
 }
 
 function start(flowers) {
-  const pts = flowers.map((f) => [f[2], f[3]]), m = map({ view: VIEW, axes: ['petal length', 'petal width'], label: 'All 150 flowers without their name tags' }), note = h('p', { class: 'gh-note', role: 'status', text: 'All flowers are grey, because the machine doesn’t know their names.' }), k0 = key(); let k = 3, busy = false, named = false; k0.hidden = true;
+  const pts = flowers.map((f) => [f[2], f[3]]), m = map({ view: VIEW, axes: ['petal length', 'petal width'], label: 'All 150 flowers without their name tags' }), note = h('p', { class: 'gh-note', role: 'status', text: 'All flowers look the same colour, because the machine doesn’t know their names.' }), k0 = key(); let k = 3, busy = false, named = false; k0.hidden = true;
   m.put(flowers, [2, 3], { plain: true }); const show = (now) => { m.under.innerHTML = threads(m, pts, now); m.top.innerHTML = plant(m, now); };
   const names = btn('Show the name tags', () => { named = !named; m.spots.classList.toggle('gh-plain', !named); names.textContent = named ? 'Hide the name tags' : 'Show the name tags'; k0.hidden = !named; });
   const go = btn('Find the groups', async () => {

@@ -1,4 +1,4 @@
-// How machines learn, level 6: learning by heart. Same machine as in level 3 (js/learn/near.js), tested on seen and on new flowers (js/learn/halves.js).
+// How supervised and unsupervised learning work, level 6: learning by heart. Same machine as in level 3 (js/learn/near.js), tested on seen and on new flowers (js/learn/halves.js).
 import '../words.js';
 import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -6,7 +6,7 @@ import { load } from '../../lib/data.js';
 import { flower } from '../flower.js';
 import { dice, mixed } from '../chance.js';
 import { halves, areas } from '../halves.js';
-import { pic, at, flow, words, opening, sheet, dial, map, key } from '../kit.js';
+import { pic, at, flow, words, opening, sheet, cinema, dial, map, key } from '../kit.js';
 import { heart } from './heart.js';
 
 export const KS = [1, 3, 5, 9, 15, 21, 31, 45, 60, 75], VIEW = [4, 8.2, 1.8, 4.6];
@@ -15,6 +15,7 @@ const dots = [[60, 60, 1], [96, 46, 1], [84, 92, 1], [130, 70, 1], [118, 116, 1]
 export async function build(root) {
   const { flowers } = await load('iris'), a = flowers[7], b = flowers[60], c = flowers[120], [s1, n1] = halves(flowers, [0, 1], 1), [s15, n15] = halves(flowers, [0, 1], 15);
   root.append(start(flowers), sheet(
+    cinema('overfit', 'Learning by heart', 35),
     words('overfitting', 'underfitting', 'example', 'neighbours'),
     block('Too much, too little, just right', 'With one neighbour, the machine remembers every single flower, also the strange ones. That’s [[overfitting]]. With 75 neighbours, it hardly looks at the flower at all. That’s [[underfitting]]. The best place is in between.',
       flow('Three ways to separate two kinds', [
@@ -26,7 +27,7 @@ export async function build(root) {
     block('Why does this matter so much?', `By heart, our machine gets ${s1.toFixed(0)}% on flowers it has seen, but only ${n1.toFixed(0)}% on new ones. With 15 neighbours, it’s ${s15.toFixed(0)}% and ${n15.toFixed(0)}%. Nobody needs a machine for flowers whose names we already know. Only the new ones count.`),
     block('Three quick questions', null, questions('overfit', [
       { q: 'How do you notice overfitting?', a: 2, pic: pic('A long bar and a short bar', '<rect class="gh-old-bar" x="60" y="54" width="200" height="24" rx="4"/><rect class="gh-cover" x="60" y="94" width="118" height="24" rx="4"/>'), o: ['The machine is slow', 'It’s bad on everything', 'It’s great on old examples, and clearly worse on new ones'], why: 'The gap between the two numbers is the sign.' },
-      { q: 'A pupil learned the answers of the old exam by heart. What happens in the new exam?', a: 1, pic: pic('Two sheets of paper', '<rect class="gh-tag" x="76" y="34" width="74" height="100" rx="4"/><rect class="gh-tag" x="170" y="34" width="74" height="100" rx="4"/><path class="gh-cut" d="M90 58H136M90 78H136M90 98H120"/><text class="gh-you-ask" x="207" y="98" text-anchor="middle">?</text>'), o: ['Top marks again', 'They struggle, because the questions are different', 'The exam is cancelled'], why: 'Machines have the same problem. Knowing the answers isn’t the same as understanding.' },
+      { q: 'A pupil learned the answers of the old exam by heart. What happens in the new exam?', a: 1, pic: pic('Two sheets of paper', '<rect class="gh-tag" x="76" y="34" width="74" height="100" rx="4"/><rect class="gh-tag" x="170" y="34" width="74" height="100" rx="4"/><path class="gh-pen" d="M90 58H136M90 78H136M90 98H120"/><text class="gh-you-ask gh-ink" x="207" y="99" text-anchor="middle">?</text>'), o: ['Top marks again', 'They struggle, because the questions are different', 'The exam is cancelled'], why: 'Machines have the same problem. Knowing the answers isn’t the same as understanding.' },
       { q: 'Which machine is best for new flowers?', a: 0, pic: pic('Three flowers', at(70, 86, flower(a, 8)) + at(160, 86, flower(b, 7)) + at(250, 86, flower(c, 7))), o: ['80% on seen, 78% on new', '100% on seen, 71% on new', '55% on seen, 54% on new'], why: '78 is the biggest number that counts. The 100% is only memory.' },
     ])),
     P('Real flowers (Edgar Anderson and R. A. Fisher, 1936). The machine sees only the two sepal measurements, because with the petals the task is too easy. For each percentage, we mix the 150 flowers and cut them into two halves, 40 times, and take the average.', 'source')));

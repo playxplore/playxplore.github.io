@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:01.180 --> 00:00:02.341
+You know the game:
+
+00:00:02.341 --> 00:00:05.278
+guess what it is, with as few questions as possible.
+
+00:00:06.108 --> 00:00:09.049
+Here are a hundred and fifty flowers of three kinds.
+
+00:00:09.049 --> 00:00:10.295
+What do you ask first?
+
+00:00:10.525 --> 00:00:15.092
+The machine tries every question it can ask, a hundred and nineteen of them.
+
+00:00:15.092 --> 00:00:17.560
+It keeps the one that sorts the flowers best.
+
+00:00:18.390 --> 00:00:21.713
+Is the petal longer than two point four five centimetres?
+
+00:00:21.713 --> 00:00:23.339
+All setosas say no.
+
+00:00:23.339 --> 00:00:26.080
+One question, and the first kind is found.
+
+00:00:26.310 --> 00:00:28.589
+Then it does the same with the others.
+
+00:00:28.589 --> 00:00:32.947
+After two questions, a hundred and forty-four flowers have the right name.
+
+00:00:33.177 --> 00:00:34.704
+That's a decision tree.
+
+00:00:34.704 --> 00:00:37.553
+And unlike most machines, you can read every step.
