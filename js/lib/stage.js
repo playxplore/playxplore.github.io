@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 export { THREE };
 
-export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0] } = {}) {
+export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0], paint = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   box.prepend(renderer.domElement);
@@ -17,7 +17,7 @@ export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0] }
     const t = Math.tan(fov * Math.PI / 360); camera.position.set(look[0], look[1], look[2] + Math.max(height / 2 / t, wide / 2 / t / camera.aspect));      // everything in wide x height always fits
     camera.updateProjectionMatrix(); draw();
   };
-  const draw = () => renderer.render(scene, camera);
+  const draw = () => (paint ? paint(renderer, scene, camera) : renderer.render(scene, camera));      // paint: a look of its own, such as js/kitchen/film.js
   const frame = (now) => {
     raf = 0; if (!box.isConnected) return free();
     const dt = Math.min(0.15, Math.max(0, (now - last) / 1000)); last = now;
