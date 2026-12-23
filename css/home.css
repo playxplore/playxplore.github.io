@@ -16,11 +16,11 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 .hm-wall { position: absolute; z-index: -2; display: block; pointer-events: none; max-width: none; } .hm-3d { position: absolute; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity .35s; } .hm-live .hm-3d, .hm-over { opacity: 1; }
 /* on the way in, the drawing lies over the page. Voice and sound stay on top */
 .hm-over { position: fixed; z-index: 19; inset: 0 auto auto 0; transition: none; pointer-events: auto; }
-.hm-list { list-style: none; margin: clamp(26px, 5vh, 52px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(56px, 7vw, 120px); max-width: max(640px, calc((80vh - 78px) * 1.614 + 80px)); }
+.hm-list { list-style: none; margin: clamp(26px, 5vh, 52px) auto 0; padding: 0; --gap: clamp(40px, calc(20vw / var(--n, 2) - 3vw), 120px); display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 64px var(--gap); max-width: max(calc(320px * var(--n, 2)), calc((80vh - 78px) * .807 * var(--n, 2) + var(--gap) * (var(--n, 2) - 1))); }
 .hm-course { display: block; text-decoration: none; border-radius: 12px; container-type: inline-size; } .hm-course:focus-visible { outline: 4px solid #14121c; outline-offset: 8px; }
 /* a course is one picture: the portrait, and the name on the coat. js/home/stage.js draws both. Until then, or without 3D, a still of the poster with the name on top */
 .hm-screen { position: relative; display: block; aspect-ratio: 460 / 570; color: #fff; opacity: 0; transition: opacity .3s; } .hm-screen::before { content: ''; position: absolute; inset: 3%; background: #241f6b; } .hm-still .hm-screen { opacity: 1; } .hm-live .hm-screen { opacity: 0; transition: opacity .3s .3s; }
-.hm-screen img { position: absolute; left: -12%; top: -12%; width: 124%; height: 124%; }
+.hm-plain .hm-screen { opacity: 1 !important; } .hm-screen img { position: absolute; left: -12%; top: -12%; width: 124%; height: 124%; }
 .hm-text { position: absolute; left: 5.4cqw; right: 1cqw; bottom: 4.6cqw; } .hm-text b { display: block; font-weight: 800; font-size: 11.1cqw; line-height: .99; letter-spacing: -.024em; margin: 0 0 2cqw; } .hm-line { display: block; font-size: 5.7cqw; line-height: 1.3; white-space: nowrap; }
 .hm-leaving h1 { opacity: 0; }
 @media (orientation: portrait), (max-width: 560px) { .hm-list { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } }
