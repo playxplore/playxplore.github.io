@@ -117,4 +117,5 @@ final boss, at dusk. New things for this course should use `css/rag.css`, `js/ra
 | 9 | The prompt | The pages and the question go to the model together, with clear rules, and there’s only so much room. | Pack the prompt: what goes in, and in which order? |
 | 10 | The answer | The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so. | Tie every sentence of an answer to its source |
 | 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems |
-| 12 | The interview | A practice job interview about everything above, and a final boss behind it. | New questions every time; Final boss: build the answering machine for a whole island in one night |
+| 12 | The interview | A practice job interview about everything above. | New questions every time |
+| 13 | The final boss | Locked until all eight interview answers are right in one go. | Build the answering machine for a whole island in one night |

@@ -44,13 +44,14 @@ function startAgain() {
   return true;
 }
 
+const stops = (c) => [...c.stations, c.boss];      // the final boss comes after the last station
 async function station(c, i) {
-  const s = c.stations[i], prev = c.stations[i - 1], next = c.stations[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
+  const all = stops(c), s = all[i], prev = all[i - 1], next = all[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
   let mod = {};
   try {
     ahead(c, s);
     mod = await load(c, s);
-    if (mod.ready) { await mod.build(body); progress.see(s.id); } else body.append(...plan(s));
+    if (mod.ready) { await mod.build(body); if (s !== c.boss) progress.see(s.id); } else body.append(...plan(s));
   } catch (err) {
     if (/import|export|module/i.test(err) && startAgain()) return new Promise(() => {});      // the page is about to reload
     console.error(err);
@@ -70,7 +71,7 @@ async function station(c, i) {
 // Addresses from before there were courses, such as #attention, still work.
 function where() {
   const [a, b] = location.hash.slice(1).split('/'), c = COURSES.find((x) => x.id === a);
-  if (c) return { c, i: c.stations.findIndex((s) => s.id === b) };
+  if (c) return { c, i: stops(c).findIndex((s) => s.id === b) };
   const old = COURSES[0], i = old.stations.findIndex((s) => s.id === a);
   if (i < 0) return {};
   history.replaceState(null, '', `#${old.id}/${a}`);
@@ -87,7 +88,7 @@ async function show(moved) {
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   document.documentElement.dataset.course = c?.id || ''; app.replaceChildren(...page);
   if (!c) front.countReady().catch((e) => console.error(e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));
-  document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${c.stations[i].name} · `}${c.name} · Edulater`;
+  document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${stops(c)[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 // a page that takes a moment says so, instead of leaving the old one standing there

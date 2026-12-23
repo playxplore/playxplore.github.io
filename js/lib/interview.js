@@ -41,8 +41,8 @@ export const interview = ({ bank, stations, course, id, boss }) => { const nameO
     };
     const end = () => {
       const perfect = hits === list.length;
-      finish(hits >= 7 ? 3 : hits >= 5 ? 2 : 1, hits >= 7 ? `${hits} of 8. You’re hired!` : hits >= 5 ? `${hits} of 8. They’d like to see you again` : `${hits} of 8. Not this time`, again.size ? 'Have another look at the stations below, then come back. You’ll get new questions.' : 'Every answer was right. And something opened below …');
-      if (perfect) { progress.unlock(boss); body.querySelector('.result').append(btn('Face the final boss', () => { const g = document.querySelector('.boss-gate'); g.scrollIntoView({ block: 'center' }); g.querySelector('.btn').focus({ preventScroll: true }); }, 'go')); }
+      finish(hits >= 7 ? 3 : hits >= 5 ? 2 : 1, hits >= 7 ? `${hits} of 8. You’re hired!` : hits >= 5 ? `${hits} of 8. They’d like to see you again` : `${hits} of 8. Not this time`, again.size ? 'Have another look at the stations below, then come back. You’ll get new questions.' : 'Every answer was right. And the gate to the final boss is open.');
+      if (perfect) { progress.unlock(boss); body.querySelector('.result').append(h('a', { class: 'btn go', href: `#${course}/boss`, text: 'Face the final boss' })); }
       else body.querySelector('.result').append(P('**The final boss stays locked** until all eight are right.', 'small'));
       if (again.size) body.querySelector('.result').append(h('ul', { class: 'again' }, [...again].map((id) => h('li', {}, h('a', { href: `#${course}/${id}`, text: nameOf(id) })))));
     };

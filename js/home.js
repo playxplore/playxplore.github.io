@@ -17,11 +17,14 @@ const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 const seen = (s) => !!progress.get().seen[s.id];
 const nextOf = (c) => c.stations.find((s) => !seen(s) && !s.soon), built = (c) => c.stations.filter((s) => !s.soon);      // soon: not built yet
 const opened = (list) => list.filter(seen).length;
-const beadsOf = (id) => Object.entries(progress.get().beads).filter(([g]) => g === id || g.startsWith(`${id}-`)).reduce((a, [, n]) => a + n, 0);
-const beadsIn = (c) => c.stations.reduce((a, s) => a + beadsOf(s.id), 0);
-const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : c.stations.some((s) => s.soon) ? [`#${c.id}/${built(c).at(-1).id}`, `Visit ${built(c).at(-1).name} again`] : [`#${c.id}/${c.stations.at(-1).id}`, 'Take the interview again']; };
+const beadsOf = (id) => Object.entries(progress.get().beads).filter(([g]) => g === id || (g.startsWith(`${id}-`) && !g.endsWith('-boss'))).reduce((a, [, n]) => a + n, 0);
+const beadsIn = (c) => c.stations.reduce((a, s) => a + beadsOf(s.id), 0) + bossOf(c).won;
+// the final boss: locked until the interview went perfectly, then open (now), then beaten
+const bossOf = (c) => { const p = progress.get(), won = p.beads[c.boss.won] || 0, open = !!(p.open?.[c.boss.key] || won); return { ...c.boss, won, open, state: won ? 'done' : open ? 'now' : 'todo', says: open ? c.boss.teaches : 'Get all eight interview questions right in one go to unlock it.' }; };
+const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : c.stations.some((s) => s.soon) ? [`#${c.id}/${built(c).at(-1).id}`, `Visit ${built(c).at(-1).name} again`] : bossOf(c).state === 'now' ? [`#${c.id}/boss`, 'Face the final boss'] : [`#${c.id}/${c.stations.at(-1).id}`, 'Take the interview again']; };
 
 const coin = (c, s) => { const el = h('span', { class: `f-coin ${s === nextOf(c) ? 'f-now' : seen(s) ? 'f-done' : 'f-todo'}`, 'aria-hidden': 'true' }); el.innerHTML = MARKS[s.id] || ''; return el; };      // our own drawings
+const bossCoin = (b) => { const el = h('span', { class: `f-coin f-${b.state}`, 'aria-hidden': 'true' }); el.innerHTML = MARKS[b.open ? 'boss' : 'lock']; return el; };
 const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 
 /* ---------- the home page: choose a course, nothing else ---------- */
@@ -44,16 +47,18 @@ const gapped = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blan
 const BEND = [0, 36, 56, 28];
 export async function course(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
-  if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
-  let at = 0;
+  if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
+  let at = 0; const boss = bossOf(c);
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });
   const stop = (s, i, j) => { const b = beadsOf(s.id), now = s === next; return h('li', { style: `--x:${BEND[j % 4]}px` }, h('a', { class: 'f-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, coin(c, s),
     h('span', {}, h('b', {}, s.name), h('span', { class: 'f-teach' }, s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, many(b, 'bead', 'beads')) : null))); };
+  const last = h('li', { style: `--x:${BEND[parts.at(-1).list.length % 4]}px` }, h('a', { class: 'f-stop', id: 'node-boss', href: `#${c.id}/boss`, 'aria-current': boss.state === 'now' && !next ? 'step' : null }, bossCoin(boss),
+    h('span', {}, h('b', {}, boss.name), h('span', { class: 'f-teach' }, boss.says), h('em', {}, !boss.open ? 'Locked' : boss.won ? many(boss.won, 'bead', 'beads') : 'Open'))));
   return [
     crumbs,
     h('header', { class: 'f-head' }, h('h1', {}, c.question), c.ask ? h('p', { class: 'f-ask' }, c.ask) : gapped(c.sentence), h('p', { class: 'lede' }, c.intro)),
     h('div', { class: 'f-split' },
-      h('div', {}, parts.map((p, k) => h('section', { class: 'f-part' }, h('h2', {}, h('small', {}, `Section ${k + 1}`), p.name), h('ol', { class: 'f-path' }, p.list.map((s, j) => stop(s, p.first + j, j)))))),
+      h('div', {}, parts.map((p, k) => h('section', { class: 'f-part' }, h('h2', {}, h('small', {}, `Section ${k + 1}`), p.name), h('ol', { class: 'f-path' }, p.list.map((s, j) => stop(s, p.first + j, j)), k === parts.length - 1 && last)))),
       h('aside', { class: 'f-side' }, press(goOn(c).map((x, i) => (!n && !i ? `#${c.id}/${c.stations[0].id}` : x))),
         parts.map((p) => { const d = opened(p.list), t = p.list.length; return h('div', { class: 'f-tally' }, h('span', {}, p.name), h('b', {}, `${d} of ${t}`), h('i', { role: 'progressbar', 'aria-label': p.name, 'aria-valuemin': 0, 'aria-valuemax': t, 'aria-valuenow': d }, d ? h('u', { style: `width:${(d / t) * 100}%` }) : null)); }),
         h('p', {}, `${many(beadsIn(c), 'bead', 'beads')} won. ${days > 1 ? `${days} days in a row.` : 'Each game gives up to three.'}`))),
