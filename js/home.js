@@ -28,20 +28,21 @@ const bossCoin = (b) => { const el = h('span', { class: `f-coin f-${b.state}`, '
 const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 
 /* ---------- the home page: choose a course, nothing else ---------- */
+const SHOWN = COURSES.filter((c) => !c.hidden);      // hidden: still being built
 
 export function home() {
   const two = (n) => String(n).padStart(2, '0');
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
-    h('ul', { class: 'hm-list' }, COURSES.map((c, i) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
+    h('ul', { class: 'hm-list' }, SHOWN.map((c, i) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
       h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high' }),
-        h('span', { class: 'hm-text' }, h('small', {}, `${two(i + 1)} / ${two(COURSES.length)}${n ? `  ·  ${n} of ${all} opened` : ''}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))); })))];
+        h('span', { class: 'hm-text' }, h('small', {}, `${two(i + 1)} / ${two(SHOWN.length)}${n ? `  ·  ${n} of ${all} opened` : ''}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))); })))];
 }
 // The ribbon and the 3D scenes draw everything, the names too. If they need longer than a moment, or if a device has no 3D graphics, stills of the same
 // scenes take their place. (A new still: open the page on localhost and save what document.querySelector('.hm-3d').test.still(0) returns.)
 export async function lively() {
   const root = document.querySelector('.hm'); if (!root) return;
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
-  try { const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, COURSES, stills); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
+  try { const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, SHOWN, stills); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
 }
 
 /* ---------- a course: its stations as a path ---------- */
@@ -54,6 +55,7 @@ export async function course(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
   if (c.id === 'transformer') return (await import('./transformer/map.js')).chart({ c, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days });
   if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
+  if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), seeds: (n) => many(n, ...c.prize), days, goOn });
   let at = 0; const boss = bossOf(c);
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });
   const stop = (s, i, j) => { const b = beadsOf(s.id), now = s === next; return h('li', { style: `--x:${BEND[j % 4]}px` }, h('a', { class: 'f-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, coin(c, s),
