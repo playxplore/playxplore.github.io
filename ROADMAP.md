@@ -267,7 +267,7 @@ where they stop: what happens when an AI uses tools again and again on its own.
 worked out while you watch: the trips on the ice, the cheapest way to fulfil an order (`goal/orders.js`), the hours of a plan, the teams, the hundred rovers, and
 the tests in level 12, on the page and in its film. Outside facts have their source on the page (Anthropic's articles on agents, context and multi-agent systems, and τ-bench).
 
-**Tested in Chrome on 24 December:** every game with right and with wrong answers, and all pages at 1280 and 375 px, without errors and without anything sticking out.
-Not tested: Safari, Firefox, a real phone, and the voice.
+**Tested on 24 December in Chrome and in Safari's engine (WebKit on a Mac):** every game with right and with wrong answers, and all pages at 1280 and 375 px, without errors and without anything sticking out.
+Not tested: Firefox, a real phone, and the voice.
 
 **Still open:** Ghanshyam's opinion on the look, and someone who watches and listens to all the films.
