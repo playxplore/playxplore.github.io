@@ -314,4 +314,4 @@
 }
 /* the end of a game: room between and below the buttons, and below a game */
 [data-course=transformer] .result > .btn {margin:0 12px 14px 0}
-[data-course=transformer] .game + .small {margin-top:18px}
+[data-course=transformer] .block:has(> .game) + .small {margin-top:18px}
