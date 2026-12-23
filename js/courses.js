@@ -73,7 +73,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the books, and only your own questions.', key: 'hotel-boss', won: 'frontdesk-boss' },
   },
   {
-    id: 'apis', css: 'css/rail.css', rail: true, hidden: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js. hidden: not on the start page yet
+    id: 'apis', css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
     name: 'How APIs and MCP work',
     line: 'Give an AI tools it can use.',
     question: 'How do APIs and MCP work?',
