@@ -26,8 +26,8 @@ export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, 
   let old = '';
   const draw = () => {
     if (!hang.isConnected) return watch.disconnect(); if (!hang.offsetWidth) return;
-    const W = document.documentElement.clientWidth, H = document.body.scrollHeight, top = Math.round(hang.getBoundingClientRect().top + scrollY), size = [W, H, top].join(); if (size === old) return; old = size;
-    grow(back, W, H, top); climb({ hang, vine, levels, here, head });
+    const W = document.documentElement.clientWidth, top = Math.round(hang.getBoundingClientRect().top + scrollY), size = [W, hang.offsetHeight, top].join(); if (size === old) return; old = size;
+    climb({ hang, vine, levels, here, head }); grow(back, W, document.body.scrollHeight, top);      // the liana first: until it is new, the old one can make the page longer than it is
   };
   const watch = new ResizeObserver(draw); watch.observe(hang); watch.observe(document.documentElement); document.fonts?.ready.then(() => { if (hang.isConnected) draw(); });
   return [back, crumbs, head, hang];
