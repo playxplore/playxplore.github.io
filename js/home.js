@@ -33,13 +33,15 @@ export function home() {
   const two = (n) => String(n).padStart(2, '0');
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
     h('ul', { class: 'hm-list' }, COURSES.map((c, i) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
-      h('span', { class: 'hm-screen' }, h('img', { src: c.cover.src, alt: '', width: 1280, height: 720 })),
-      h('span', { class: 'hm-text' }, h('small', { 'aria-hidden': 'true' }, h('i', {}, two(i + 1)), ` / ${two(COURSES.length)}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line), n ? h('span', { class: 'hm-count' }, `${n} of ${all} opened`) : null))); })))];
+      h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high' }),
+        h('span', { class: 'hm-text' }, h('small', {}, `${two(i + 1)} / ${two(COURSES.length)}${n ? `  ·  ${n} of ${all} opened` : ''}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))); })))];
 }
-// the ribbon and the 3D scenes come after the page itself. Without 3D graphics, the pictures stay
+// The ribbon and the 3D scenes draw everything, the names too. If they need longer than a moment, or if a device has no 3D graphics, stills of the same
+// scenes take their place. (A new still: open the page on localhost and save what document.querySelector('.hm-3d').test.still(0) returns.)
 export async function lively() {
   const root = document.querySelector('.hm'); if (!root) return;
-  const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, COURSES);
+  const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
+  try { const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, COURSES, stills); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
 }
 
 /* ---------- a course: its stations as a path ---------- */

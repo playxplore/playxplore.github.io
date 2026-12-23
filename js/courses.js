@@ -22,7 +22,7 @@ export const COURSES = [
   {
     id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
     name: 'How RAG works',
-    line: 'Teach AI to look things up before it answers.',
+    line: 'Teach AI to look things up first.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },
     question: 'How can an AI know what it never read?',
     ask: 'It’s a Sunday in July. When does the last boat leave Tindle Island?',      // this question travels through the course
