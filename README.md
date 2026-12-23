@@ -23,7 +23,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 |---|---|
 | `js/stations/<id>.js` | One file per station. Work in your own ones |
 | `js/courses.js` | The list of courses: name, cover, opening and stations of each (shared) |
-| `js/rag/` | The second course, "How RAG works": `stations.js` is its plan, `words.js` its new words, and every station has its own file, like in `js/stations/` |
+| `js/rag/` | The second course, "How RAG works": `stations.js` is its plan, `words.js` its new words, and every station has its own file, like in `js/stations/`. It has its own look, a sea chart: `css/rag.css`, `draw.js` (drawings), `day.js` (3D colours and light), `props.js` and `machines.js` (models), `chart.js` (the course page). `rig.js` is the frame of its games, `boss/` its final boss |
 | `js/stations.js` | Names, owners and plans of the Transformer course's stations (shared) |
 | `js/main.js` | Shows the home page, a course or a station (shared) |
 | `js/boss/` | The final boss after the interview: build a Transformer. `model.js` is the big one, `rounds.js` its ten parts,  The voice in `film/boss/` comes from `films/boss_voice.py`: run it again when you change a task or an explanation. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
@@ -35,10 +35,10 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `data/` | Real model results the pages show |
 | `tools/make_problem.py` | Asks GPT-2 small and writes `data/problem.json` |
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
-| `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs, and writes `data/rag.json`. The made-up handbook is `tools/handbook.json` |
+| `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
-| `vendor/`, `fonts/` | three.js and Tone.js (MIT), Barlow (OFL), with their licences |
+| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
 Older links such as `#attention` still work.
@@ -63,7 +63,7 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 Films with `"look": "night"` share one style: dark sets, pools of light, a slow camera. Its ready-made parts (cork board, paper slips,
-beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. To make one you need
+beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games; the voice of their boss comes from `films/rag_voice.py`. To make one you need
 Node, ffmpeg, Python with `kokoro-onnx` and `soundfile`, the two Kokoro model files, and `gsap.min.js` and the sound effects in
 `films/assets/` (they come with HyperFrames and aren't in this repo; Raunak has them).
 

@@ -2,7 +2,8 @@
 // Nothing loads or plays until sound is on. sfx() gives { play(name, strength), say(name), hush(), free() }.
 import { sound } from './sound.js';
 
-export function sfx({ voices = '', hum = false } = {}) {
+// wood: marimba, wood blocks and an accordion instead of bells and metal (the RAG course)
+export function sfx({ voices = '', hum = false, wood = false } = {}) {
   let T = null, kit = null, building = null, gone = false, voice = null, last = 0; const kept = {};
   const build = async () => {
     T = await sound.tone(); if (!T || gone) return;
@@ -17,6 +18,9 @@ export function sfx({ voices = '', hum = false } = {}) {
       bell: new T.PolySynth(T.FMSynth, { harmonicity: 3, modulationIndex: 5, envelope: { attack: 0.002, decay: 0.5, sustain: 0, release: 0.6 }, modulationEnvelope: { attack: 0.002, decay: 0.2, sustain: 0, release: 0.1 }, volume: -16 }).connect(bus),
       pad: new T.PolySynth(T.Synth, { oscillator: { type: 'fatsawtooth', count: 3, spread: 18 }, envelope: { attack: 0.5, decay: 0.4, sustain: 0.6, release: 2 }, volume: -24 }).connect(new T.Filter(1400, 'lowpass').connect(bus)),
       hums: [55, 82.4, 110.3].map((f, i) => new T.Oscillator({ frequency: f, type: i ? 'triangle' : 'sawtooth', volume: [-24, -27, -33][i] }).connect(wah).start()), slow: new T.LFO(0.07, 180, 420) };
+    if (wood) { [kit.clank, kit.bell, kit.buzz, kit.pad].forEach((x) => x.dispose()); const ring = new T.PolySynth(T.Synth, { oscillator: { type: 'sine' }, envelope: { attack: 0.001, decay: 0.42, sustain: 0, release: 0.35 }, volume: -11 }).connect(bus), knock = new T.PolySynth(T.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.03 }, volume: -17 }).connect(bus);
+      kit.ring = ring; kit.knock = knock; kit.bell = { triggerAttackRelease(n, d, t, v = 1) { const list = [].concat(n); ring.triggerAttackRelease(list, d, t, v); knock.triggerAttackRelease(list.map((x) => T.Frequency(x).transpose(19).toNote()), 0.03, t, v * 0.6); }, dispose() {} };
+      kit.clank = new T.MembraneSynth({ pitchDecay: 0.004, octaves: 1.4, oscillator: { type: 'triangle' }, envelope: { attack: 0.001, decay: 0.09, sustain: 0, release: 0.04 }, volume: -13 }).connect(bus); kit.buzz = new T.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.004, decay: 0.3, sustain: 0, release: 0.12 }, volume: -8 }).connect(bus); kit.pad = new T.PolySynth(T.Synth, { oscillator: { type: 'fatsquare', count: 2, spread: 9 }, envelope: { attack: 0.12, decay: 0.3, sustain: 0.55, release: 0.9 }, volume: -29 }).connect(new T.Filter(1900, 'lowpass').connect(bus)); }
     kit.slow.connect(wah.frequency).start(); if (hum) bed.gain.rampTo(1, 3);
   };
   const ready = async () => { if (!sound.on || gone) return false; try { await (building ||= build()); } catch (e) { building = null; console.warn('game sounds', e); } return !!kit && !gone && sound.on; };

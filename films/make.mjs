@@ -2,7 +2,7 @@
 //   node films/build.mjs && node films/make.mjs [film ...]
 import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'out'), WEB = path.join(HERE, '..', 'film'); fs.mkdirSync(WEB, { recursive: true });
-const POSTER = { predict: 17.5, training: 22.8, machine: 14.2, problem: 25, basics: 16.6, tokens: 14.2, embeddings: 31, position: 7, attention: 23, heads: 8.6, block: 15.5 };      // which second of each film to use as its picture
+const POSTER = { predict: 17.5, training: 22.8, machine: 14.2, problem: 25, basics: 16.6, tokens: 14.2, embeddings: 31, position: 7, attention: 23, heads: 8.6, block: 15.5, 'rag-memory': 16.5, 'rag-recipe': 14, 'rag-chunks': 15.5, 'rag-vectors': 13.5, 'rag-index': 21, 'rag-search': 14.5, 'rag-keywords': 9, 'rag-rerank': 17.6, 'rag-augment': 12.5, 'rag-answer': 13.5, 'rag-checks': 7.5 };      // which second of each film to use as its picture
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8', shell: cmd === 'npx' }); if (r.status) throw new Error(`${cmd}: ${(r.stderr || r.stdout || '').slice(-900)}`); return (r.stdout || '') + (r.stderr || ''); };
 for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(POSTER)) {
   const hd = path.join(OUT, `${id}_hd.mp4`), web = path.join(WEB, `${id}.mp4`), t = Date.now();

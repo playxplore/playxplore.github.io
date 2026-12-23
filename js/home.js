@@ -42,8 +42,9 @@ export const countReady = async () => {};      // nothing to mark on the home pa
 const gapped = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blank` }, text.split(' ').map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
 
 const BEND = [0, 36, 56, 28];
-export function course(c, crumbs) {
+export async function course(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
+  if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
   let at = 0;
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });
   const stop = (s, i, j) => { const b = beadsOf(s.id), now = s === next; return h('li', { style: `--x:${BEND[j % 4]}px` }, h('a', { class: 'f-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, coin(c, s),

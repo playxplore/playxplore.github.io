@@ -2,7 +2,7 @@
 
 Edulater is a learning platform made of courses. This is the plan for its first one.
 
-Status: agreed, and being built. All 12 stations are built, and every one but the interview has its film.
+Status: finished. All 12 stations are built, and every one but the interview has its film.
 
 ## Goal
 
@@ -90,7 +90,7 @@ stations, as someone seeing them for the first time.
 
 # Course 2: how RAG works
 
-Status: proposed by Raunak on 23 December 2026. Station 1 is built as an example. Who builds what is still open.
+Status: all 12 stations, 11 films and the final boss are built. Raunak builds this course.
 
 **Goal:** someone who knows nothing about RAG can explain how a chatbot answers from documents it has never read, and where that goes wrong.
 
@@ -100,17 +100,21 @@ Status: proposed by Raunak on 23 December 2026. Station 1 is built as an example
 **Where the numbers come from:** Llama 3.1 8B writes every answer, and all-MiniLM-L6-v2 compares meanings, both run on our own computer
 (`tools/make_rag.py`). A real mistake to teach with: for "I lost my hat", the search puts the boats page first and the right page second.
 
-| # | Station | What it teaches | Games | Status |
-|---|---|---|---|---|
-| 1 | The problem | A language model only knows what it read in training. Ask about anything else, and it may make something up. | Hand the model the right page | built |
-| 2 | The recipe | Search first, then answer. Three steps: find the right page, add it to the question, write the answer. | Build the pipeline out of three machines, and switch it on | planned |
-| 3 | Chunks | Long documents are cut into pieces. Too big and the answer drowns, too small and it falls apart. | Cut the handbook, and see which answers survive | planned |
-| 4 | Meaning as numbers | Every piece becomes a list of 384 numbers, so that a computer can compare what texts mean. | Hang questions next to the pages they belong to | planned |
-| 5 | The index | All those lists go into a store that finds neighbours fast, even among millions. | Find the nearest page without looking at all of them | planned |
-| 6 | Search | The question becomes numbers too, and the closest pieces come back. How many should you take? | Throw a net: catch the right pages, and as little else as you can | planned |
-| 7 | Words and meaning | Sometimes the exact word counts, sometimes the meaning. Good systems search for both. | Mix two searches until every question finds its page | planned |
-| 8 | A second look | The first search is fast but rough. A second model reads the best few again and puts them in order. | Beat the search: sort its results better than it did | planned |
-| 9 | The prompt | The pages and the question go to the model together, with clear rules, and there’s only so much room. | Pack the prompt: what goes in, and in which order? | planned |
-| 10 | The answer | The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so. | Tie every sentence of an answer to its source | planned |
-| 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems | planned |
-| 12 | The interview | A practice job interview about everything above, and a final boss behind it. | New questions every time; Final boss: build a RAG system that answers for a whole island | planned |
+**Its own look:** a sea chart in daylight. Pale water, paper, navy ink, orange buoys, magenta notes, signs with cut corners, painted
+models with real shadows, wooden sounds, a British voice, and shells instead of beads. Nothing glows in the dark, except the island in the
+final boss, at dusk. New things for this course should use `css/rag.css`, `js/rag/draw.js`, `js/rag/day.js` and `js/rag/props.js`.
+
+| # | Station | What it teaches | Games |
+|---|---|---|---|
+| 1 | The problem | A language model only knows what it read in training. Ask about anything else, and it may make something up. | Hand the model the right page |
+| 2 | The recipe | Search first, then answer. Three steps: find the right page, add it to the question, write the answer. | Build the answering machine out of three parts, find its mistake, and repair it |
+| 3 | Chunks | Long documents are cut into pieces. Too big and the answer drowns, too small and it falls apart. | Cut the handbook, and see which answers survive |
+| 4 | Meaning as numbers | Every piece becomes a list of 384 numbers, so that a computer can compare what texts mean. | Hang questions next to the pages they belong to |
+| 5 | The index | All those lists go into a store that finds neighbours fast, even among millions. | Find the nearest page without looking at all of them |
+| 6 | Search | The question becomes numbers too, and the closest pieces come back. How many should you take? | Throw a net: catch the right pages, and as little else as you can |
+| 7 | Words and meaning | Sometimes the exact word counts, sometimes the meaning. Good systems search for both. | Mix two searches until every question finds its page |
+| 8 | A second look | The first search is fast but rough. A second model reads the best few again and puts them in order. | Beat the search: sort its results better than it did |
+| 9 | The prompt | The pages and the question go to the model together, with clear rules, and there’s only so much room. | Pack the prompt: what goes in, and in which order? |
+| 10 | The answer | The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so. | Tie every sentence of an answer to its source |
+| 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems |
+| 12 | The interview | A practice job interview about everything above, and a final boss behind it. | New questions every time; Final boss: build the answering machine for a whole island in one night |

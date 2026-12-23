@@ -77,12 +77,15 @@ function where() {
   return { c: old, i };
 }
 
+// a course can have its own look: one style sheet, for everything inside <html data-course="its id">
+const dressed = {};
+const dress = (c) => { if (!c?.css) return null; return (dressed[c.id] ||= new Promise((ok) => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: c.css, onload: ok, onerror: ok })))); };
 let turn = 0;
 async function show(moved) {
   if (location.hash === '#app') return;                      // the "skip to content" link
-  const mine = ++turn, { c, i } = where(), page = !c ? front.home() : i < 0 ? front.course(c, crumbs(['Courses', '#home'])) : await station(c, i);
+  const mine = ++turn, { c, i } = where(); await dress(c); if (c && !app.querySelector('h1')) document.documentElement.dataset.course = c.id; if (c && i >= 0) document.documentElement.dataset.prize = (c.prize || ['bead', 'beads']).join(); const page = !c ? front.home() : i < 0 ? await front.course(c, crumbs(['Courses', '#home'])) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
-  app.replaceChildren(...page);
+  document.documentElement.dataset.course = c?.id || ''; app.replaceChildren(...page);
   if (!c) front.countReady().catch((e) => console.error(e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));
   document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${c.stations[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }

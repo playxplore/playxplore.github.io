@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:02.031
+A visitor says puppy.
+
+00:00:02.031 --> 00:00:03.332
+The handbook says dog.
+
+00:00:03.332 --> 00:00:04.736
+How should a computer know?
+
+00:00:04.936 --> 00:00:09.690
+A small model turns every text into a list of three hundred and eighty-four numbers.
+
+00:00:09.890 --> 00:00:12.668
+You can think of the numbers as a place on a map.
+
+00:00:12.668 --> 00:00:15.538
+Puppy lands close to dog, and far away from boats.
+
+00:00:15.738 --> 00:00:19.114
+Every page gets its place, and so does every question.
+
+00:00:19.314 --> 00:00:21.304
+Then finding the right page is easy:
+
+00:00:21.304 --> 00:00:23.261
+take the one that lies closest.
+
+00:00:23.261 --> 00:00:25.378
+It's usually right, but not always.

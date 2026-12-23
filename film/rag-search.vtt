@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.291
+The question gets its place on the map, too.
+
+00:00:03.291 --> 00:00:04.835
+Now cast a net around it.
+
+00:00:05.035 --> 00:00:07.447
+The pieces inside go to the writer.
+
+00:00:07.447 --> 00:00:09.686
+The size of the net is called top k.
+
+00:00:09.886 --> 00:00:12.497
+Too small, and the answer may still be outside.
+
+00:00:12.697 --> 00:00:16.309
+Too big, and it's in there, but it gets lost among everything else.
+
+00:00:16.509 --> 00:00:18.097
+That really happened to us:
+
+00:00:18.097 --> 00:00:20.434
+right with two pieces, wrong with five.
+
+00:00:20.434 --> 00:00:21.854
+More isn't always better.
