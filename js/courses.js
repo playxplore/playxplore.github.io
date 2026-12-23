@@ -3,6 +3,7 @@
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
 import { STATIONS as LEARN } from './learn/stations.js';
+import { STATIONS as KITCHEN } from './kitchen/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
@@ -44,5 +45,17 @@ export const COURSES = [
     sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'kitchen', css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
+    name: 'Python & TypeScript basics',
+    line: 'Code that doesn’t get stuck.',
+    question: 'Why does my code get stuck?',
+    ask: 'One cook, many orders. How does nobody have to wait?',
+    intro: 'An app that talks to an AI mostly waits, and things go wrong all the time. Here you learn to use the waiting, to clean up, to check what comes in, and to never lose an error. All of it in a small ramen kitchen, in Python and TypeScript.',
+    folder: 'kitchen',
+    sections: [['Don’t block', 6], ['Clean up and check', 4], ['Fail loudly', 4], ['The big night', 2]],
+    stations: KITCHEN,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
 ];

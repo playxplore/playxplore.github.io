@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:01.980 --> 00:00:04.200
+Tonight’s menu needs three answers.
+
+00:00:04.200 --> 00:00:04.900
+How’s the weather?
+
+00:00:04.900 --> 00:00:05.730
+What’s in stock?
+
+00:00:05.730 --> 00:00:06.573
+Who’s coming?
+
+00:00:06.823 --> 00:00:09.595
+Ask one after the other, and you wait three times.
+
+00:00:10.165 --> 00:00:13.584
+So write three letters, and send them all off at the same moment!
+
+00:00:13.814 --> 00:00:15.464
+They fly at different speeds.
+
+00:00:15.464 --> 00:00:16.613
+That doesn’t matter.
+
+00:00:16.843 --> 00:00:18.943
+You only wait for the slowest one.
+
+00:00:18.943 --> 00:00:20.572
+Then you’ve got all the answers.
+
+00:00:20.812 --> 00:00:22.292
+In Python, that’s gather.
+
+00:00:22.292 --> 00:00:24.249
+In TypeScript, it’s Promise all.
+
+00:00:24.669 --> 00:00:26.269
+But don’t forget the await.
+
+00:00:26.269 --> 00:00:28.627
+Without it, you’re holding an empty letter.

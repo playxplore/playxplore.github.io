@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:01.980 --> 00:00:03.400
+This parrot is clever.
+
+00:00:03.400 --> 00:00:06.569
+But it can’t open a drawer, and it can’t look into the pot.
+
+00:00:06.879 --> 00:00:09.809
+It can only ask: what did Ben order, please?
+
+00:00:10.039 --> 00:00:11.739
+Your code does the walking.
+
+00:00:11.739 --> 00:00:14.119
+It looks it up, and brings the answer back.
+
+00:00:14.349 --> 00:00:16.419
+Then the parrot asks for the next thing.
+
+00:00:16.419 --> 00:00:17.599
+Round and round.
+
+00:00:17.599 --> 00:00:18.802
+That’s the tool loop.
+
+00:00:19.212 --> 00:00:20.662
+But what if it never stops?
+
+00:00:20.662 --> 00:00:22.065
+Or if a drawer is stuck?
+
+00:00:22.305 --> 00:00:23.865
+Then you need three nets.
+
+00:00:23.865 --> 00:00:28.583
+A limit for the steps, a limit for the time, and errors that go back to the parrot.
+
+00:00:29.043 --> 00:00:30.743
+And in the end, there’s an answer.
+
+00:00:30.743 --> 00:00:33.406
+Or an honest: sorry, that didn’t work.

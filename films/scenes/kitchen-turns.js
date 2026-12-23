@@ -1,0 +1,28 @@
+// Level 2, "Who's next?": orders hang on a rail, the bell calls whoever is ready, and one cook does it all.
+import { film, clamp, mix, ease, out, into, back, twos } from '../kitchen.js';
+
+export default film({
+  use: ['rail', 'inside', 'cook:stir,run,bell,joy,bored', 'owl:calm,lens,happy', 'guests:eat'],
+  time: { tail: 2.7, gaps: { 4: 0.3, 6: 0.15 } }, cut: (T) => [T.L(0) + 0.7, T.E(6) + 0.6],
+  sfx: (T) => [['whoosh-short', T.L(0) + 0.7, 0.25], ['click', T.W(0, 'hangs'), 0.4], ['whoosh', T.W(1, 'takes'), 0.3], ['click-soft', T.W(1, 'wait'), 0.4], ['ping', T.W(2, 'await'), 0.4], ['whoosh', T.W(2, 'goes') + 0.1, 0.3], ['click', T.W(2, 'rail'), 0.4], ['notification', T.W(3, 'bell') + 0.05, 0.5], ['chime', T.W(3, 'knows'), 0.25], ['pop', T.W(4, 'who'), 0.4], ['click', T.W(5, 'turns'), 0.4], ['click', T.W(5, 'again'), 0.4], ['click', T.W(5, 'again', 1), 0.4], ['sparkle', T.W(6, 'let'), 0.22]],
+  cues: (T) => ({ box: T.L(0) + 0.7, boom: T.W(3, 'bell') - 0.1, dark: T.W(3, 'bell') - 0.1, stop: T.W(3, 'bell') + 0.1, calm: T.L(5) }),
+  scenes: (K, T) => { const { L, E, W, go, act } = K, a = L(0) + 0.7, NAMES = ['Aiko', 'Ben', 'Chen', 'Dana'];
+    // the orders on the rail. away: which one is not there; lit: which one shines
+    const slips = (t, { away = -1, lit = -1, ready = [] } = {}) => NAMES.forEach((n, i) => { if (i === away) return; const [x, y, f] = K.at(410 + i * 370, 440); if (i === lit) K.glow(x, y, 300 * f, '#ffd36a', 0.8); K.paper(x, y, 250, 270, Math.sin(twos(t) * 1.6 + i) * 0.03, [[n, 74], [ready.includes(i) ? 'ready!' : 'waiting', 48, ready.includes(i) ? '#2f8a35' : '#8a6a55']], { t, k: f }); });
+    return [
+      { from: a, to: L(1) - 0.2, way: 'wipe', draw(t) { K.camera(t, [[a, 700, 480, 1.25], [E(0) + 0.3, 960, 540, 1.04]]); K.place('rail'); slips(t); } },
+      { from: L(1) - 0.2, to: L(2) - 0.2, draw(t) {
+        const take = W(1, 'takes') - 0.1, wait = W(1, 'wait') - 0.1, k = ease((t - take) / 0.6); K.camera(t, [[L(1), 940, 560, 1.03], [E(1), 990, 560, 1.12]]); K.place('inside'); act('cook', t, { moods: [[0, 'joy'], [take + 0.4, 'stir'], [wait, 'bored']], x: 1200, y: 1010, h: 620 }); K.place('inside', { front: true }); const [x, y] = K.at(690, 560); K.steam(x, y, t, 6); K.paper(mix(-260, 420, k), mix(180, 330, k), 340, 330, mix(-0.5, -0.06, k), [['Aiko', 96], [t > wait ? 'waiting …' : 'cooking', 58, '#b5352c']], { t }); } },
+      { from: L(2) - 0.2, to: L(3) - 0.2, way: 'wipe', draw(t) {
+        const say = W(2, 'await') - 0.05, back1 = W(2, 'goes') - 0.05, home = W(2, 'rail') + 0.05, q = ease((t - back1) / (home - back1)); K.camera(t, [[L(2), 960, 560, 1.12], [E(2), 960, 540, 1.04]]); K.place('rail'); if (t > home) slips(t, {}); else slips(t, { away: 0 }); const [hx, hy] = K.at(410, 440);
+        act('cook', t, { moods: [[0, 'stir'], [back1, 'joy']], x: 1400, y: 1190, h: 640 }); if (t < home) K.paper(mix(900, hx, q), mix(640, hy, q) - Math.sin(q * Math.PI) * 190, 330, 330, mix(0.05, 0, q) + q * 6.283, [['Aiko', 90]], { t, k: mix(1.1, 0.95, q) }); if (t > say && t < back1 + 0.3) K.bubble(940, 330, 560, 230, ['await!'], { tail: [-30, 190], k: back(clamp((t - say) / 0.25), 2.6), size: 120, ink: '#b5352c' }); } },
+      { from: L(3) - 0.2, to: L(4) - 0.35, draw(t) {
+        const bell = W(3, 'bell') + 0.05, ring = t > bell; K.camera(t, [[L(3), 960, 540, 1.04], [bell - 0.1, 1010, 640, 1.2], [E(3) + 0.2, 1010, 640, 1.3]]); K.kick(t, bell, 0.6); K.place('rail'); slips(t, { lit: ring ? 1 : -1, ready: ring ? [1] : [] }); const [x, y, f] = K.at(1010, 890); K.ringing(x, y - 40, t, bell, f); if (ring) K.glow(x, y, 330 * f, '#ffe08a', 0.7 * clamp(1.6 - (t - bell))); if (t > W(3, "who's") && !ring) K.feel(1500, 780, '?', back(clamp((t - W(3, "who's")) / 0.25)), 230); } },
+      { from: L(4) - 0.35, to: L(5) - 0.2, draw(t) {
+        const never = W(4, 'never'), only = W(4, 'only'), ask = W(4, 'who') - 0.05; K.camera(t, [[L(4), 960, 560, 1.03], [E(4), 1010, 560, 1.12]]); K.place('rail', { soft: true }); act('owl', t, { moods: 'calm', x: 1330, y: 1180, h: 960, nod: t > only ? Math.sin(t * 6) * 0.6 : 0 }); K.code(560, 330, ['the event loop'], { k: back(clamp((t - W(4, 'event')) / 0.3)), size: 88, color: '#ffd66b' }); if (t > never) K.paper(560, 560, 560, 170, -0.03, [['never cooks', 84]], { t, k: back(clamp((t - never) / 0.3)) }); if (t > ask) K.bubble(610, 800, 800, 250, ['Who can go on?'], { tail: [500, -90], k: back(clamp((t - ask) / 0.3), 2.2), size: 92 }); } },
+      { from: L(5) - 0.2, to: L(6) - 0.2, way: 'flash', draw(t) {
+        // round and round: one order after the other comes to the cook and goes back
+        const step = 0.62, q = (t - L(5)) / step, i = Math.max(0, Math.floor(q)) % 4, k = clamp(q % 1); K.camera(t, [[L(5), 960, 540, 1.03], [E(5), 960, 560, 1.1]]); K.place('rail'); slips(t, { away: i }); const [hx, hy, f] = K.at(410 + i * 370, 440), p = Math.sin(clamp(k) * Math.PI); act('cook', t, { moods: 'stir', x: 960 + Math.sin(q * 1.57) * 330, y: 1190, h: 620, hop: 20, speed: 10 }); K.paper(mix(hx, 960 + Math.sin(q * 1.57) * 330, p * 0.8), mix(hy, 660, p), 260, 260, p * 0.3, [[NAMES[i], 78]], { t, k: f * (1 + p * 0.25) }); } },
+      { from: L(6) - 0.2, to: E(6) + 0.6, way: 'wipe', draw(t) { const letGo = W(6, 'let') - 0.05; K.camera(t, [[L(6), 960, 560, 1.03], [E(6) + 0.4, 960, 560, 1.12]]); K.place('inside', { soft: true }); act('guests', t, { moods: 'eat', x: 860, y: 1165, h: 1040 }); act('cook', t, { moods: 'joy', x: 1680, y: 900, h: 470, hop: 26 }); K.steam(560, 850, t, 6); K.steam(1190, 870, t + 0.4, 6); if (t > letGo) K.code(960, 170, ['let go'], { k: back(clamp((t - letGo) / 0.3)), size: 104, color: '#ffd66b' }); } },
+    ]; },
+});

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:01.980 --> 00:00:04.653
+In this kitchen, every order hangs on a rail.
+
+00:00:04.883 --> 00:00:08.501
+The cook takes the first one, and works on it until it has to wait.
+
+00:00:08.731 --> 00:00:11.131
+Then the order says one word: await.
+
+00:00:11.131 --> 00:00:12.662
+And it goes back on the rail.
+
+00:00:12.922 --> 00:00:14.272
+Now the cook is free.
+
+00:00:14.272 --> 00:00:15.152
+But who’s ready?
+
+00:00:15.152 --> 00:00:16.215
+The bell knows!
+
+00:00:16.765 --> 00:00:18.065
+This is the event loop.
+
+00:00:18.065 --> 00:00:18.985
+It never cooks.
+
+00:00:18.985 --> 00:00:21.182
+It only asks: who can go on?
+
+00:00:21.452 --> 00:00:25.174
+So the orders take turns, again and again, with only one cook.
+
+00:00:25.604 --> 00:00:27.204
+No order has to hurry.
+
+00:00:27.204 --> 00:00:28.715
+It only has to let go.

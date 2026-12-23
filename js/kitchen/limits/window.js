@@ -1,0 +1,32 @@
+// The game of level 5: the supplier's window. How many orders at once does each supplier take? Then a limit per minute, and the right place for the gate.
+import { h, btn, calm } from '../../lib/ui.js';
+import { game } from '../../lib/game.js';
+import { code, language, onLanguage, tabs } from '../code.js';
+import { rounds, dial } from '../level.js';
+import { crate } from '../figures.js';
+import { actor } from '../cast.js';
+
+const ALL = 12, WHERE = {
+  py: [['gate = asyncio.Semaphore(3)\n\nasync def order(n):\n    async with gate:\n        return await supplier(n)', 1], ['async def order(n):\n    gate = asyncio.Semaphore(3)\n    async with gate:\n        return await supplier(n)', 0, 'Here every order makes its own new gate. So each one stands alone in front of it, and all go through at once.'], ['gate = asyncio.Semaphore(3)\n\nasync with gate:\n    await asyncio.gather(*orders)', 0, 'Here the whole crowd goes through the gate together, as one. Behind it, there are still twelve at once.']],
+  ts: [['const gate = new Gate(3);\n\nasync function order(n: number) {\n  return gate.run(() => supplier(n));\n}', 1], ['async function order(n: number) {\n  const gate = new Gate(3);\n  return gate.run(() => supplier(n));\n}', 0, 'Here every order makes its own new gate. So each one stands alone in front of it, and all go through at once.'], ['const gate = new Gate(3);\n\nawait gate.run(() =>\n  Promise.all(orders.map(supplier)));', 0, 'Here the whole crowd goes through the gate together, as one. Behind it, there are still twelve at once.']],
+};
+export const window1 = () => game({
+  id: 'limits-window', title: 'The supplier’s window', how: 'You need twelve crates from each supplier, as fast as possible. But nobody tells you how many orders they take at once. Find out with as few tries as you can.',
+  start(api) {
+    const r = rounds(api, 5), LIMITS = [3 + Math.floor(Math.random() * 3), 6 + Math.floor(Math.random() * 2), 2 + Math.floor(Math.random() * 2)], NAMES = ['The noodle supplier', 'The egg supplier', 'The spice supplier'];
+    const visit = (n) => {
+      const limit = LIMITS[n]; let v = [6, 4, 6][n], tries = 0, busy = false, low = 0, high = 99; r.part(n + 1, `${NAMES[n]}. Every order takes one second. How many do you send at the same time? Find the highest number that works.`);
+      const star = actor('cat'), cat = h('div', { class: 'kn-cat' }, star), face = (m) => star.mood(m), box = Array.from({ length: ALL }, () => { const e = h('span', { class: 'kn-crate' }); e.innerHTML = `<svg viewBox="-30 -36 66 62" aria-hidden="true">${crate()}</svg>`; e.append(h('b')); return e; }), notes = h('p', { class: 'kn-notes' }); face('calm');      // our own drawings
+      const send = async () => {
+        if (busy) return; busy = true; go.disabled = true; pick.input.disabled = true; tries++; let lost = 0, t = 0; box.forEach((b) => { b.dataset.s = ''; b.lastChild.textContent = ''; }); r.tell('0', 'seconds'); face('busy');
+        for (let i = 0; i < ALL; i += v) { const wave = box.slice(i, i + v); wave.forEach((b) => { b.dataset.s = 'out'; }); await new Promise((ok) => setTimeout(ok, calm() ? 60 : 420)); if (!cat.isConnected) return; wave.forEach((b, q) => { const ok = q < limit; b.dataset.s = ok ? 'ok' : 'no'; b.lastChild.textContent = ok ? '' : '429'; if (!ok) lost++; }); t++; r.tell(String(t), t === 1 ? 'second' : 'seconds'); if (wave.length > limit) face('angry'); }
+        busy = false; pick.input.disabled = false; go.disabled = false; if (lost) high = Math.min(high, v); else low = Math.max(low, v); notes.textContent = `${tries} ${tries === 1 ? 'try' : 'tries'}. ${low ? `${low} works` : 'Nothing worked yet'}${high < 99 ? `, ${high} is too many` : ''}.`;
+        if (lost) { r.wrong(); r.say(`${lost} of 12 refused. ${v} at once is too many for this supplier.`); } else if (v === limit) { r.right(); go.disabled = pick.input.disabled = true; face('calm'); r.add(tries <= 3 ? 2 : tries <= 5 ? 1.5 : 1); r.say(`Exactly ${limit}! Twelve crates in ${t} seconds, and nobody is angry. ${n === 0 ? 'Good trick: jump to the middle between “works” and “too many”.' : ''}`); r.next(n < 2 ? 'Next supplier' : 'A limit of another kind', n < 2 ? () => visit(n + 1) : minute); } else { r.right(); face('calm'); r.say(`All twelve arrived in ${t} seconds. But this supplier can take more. Try a higher number.`); }
+      };
+      const pick = dial('Orders at the same time', 1, ALL, 1, v, String, (x) => { v = x; }), go = btn('Send twelve orders', send, 'go'); r.show(h('div', { class: 'kn-window no-voice' }, h('div', { class: 'kn-crates' }, box), h('div', { class: 'kn-hatch' }, cat)), pick, notes); r.row(go);
+    };
+    const minute = () => { r.part(4, 'Some suppliers don’t count how many come at once. They count per minute. This one allows 60 orders per minute. You send 3 at a time, and each takes half a second. Is that all right?'); r.ask([['Yes, 3 is much less than 60', 0], ['No, that’s about 360 per minute', 1], ['Yes, because each order is so short', 0]], (ok) => { r.say(`${ok ? 'Right' : 'Do the sums'}: 3 orders in half a second are 6 per second, and 360 per minute. A gate alone isn’t enough here. You also need a pause between the orders.`); if (ok) r.add(1); r.next('One last thing', where); }); };
+    const where = () => { r.part(5, 'Three programmers have built a gate for three. Only one of them really works. Which one?'); const put = () => { r.row(); let tries = 0; const all = [...WHERE[language()]].map((x, i, a) => a[(i + shift1) % 3]).map(([text, ok, why]) => { const b = h('button', { type: 'button', class: 'kn-variant', 'aria-label': 'Choose this program', onclick: () => { if (!ok) { tries++; r.wrong(); b.classList.add('wrong'); b.disabled = true; return r.say(why); } r.right(); r.add(tries ? 1 : 2); b.classList.add('right'); all.forEach((x) => { x.disabled = true; }); r.say('Yes! One gate for all orders, and every single order goes through it.'); r.next('See the result', () => r.end(10, 'The suppliers love you', 'Everything gets delivered', 'Ask as often as you may, but not more. A gate lets only a few through at once. There has to be one gate for everybody, and it stands around every single call.')); } }); b.append(code(text)); return b; }); r.show(h('div', { class: 'kn-bar-top' }, tabs()), h('div', { class: 'kn-three no-voice' }, all)); }; const shift1 = 1 + Math.floor(Math.random() * 2); put(); onLanguage(r.stage.firstChild, put); };
+    visit(0);
+  },
+});

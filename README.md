@@ -29,6 +29,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/rag/map/` | The course page of the RAG course as a 3D sea map: `plan.js` says where the islands are for a landscape screen, a phone on its side and a portrait screen, `sights.js` has the landmark of every station, `land.js` the islands, `sea.js` the water, `map.js` puts it together. `js/rag/chart.js` makes the links on top, and a flat chart for browsers without 3D. |
 | `js/rag/*/` small games | Besides its main game, a RAG station can have a short second one about a point that is hard to grasp: `vectors/votes.js`, `index/shifts.js`, `search/follow.js`, `augment/customs.js`, `answer/tip.js` and `checks/room.js`. Their numbers and answers come from `tools/rag_more.py`. |
 | `js/learn/` | The third course, "How supervised and unsupervised learning work", finished, films included. `stations.js` is its plan, `words.js` its new words, `stem.js` the course page (a rainforest: every level is a monstera leaf on one liana), `trail.js` the forest behind a lesson, with the liana that holds its headings and its game, `liana.js` draws lianas and twigs for both, `jungle.js` draws the forest and the jaguar, `monstera.js` the leaf of a level, `flower.js` draws an iris from its measurements, and `kit.js` has the parts that levels share (maps, handles, dials, the frame of a game). The machines are real and learn in the browser: `line.js`, `near.js` (nearest neighbours), `fit.js` (lines), `branch.js` (trees), `halves.js` (old and new flowers), `groups.js` (k-means), `shadow.js` (PCA) and `bee.js` (rewards). Its look is `css/learn.css`, and its 150 flowers are `data/iris.json` (made by `tools/make_iris.py`) |
+| `js/kitchen/boss/` | The final boss of course 4: one Saturday night. `night.js` is the evening from start to end, `hours.js` the seven small games, `midnight.js` the last one, `stage.js` the canvas they're drawn on. To try it on your own computer: `?boss=1#kitchen/boss`, or `?boss=5` for the fifth hour. The program you build is `js/kitchen/code/night.py` and `night.ts` |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
 | `js/lib/fresh.js` | Tells visitors when Edulater was updated while their page was open. It works by itself after every publish |
 | `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
@@ -91,6 +92,21 @@ node films/forest/render.mjs rules
 To look at a film without its sound, open `films/forest/index.html?film=rules&t=0`. Our rules for these films: few words on the screen, one thing at a time,
 time to understand it before the picture moves on, and something alive in every scene. They follow the guide of
 [Claude Animation Base](https://github.com/JohnHeibel/ClaudeAnimationBase).
+
+The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.
+`films/kitchen.json` has the words, `films/kitchen.js` the cast, the places and the props, and `films/scenes/kitchen-<id>.js` what happens. Paradee reads them,
+the same voice as on the site, and `films/music.py` composes the music for every film. The paintings and sounds are in `films/assets/`, which isn't in this repo
+(Raunak has them). With the site running on port 8770:
+
+```
+node films/paradee.mjs cook
+node films/anime.mjs kitchen-cook
+python films/music.py kitchen-cook
+npx hyperframes render films -c kitchen-cook.html -o films/out/kitchen-cook_hd.mp4 --fps 24 --quality high --workers 2 --browser-gpu
+node films/web.mjs kitchen-cook 20.3
+```
+
+The last number is the second of the film that becomes its poster.
 
 ## Work together
 
