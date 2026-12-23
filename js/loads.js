@@ -3,7 +3,7 @@ export const LOADS = {
 "rag/answer": ["js/rag/answer.js", "js/rag/answer/page.js", "js/rag/words.js", "js/lib/data.js", "js/lib/station.js", "js/lib/questions.js", "js/rag/draw.js", "js/rag/rig.js", "js/rag/answer/tie.js", "js/lib/film.js", "js/lib/game.js", "js/lib/sfx.js", "data/rag-answer.json", "data/rag.json"],
 "rag/augment": ["js/rag/augment.js", "js/rag/augment/page.js", "js/rag/words.js", "js/lib/data.js", "js/lib/station.js", "js/lib/questions.js", "js/rag/draw.js", "js/rag/rig.js", "js/rag/augment/pack.js", "js/lib/film.js", "js/lib/game.js", "js/lib/sfx.js", "data/rag-augment.json", "data/rag.json"],
 "rag/boss": ["js/rag/boss.js", "js/rag/words.js", "js/boss/gate.js", "js/lib/game.js"],
-"rag/chart": ["js/rag/chart.js"],
+"rag/chart": ["js/rag/chart.js", "js/rag/map/map.js", "js/rag/map/kit.js", "js/rag/map/land.js", "js/rag/map/sights.js", "js/rag/map/sea.js", "js/rag/map/plan.js", "js/lib/glow.js"],
 "rag/checks": ["js/rag/checks.js", "js/rag/checks/page.js", "js/rag/words.js", "js/lib/data.js", "js/lib/station.js", "js/lib/questions.js", "js/rag/draw.js", "js/rag/rig.js", "js/rag/checks/repair.js", "js/lib/film.js", "js/lib/game.js", "js/lib/sfx.js", "data/rag-checks.json", "data/rag-chunks.json", "data/rag-search.json", "data/rag.json", "data/recipe.json"],
 "rag/chunks": ["js/rag/chunks.js", "js/rag/chunks/page.js", "js/rag/words.js", "js/lib/data.js", "js/lib/station.js", "js/lib/questions.js", "js/rag/draw.js", "js/rag/rig.js", "js/rag/chunks/cut.js", "js/lib/film.js", "js/lib/game.js", "js/lib/sfx.js", "data/rag-chunks.json", "data/rag.json"],
 "rag/day": ["js/rag/day.js", "js/lib/glow.js"],
