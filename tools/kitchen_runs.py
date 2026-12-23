@@ -18,6 +18,7 @@ def run(f):
     if f.suffix == '.ts' and 'from "zod"' in f.read_text(encoding='utf8'):
         cwd = pathlib.Path(BOX or sys.exit('set KITCHEN_NODE for ' + f.name))
         shutil.copy(f, cwd / f.name)
+        shutil.copy(CODE / 'stand_ins.ts', cwd / 'stand_ins.ts')      # night.ts imports it
     cmd = [sys.executable, '-u', f.name] if f.suffix == '.py' else ['node', '--disable-warning=ExperimentalWarning', f.name]
     p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf8', 'NO_COLOR': '1', 'PYTHON_COLORS': '0'})
     out, first = [], None                       # [seconds, text, 1 if it goes on in the same line as before]
@@ -79,7 +80,7 @@ print('TRACE' + json.dumps(seen))
 
 
 want = sys.argv[1] if len(sys.argv) > 1 else ''
-files = sorted(f for f in CODE.iterdir() if f.suffix in ('.py', '.ts') and want in f.name)
+files = sorted(f for f in CODE.iterdir() if f.suffix in ('.py', '.ts') and want in f.name and f.stem != 'stand_ins')
 data = json.loads(OUT.read_text(encoding='utf8')) if OUT.exists() else {'runs': {}}
 data['with'] = {'python': platform.python_version(), 'node': NODE}
 with ThreadPoolExecutor(4) as pool:

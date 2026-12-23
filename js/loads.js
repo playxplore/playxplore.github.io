@@ -1,6 +1,6 @@
 // Made by tools/loads.py: the files each station needs, so they can load side by side.
 export const LOADS = {
-"kitchen/boss": ["js/kitchen/boss.js", "js/kitchen/theme.js", "js/kitchen/level.js", "js/kitchen/cast.js", "js/kitchen/scene.js", "js/kitchen/film.js", "js/kitchen/ramen.js", "js/kitchen/code.js", "js/lib/film.js", "js/lib/stage.js", "js/kitchen/props.js"],
+"kitchen/boss": ["js/kitchen/boss.js", "js/kitchen/words.js", "js/boss/gate.js", "js/kitchen/theme.js", "js/kitchen/level.js", "js/lib/game.js", "js/kitchen/scene.js", "js/kitchen/film.js", "js/kitchen/ramen.js", "js/kitchen/code.js", "js/lib/film.js", "js/lib/guide.js", "js/lib/stage.js", "js/kitchen/props.js"],
 "kitchen/cast": ["js/kitchen/cast.js"],
 "kitchen/cleanup": ["js/kitchen/cleanup.js", "js/kitchen/cleanup/page.js", "js/kitchen/words.js", "js/kitchen/theme.js", "js/lib/questions.js", "js/lib/data.js", "js/kitchen/scene.js", "js/kitchen/code.js", "js/kitchen/level.js", "js/kitchen/draw.js", "js/kitchen/crew.js", "js/kitchen/cleanup/taps.js", "js/kitchen/film.js", "js/kitchen/ramen.js", "js/lib/stage.js", "js/kitchen/props.js", "js/lib/film.js", "js/lib/game.js", "js/lib/guide.js", "data/kitchen.json"],
 "kitchen/code": ["js/kitchen/code.js"],
