@@ -1,7 +1,7 @@
 // A bee that learns from rewards (Q-learning). For every cell and every direction it keeps one number: how good did it turn out to go there?
 import { dice } from './chance.js';
 export const WAYS = [[0, -1], [1, 0], [0, 1], [-1, 0]];      // up, right, down, left
-// a map in letters: B start, N nectar, W web, D a sweet drop, # a pot in the way, . free
+// a map in letters: B start, N nectar, W web, D a sweet drop, # a tree trunk in the way, . free
 export const read = (rows) => { const cells = rows.join('').split(''), w = rows[0].length; return { w, h: rows.length, cells, start: cells.indexOf('B') }; };
 export function step(m, at, way) { const x = at % m.w + WAYS[way][0], y = Math.floor(at / m.w) + WAYS[way][1]; if (x < 0 || y < 0 || x >= m.w || y >= m.h) return at; const to = y * m.w + x; return m.cells[to] === '#' ? at : to; }
 // pay: what a cell is worth. A flight ends at the nectar, in a web, or after 40 moves

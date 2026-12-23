@@ -26,7 +26,7 @@ export const neighbours = (flowers) => game({
       } })));
     };
     const two = () => {
-      f.add(me >= it ? 1 : me === it - 1 ? 0.5 : 0); f.part(2, 'A gardener was careless: ten flowers now have the wrong name tag. How many neighbours should the machine ask?');
+      f.add(me >= it ? 1 : me === it - 1 ? 0.5 : 0); f.part(2, 'Somebody was careless: ten flowers now have the wrong name tag. How many neighbours should the machine ask?');
       const bad = new Set(shuffle(flowers).slice(0, 10)), known = flowers.map((x) => (bad.has(x) ? [...x.slice(0, 4), (x[4] + 1 + Math.floor(Math.random() * 2)) % 3, x] : [...x, x])), ks = [1, 5, 100];
       const got = ks.map((k) => known.filter((x) => name(known.filter((g) => g !== x), x, COLS, k) === x[5][4]).length);
       const dots = (n) => `<svg viewBox="0 0 300 96" aria-hidden="true"><circle class="gh-you" cx="150" cy="48" r="9"/>${Array.from({ length: n }, (_, i) => { const r = 16 + 3.0 * Math.sqrt(i) * (n > 20 ? 1 : 3), a = i * 2.4; return `<circle class="gh-dot k${n > 20 ? i % 3 : i === 3 ? 1 : 2}" cx="${(150 + Math.cos(a) * r * (n > 20 ? 2.2 : 1.5)).toFixed(1)}" cy="${(48 + Math.sin(a) * r * 0.85).toFixed(1)}" r="${n > 20 ? 3.4 : 6}"/>`; }).join('')}</svg>`;
@@ -36,7 +36,7 @@ export const neighbours = (flowers) => game({
       }));
     };
     const three = () => {
-      f.part(3, 'A fourth kind of iris moves into the glasshouse. None of our 150 flowers belongs to it. What does the machine say when it sees one?');
+      f.part(3, 'A fourth kind of iris arrives at the lab. None of our 150 flowers belongs to it. What does the machine say when it sees one?');
       f.ask([['“I don’t know this one”', 0], ['One of the three names it knows', 1], ['It makes up a new name', 0]], (ok) => { f.say(`${ok ? 'Exactly' : 'No'}. ${ok ? 'It' : 'It says one of the three names. It'} can only give answers that were in its examples. A machine like this never says “I don’t know”, unless somebody builds that in.`); f.next('See the result', () => f.end(3, `Well done: ${me} of 5 by eye`, 'Now you know how it decides', 'Supervised learning means learning from examples with answers. This machine gives a new flower the name that most of its neighbours have.')); });
     };
     one(0);

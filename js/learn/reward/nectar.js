@@ -10,16 +10,16 @@ export const nectar = () => game({
   start(api) {
     const f = frame(api, 3);
     const one = () => {
-      f.part(1, 'You’re the bee. You only see where you have been. Find the nectar, and keep away from the webs. A web ends your flight, but you remember it.'); const m = read(MAPS.plain), b = board(m, 'A glasshouse, mostly covered'), seen = new Set([m.start]); let at = m.start, flight = 1, moves = 0, way = [at], over = false, pause = false;
+      f.part(1, 'You’re the bee. You only see where you have been. Find the nectar, and keep away from the webs. A web ends your flight, but you remember it.'); const m = read(MAPS.plain), b = board(m, 'A clearing, mostly hidden in the mist'), seen = new Set([m.start]); let at = m.start, flight = 1, moves = 0, way = [at], over = false, pause = false;
       const tell = () => f.tell(moves, `${moves === 1 ? 'move' : 'moves'} in flight ${flight}`), go = (d) => {
-        if (over || pause) return; const to = step(m, at, d); moves++; if (to === at) { tell(); return f.say('You can’t go there: a pot or a wall.'); } at = to; way.push(at); seen.add(at); b.fog(seen); b.put(at); b.trace(way); tell(); const c = m.cells[at];
-        if (c === 'W') { f.wrong(); f.say(`A web! Flight ${flight} is over. You start again, but now you know where it is.`); pause = true; setTimeout(() => { flight++; moves = 0; at = m.start; way = [at]; pause = false; b.put(at); b.trace(way); tell(); }, 700); } else if (c === 'N') { over = true; f.right(); f.add(flight <= 3 ? 1 : 0.5); f.say(`Nectar, in flight ${flight}! Nobody told you the way. You tried things, and you remembered what happened. A bee that starts from zero needs about 50 flights.`); f.next('Now you give the rewards', two); } else f.say('Keep going. Grey cells are places where you haven’t been.');
+        if (over || pause) return; const to = step(m, at, d); moves++; if (to === at) { tell(); return f.say('You can’t go there: a tree trunk or the edge.'); } at = to; way.push(at); seen.add(at); b.fog(seen); b.put(at); b.trace(way); tell(); const c = m.cells[at];
+        if (c === 'W') { f.wrong(); f.say(`A web! Flight ${flight} is over. You start again, but now you know where it is.`); pause = true; setTimeout(() => { flight++; moves = 0; at = m.start; way = [at]; pause = false; b.put(at); b.trace(way); tell(); }, 700); } else if (c === 'N') { over = true; f.right(); f.add(flight <= 3 ? 1 : 0.5); f.say(`Nectar, in flight ${flight}! Nobody told you the way. You tried things, and you remembered what happened. A bee that starts from zero needs about 50 flights.`); f.next('Now you give the rewards', two); } else f.say('Keep going. The mist hides the places where you haven’t been.');
       };
       const pad = h('div', { class: 'gh-pad', role: 'group', 'aria-label': 'Fly' }, [['↑', 'Up'], ['→', 'Right'], ['↓', 'Down'], ['←', 'Left']].map(([t, n], d) => h('button', { type: 'button', class: `btn d${d}`, 'aria-label': n, text: t, onclick: () => go(d) })));
       pad.addEventListener('keydown', (e) => { const d = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 }[e.key]; if (d == null) return; e.preventDefault(); go(d); }); b.fog(seen); tell(); f.show(h('div', { class: 'gh-side-by' }, b.box, pad));
     };
     const two = () => {
-      const m = read(MAPS.drop), b = board(m, 'A glasshouse with a sweet drop on the way to the nectar'), pay = { N: 10, D: 3, W: -10, step: 0 }; let runs = 0, busy = false;
+      const m = read(MAPS.drop), b = board(m, 'A clearing with a sweet drop on the way to the nectar'), pay = { N: 10, D: 3, W: -10, step: 0 }; let runs = 0, busy = false;
       f.part(2, 'Somebody wanted to help the bee and put a sweet drop on the way. It’s worth 3 points on every visit. Train the bee with these rewards, and see what happens.');
       const pts = (v) => (v > 0 ? `+${v}` : String(v)).replace('-', '−'), dials = h('div', { class: 'gh-dials' }, dial('Nectar', 0, 10, 1, 10, pts, (v) => { pay.N = v; }), dial('Sweet drop', 0, 3, 1, 3, pts, (v) => { pay.D = v; }), dial('Every move', -3, 0, 1, 0, pts, (v) => { pay.step = v; }));
       const go = btn('Train it for 300 flights', async () => {
@@ -29,7 +29,7 @@ export const nectar = () => game({
       }, 'go'); f.show(h('div', { class: 'gh-side-by' }, b.box, dials)); f.row(go);
     };
     const three = () => {
-      const m = read(MAPS.plain), b = board(m, 'A glasshouse with two spider webs'); f.part(3, 'Now the bee should hurry: every move costs 3 points. A web costs only 1 point, and the nectar still gives 10. The shortest way takes 9 moves. What does the bee learn?'); f.show(b.box);
+      const m = read(MAPS.plain), b = board(m, 'A clearing with two spider webs'); f.part(3, 'Now the bee should hurry: every move costs 3 points. A web costs only 1 point, and the nectar still gives 10. The shortest way takes 9 moves. What does the bee learn?'); f.show(b.box);
       f.ask([['It flies to the nectar even faster', 0], ['It flies straight into the nearest web', 1], ['It stays where it is', 0]], async (ok) => { let s, q; do { q = mind(m, { N: 10, W: -1, step: -3 }, 1 + Math.floor(Math.random() * 1e6)); q.learn(300); s = q.show(); } while (s.end !== 'W'); b.signs(q.q); await b.fly(s.way, 220); if (!b.box.isConnected) return; const web = -3 * s.moves - 1; f.say(`${ok ? 'Yes' : 'It chooses the web'}. After ${s.moves} moves the flight is over, and it has lost only ${-web} points. The way to the nectar would cost 27 and bring 10. The bee did the sums, but we chose the wrong numbers.`); f.next('See the result', () => f.end(3, 'You think like a trainer', 'Now you know the trap', 'Reinforcement learning means trying things and collecting rewards. The machine wants points, not what you had in mind. So the reward is the most important choice.')); });
     };
     one();

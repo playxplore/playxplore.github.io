@@ -1,29 +1,29 @@
-// How machines learn, level 2: a machine only sees measurements. The flowers are real (data/iris.json), and all results are worked out in the visitor's browser.
+// How supervised and unsupervised learning work, level 2: a machine only sees measurements. The flowers are real (data/iris.json), and all results are worked out in the visitor's browser.
 import '../words.js';
-import { h, P, block, btn, term } from '../../lib/ui.js';
+import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { flower, KINDS } from '../flower.js';
 import { near, tally } from '../near.js';
+import { pic, at, flow, words, sheet, cinema, small } from '../kit.js';
 import { choose } from './choose.js';
-import { canopy } from '../jungle.js';
+import { canopy } from '../trail.js';
 
 const PARTS = [['Sepal length', 4.3, 7.9], ['Sepal width', 2, 4.4], ['Petal length', 1, 6.9], ['Petal width', 0.1, 2.5]];
-const pic = (label, inside) => `<svg viewBox="0 0 320 170" role="img" aria-label="${label}">${inside}</svg>`;
-const at = (x, y, inside) => `<g transform="translate(${x} ${y})">${inside}</g>`;
 const nums = (x, y, f) => f.slice(0, 4).map((v, i) => `<g transform="translate(${x + i * 47} ${y})"><rect class="gh-tag" x="-21" y="-18" width="42" height="36" rx="4"/><text class="gh-tagged" y="6" text-anchor="middle">${v.toFixed(1)}</text></g>`).join('');
 
 export async function build(root) {
   const { flowers } = await load('iris'), a = flowers[120], b = flowers[7], four = tally(flowers, [0, 1, 2, 3]), one = tally(flowers, [3]);
   const X = (v) => 46 + (v - 1) / 6 * 250, Y = (v) => 146 - v / 2.6 * 128, map = `<path class="gh-axis-line" d="M34 14V150H306"/>`;
-  root.append(opening(flowers), h('div', { class: 'gh-sheet' },
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['feature', 'data', 'example', 'label'].map((w) => term(w))),
+  root.append(opening(flowers), sheet(
+    cinema('measure', 'Flowers become numbers', 35),
+    words('feature', 'data', 'example', 'label'),
     block('What does a machine see?', 'Not a flower. It sees a row of numbers. Each number is a [[feature]]: something we chose to measure. Colour, smell, or the place where the flower grew aren’t in our list, so for the machine they don’t exist.',
-      h('ol', { class: 'flow', 'aria-label': 'From a flower to numbers in three pictures' }, [
+      flow('From a flower to numbers in three pictures', [
         ['A flower', pic('A flower', at(160, 88, flower(a, 11, { fine: true })))],
         ['Four numbers', pic('The flower as four numbers', at(48, 88, flower(a, 6)) + nums(132, 88, a))],
         ['A place on a map', pic('Two flowers on a map', map + at(X(a[2]), Y(a[3]), flower(a, 4)) + at(X(b[2]), Y(b[3]), flower(b, 4)))],
-      ].map(([label, art]) => { const d = h('div', { class: 'art' }); d.innerHTML = art; return h('li', {}, d, h('b', { text: label })); }))),      // our own drawings
+      ])),
     block('The whole table', 'This is what the machine gets: one row for every flower. Here are six of the 150.', table([3, 14, 62, 77, 108, 120].map((i) => flowers[i]))),
     h('div', { class: 'block' }, choose(flowers)),
     block('More isn’t always better', `With all four measurements, our machine names ${four} of the 150 flowers right. With petal width alone, it’s ${one}. One good measurement does nearly all the work. In real projects, people spend a lot of time on exactly this question: what should we measure?`),
@@ -36,7 +36,7 @@ export async function build(root) {
 }
 
 const table = (rows) => h('div', { class: 'gh-table' }, h('table', {}, h('thead', {}, h('tr', {}, ['', ...PARTS.map((p) => p[0]), 'Kind'].map((t) => h('th', { scope: 'col', text: t })))),
-  h('tbody', {}, rows.map((f) => { const d = h('td', {}); d.innerHTML = `<svg viewBox="-26 -26 52 52" width="44" height="44" aria-hidden="true">${flower(f, 3)}</svg>`; return h('tr', {}, d, f.slice(0, 4).map((v) => h('td', { text: v.toFixed(1) })), h('td', { text: KINDS[f[4]] })); }))));
+  h('tbody', {}, rows.map((f) => { const d = h('td', {}); d.innerHTML = small(f); return h('tr', {}, d, f.slice(0, 4).map((v) => h('td', { text: v.toFixed(1) })), h('td', { text: KINDS[f[4]] })); }))));
 
 // four sliders grow a flower, and the most similar real one gives it its name
 function opening(flowers) {

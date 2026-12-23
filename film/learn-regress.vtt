@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:01.180 --> 00:00:03.430
+This petal is five centimetres long.
+
+00:00:03.430 --> 00:00:04.512
+How wide is it?
+
+00:00:04.742 --> 00:00:06.382
+Now the answer isn't a name.
+
+00:00:06.382 --> 00:00:07.296
+It's a number.
+
+00:00:08.126 --> 00:00:10.426
+The machine starts with a flat line.
+
+00:00:10.426 --> 00:00:12.643
+The red lines show how far it misses:
+
+00:00:12.643 --> 00:00:14.571
+nine millimetres, on average.
+
+00:00:14.801 --> 00:00:17.501
+So it turns the line a little, and misses by less.
+
+00:00:17.501 --> 00:00:18.337
+And again.
+
+00:00:18.337 --> 00:00:19.055
+And again.
+
+00:00:19.285 --> 00:00:23.163
+After sixty small steps, it misses by less than two millimetres.
+
+00:00:23.163 --> 00:00:24.451
+And our petal?
+
+00:00:24.451 --> 00:00:26.544
+One point seven centimetres wide.
+
+00:00:27.374 --> 00:00:30.074
+GPT-2 learned with the same idea.
+
+00:00:30.074 --> 00:00:33.060
+But this line has two numbers to change.
+
+00:00:33.060 --> 00:00:36.325
+GPT-2 has a hundred and twenty-four million.

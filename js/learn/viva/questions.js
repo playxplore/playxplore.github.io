@@ -1,11 +1,11 @@
-// The interview questions of "How machines learn". Format: see js/stations/interview/raunak.js.
+// The interview questions of "How supervised and unsupervised learning work". Format: see js/stations/interview/raunak.js.
 import { h } from '../../lib/ui.js';
 
 const some = (a) => a[Math.floor(Math.random() * a.length)], facts = (...rows) => h('ul', { class: 'gh-facts' }, rows.map(([a, b]) => h('li', {}, h('span', { text: a }), h('b', { text: String(b) }))));
 export default [
   { from: 'rules', level: 1, q: 'What’s different about machine learning?', a: 0, o: ['The computer finds the rule from examples', 'A person writes every rule', 'The computer needs no examples'], why: 'You show it examples, and it looks for a rule that fits them.' },
   { from: 'rules', level: 2, q: 'For which job would you not use machine learning?', a: 1, o: ['Recognising a face', 'Adding up the prices on a bill', 'Finding spam'], why: 'The rule for adding is known and exact. Just write it down.' },
-  { from: 'rules', level: 3, q: 'Two kinds of flowers overlap on the map. What can the best straight line do?', a: 2, o: ['Separate them perfectly', 'Nothing at all', 'Make as few mistakes as possible, but not zero'], why: 'In our glasshouse, the best line got 97 of 100. The overlap is in the flowers, not in the machine.' },
+  { from: 'rules', level: 3, q: 'Two kinds of flowers overlap on the map. What can the best straight line do?', a: 2, o: ['Separate them perfectly', 'Nothing at all', 'Make as few mistakes as possible, but not zero'], why: 'With our flowers, the best line got 97 of 100. The overlap is in the flowers, not in the machine.' },
   { from: 'measure', level: 1, q: 'What’s a feature?', a: 1, o: ['A mistake in the program', 'One measurement that the machine gets to see', 'The answer to an example'], why: 'For our irises, there are four: length and width of sepals and petals.' },
   { from: 'measure', level: 2, q: 'You add the result of a dice roll to your data. What’s likely to happen?', a: 0, o: ['It doesn’t help, and it can confuse the machine', 'The machine gets better, because it has more data', 'The machine ignores it'], why: 'The dice has nothing to do with the answer. More numbers aren’t always better.' },
   { from: 'measure', level: 3, q: 'Your machine can’t tell two kinds of apple apart, although it’s a good machine. What do you try first?', a: 2, o: ['A bigger computer', 'The same data again', 'Measure something else, such as colour'], why: 'If the difference isn’t in the measurements, no machine can find it.' },

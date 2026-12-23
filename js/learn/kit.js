@@ -1,7 +1,9 @@
 // Parts that several levels of this course share: a map of flowers, handles to drag, sliders, small drawings, and the frame of a game with parts.
 import { h, P, btn, term, calm } from '../lib/ui.js';
 import { flower, KINDS } from './flower.js';
-import { canopy } from './jungle.js';
+import { clearing } from './jungle.js';
+import { canopy } from './trail.js';
+import { film } from '../lib/film.js';
 
 export const PARTS = ['Sepal length', 'Sepal width', 'Petal length', 'Petal width'];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -9,7 +11,8 @@ export const wait = (ms) => new Promise((ok) => setTimeout(ok, calm() ? 0 : ms))
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 /* ---------- small drawings ---------- */
-export const pic = (label, inside) => `<svg viewBox="0 0 320 170" role="img" aria-label="${label}">${inside}</svg>`;
+let count = 0;
+export const pic = (label, inside) => `<svg viewBox="0 0 320 170" role="img" aria-label="${label}">${clearing(count++)}${inside}</svg>`;
 export const at = (x, y, inside) => `<g transform="translate(${x} ${y})">${inside}</g>`;
 export const tag = (x, y, text, w = 92) => `<g transform="translate(${x} ${y})"><rect class="gh-tag" x="${-w / 2}" y="-15" width="${w}" height="30" rx="4"/><text class="gh-tagged" y="6" text-anchor="middle">${text}</text></g>`;
 export const arrow = (x, y, l = 44) => `<path class="gh-cut" d="M${x} ${y}h${l}m-11 -9l11 9l-11 9"/>`;
@@ -21,6 +24,8 @@ export const words = (...list) => h('p', { class: 'words' }, h('b', { text: 'New
 
 /* ---------- a page: something to try at the top, then the reading part ---------- */
 export const opening = (title, lede, controls, right) => h('section', { class: 'gh-open' }, canopy(), h('div', {}, h('h1', { text: title }), P(lede, 'lede'), controls), h('div', {}, right));
+// the film of a level (films/forest), the first thing after the opening
+export const cinema = (id, name, seconds) => film(`learn-${id}`, name, seconds, '?v=1');
 export const sheet = (...kids) => h('div', { class: 'gh-sheet' }, kids);
 export function dial(name, lo, hi, step, value, says, oninput) {
   const v = h('b', { text: says(value) }), r = h('input', { type: 'range', min: lo, max: hi, step, 'aria-label': name, oninput: () => { v.textContent = says(+r.value); r.setAttribute('aria-valuetext', says(+r.value)); oninput(+r.value); } }); r.value = value; r.setAttribute('aria-valuetext', says(value));

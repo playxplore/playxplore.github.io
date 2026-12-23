@@ -1,4 +1,4 @@
-// New words of the course "How machines learn", in plain language: [name, what it means, an everyday comparison]
+// New words of the course "How supervised and unsupervised learning work", in plain language: [name, what it means, an everyday comparison]
 import { addWords } from '../lib/glossary.js';
 
 addWords({

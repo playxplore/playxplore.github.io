@@ -1,4 +1,4 @@
-// The stations of the course "How machines learn". Each one's page is js/learn/<id>.js, like in the other courses.
+// The stations of the course "How supervised and unsupervised learning work". Each one's page is js/learn/<id>.js, like in the other courses.
 // Ids must not be used by another course: progress is saved by id.
 // Shared file: tell the other person in Slack before you change it.
 export const STATIONS = [
