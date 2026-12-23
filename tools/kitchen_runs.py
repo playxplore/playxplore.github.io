@@ -1,7 +1,8 @@
 """Runs the example programs of the course "Python & TypeScript basics" for real, and writes what they printed, and when, to data/kitchen.json.
 The pages only ever show this output, so no result on them is made up.
-Run from the project folder: python tools/kitchen_runs.py [part of a name]      (needs Python 3.11+ and Node 22.18+, which runs TypeScript directly)"""
-import json, os, pathlib, platform, re, subprocess, sys, time
+Run from the project folder: python tools/kitchen_runs.py [part of a name]      (needs Python 3.11+ and Node 22.18+, which runs TypeScript directly)
+Chapter 2 also needs pydantic and mypy, and a folder with node_modules/zod and node_modules/typescript: set KITCHEN_NODE to it."""
+import json, os, pathlib, platform, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -9,9 +10,16 @@ CODE, OUT = ROOT / 'js/kitchen/code', ROOT / 'data/kitchen.json'
 NODE = subprocess.run(['node', '--version'], capture_output=True, text=True).stdout.strip().lstrip('v')
 
 
+BOX = os.environ.get('KITCHEN_NODE')           # TypeScript that needs zod runs there
+
+
 def run(f):
+    cwd = CODE
+    if f.suffix == '.ts' and 'from "zod"' in f.read_text(encoding='utf8'):
+        cwd = pathlib.Path(BOX or sys.exit('set KITCHEN_NODE for ' + f.name))
+        shutil.copy(f, cwd / f.name)
     cmd = [sys.executable, '-u', f.name] if f.suffix == '.py' else ['node', '--disable-warning=ExperimentalWarning', f.name]
-    p = subprocess.Popen(cmd, cwd=CODE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf8'})
+    p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf8', 'NO_COLOR': '1', 'PYTHON_COLORS': '0'})
     out, first = [], None                       # [seconds, text, 1 if it goes on in the same line as before]
     while piece := os.read(p.stdout.fileno(), 65536):
         now = time.perf_counter()
@@ -29,7 +37,13 @@ def run(f):
             lines.append([t, s, 1] if on else [t, s])
     # folders of this computer are nobody's business. A name of a file is enough
     for x in lines:
-        x[1] = re.sub(r'[A-Za-z]:\\(?:[^\\:\n]+\\)*?(?=\w+\\\w+\.py)', '', x[1].rstrip('\n')).replace('\\', '/')
+        x[1] = clean(x[1].rstrip('\n'))
+    # an error in Node ends with a list of places inside Node. One line stands for all of them
+    if f.suffix == '.ts':
+        inside = [x for x in lines if 'node:internal' in x[1]]
+        lines = [[x[0], '    … (more lines from inside Node)'] if inside and x is inside[0] else x for x in lines if x not in inside[1:]]
+        while lines and (not lines[-1][1].strip() or lines[-1][1].startswith('Node.js v')):
+            lines.pop()
     # programs that only speak at the end say themselves how long they took
     if (m := re.fullmatch(r'([\d.]+) seconds', lines[-1][1])) and (late := float(m[1]) - lines[-1][0]) > 0.2:
         for x in lines:
@@ -38,6 +52,12 @@ def run(f):
     if f.name in TRACE:
         result['trace'] = trace(f)
     return f.name, result
+
+
+def clean(text):
+    text = re.sub(r'file:///', '', text)
+    text = re.sub(r'(?:[A-Za-z]:)?[\\/](?:[^\\/:*?"<>|\n]+[\\/])+(?=[\w.-]+\.(?:py|ts|js)\b)', '', text)
+    return text
 
 
 # which line runs when, and for which guest: written down by Python itself while the program runs

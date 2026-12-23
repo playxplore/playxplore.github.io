@@ -3,7 +3,8 @@ import { h, btn, calm } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 import { code, language, onLanguage, tabs } from '../code.js';
 import { rounds, dial } from '../level.js';
-import { supplier, crate } from '../figures.js';
+import { crate } from '../figures.js';
+import { actor } from '../cast.js';
 
 const ALL = 12, WHERE = {
   py: [['gate = asyncio.Semaphore(3)\n\nasync def order(n):\n    async with gate:\n        return await supplier(n)', 1], ['async def order(n):\n    gate = asyncio.Semaphore(3)\n    async with gate:\n        return await supplier(n)', 0, 'Here every order makes its own new gate. So each one stands alone in front of it, and all go through at once.'], ['gate = asyncio.Semaphore(3)\n\nasync with gate:\n    await asyncio.gather(*orders)', 0, 'Here the whole crowd goes through the gate together, as one. Behind it, there are still twelve at once.']],
@@ -15,7 +16,7 @@ export const window1 = () => game({
     const r = rounds(api, 5), LIMITS = [3 + Math.floor(Math.random() * 3), 6 + Math.floor(Math.random() * 2), 2 + Math.floor(Math.random() * 2)], NAMES = ['The noodle supplier', 'The egg supplier', 'The spice supplier'];
     const visit = (n) => {
       const limit = LIMITS[n]; let v = [6, 4, 6][n], tries = 0, busy = false, low = 0, high = 99; r.part(n + 1, `${NAMES[n]}. Every order takes one second. How many do you send at the same time? Find the highest number that works.`);
-      const cat = h('div', { class: 'kn-cat' }), face = (m) => { cat.innerHTML = `<svg viewBox="-124 -126 250 252" role="img" aria-label="The supplier is ${m}"><g class="kn-boil">${supplier(m)}</g></svg>`; }, box = Array.from({ length: ALL }, () => { const e = h('span', { class: 'kn-crate' }); e.innerHTML = `<svg viewBox="-30 -36 66 62" aria-hidden="true">${crate()}</svg>`; e.append(h('b')); return e; }), notes = h('p', { class: 'kn-notes' }); face('calm');      // our own drawings
+      const star = actor('cat'), cat = h('div', { class: 'kn-cat' }, star), face = (m) => star.mood(m), box = Array.from({ length: ALL }, () => { const e = h('span', { class: 'kn-crate' }); e.innerHTML = `<svg viewBox="-30 -36 66 62" aria-hidden="true">${crate()}</svg>`; e.append(h('b')); return e; }), notes = h('p', { class: 'kn-notes' }); face('calm');      // our own drawings
       const send = async () => {
         if (busy) return; busy = true; go.disabled = true; pick.input.disabled = true; tries++; let lost = 0, t = 0; box.forEach((b) => { b.dataset.s = ''; b.lastChild.textContent = ''; }); r.tell('0', 'seconds'); face('busy');
         for (let i = 0; i < ALL; i += v) { const wave = box.slice(i, i + v); wave.forEach((b) => { b.dataset.s = 'out'; }); await new Promise((ok) => setTimeout(ok, calm() ? 60 : 420)); if (!cat.isConnected) return; wave.forEach((b, q) => { const ok = q < limit; b.dataset.s = ok ? 'ok' : 'no'; b.lastChild.textContent = ok ? '' : '429'; if (!ok) lost++; }); t++; r.tell(String(t), t === 1 ? 'second' : 'seconds'); if (wave.length > limit) face('angry'); }

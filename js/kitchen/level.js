@@ -26,7 +26,7 @@ export function rounds({ body, right, wrong, finish }, parts) {
   return r;
 }
 // lines that have to be tapped in the right order. done(mistakes)
-export function order(lines, { right, wrong, done }) {
+export function order(lines, { right, wrong, done, head = 'What the program prints' }) {
   let n = 0, bad = 0; const out = h('ol', { class: 'kn-printed no-voice' }), tiles = h('div', { class: 'kn-tiles' }); let mix; do mix = shuffle(lines.map((t, i) => [t, i])); while (lines.length > 2 && mix.every(([, i], k) => i === k));
-  tiles.append(...mix.map(([t]) => { const b = h('button', { type: 'button', class: 'kn-tile', text: t, onclick: () => { if (t !== lines[n]) { bad++; wrong(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; } right(); b.disabled = true; out.append(h('li', { text: t })); n++; if (n === lines.length) { tiles.hidden = true; done(bad); } } }); return b; })); return h('div', { class: 'kn-order' }, tiles, h('div', { class: 'kn-screen' }, h('small', { text: 'What the program prints' }), out));
+  tiles.append(...mix.map(([t]) => { const b = h('button', { type: 'button', class: 'kn-tile', text: t, onclick: () => { if (t !== lines[n]) { bad++; wrong(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; } right(); b.disabled = true; out.append(h('li', { text: t })); n++; if (n === lines.length) { tiles.hidden = true; done(bad); } } }); return b; })); return h('div', { class: 'kn-order' }, tiles, h('div', { class: 'kn-screen' }, h('small', { text: head }), out));
 }
