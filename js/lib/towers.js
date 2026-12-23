@@ -10,8 +10,8 @@ export function towers(words, layers, { ontap } = {}) {
     const { stage, turnable, sign, THREE } = await import('./stage.js');
     const n = words.length, k = 9 / n, s = stage(box, { wide: 16.5, height: 14.2, fov: 24 }), tilt = new THREE.Group(), g = new THREE.Group(), at = (i) => (i - (n - 1) / 2) * k; s.scene.add(tilt); tilt.add(g); tilt.rotation.x = 0.72; tilt.position.y = 1.1; g.rotation.y = -0.5;
     const base = new THREE.Mesh(new THREE.BoxGeometry(9.3, 0.2, 9.3), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 })); base.position.y = -0.1; g.add(base);
-    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), z = new THREE.Vector3(), empty = new THREE.InstancedMesh(new THREE.BoxGeometry(k * 0.9, 0.02, k * 0.9), new THREE.MeshStandardMaterial({ color: 0xdbe9e4, roughness: 0.9 }), n * n); for (let i = 0; i < n * n; i++) empty.setMatrixAt(i, M.makeTranslation(at(i % n), 0.01, at(Math.floor(i / n)))); g.add(empty);
-    words.forEach((w, i) => { const a = sign(w, 2, 0.62, { ink: '#0f3b36' }), b = sign(w, 2, 0.62, { ink: '#0f3b36' }); a.rotation.set(-Math.PI / 2, 0, 0); a.position.set(-5.8, 0, at(i)); b.rotation.set(-Math.PI / 2, 0, Math.PI / 2); b.position.set(at(i), 0, 5.8); g.add(a, b); });
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), z = new THREE.Vector3(), empty = new THREE.InstancedMesh(new THREE.BoxGeometry(k * 0.9, 0.02, k * 0.9), new THREE.MeshStandardMaterial({ color: 0xd9d8f6, roughness: 0.9 }), n * n); for (let i = 0; i < n * n; i++) empty.setMatrixAt(i, M.makeTranslation(at(i % n), 0.01, at(Math.floor(i / n)))); g.add(empty);
+    words.forEach((w, i) => { const a = sign(w, 2, 0.62, { ink: '#171942' }), b = sign(w, 2, 0.62, { ink: '#171942' }); a.rotation.set(-Math.PI / 2, 0, 0); a.position.set(-5.8, 0, at(i)); b.rotation.set(-Math.PI / 2, 0, Math.PI / 2); b.position.set(at(i), 0, 5.8); g.add(a, b); });
     let sets = [];
     const place = (o) => { const w = k * (now.length > 1 ? 0.42 : 0.8); o.high.forEach((v, i) => { const r = Math.floor(i / n), c = i % n, [dx, dz] = o.off; o.mesh.setMatrixAt(i, M.compose(p.set(at(c) + dx, v / 2, at(r) + dz), q, z.set(v < 0.02 ? 0.0001 : w, Math.max(0.0001, v), v < 0.02 ? 0.0001 : w))); }); o.mesh.instanceMatrix.needsUpdate = true; o.mesh.boundingSphere = null; };
     redraw = () => {
@@ -25,8 +25,8 @@ export function towers(words, layers, { ontap } = {}) {
   return box;
 }
 // the same board, flat and small
-export function heat(grid, color = '#d42f4a') {
+export function heat(grid, color = '#6b4ce0') {
   const n = grid.length, d = document.createElement('div'); d.className = 'heat';
-  d.innerHTML = `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><rect width="${n}" height="${n}" fill="#e9f1ee"/>${grid.flatMap((r, y) => r.map((v, x) => (v < 1 ? '' : `<rect x="${x + 0.04}" y="${y + 0.04}" width=".92" height=".92" rx=".14" fill="${color}" opacity="${Math.min(1, 0.12 + v / 70).toFixed(2)}"/>`))).join('')}</svg>`;      // numbers only
+  d.innerHTML = `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><rect width="${n}" height="${n}" fill="#e9e7fb"/>${grid.flatMap((r, y) => r.map((v, x) => (v < 1 ? '' : `<rect x="${x + 0.04}" y="${y + 0.04}" width=".92" height=".92" rx=".14" fill="${color}" opacity="${Math.min(1, 0.12 + v / 70).toFixed(2)}"/>`))).join('')}</svg>`;      // numbers only
   return d;
 }

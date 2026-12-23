@@ -11,9 +11,9 @@ export const flow = (time, c, k, speed) => new THREE.ShaderMaterial({ uniforms: 
 
 // a small set of lamps to reflect in metal and glass
 export function reflections(renderer, look) {
-  const s = new THREE.Scene(); s.background = new THREE.Color(0x07121c);
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x0c0e30);
     const lamp = (c, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-    if (look) look.room(s, lamp); else { lamp(0x9fe8ff, 14, 11, 3, 0, 9, 4); lamp(0xfff0d8, 7, 5, 5, -5, 5, 9); lamp(0xff5a78, 7, 2, 9, -9, 0, 2); lamp(0x5a8cff, 7, 2, 9, 9, 1, 0); lamp(0xffd27a, 4, 6, 2, 0, -8, 6); }
+    if (look) look.room(s, lamp); else { lamp(0x9fe8ff, 14, 11, 3, 0, 9, 4); lamp(0xfff0d8, 7, 5, 5, -5, 5, 9); lamp(0xa774ff, 7, 2, 9, -9, 0, 2); lamp(0x5a8cff, 7, 2, 9, 9, 1, 0); lamp(0xffd27a, 4, 6, 2, 0, -8, 6); }
     const p = new THREE.PMREMGenerator(renderer); const env = p.fromScene(s, 0.03).texture; p.dispose(); return env;
 }
 

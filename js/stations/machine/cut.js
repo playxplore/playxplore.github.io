@@ -41,19 +41,19 @@ export function strand(box, { oncut, sound }) {
   return {
     set(pieces) {
       todo = []; [...beads, ...tags, ...fixed].forEach(w.drop); tags = []; fixed = []; cutAt = -1;
-      beads = pieces.map(([text, chance], i) => { const b = w.add({ g: w.bead(text.trim(), { color: 0x145a50, size: 0.66 }), size: 0.96, wait: i * 0.07, y: 8, chance, text: text.trim() }); b.tap = () => cut(i); return b; }); beads.forEach((b, i) => { b.x = i - 4; });
+      beads = pieces.map(([text, chance], i) => { const b = w.add({ g: w.bead(text.trim(), { color: 0x34378a, size: 0.66 }), size: 0.96, wait: i * 0.07, y: 8, chance, text: text.trim() }); b.tap = () => cut(i); return b; }); beads.forEach((b, i) => { b.x = i - 4; });
       open = true;
     },
     stop() { open = false; },
     // from: the first made-up piece (-1 if all of it is true). fix: the true words. good: the player was right
     show({ from, fix, good }) {
       open = false; beads.forEach((b) => { b.off = true; });
-      tags = beads.map((b, i) => w.add({ g: w.bead(`${b.chance}%`, { color: 0x0c2026, ink: from >= 0 && i >= from ? '#ffc2cc' : '#ffdf8a', wide: 1.3 }), size: 0.6, wait: 0.1 + i * 0.04, x: b.x, y: b.y, b }));
-      beads.forEach((b, i) => { const bad = from >= 0 && i >= from; b.g.tint(bad ? 0xb3203c : good ? 0xb07908 : 0x14594a, bad || good ? 0.55 : 0.3); if (!bad && good) b.g.write(b.text, '#241700'); });
+      tags = beads.map((b, i) => w.add({ g: w.bead(`${b.chance}%`, { color: 0x14163f, ink: from >= 0 && i >= from ? '#ffc2cc' : '#ffdf8a', wide: 1.3 }), size: 0.6, wait: 0.1 + i * 0.04, x: b.x, y: b.y, b }));
+      beads.forEach((b, i) => { const bad = from >= 0 && i >= from; b.g.tint(bad ? 0xb3203c : good ? 0xb07908 : 0x3f329e, bad || good ? 0.55 : 0.3); if (!bad && good) b.g.write(b.text, '#241700'); });
       if (from < 0) { sound(good ? 'done' : 'place'); if (good) later(0.2, () => { beads.forEach((b) => arena.burst(b.x, b.y, 12, GOLD, 3)); arena.wave(0, 0, GOLD, 5); }); return; }
       cutAt = from;
       later(LATE * 1.7, () => { sound('whoosh'); beads.forEach((b, i) => { if (i < from) return; b.gone = true; b.to = null; b.vx = (Math.random() - 0.4) * 2.4 * w.S; b.vy = (1 + Math.random() * 1.6) * w.S; b.fall = 15; b.turn = (Math.random() - 0.5) * 3; }); tags.forEach((t) => { if (t.b.gone) { t.to = null; t.vx = t.b.vx; t.vy = t.b.vy; t.fall = 15; } }); });
-      later(LATE * 2.3, () => { fixed = fix.split(' ').map((x, i) => w.add({ g: w.bead(x, { color: 0x0f8f74, ink: '#02211a', size: 0.66 }), size: 0.96, wait: i * 0.12, x: 4 * w.S, y: 6 * w.S })); sound(good ? 'done' : 'place'); });
+      later(LATE * 2.3, () => { fixed = fix.split(' ').map((x, i) => w.add({ g: w.bead(x, { color: 0x35bfee, ink: '#02211a', size: 0.66 }), size: 0.96, wait: i * 0.12, x: 4 * w.S, y: 6 * w.S })); sound(good ? 'done' : 'place'); });
       if (good) later(LATE * 2.9, () => fixed.forEach((t) => arena.burst(t.x, t.y, 18, TEAL, 3)));
     },
     test: { w, arena, link, get beads() { return beads; }, get fixed() { return fixed; } },

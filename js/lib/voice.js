@@ -10,7 +10,7 @@ export const voice = { get on() { return on; }, set(v) { if (v === on) return; o
 const SKIP = '.speak, svg, canvas, [hidden], script, style, .beads, .game-start, button:not(.term):not(.rag-cite):not(.opt)', BLOCK = /^(P|DIV|LI|H[1-6]|UL|OL|TD|TH|TR|SMALL|BLOCKQUOTE|SECTION|DD|DT|BUTTON)$/;
 // all characters of an element, each with its place, so that a word can be lit up again later
 export function read(el) {
-  const text = [], at = []; const put = (c, node, i) => { if (/\s/.test(c)) { if (c !== '\n' || node) c = ' '; if (!text.length || /\s/.test(text.at(-1))) { if (c === '\n' && text.length) text[text.length - 1] = '\n'; return; } } text.push(c); at.push([node, i]); };
+  const text = [], at = []; const put = (c, node, i) => { if (c === '\u2060') return; /* keeps GPT-2 on one line, but the voice would stumble over it */ if (/\s/.test(c)) { if (c !== '\n' || node) c = ' '; if (!text.length || /\s/.test(text.at(-1))) { if (c === '\n' && text.length) text[text.length - 1] = '\n'; return; } } text.push(c); at.push([node, i]); };
   const walk = (n) => { if (n.nodeType === 3) { for (let i = 0; i < n.data.length; i++) put(n.data[i], n, i); return; } if (n.nodeType !== 1 || (n !== el && n.matches(SKIP))) return; const b = n !== el && (BLOCK.test(n.tagName) || getComputedStyle(n).display === 'block') && !n.matches('.term, .rag-cite'); if (b) put('\n'); const apart = n.children.length > 1 && /flex|grid/.test(getComputedStyle(n).display); n.childNodes.forEach((c) => { walk(c); if (apart) put(' '); }); if (b) put('\n'); };
   walk(el); return { text: text.join(''), at };
 }

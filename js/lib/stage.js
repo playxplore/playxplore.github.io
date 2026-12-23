@@ -7,7 +7,7 @@ export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0] }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   box.prepend(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 200);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9d8cd, 2.2));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a70dd, 2.4));
   const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(-5, 9, 10); scene.add(sun);
 
   const ticks = []; let raf = 0, seen = false, last = 0;
@@ -42,7 +42,7 @@ export function stage(box, { fov = 32, wide = 14, height = 8, look = [0, 0, 0] }
 export function sign(text, width, height, { ink = '#fff', back = null } = {}) {
   const c = document.createElement('canvas'), g = c.getContext('2d'), t = new THREE.CanvasTexture(c); c.width = width * 128; c.height = height * 128; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-  m.write = (s) => { g.clearRect(0, 0, c.width, c.height); if (back) { g.fillStyle = back; g.beginPath(); g.roundRect(0, 0, c.width, c.height, c.height / 2); g.fill(); } g.fillStyle = ink; g.font = `600 ${c.height * 0.56}px Barlow`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, c.width / 2, c.height * 0.54, c.width * 0.94); t.needsUpdate = true; };
+  m.write = (s) => { g.clearRect(0, 0, c.width, c.height); if (back) { g.fillStyle = back; g.beginPath(); g.roundRect(0, 0, c.width, c.height, c.height / 2); g.fill(); } g.fillStyle = ink; g.font = `600 ${c.height * 0.56}px Orbit`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, c.width / 2, c.height * 0.54, c.width * 0.94); t.needsUpdate = true; };
   m.write(text); return m;
 }
 // turn a group by dragging sideways (up and down still scrolls the page on a phone)

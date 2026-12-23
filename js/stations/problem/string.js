@@ -1,7 +1,7 @@
 // The sentence as real beads on a thread. Grab one, let the old model's memory fade, or let the last word look back.
 import { h, calm } from '../../lib/ui.js';
 
-const DARK = 0x0f3b36, RED = 0xd42f4a, GOLD = 0xf2b51d;
+const DARK = 0x4830b0, RED = 0xdf356d, GOLD = 0x33deff;
 export function string(sentence) {
   const words = sentence.replace("'", '’').split(' '), last = words.length - 1;
   let mode = 'old', keep = 0.75;
@@ -25,7 +25,7 @@ export function string(sentence) {
   }, { rootMargin: '300px' }); near.observe(box);
 
   async function make() {
-    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 60px Barlow')]);
+    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 60px Orbit')]);
     const phone = box.clientWidth < 600, rows = phone ? [3, 3, 3, 1] : [6, 4], gapY = phone ? 2 : 3.2;
     const size = (w) => w.length * 0.27 + 0.85, rowWidth = (ws) => ws.reduce((a, w) => a + size(w) + 0.45, -0.45);
     let from = 0; const wide = Math.max(...rows.map((c) => rowWidth(words.slice(from, from += c)))) + 1;
@@ -34,14 +34,14 @@ export function string(sentence) {
     const group = new THREE.Group(); s.scene.add(group);
     const rod = (r, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, transparent: true })); group.add(m); return m; };
     const up = V(0, 1, 0), d = V(0, 0, 0), join = (m, a, b) => { d.subVectors(b, a); m.position.addVectors(a, b).multiplyScalar(0.5); m.scale.y = Math.max(0.001, d.length()); m.quaternion.setFromUnitVectors(up, d.normalize()); };
-    const face = (w, len, ink) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 66px Barlow'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
+    const face = (w, len, ink) => { const c = document.createElement('canvas'); c.width = len * 128; c.height = 128; const g = c.getContext('2d'); g.font = '600 62px Orbit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(w, c.width / 2, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(len, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); };
 
     const beads = [], threads = []; let n = 0;
     rows.forEach((count, r) => {
       const mine = words.slice(n, n + count), len = mine.map(size), sum = rowWidth(mine), y = ((rows.length - 1) / 2 - r) * gapY;
       let x = -sum / 2; const row = [];
       mine.forEach((w, i) => {
-        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i], '#fff'), dim = face(w, len[i], '#0f3b36');      // dim: a soft dark label that stays when the bead has faded
+        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i], '#fff'), dim = face(w, len[i], '#dcddff');      // dim: a soft dark label that stays when the bead has faded
         f.position.z = dim.position.z = 0.52; f.renderOrder = dim.renderOrder = 2; g.add(body, f, dim); group.add(g);
         const home = V(x + len[i] / 2, y - Math.sin((x + len[i] / 2 + sum / 2) / sum * Math.PI) * 0.35, 0);
         const b = { i: n, g, body, f, dim, home, p: home.clone(), v: V(0, 0, 0), k: 1 }; body.userData.bead = b; beads.push(b); row.push(b); x += len[i] + 0.45; n++;

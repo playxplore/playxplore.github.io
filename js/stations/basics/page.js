@@ -1,7 +1,8 @@
 // Station 2: lists of numbers, the dot product, and softmax.
-import { h, P, block, term } from '../../lib/ui.js';
+import { vectors } from '../../transformer/labs.js';
+import { about } from '../../transformer/parts.js';
+import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
-import { film } from '../../lib/film.js';
 import { arrows } from './arrows.js';
 import { shares } from './shares.js';
 import { FLOW, QUESTIONS } from './pictures.js';
@@ -20,7 +21,6 @@ const style = () => new Promise((ok) => {
   if (document.querySelector('link[data-station="basics"]')) return ok();
   document.head.append(h('link', { rel: 'stylesheet', href: 'css/basics.css', 'data-station': 'basics', onload: ok, onerror: ok }));
 });
-const pic = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; return d; };      // our own drawings, never outside text
 const num = (x) => x.toFixed(1).replace('-', '−');
 const n0 = (x) => x.toLocaleString('en');
 
@@ -39,10 +39,9 @@ export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-basics');      // css/basics.css only applies inside this page
   root.append(
-    P('Before a machine can read our sentence, it needs three simple tools. Every later station is built from them, so get to know them with your hands first.'),
-    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['vector', 'dot product', 'score', 'softmax', 'chance'].map((w) => term(w))),
-    film('basics', 'The basics', 37),
-    h('div', { class: 'flow' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
+    vectors(),
+    ...about({ title: 'From numbers to arrows', text: 'A [[vector]] is a list of numbers. Draw two vectors as arrows and you can see how their directions affect the [[dot product]].',
+      movie: ['basics', 'The basics', 37], words: ['vector', 'dot product', 'score', 'softmax', 'chance'], flow: FLOW }),
 
     block('Lists of numbers', 'A computer can’t hold the meaning of a word, but it can hold numbers. So every word becomes a list of numbers, a [[vector]]. With three numbers you can draw the list as an arrow: how far across, how far up, how far towards you. GPT-2’s lists have 768 numbers each. Nobody can draw that, but the maths is the same, just longer.'),
     block('Comparing two lists', 'To compare two lists, multiply them place by place and add it all up. That’s the [[dot product]]. It gives one number, a [[score]]: high when the arrows point the same way, 0 when they stand at a right angle, below zero when they point apart.'),

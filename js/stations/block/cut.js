@@ -24,7 +24,7 @@ export const wreck = (d) => game({
 export function cutter(d) {
   let part = 'shortcut'; const floor = h('input', { type: 'range', id: 'cut-floor', min: 1, max: 12, value: 6 }), name = h('b'), out = h('p', { class: 'say', role: 'status' }), meter = h('div', { class: 'fill-bar' }, h('i'));
   const tell = () => { const f = +floor.value, r = result(d, part, f - 1); name.textContent = f; out.textContent = `GPT-2’s best guess: ${r.says}. The chance of “scared”: ${percent(r.chance)}.`; meter.firstChild.style.width = `${r.chance / 20 * 100}%`; picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === part))); };
-  const picks = Object.entries(NAMES).map(([k, n]) => h('button', { type: 'button', class: 'key', style: '--c:#d42f4a', 'data-part': k, text: n[0].toUpperCase() + n.slice(1), onclick: () => { part = k; tell(); } }));
+  const picks = Object.entries(NAMES).map(([k, n]) => h('button', { type: 'button', class: 'key', style: '--c:#6b4ce0', 'data-part': k, text: n[0].toUpperCase() + n.slice(1), onclick: () => { part = k; tell(); } }));
   floor.addEventListener('input', tell); tell();
   return h('div', { class: 'panel' }, h('div', { class: 'row' }, picks), h('label', { for: 'cut-floor', style: 'display:block;margin-top:18px' }, 'Floor ', name), floor, meter, out);
 }

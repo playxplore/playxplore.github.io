@@ -27,7 +27,7 @@
 
 .st-machine .mtower { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column-reverse; gap: 6px; max-width: 640px; }
 .st-machine .mtower li { background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 17px; }
-.st-machine .mtower li:nth-child(even) { background: #2a5c55; }
+.st-machine .mtower li:nth-child(even) { background: #4741b0; }
 .st-machine .mtower li.base { background: var(--cloth); color: var(--ink); border: 2px dashed var(--line); }
 .st-machine .mparts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
 .st-machine .mparts .chip { min-height: 48px; }

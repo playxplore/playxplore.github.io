@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Space films</title>
+<style>
+@font-face {font-family:OrbitTitle; src:url(../../fonts/edulater-harbour-latin-400-normal.woff2)}
+@font-face {font-family:Orbit; src:url(../../fonts/outfit-latin-400-normal.woff2)}
+@font-face {font-family:Orbit; font-weight:600; src:url(../../fonts/outfit-latin-600-normal.woff2)}
+body {margin:0; background:#111638} svg {display:block; width:1280px; height:720px}
+</style><div id="film"></div>
+<script type="module">
+import { ready } from './kit.js';
+import * as a from './inside.js';
+import * as b from './outside.js';
+const films = { ...a, ...b }, box = document.getElementById('film');
+await ready();
+window.frame = (name, t) => { box.innerHTML = films[name](t); return true; };
+window.films = Object.keys(films);
+const p = new URLSearchParams(location.search); if (p.get('film')) frame(p.get('film'), +p.get('t') || 0);
+</script>

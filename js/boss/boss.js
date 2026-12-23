@@ -20,7 +20,7 @@ const style = () => new Promise((ok) => { if (document.querySelector('link[data-
 
 export async function fight({ from = null } = {}) {
   const names = ['tokens', 'embeddings', 'position', 'attention', 'heads', 'predict', 'machine', 'broken'];
-  const [list, { arena: make }, { world, GOLD, RED, TEAL }] = await Promise.all([Promise.all(names.map(load)), import('./arena.js'), import('../lib/workbench.js'), style(), document.fonts.load('700 50px Barlow'), document.fonts.load('800 100px Barlow')]), data = Object.fromEntries(names.map((n, i) => [n, list[i]]));
+  const [list, { arena: make }, { world, GOLD, RED, TEAL }] = await Promise.all([Promise.all(names.map(load)), import('./arena.js'), import('../lib/workbench.js'), style(), document.fonts.load('700 50px Orbit'), document.fonts.load('800 100px Orbit')]), data = Object.fromEntries(names.map((n, i) => [n, list[i]]));
 
   const pips = h('ol', { class: 'b-pips' }, ROUNDS.map((r) => h('li', { title: r.name }))), tries = h('p', { class: 'b-tries' }), pops = h('div', { class: 'b-pops', 'aria-hidden': 'true' }), stage = h('div', { class: 'b-stage' });
   const say = h('p', { class: 'b-say', role: 'status' }), how = h('p', { class: 'b-how' }), live = h('p', { class: 'b-live' }), run = h('button', { type: 'button', class: 'b-chip red big' }), hint = h('button', { type: 'button', class: 'b-chip b-hint', text: 'Hint' }), work = h('div', { class: 'b-work' }, how, h('div', { class: 'b-bar' }, live, run, hint)), panel = h('div', { class: 'b-panel' }), foot = h('div', { class: 'b-foot' }, say, work, panel);

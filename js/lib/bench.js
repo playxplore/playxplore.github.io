@@ -1,6 +1,6 @@
-// A small 3D bench inside a page, with the look of the final boss: beads, threads, sparks and glow on dark glass.
+// A small 3D bench inside a page, with the look of the Transformer course: beads, threads, sparks and glow in the night sky.
 // bench(box) gives { w (see workbench.js), arena (burst, wave, zap, spot, jolt), pop(text, x, y, good or bad), onTick, free }.
-// look: another style than the dark cloth, such as DAY in js/rag/day.js.
+// look: another style than the night sky, such as DAY in js/rag/day.js.
 // It draws only while it's on screen, and goes away with the page.
 import * as THREE from 'three';
 import { h, calm } from './ui.js';
@@ -13,8 +13,11 @@ export function bench(box, look = null) {
   renderer.domElement.setAttribute('aria-hidden', 'true'); box.prepend(renderer.domElement); box.append(pops); box.addEventListener('contextmenu', (e) => e.preventDefault());      // holding a finger down is part of the game
   const scene = new THREE.Scene(), front = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100), time = { value: 0 }, px = { value: 1 }; scene.environment = front.environment = reflections(renderer, look); if (look) front.environmentIntensity = 0.55;
   const key = new THREE.DirectionalLight(0xe4f3ff, 2.6); key.position.set(-4, 9, 12); if (look) look.lights(front, renderer); else front.add(key);
-  // behind the bench: woven cloth in the dark, with slow light on it
-  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite: false, depthTest: false, uniforms: { time, wide: { value: 1 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: look ? look.sky : `uniform float time,wide;varying vec2 vUv;${NOISE}void main(){vec2 p=(vUv-.5)*vec2(wide,1.);float n=fbm(p*3.+time*.03),g=fbm(p*1.6-time*.02+4.);vec3 c=mix(vec3(.004,.02,.026),vec3(.012,.085,.085),smoothstep(.3,.8,n)*(1.-length(p)*.8));c+=vec3(.09,.012,.05)*smoothstep(.5,.85,g);vec2 q=p*46.;float warp=pow(abs(sin(q.x)),12.),weft=pow(abs(sin(q.y)),12.);c*=1.+.16*(warp*step(0.,sin(q.y*.5+floor(q.x/3.1416)*3.1416))+weft*step(0.,sin(q.x*.5+floor(q.y/3.1416)*3.1416+1.57)));gl_FragColor=vec4(c,1.);}` })); cloth.frustumCulled = false; scene.add(cloth);
+  // behind the bench: the night sky, with slow clouds of light
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite: false, depthTest: false, uniforms: { time, wide: { value: 1 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: look ? look.sky : `uniform float time,wide;varying vec2 vUv;${NOISE}
+    float stars(vec2 p,float k,float cut){vec2 g=p*k,c=floor(g),f=fract(g)-.5;float r=hash(c);vec2 o=(vec2(hash(c+3.1),hash(c+7.7))-.5)*.7;return smoothstep(.09,.0,length(f-o))*step(cut,r)*(.55+.45*sin(time*(.6+r)+r*40.));}
+    void main(){vec2 p=(vUv-.5)*vec2(wide,1.);float n=fbm(p*1.5+vec2(time*.008,2.)),g=fbm(p*2.6-time*.01+5.);vec3 c=mix(vec3(.004,.005,.030),vec3(.013,.014,.075),vUv.y);
+    c+=vec3(.065,.022,.16)*smoothstep(.38,.85,n)+vec3(.0,.05,.10)*smoothstep(.5,.9,g);c+=vec3(.75,.8,1.)*(stars(p,13.,.86)*.55+stars(p+9.,24.,.88)*.3);gl_FragColor=vec4(c,1.);}` })); cloth.frustumCulled = false; scene.add(cloth);
   const { burst, beam, wave, tick: fly } = effects({ scene: front, camera, time, px, look }), film = picture(renderer, time), ticks = new Set(), tmp = V(); let W = 0, H = 0, shake = 0, raf = 0, was = 0, seen = false, stopped = false, slowFrames = 0;
   const size = () => { W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); film.size(Math.round(W * ratio), Math.round(H * ratio)); px.value = H * ratio / (2 * TAN); cloth.material.uniforms.wide.value = W / H; };
   const halfH = (FAR - FZ) * TAN, under = (x, y) => [(x / W * 2 - 1) * halfH * W / H, (1 - y / H * 2) * halfH];

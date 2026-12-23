@@ -5,9 +5,9 @@ import { h, P, block } from '../../lib/ui.js';
 import { load } from '../../lib/data.js';
 import '../../lib/words.js';
 import { addWords } from '../../lib/glossary.js';
-import { top } from '../../lib/station.js';
+import { about, lab } from '../../transformer/parts.js';
 import { questions } from '../../lib/questions.js';
-import { svg, bead, thread, text, arrow, slab, C } from '../../lib/draw.js';
+import { svg, bead, thread, slab, tower as floors, C } from '../../lib/draw.js';
 import { journey } from './journey.js';
 import { builder } from './build.js';
 import { facts } from './facts.js';
@@ -29,34 +29,30 @@ async function theirs(file, title, what) {
     return block(title, null, h('div', { class: 'note' }, P(`**Coming soon.** ${what}`)));
   }
 }
-const floors = (n, y0 = 150) => Array.from({ length: n }, (_, i) => `<rect x="112" y="${y0 - i * 10}" width="96" height="7" rx="3" fill="${i % 2 ? C.blue : C.red}"/>`).join('');
 
 export async function build(root) {
   root.classList.add('st-machine');      // css/machine.css only applies inside this page
   const [d, b] = await Promise.all([load('machine'), load('block'), style()]);
   const j = d.journey;
-  root.append(...top({
-    title: 'The whole machine', lede: 'You’ve met every part. Now watch them work together on our sentence, from the first letter to the word GPT-2 picks. And find out why a machine that’s this good at text can still make things up.',
-    skip: ['What if one kind of part is missing?', `“${b.noattention[0][0]}”`, `“${b.base.top[0][0]}”`, 'Switch off attention on all twelve floors, and GPT-2 guesses **' + b.noattention[0][0] + '**: “too” can no longer reach back to the animal. Every part earns its place.'],
-    movie: ['machine', 'The whole machine', 36],
+  root.append(lab({ title: 'Follow one sentence', wide: true, text: 'You’ve met every part. Now step through the whole machine. Every number here is GPT-2’s own.', plot: h('div', {}, journey(j)) }),
+  ...about({
+    title: 'All the parts together', text: ['From the first letter to the word GPT-2 picks, every part has its job.', `Switch off just attention, and GPT-2 guesses “${b.noattention[0][0]}” instead of “${b.base.top[0][0]}”: “too” can no longer reach back to the animal.`],
+    movie: ['machine', 'The whole machine', 36], words: ['token', 'embedding', 'block', 'softmax', 'making things up'],
     flow: [
-      ['In: a piece of text', svg('A thread of beads ending in a gap', thread('M10,85H310'), bead(70, 85, 'it'), bead(130, 85, 'was'), bead(194, 85, 'too'), bead(262, 85, '?', { f: C.gold }))],
-      ['What happens: tokens, lists, twelve floors, scores', svg('Beads going up into a tower of twelve floors', floors(12), arrow(160, 168, 160, 158, C.ink), text(160, 18, 'scores for every token', { s: 15 }))],
-      ['Out: one more piece, then again', svg('The new bead scared joins the thread', thread('M10,85H310'), bead(90, 85, 'was'), bead(160, 85, 'too'), bead(240, 85, 'scared', { f: C.gold }))]],
-    ours: `It goes through every station at once: ${j.tokens.length} tokens, ${j.width} numbers each, 12 floors, and out comes “${j.top[0].word}”, with ${j.top[0].chance.toFixed(1)}%.`,
-    words: ['token', 'embedding', 'block', 'softmax', 'making things up'],
-  }).filter(Boolean),
-  block('The sentence’s journey', 'Step through it. Every number here is GPT-2’s own.', ...journey(j)),
+      { title: 'In: a piece of text', text: `${j.tokens.length} tokens, with ${j.width} numbers each.`, pic: svg('A thread of beads ending in a gap', thread('M10,85H310'), bead(66, 85, 'it'), bead(130, 85, 'was'), bead(198, 85, 'too'), bead(268, 85, '?', { f: C.gold, w: 50 })) },
+      { title: 'What happens: twelve floors', text: 'Attention and a small network on each. At the top, every token gets a score.', pic: svg('A tower of twelve floors', floors(160, 139, { lit: 11 })) },
+      { title: 'Out: one more piece, then again', text: `“${j.top[0].word}” joins the text, with a chance of ${j.top[0].chance.toFixed(1)}%. Then it all runs again.`, pic: svg('The new bead scared joins the thread', thread('M10,85H310'), bead(74, 85, 'was'), bead(146, 85, 'too'), bead(236, 85, 'scared', { f: C.gold })) }],
+  }),
   h('div', { class: 'block' }, builder()),
   await theirs('./broken.js', 'Find the broken part', 'A game where one part of the machine is broken, and you work out which.'),
   block('Why models make things up', 'GPT-2 is very good at text that sounds right. But nothing in the machine checks whether it is right. Try it.', h('div', { class: 'block-in' }, facts(d.facts))),
   await theirs('./chatbots.js', 'From GPT-2 to a chatbot', 'Encoders and decoders, and what today’s chatbots add on top of a model like GPT-2.'),
   block('Three quick questions', null, questions('machine', [
-    { q: 'In which order does our sentence meet these parts?', a: 1, pic: svg('Three parts: tokens, floors, softmax', slab(70, 85, 100, 'softmax', C.blue), slab(160, 85, 70, 'tokens', C.ink), slab(250, 85, 100, '12 floors', C.red)),
+    { q: 'In which order does our sentence meet these parts?', a: 1, pic: svg('Three parts: tokens, floors, softmax', slab(66, 85, 88, 'softmax', C.gold), slab(160, 85, 80, 'tokens', C.word), slab(256, 85, 92, '12 floors', C.violet)),
       o: ['Softmax, tokens, 12 floors', 'Tokens, 12 floors, softmax', '12 floors, tokens, softmax'], why: 'First the text is cut into [[token|tokens]], then it climbs the floors, and only at the very top do scores become chances.' },
     { q: 'GPT-2 says the telephone was invented by John D. Rockefeller. Why?', a: 2, pic: svg('A bead with a question mark', thread('M10,85H310'), bead(120, 85, 'invented by'), bead(240, 85, '?', { f: C.gold })),
       o: ['It looked it up in a wrong book', 'Someone typed in a false fact', 'It writes what sounds likely, and nothing checks the facts'], why: 'A model learns what text usually looks like. A famous name after “was” sounds likely, so out it comes. That’s [[making things up]].' },
-    { q: 'How many times does the whole machine run to write a 20-piece answer?', a: 0, pic: svg('Twenty beads on a thread', thread('M10,85H310'), Array.from({ length: 10 }, (_, i) => `<circle cx="${30 + i * 29}" cy="85" r="11" fill="${i % 2 ? C.ink : C.red}"/>`)),
+    { q: 'How many times does the whole machine run to write a 20-piece answer?', a: 0, pic: svg('Twenty beads on a thread', thread('M10,85H310'), Array.from({ length: 10 }, (_, i) => `<circle cx="${30 + i * 29}" cy="85" r="11" fill="${i % 2 ? C.violet : C.cyan}"/>`)),
       o: ['20 times, once for every piece', 'Once, for the whole answer', '12 times, once for every floor'], why: 'Every piece is one full trip through all the parts. The 12 floors are inside each trip.' },
   ])),
   P('The journey and the eight sentences are GPT-2 small’s own, from tools/make_machine.py: it always took its favourite next piece. Whether each sentence is true is our own check, explained after each answer.', 'source'));

@@ -2,8 +2,8 @@
 // Tap a bead, or pick a word from the list, to pull threads to its four closest words.
 import { h, P } from '../../lib/ui.js';
 
-const COLORS = [0xd42f4a, 0xf2b51d, 0x2b6fd6, 0x8a3fa0, 0x1c7a5a, 0x0f3b36, 0xe07a2e, 0x5b8fa8];
-const CSS = ['#d42f4a', '#f2b51d', '#2b6fd6', '#8a3fa0', '#1c7a5a', '#0f3b36', '#e07a2e', '#5b8fa8'];
+const COLORS = [0xff7ab0, 0xffca43, 0x5cb3ff, 0xb58aff, 0x4fd8a4, 0xf2f3ff, 0xff9552, 0x7f8fd0];
+const CSS = ['#ff7ab0', '#ffca43', '#5cb3ff', '#b58aff', '#4fd8a4', '#f2f3ff', '#ff9552', '#7f8fd0'];
 
 export function wordMap(map) {
   const { words, groups } = map;
@@ -27,17 +27,17 @@ export function wordMap(map) {
   near.observe(box);
 
   async function make() {
-    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 48px Barlow')]);
+    const [{ stage, THREE }] = await Promise.all([import('../../lib/stage.js'), document.fonts.load('600 48px Orbit')]);
     const s = stage(box, { wide: 8.4, height: 7, fov: 30 });
     const world = new THREE.Group(); world.rotation.set(0.25, -0.5, 0); s.scene.add(world);
     const beads = [], labels = [];
     // spread each of the 3 directions evenly (same shape, just stretched), so a few far-out words don't squash the rest
     const sd = [0, 1, 2].map((k) => Math.sqrt(words.reduce((a, w) => a + w.p[k] ** 2, 0) / words.length));
     const at = (p) => p.map((x, k) => Math.max(-2.4, Math.min(2.4, x / sd[k])) * 1.25);
-    const label = (text, size = 0.32, ink = '#0f3b36') => {
-      const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 48px Barlow';
+    const label = (text, size = 0.32, ink = '#f0f1ff') => {
+      const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 48px Orbit';
       c.width = Math.ceil(g.measureText(text).width) + 24; c.height = 64;
-      g.font = '600 48px Barlow'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(211,232,224,.95)'; g.strokeText(text, 12, 34); g.fillStyle = ink; g.fillText(text, 12, 34);
+      g.font = '600 48px Orbit'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(25,26,68,.95)'; g.strokeText(text, 12, 34); g.fillStyle = ink; g.fillText(text, 12, 34);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true }));
       sp.scale.set(c.width / 64 * size, size, 1); sp.center.set(-0.12, 0.5); return sp;
@@ -48,7 +48,7 @@ export function wordMap(map) {
       const l = label(w.w); l.position.copy(m.position); l.visible = false; world.add(l); labels.push(l);
     });
     const up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
-    const threads = [0, 1, 2, 3].map(() => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 8), new THREE.MeshStandardMaterial({ color: 0xd42f4a })); r.visible = false; world.add(r); return r; });
+    const threads = [0, 1, 2, 3].map(() => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 8), new THREE.MeshStandardMaterial({ color: 0xffcf53 })); r.visible = false; world.add(r); return r; });
     // Only the picked word gets a name on the map, so names never pile up; its neighbours are named beside the map.
     choose = (i) => {
       if (i == null) { beads.forEach((b, j) => { b.material.opacity = 1; b.scale.setScalar(1); labels[j].visible = false; }); threads.forEach((t) => { t.visible = false; }); return; }

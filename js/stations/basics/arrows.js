@@ -7,11 +7,11 @@ export const dir = (az, el) => [Math.cos(rad(el)) * Math.sin(rad(az)), Math.sin(
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const num = (x, d = 2) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace('-', '−');
 
-// Part 1: the score is shown. [gold, red start] as [turn, tilt] in degrees.
+// Part 1: the score is shown. [gold, blue start] as [turn, tilt] in degrees.
 const LEARN = [
-  { hit: (d) => d > 0.97, gold: [40, 25], red: [-110, 15], goal: 'Turn the red arrow until it points the same way as the gold one. Get the score above 0.97.', done: 'Same way: the highest score there is, 1.' },
-  { hit: (d) => d < -0.97, gold: [40, 25], red: [10, 0], goal: 'Now make the score as low as it goes, below −0.97.', done: 'Pointing exactly apart gives the lowest score, −1.' },
-  { hit: (d) => Math.abs(d) < 0.03, gold: [0, 70], red: [0, 40], goal: 'Last one: make the score 0, between −0.03 and 0.03. How must the arrows stand?', done: 'At a right angle the arrows have nothing in common, so the score is 0.' },
+  { hit: (d) => d > 0.97, gold: [40, 25], blue: [-110, 15], goal: 'Turn the blue arrow until it points the same way as the gold one. Get the score above 0.97.', done: 'Same way: the highest score there is, 1.' },
+  { hit: (d) => d < -0.97, gold: [40, 25], blue: [10, 0], goal: 'Now make the score as low as it goes, below −0.97.', done: 'Pointing exactly apart gives the lowest score, −1.' },
+  { hit: (d) => Math.abs(d) < 0.03, gold: [0, 70], blue: [0, 40], goal: 'Last one: make the score 0, between −0.03 and 0.03. How must the arrows stand?', done: 'At a right angle the arrows have nothing in common, so the score is 0.' },
 ];
 // Part 2: no numbers. Each pair is chosen so its real score sits close to one answer.
 const TEST = [[[20, 0], [80, 0]], [[-30, 20], [-30, -70]], [[100, 10], [-80, -10]], [[-150, 30], [-140, 40]]];
@@ -29,12 +29,12 @@ function arrows3d(box) {
     const rod = (r, color) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 14), new THREE.MeshStandardMaterial({ color, roughness: 0.55 })); world.add(m); return m; };
     const join = (m, a, b) => { d.subVectors(b, a); m.position.addVectors(a, b).multiplyScalar(0.5); m.scale.y = Math.max(0.001, d.length()); m.quaternion.setFromUnitVectors(up, d.normalize()); };
 
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: 0xa9a2ff, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; world.add(floor);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 6, 96), new THREE.MeshBasicMaterial({ color: 0x7fa39b }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 6, 96), new THREE.MeshBasicMaterial({ color: 0x8b8fdd }));
     ring.rotation.x = Math.PI / 2; world.add(ring);
-    for (const a of [[1.25, 0, 0], [0, 1.15, 0], [0, 0, 1.25]]) join(rod(0.008, 0x9dbbb3), new THREE.Vector3(...a).negate(), new THREE.Vector3(...a));
-    world.add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 14), new THREE.MeshStandardMaterial({ color: 0x0f3b36 })));
+    for (const a of [[1.25, 0, 0], [0, 1.15, 0], [0, 0, 1.25]]) join(rod(0.008, 0x6d71c9), new THREE.Vector3(...a).negate(), new THREE.Vector3(...a));
+    world.add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 14), new THREE.MeshStandardMaterial({ color: 0xffffff })));
 
     const arrow = (color) => {
       const thread = rod(0.035, color), bead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 32, 20), new THREE.MeshPhysicalMaterial({ color, roughness: 0.35, clearcoat: 0.7 }));
@@ -42,8 +42,8 @@ function arrows3d(box) {
       world.add(bead);
       return (v) => { const tip = new THREE.Vector3(...v); join(thread, o, tip); bead.position.copy(tip); join(drop, tip, new THREE.Vector3(v[0], 0, v[2])); };
     };
-    const gold = arrow(0xf2b51d), red = arrow(0xd42f4a);
-    put = ({ g, r }) => { gold(g); red(r); };
+    const gold = arrow(0xffb52e), blue = arrow(0x2fd3ff);
+    put = ({ g, r }) => { gold(g); blue(r); };
     if (want) put(want);
 
     const c = s.canvas; c.style.touchAction = 'pan-y'; c.style.cursor = 'grab';
@@ -61,7 +61,7 @@ function arrows3d(box) {
 
 export const arrows = () => game({
   id: 'basics-arrows', title: 'Point the arrows',
-  how: 'Each arrow is a [[vector|list of three numbers]]. Turn the red one and watch its [[dot product]] with the gold one. Then read scores from the arrows alone.',
+  how: 'Each arrow is a [[vector|list of three numbers]]. Turn the blue one and watch its [[dot product]] with the gold one. Then read scores from the arrows alone.',
   start({ body, right, wrong, finish }) {
     const box = h('div', { class: 'arrows3d', 'aria-hidden': 'true' }), draw = arrows3d(box);
     const hud = h('p', { class: 'hud' }), goal = h('p', { class: 'goal' }), out = h('div', { class: 'after', role: 'status' }), picks = h('div', { class: 'choices' });
@@ -79,7 +79,7 @@ export const arrows = () => game({
       const r = dir(+az.value, +el.value), d = dot(r, gold);
       azOut.value = `${az.value}°`; elOut.value = `${el.value}°`; draw({ g: gold, r });
       sum.replaceChildren(
-        h('tr', {}, h('td'), h('td', { class: 'r', text: 'red' }), h('td'), h('td', { class: 'g', text: 'gold' }), h('td'), h('td')),
+        h('tr', {}, h('td'), h('td', { class: 'r', text: 'blue' }), h('td'), h('td', { class: 'g', text: 'gold' }), h('td'), h('td')),
         ...['across', 'up', 'towards you'].map((n, k) => h('tr', {}, h('td', { text: n }), h('td', { text: num(r[k]) }), h('td', { text: '×' }), h('td', { text: num(gold[k]) }), h('td', { text: '=' }), h('td', { text: num(r[k] * gold[k]) }))),
         h('tr', { class: 'total' }, h('td', { colspan: 5, text: 'Score: add them up' }), h('td', { text: num(d) })));
       knob.style.left = `${((d + 1) / 2) * 100}%`;
@@ -93,7 +93,7 @@ export const arrows = () => game({
     const learn = () => {
       const L = LEARN[step]; won = false; gold = dir(...L.gold);
       hud.textContent = `Part 1 of 2 · step ${step + 1} of ${LEARN.length}`; goal.textContent = L.goal;
-      az.value = L.red[0]; el.value = L.red[1]; out.replaceChildren(); update();
+      az.value = L.blue[0]; el.value = L.blue[1]; out.replaceChildren(); update();
     };
     az.addEventListener('input', update); el.addEventListener('input', update);
 

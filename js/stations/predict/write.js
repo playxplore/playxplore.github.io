@@ -27,7 +27,7 @@ export const write = ({ sentence, tree, own }) => game({
       opts.replaceChildren(...bs); out.replaceChildren();
     };
     const done = () => finish(score >= 4 ? 3 : score >= 2 ? 2 : 1, `You found GPT-2’s favourite ${score} out of 4 times`,
-      `Your ending: “…too${show(mine.join(''))}”. Always taking the favourite, GPT-2 itself writes “…too${own.map(([t]) => t).join('').split('\n')[0]}”. Picking the favourite every time is safe but repetitive, which is why chatbots sample.`);
+      `Your ending: “…too${show(mine.join(''))}”. Always taking the favourite, GPT-2 itself writes “…too${own.map(([t]) => t).join('').split('\n')[0].replace(/\.$/, '')}”. Picking the favourite every time is safe but repetitive, which is why chatbots sample.`);
     body.replaceChildren(hud, line, opts, out);
     ask();
   },
