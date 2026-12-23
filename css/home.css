@@ -9,7 +9,7 @@
 a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filter: brightness(.96); } a:active > .f-coin { transform: translateY(8px); box-shadow: 0 0 0 var(--e); }
 
 /* ---------- home: a bright studio, a ribbon of glass, and a screen for every course (js/home/) ---------- */
-[data-course=""] { background: radial-gradient(70vw 60vh at 82% 12%, #fbeef0, transparent 70%), radial-gradient(60vw 60vh at 8% 78%, #e4e2f6, transparent 70%), #ece8ec; min-height: 100%; } [data-course=""] body { --ink: #17141f; --soft: #57505f; background: none; overflow-x: clip; }
+[data-course=""] { background: radial-gradient(70vw 60vh at 82% 12%, #fbeef0, transparent 70%), radial-gradient(60vw 60vh at 8% 78%, #e4e2f6, transparent 70%), #ece8ec; min-height: 100%; overflow-x: clip; } [data-course=""] body { --ink: #17141f; --soft: #57505f; background: none; overflow-x: clip; }
 [data-course=""] main { max-width: max(1240px, min(90vw, 1700px)); padding-top: 0; padding-bottom: 8px; } [data-course=""] body :is(.top, .foot) { max-width: max(1240px, min(90vw, 1700px)); }
 .hm { position: relative; } .hm h1 { font-size: clamp(32px, 3.4vw, 46px); margin: 0; max-width: none; }
 .hm-3d { position: absolute; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; } .hm-live .hm-3d { opacity: 1; }
