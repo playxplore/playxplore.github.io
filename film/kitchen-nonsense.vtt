@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:05.215
+You ask an AI for an order, and it answers right away.
+
+00:00:05.665 --> 00:00:06.045
+Sure!
+
+00:00:06.045 --> 00:00:07.765
+Two bowls of ramen, coming up!
+
+00:00:07.765 --> 00:00:08.515
+Lovely.
+
+00:00:08.515 --> 00:00:10.253
+But no program can read that.
+
+00:00:10.523 --> 00:00:11.493
+So the door says no.
+
+00:00:11.493 --> 00:00:13.151
+And you say: try again!
+
+00:00:13.381 --> 00:00:15.476
+And it sends exactly the same thing.
+
+00:00:15.846 --> 00:00:17.096
+Of course it does.
+
+00:00:17.096 --> 00:00:18.902
+It has no idea what was wrong!
+
+00:00:19.172 --> 00:00:20.002
+So tell it.
+
+00:00:20.002 --> 00:00:21.672
+Bowls must be a whole number.
+
+00:00:21.672 --> 00:00:23.105
+And look, now it fits!
+
+00:00:23.565 --> 00:00:26.115
+And if it still doesn’t fit after three tries?
+
+00:00:26.115 --> 00:00:28.029
+Then stop, and say so loudly.
