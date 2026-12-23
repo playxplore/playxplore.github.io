@@ -20,7 +20,7 @@ export const asker = (flowers) => game({
     const one = () => {
       f.part(1, 'First question. One of the three kinds can be separated completely. Find the measurement and the cut that do it.'); let q;
       f.show(chooser(flowers, (x) => { q = x; f.tell(x.ok, 'of 150 right with this question'); }));
-      f.next('Ask this question', () => { if (q.ok < 100) return f.lose(`Not yet: ${q.ok} right. One side should have only one colour, and all 50 flowers of it.`); Object.assign(tree, { c: q.c, at: q.at, no: { g: q.sides[0] }, yes: { g: q.sides[1] } }); f.win(`Perfect. “${asks(q.c, q.at)}” finds every setosa. Now only the two difficult kinds are left.`); f.next('Second question', two); });
+      f.next('Ask this question', () => { if (!q.sides.some((s) => s.length === 50 && counts(s).includes(50))) return f.lose(`Not yet: ${q.ok} right. One side should have only one colour, and all 50 flowers of it.`); Object.assign(tree, { c: q.c, at: q.at, no: { g: q.sides[0] }, yes: { g: q.sides[1] } }); f.win(`Perfect. “${asks(q.c, q.at)}” finds every setosa. Now only the two difficult kinds are left.`); f.next('Second question', two); });
     };
     const two = () => {
       f.part(2, 'Second question, for the 100 flowers that are left. They overlap, so it won’t be perfect. Get at least 90 of the 100 right.'); let q; const rest = tree.no.g.length === 100 ? tree.no : tree.yes;

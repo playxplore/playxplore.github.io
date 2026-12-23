@@ -42,7 +42,9 @@ export function home() {
 // posters take their place. (A new still: open the page on localhost and save what document.querySelector('.hm-3d').test.still(0) returns.)
 let art = null;
 export async function lively() {
-  const root = document.querySelector('.hm'); if (!root) return; const { lay } = wall(root);
+  const root = document.querySelector('.hm'); if (!root) return;
+  if (getComputedStyle(root).position !== 'relative') return;      // css/home.css didn't arrive: the plain page with pictures and links still works, but the drawings need their places
+  const { lay } = wall(root);
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
   try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
   // the course pages wait in the background, so that they are there at once

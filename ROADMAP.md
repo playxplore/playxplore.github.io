@@ -123,7 +123,7 @@ final boss, at dusk. New things for this course should use `css/rag.css`, `js/ra
 # Course 3: how machines learn
 
 Status: started on 23 December 2026. All 12 levels and the final boss are built. The films are still to come. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
-The course stays off the start page until its first two sections are finished (`hidden: true` in `js/courses.js`). Until then it opens at `#learning`.
+The course is on the start page since December 2026. Its films are still to come.
 
 **Goal:** someone who knows nothing about AI can name the four ways a machine learns, say which one fits a problem, and explain how you
 check that it really learned something. It's the easiest of the three courses, so it's the best place for a beginner to start.

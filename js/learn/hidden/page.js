@@ -21,7 +21,7 @@ export async function build(root) {
     block('The data knows the answer', 'Somebody has to write name tags, and that’s a lot of work. Here’s a trick: cover a part of an example, and let the machine guess it. Then look. The answer was there all the time! This is [[self-supervised|self-supervised learning]].',
       flow('Self-supervised learning in three pictures', [
         ['Cover a part', pic('Four boxes, one is covered', card(50, '6.9') + card(108, '3.2') + card(166, '?', true) + card(224, '2.3'))],
-        ['The machine guesses it', pic('The machine guesses 5.4', card(74, '?', true) + arrow(134, 86) + tag(244, 86, '5.4 cm?', 104))],
+        ['The machine guesses it', pic('The machine guesses 6.0', card(74, '?', true) + arrow(134, 86) + tag(244, 86, '6.0 cm?', 104))],
         ['Look, and learn from the error', pic('The real number is 5.7', card(74, '5.7') + arrow(134, 86) + tag(244, 86, 'off by 0.3', 104))],
       ])),
     h('div', { class: 'block' }, cover(flowers, gpt)),

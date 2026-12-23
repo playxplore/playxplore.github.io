@@ -34,7 +34,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the answering machine for the whole island in one night.', key: 'rag-boss', won: 'exam-boss' },
   },
   {
-    id: 'learning', css: 'css/learn.css', hidden: true, stem: true, prize: ['seed', 'seeds'],      // hidden: not on the start page yet, only at #learning. stem: its course page is js/learn/stem.js
+    id: 'learning', css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
     name: 'How machines learn',
     line: 'Four ways to learn from examples.',
     question: 'How does a machine learn?',
