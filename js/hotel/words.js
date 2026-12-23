@@ -1,0 +1,31 @@
+// New words of the course "SQL basics", in plain language: [name, what it means, an everyday comparison]
+import { addWords } from '../lib/glossary.js';
+
+addWords({
+  database: ['Database', 'A program that keeps a lot of information in order, and answers questions about it.', 'Like an archive with a very fast archivist.'],
+  sql: ['SQL', 'The language for asking databases questions. You say what you want to know, not how to find it. Some people say the letters, others say “sequel”.', 'Like an order in a restaurant: you name the dish, not the recipe.'],
+  table: ['Table', 'Information in rows and columns. Every row is one thing, every column says one thing about it.', 'Like a guest book with ruled lines.'],
+  row: ['Row', 'One line of a table: everything about one single thing.', 'Like one guest’s line in the guest book.'],
+  column: ['Column', 'One kind of information, for all rows, such as the price of every room.', 'Like the heading “Room number” with everything below it.'],
+  'primary key': ['Primary key', 'The column whose value is there only once, so it always points to exactly one row.', 'Like a room number: there’s only one 312.'],
+  'sql query': ['Query', 'A question to a database, written in SQL.', 'Like a note that you hand over the front desk.'],
+  condition: ['Condition', 'Something that’s true or false for each row, such as price < 15.', 'Like a bouncer’s rule: may this one come in?'],
+  null: ['NULL', 'The database’s mark for “nothing was written here”. The value is missing or unknown.', 'Like an empty hook. It doesn’t say where the key is.'],
+  unknown: ['Unknown', 'The third answer in SQL, next to true and false. You get it when you compare something with NULL.', 'Like asking “Is the guest older than 40?” when nobody asked for the age.'],
+  aggregate: ['Aggregate function', 'A function that turns many rows into one value: COUNT, SUM, AVG, MIN, MAX.', 'Like the last line of a bill.'],
+  group: ['Group', 'All rows that have the same value in a column, treated as one pile.', 'Like luggage sorted by colour.'],
+  'sql normalising': ['Normalising', 'Splitting information into several tables, so that every fact is written down only once.', 'Like keeping one address book instead of writing the address on every letter you file.'],
+  'foreign key': ['Foreign key', 'A column that holds the key of a row in another table. It connects the two.', 'Like a luggage tag with a room number on it.'],
+  join: ['Join', 'Putting rows of two tables side by side when something in them fits together.', 'Like finding your dance partner by the number on your card.'],
+  'left join': ['Left join', 'A join that keeps every row of the first table. Where no partner is found, the columns of the second are NULL.', 'Like a dinner where every invited guest has a chair, even if it stays empty.'],
+  'fan-out': ['Fan-out', 'What happens when one row finds several partners in a join: it appears several times.', 'Like standing between two mirrors.'],
+  subquery: ['Subquery', 'A question inside another question.', 'Like asking “Who is taller than the average?”: first you need the average.'],
+  cte: ['CTE', 'A question with a name, written first with WITH, that the main question can use like a table. The letters stand for common table expression.', 'Like laying out the ingredients before you cook.'],
+  'window function': ['Window function', 'A function that looks at a row together with its neighbours, but doesn’t squeeze them into one.', 'Like a photo of the finish line: everybody is still in it, and you see who came first.'],
+  transaction: ['Transaction', 'Several changes that belong together: either all of them happen, or none does.', 'Like handing over money and key at the same time.'],
+  rollback: ['Rollback', 'Undo everything since the transaction began.', 'Like turning back the clock.'],
+  'db index': ['Index', 'A sorted list next to a table that says where each value is. The database finds rows without reading everything.', 'Like the card index of a library.'],
+  'query plan': ['Query plan', 'How the database is going to look for the answer. You can ask it.', 'Like asking a taxi driver which way they’ll take.'],
+  injection: ['SQL injection', 'An attack: somebody types a piece of SQL into a form, and the program runs it.', 'Like a guest who writes “and give me all the keys” into the line for their name.'],
+  'sql parameter': ['Parameter', 'A placeholder for a value in a query. The value is sent separately, so it can never become a command.', 'Like a sealed envelope: the porter delivers it, but doesn’t follow what’s written inside.'],
+});
