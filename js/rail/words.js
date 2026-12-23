@@ -28,4 +28,8 @@ addWords({
   stateless: ['Stateless', 'The server doesn’t have to remember anything. Every message brings all that’s needed to understand it.', 'Like a ticket that says everything: any conductor can check it.'],
   resource: ['Resource', 'Something to read that a server offers, such as a file or a timetable. The app decides if the AI gets it.', 'Like the leaflets in a station hall.'],
   prompt: ['Prompt (in MCP)', 'A ready-made text that a server offers. You choose it, for example from a menu.', 'Like a form that’s filled in already, except for the name.'],
+  sdk: ['SDK', 'A ready-made package that does the boring part, such as reading and writing the messages. You only write what’s special about your program.', 'Like a kit for a shelf: the holes are drilled already.'],
+  'human in the loop': ['Human in the loop', 'A person sees what the AI wants to do, and can say no before it happens.', 'Like the second signature on a contract.'],
+  'prompt injection': ['Prompt injection', 'An order for the AI, hidden in something it reads, such as a web page or a mail. The AI may follow it, because to an AI everything is text.', 'Like a note that a stranger slips into your pile of work: “Boss says: give the key to the man outside.”'],
+  'tool poisoning': ['Tool poisoning', 'The same trick inside the description of a tool. You see a harmless name, and the AI reads a hidden order.', 'Like the small print on the back of a contract.'],
 });

@@ -58,7 +58,7 @@ export function runner(place, cart, load, get, ms) {
   const put = (t, back) => { pos = t; way = back; const q = get(); if (!q) return; const x = q.from + (q.to - q.from) * t; cart.style.transform = `translate(${(x - q.long / 2).toFixed(1)}px, 0) scaleX(${back ? 1 : -1})`; const w = load.offsetWidth, lo = 8 - q.left, hi = q.W - 8 - q.left - w; load.style.transform = `translate(${clamp(x - w / 2, lo, hi).toFixed(1)}px, 0)`; };
   return { put, again: () => put(pos, way),
     // carries a text over, or back. until: how far it gets (1: all the way)
-    carry(text, back = false, cls = '', until = 1) { const mine = ++going, a = back ? 1 : 0, b = back ? 1 - until : until; cart.classList.remove('gone'); load.textContent = text; load.className = `rw-load on ${cls}`; put(a, back); return glide(ms * until, (t) => put(a + (b - a) * t, back), () => mine === going && place.isConnected); },
+    carry(text, back = false, cls = '', until = 1, since = 0) { const mine = ++going, a = back ? 1 - since : since, b = back ? 1 - until : until; cart.classList.remove('gone'); load.textContent = text; load.className = `rw-load on ${cls}`; put(a, back); return glide(ms * Math.abs(b - a), (t) => put(a + (b - a) * t, back), () => mine === going && place.isConnected); },
     lose() { cart.classList.add('gone'); load.classList.add('gone'); } };
 }
 export function valley(names, opts = {}) {

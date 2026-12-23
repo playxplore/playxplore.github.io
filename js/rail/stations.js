@@ -1,6 +1,6 @@
 // The levels of the course "How APIs and MCP work". Each one's page is js/rail/<id>.js, like in the other courses.
 // Ids must not be used by another course: progress is saved by id. soon: not built yet.
-const BUILT = ['api', 'request', 'response', 'keys', 'change', 'aitool', 'standard', 'roles', 'wire', 'offers'];
+const BUILT = ['api', 'request', 'response', 'keys', 'change', 'aitool', 'standard', 'roles', 'wire', 'offers', 'server', 'consent'];
 const s = (id, name, teaches, ...games) => ({ id, name, owner: 'Ghanshyam', teaches, games });
 export const STATIONS = [
   s('api', 'What is an API?', 'A program can ask another program for something, if it asks in the agreed way.', 'Be the railway’s program and answer requests, then write your own'),
