@@ -11,6 +11,16 @@ export function sheet(w, h, draw, max = 4, px = 160) { const c = document.create
 // the line at the top of a screen
 export function plate(w, h, size, max) { let words = '', bar = true; const s = sheet(w, h, (g, W, H) => { const px = W / w; g.font = `600 ${size * px}px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace`; g.textBaseline = 'middle'; g.fillStyle = '#8d93a6'; g.fillText('›', 0, H / 2); const x = size * px * 0.95; let k = 1; const long = g.measureText(words).width; if (long > W - x - 24) { k = (W - x - 24) / long; g.font = `600 ${size * px * k}px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace`; } g.fillStyle = '#f3f4f8'; g.fillText(words, x, H / 2); if (bar) { g.fillStyle = '#7ff0ff'; g.fillRect(x + long * k + 5, H / 2 - size * px * 0.52, size * px * 0.46, size * px * 1.02); } }, max, 200);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: s.t, transparent: true, depthWrite: false, toneMapped: false })); return { mesh, write(t, b) { words = t; bar = b; s.again(); } }; }
+// the name of a course, as part of its scene: a small line, the name in one or two lines, and what it is about
+export function title(w, h, { name, line, small }, max) {
+  const s = sheet(w, h, (g, W, H) => {
+    const u = W / w, font = (k, size) => { g.font = `${k} ${size * u}px Barlow, sans-serif`; }, x = 0.06 * u; g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(8,6,40,.55)'; g.shadowBlur = 0.12 * u; g.shadowOffsetY = 0.025 * u;
+    let y = H - 0.12 * u; font(400, 0.258); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText(line, x, y, W - x * 2); y -= 0.42 * u;
+    if ('letterSpacing' in g) g.letterSpacing = `${-0.01 * u}px`; let size = 0.5, rows; for (; ; size -= 0.01) { font(800, size); rows = ['']; for (const word of name.split(' ')) { const next = `${rows.at(-1)} ${word}`.trim(); if (g.measureText(next).width > W - x * 2 && rows.at(-1)) rows.push(word); else rows[rows.length - 1] = next; } if (size < 0.2 || (rows.length < 3 && rows.every((r) => g.measureText(r).width <= W - x * 2))) break; }
+    g.fillStyle = '#fff'; for (const r of rows.reverse()) { g.fillText(r, x, y); y -= size * 1.03 * u; } if ('letterSpacing' in g) g.letterSpacing = '0px'; font(600, 0.215); g.fillStyle = 'rgba(255,255,255,.82)'; g.fillText(small, x, y + size * 0.16 * u);
+  }, max, 300);
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: s.t, transparent: true, depthWrite: false, toneMapped: false }));
+}
 // the soft shadow under a screen
 export const soft = (w, h) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, uniforms: { s: { value: new THREE.Vector2(w, h) } }, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 p;uniform vec2 s;void main(){vec2 q=abs(p)-s*.5+.5;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.5;gl_FragColor=vec4(.16,.08,.26,smoothstep(.62,-.35,d)*.5);}' });
 // the light of a photo studio: big soft lamps around a pale room
