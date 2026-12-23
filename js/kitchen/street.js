@@ -58,15 +58,18 @@ function world(box) {
 }
 
 export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, boss, bowls, days, goOn }) {
-  const n = opened(c.stations), art = (cls) => h('span', { class: cls, 'aria-hidden': 'true' }), view = h('div', { class: 'kn-view', 'aria-hidden': 'true' }); let k = 0;
+  const n = opened(c.stations), art = (cls) => h('span', { class: cls, 'aria-hidden': 'true' }), view = h('div', { class: 'kn-view', 'aria-hidden': 'true' }), here = h('span', { class: 'kn-here', hidden: '' }); let k = 0;
+  // The street lies behind the page, not in it: the page comes closer when you fly in from the start page, and the street would be squeezed with it. css/kitchen.css shows it only while kn-here is there
+  document.querySelectorAll('body > .kn-view').forEach((e) => e.remove()); document.body.prepend(view);
   const lamp = (s, i) => { const end = s === boss, now = end ? boss.open && !next : s === next, done = end ? boss.won : seen(s), b = end ? boss.won : beadsOf(s.id); return h('li', { class: `${now ? 'now' : done ? 'done' : 'todo'}${i % 2 ? ' right' : ''}${end ? ' end' : ''}`, style: `--i:${i}` }, h('a', { class: 'kn-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('span', { class: 'kn-lamp' }, art('kn-hook'), h('b', {}, String(i + 1)), art('kn-foot')), h('span', { class: 'kn-plate' }, h('b', {}, s.name), h('span', { class: 'kn-teach' }, end ? boss.says : s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, bowls(b)) : null))); };
   let from = 0; const parts = c.sections.map(([name, count], q) => { const list = c.stations.slice(from, from + count), first = from; from += count; if (q === c.sections.length - 1) list.push(boss); return h('section', {}, h('h2', {}, h('span', {}, name)), h('ol', { start: first + 1 }, list.map((s, j) => lamp(s, first + j)))); });
   const [to, text] = goOn(c), head = h('header', { class: 'kn-head' }, h('h1', {}, c.question), h('p', { class: 'lede' }, c.intro), h('a', { class: 'btn go', href: n ? to : `#${c.id}/${c.stations[0].id}` }, n ? text : 'Start learning'), h('p', { class: 'kn-log' }, `${n} of ${c.stations.length} lanterns lit, ${bowls(total)} eaten.${days > 1 ? ` ${days} days in a row.` : ''}`));
   const walk = h('div', { class: 'kn-walk no-voice' }, parts), last = h('div', { class: 'kn-last' });
   // the 3D street comes a moment later, so the page and its links are there at once
   requestAnimationFrame(() => setTimeout(() => {
-    if (!view.isConnected) return; let made; try { made = world(view); } catch (e) { console.warn('3D street', e); return; } const { st, camera, shop, tails, train, walker, legs } = made; let at = null, time = 0, beat = 1;
+    if (!here.isConnected) { view.remove(); return; } let made; try { made = world(view); } catch (e) { console.warn('3D street', e); return; } const { st, camera, shop, tails, train, walker, legs } = made; let at = null, time = 0, beat = 1;
     st.onTick((dt) => {
+      if (!here.isConnected) { view.remove(); return; }
       const page = document.documentElement, goal = Math.min(1, Math.max(0, scrollY / Math.max(1, page.scrollHeight - innerHeight))), still = calm(); at = at == null || still ? goal : at + (goal - at) * (1 - Math.exp(-dt * 7)); const slim = innerWidth < innerHeight, e = at ** 0.92, z = (slim ? 20 : 9) + (1 - e) * (LONG - 10); time += dt; camera.position.set(still ? 0 : Math.sin(e * 21) * 0.32, 2 + Math.sin(e * 74) * (still ? 0 : 0.035) + (slim ? 0.6 : 0.2) * e, z); camera.lookAt(slim ? 0 : -11.5 * (1 - Math.min(1, at / 0.11)) ** 2, 2.5 + (1 - e) * 0.9 + (slim ? 0.2 : 0.1), -2);
       beat += dt; if (beat < BEAT) return; beat = 0; if (still) time = 1; shop.lamps.forEach((l, i) => { l.swing.rotation.z = Math.sin(time * 0.9 + i * 2) * 0.06; }); shop.cloth.forEach((q, i) => { q.rotation.x = Math.sin(time * 1.3 + i * 0.7) * 0.1; }); shop.steam.forEach((s) => { const q = (time * 0.3 + s.k / 7) % 1; s.position.set(1.75 + Math.sin(q * 5 + s.k) * 0.2, 1.9 + q * 1.5, 0.6); s.scale.setScalar(0.4 + q); s.material.opacity = Math.sin(q * Math.PI) * 0.36; }); shop.people.forEach((p, i) => { p.up.rotation.x = -0.08 - Math.max(0, Math.sin(time * 1.6 + i * 2.4)) * 0.12; p.head.rotation.x = Math.max(0, Math.sin(time * 1.6 + i * 2.4)) * -0.25; }); tails.forEach((q, i) => { q.rotation.z = Math.sin(time * 1.7 + i) * 0.4; }); train.position.x = ((time * 13 + 30) % 190) - 70; walker.position.z = 9 + ((time * 0.75 + 20) % 46); walker.position.y = Math.abs(Math.sin(time * 3.4)) * 0.03; legs.forEach((q, i) => { q.rotation.x = Math.sin(time * 3.4 + i * Math.PI) * 0.5; }); shop.lucky.paw.rotation.x = -0.35 + Math.sin(time * 3.2) * 0.4; const { cook } = shop, wave = at > 0.9; cook.mood(wave ? 'happy' : 'busy', time % 3.4 > 3.25); cook.body.rotation.z = Math.sin(time * 4) * 0.02; cook.reach(cook.arms[1], wave ? 1.02 : 0.8, wave ? 1.2 + Math.sin(time * 10) * 0.08 : 0.4 + Math.sin(time * 8) * 0.05, 0.55, 0.4); cook.reach(cook.arms[0], -0.75, 0.45, 0.75, 0.4);
     });
@@ -74,5 +77,5 @@ export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, 
     st.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); view.classList.remove('on'); }); st.canvas.addEventListener('webglcontextrestored', () => view.classList.add('on'));
     view.classList.add('on');
   }, 30));
-  return [view, ...page([], { sky: false }), crumbs, head, walk, last];
+  return [here, ...page([], { sky: false }), crumbs, head, walk, last];
 }

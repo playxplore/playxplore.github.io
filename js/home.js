@@ -34,7 +34,7 @@ const shown = () => COURSES.filter((c) => !c.hidden);      // hidden: not finish
 export function home() {
   const list = shown();
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
-    h('ul', { class: 'hm-list', style: `--n:${Math.min(3, list.length)}` }, list.map((c) => h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
+    h('ul', { class: 'hm-list', style: `--n:${Math.min(4, list.length)}` }, list.map((c) => h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
       h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high' }),
         h('span', { class: 'hm-text' }, h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))))))];
 }
@@ -48,7 +48,7 @@ export async function lively() {
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
   try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
   // the course pages wait in the background, so that they are there at once
-  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js']) import(f).catch(() => {}); });
+  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js']) import(f).catch(() => {}); });
 }
 // Called before the page changes. From a course back to the selection, the drawing takes over, and says when the page may change. In a station it is put away
 export function passage(from, to, deep) {

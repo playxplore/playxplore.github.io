@@ -47,7 +47,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
   {
-    id: 'kitchen', css: 'css/kitchen.css', hidden: true, street: true, prize: ['bowl', 'bowls'],      // hidden: not on the start page yet, only at #kitchen. street: its course page is js/kitchen/street.js
+    id: 'kitchen', css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
     name: 'Python & TypeScript basics',
     line: 'Code that doesn’t get stuck.',
     question: 'Why does my code get stuck?',
