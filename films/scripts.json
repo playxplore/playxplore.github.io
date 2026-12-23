@@ -75,5 +75,71 @@
   "Then it climbs twelve floors. On each floor, attention collects, and a small network works with it.",
   "At the top, every token gets a score, and softmax turns the scores into chances. Out comes scared.",
   "But nothing in the machine checks facts. GPT-2 finished this sentence with a man named John D Rockefeller.",
-  "It writes what sounds likely, one piece at a time. And now you know how." ] }
+  "It writes what sounds likely, one piece at a time. And now you know how." ] },
+ "rag-memory": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "This is Tindle Island. You won't find it on any map, because we made it up.",
+  "So ask a chatbot when the last boat leaves on a Sunday. It never read about this island.",
+  "It answers anyway: five o'clock. That sounds right. But it's invented.",
+  "Now hand it the right page of the island's handbook, and ask again.",
+  "Half past three, because the crew sings in the choir. The model didn't change. It just had something to read." ] },
+ "rag-recipe": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "RAG is a machine with three parts.",
+  "The finder looks for the page that fits the question. That's retrieval.",
+  "The packer puts the page and the question on one sheet. The question is augmented.",
+  "And the writer reads the sheet and answers. That's generation.",
+  "If the answer is wrong, look into the machines, one by one. Very often, it was the finder." ] },
+ "rag-chunks": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "Nobody reads a whole book to answer one small question.",
+  "So every document is cut into pieces, called chunks.",
+  "Too big, and the one important line drowns.",
+  "Too small, and a piece makes no sense. She keeps it for forty days. Who is she?",
+  "Cut where a thought ends, and let the pieces overlap a little. Then every piece can stand alone." ] },
+ "rag-vectors": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "A visitor says puppy. The handbook says dog. How should a computer know?",
+  "A small model turns every text into a list of three hundred and eighty-four numbers.",
+  "You can think of the numbers as a place on a map. Puppy lands close to dog, and far away from boats.",
+  "Every page gets its place, and so does every question.",
+  "Then finding the right page is easy: take the one that lies closest. It's usually right, but not always." ] },
+ "rag-index": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "Eight pages are compared in no time. But what about eight million?",
+  "Looking at every single one, for every question, would take far too long.",
+  "So an index ties pages that are close to each other together.",
+  "A search starts anywhere, takes a big jump, and then hops from neighbour to neighbour.",
+  "A few hundred looks instead of millions. Once in a while it misses the very best page. That's the price of speed." ] },
+ "rag-search": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "The question gets its place on the map, too. Now cast a net around it.",
+  "The pieces inside go to the writer. The size of the net is called top k.",
+  "Too small, and the answer may still be outside.",
+  "Too big, and it's in there, but it gets lost among everything else.",
+  "That really happened to us: right with two pieces, wrong with five. More isn't always better." ] },
+ "rag-keywords": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "Who is Bram? A search by meaning has no idea. It's just a name.",
+  "But the name stands on exactly one page. A simple word search finds it at once.",
+  "Now somebody asks for a hot meal. Those words aren't in the handbook.",
+  "This time, the search by meaning wins. It leads straight to the café.",
+  "So good systems use both, and add up their points. That's called hybrid search." ] },
+ "rag-rerank": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "The first search is fast, but it never really reads. It only compares numbers.",
+  "Ask for a lost hat, and the best piece comes back in fourth place.",
+  "So a second, careful reader looks at the best few again, together with the question.",
+  "And moves the right one to the top.",
+  "It's too slow for a whole library. But for eight pieces, it's perfect: first fast, then careful." ] },
+ "rag-augment": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "The writer knows nothing about our island. It sees one sheet of paper, and nothing else.",
+  "At the top: the rules. Use only these pages. If the answer isn't there, say so.",
+  "Then the pages that were found. And at the end, the question.",
+  "The sheet has an edge. What doesn't fit, stays outside. So only bring what helps.",
+  "Leave out one page that matters, and the writer may fill the gap with a hotel that doesn't exist." ] },
+ "rag-answer": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "Now the writer writes. Word by word, but with the right pages in front of it.",
+  "After every sentence, it notes where that came from.",
+  "Ring the bell at the pier. That's line seven. You can look it up.",
+  "But this one has no line. A night ferry? Nobody wrote that. Cut it off.",
+  "An answer is grounded when every sentence is tied to a source." ] },
+ "rag-checks": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "An angry visitor: the ticket cost six shells, not four!",
+  "So we follow the question back, from machine to machine.",
+  "The writer did its job. The packer, too. The finder brought the right page. But the page was from last year.",
+  "Swap the page, and the answer is right again.",
+  "And then ask all the old questions once more. Only a test shows you that nothing else broke." ] }
 }

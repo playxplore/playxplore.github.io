@@ -18,7 +18,7 @@ export const COURSES = [
     stations: STATIONS,
   },
   {
-    id: 'rag',
+    id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
     name: 'How RAG works',
     about: 'How a chatbot answers from documents it has never read. Give it the handbook of a small island, and build the search behind it, step by step.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },

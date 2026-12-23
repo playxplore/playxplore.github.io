@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:02.959
+RAG is a machine with three parts.
+
+00:00:03.159 --> 00:00:06.165
+The finder looks for the page that fits the question.
+
+00:00:06.165 --> 00:00:07.233
+That's retrieval.
+
+00:00:07.433 --> 00:00:10.453
+The packer puts the page and the question on one sheet.
+
+00:00:10.453 --> 00:00:12.036
+The question is augmented.
+
+00:00:12.236 --> 00:00:14.590
+And the writer reads the sheet and answers.
+
+00:00:14.590 --> 00:00:15.845
+That's generation.
+
+00:00:16.045 --> 00:00:19.390
+If the answer is wrong, look into the machines, one by one.
+
+00:00:19.390 --> 00:00:21.273
+Very often, it was the finder.
