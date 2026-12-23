@@ -1,6 +1,6 @@
 // Drawings for station 2: the in → what happens → out strip, and the three questions at the end.
-const INK = '#0f3b36', RED = '#d42f4a', GOLD = '#f2b51d', BLUE = '#2b6fd6', PLUM = '#8a3fa0', LINE = '#7fa39b';
-const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Barlow, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
+const INK = '#292460', RED = '#7541cd', GOLD = '#ffcc46', BLUE = '#2b6fd6', PLUM = '#8a3fa0', LINE = '#848bc8';
+const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Orbit, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
 const rad = (d) => (d * Math.PI) / 180;
 
 // Arrows from one knot, each a thread ending in a bead. Angles in degrees, 0 = right, 90 = up.

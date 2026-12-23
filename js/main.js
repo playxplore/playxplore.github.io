@@ -57,9 +57,12 @@ async function station(c, i) {
     console.error(err);
     body.replaceChildren(h('p', {}, 'This station didn’t load. Please reload the page.'));
   }
+  const header = c.id === 'transformer'
+    ? [(await import('./transformer/map.js')).levelHeader(c, i, body)]
+    : [crumbs(['Courses', '#home'], [c.name, `#${c.id}`]),
+       h('p', { class: thread(i), style: 'margin:24px 0 0' }, h('span', { class: 'num' }, String(i + 1)))];
   return [
-    crumbs(['Courses', '#home'], [c.name, `#${c.id}`]),
-    h('p', { class: `${thread(i)}`, style: 'margin:24px 0 0' }, h('span', { class: 'num' }, String(i + 1))),
+    ...header,
     ...(mod.opening ? [] : [h('h1', { style: 'margin-top:12px' }, s.name), h('p', { class: 'lede' }, s.teaches)]), body,
     h('nav', { class: 'next', 'aria-label': 'Stations' },
       h('a', { class: 'btn', href: to(prev) }, prev ? `Back to ${prev.name}` : 'All stations'),

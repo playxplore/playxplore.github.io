@@ -1,3 +1,4 @@
+import { vectors } from '../../transformer/labs.js';
 // Station 2: lists of numbers, the dot product, and softmax.
 import { h, P, block, term } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -38,10 +39,13 @@ function real(d) {
 export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-basics');      // css/basics.css only applies inside this page
+  root.classList.add('first-level');
   root.append(
-    P('Before a machine can read our sentence, it needs three simple tools. Every later station is built from them, so get to know them with your hands first.'),
+    vectors(),
+    h('section',{class:'explain'},h('div',{},h('h2',{},'From numbers to arrows'),
+      P('A [[vector]] is a list of numbers. Draw two vectors as arrows and you can see how their directions affect the [[dot product]].')),
+      film('basics', 'The basics', 37, '?v=orbit1')),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['vector', 'dot product', 'score', 'softmax', 'chance'].map((w) => term(w))),
-    film('basics', 'The basics', 37),
     h('div', { class: 'flow' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
 
     block('Lists of numbers', 'A computer can’t hold the meaning of a word, but it can hold numbers. So every word becomes a list of numbers, a [[vector]]. With three numbers you can draw the list as an arrow: how far across, how far up, how far towards you. GPT-2’s lists have 768 numbers each. Nobody can draw that, but the maths is the same, just longer.'),

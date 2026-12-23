@@ -2,8 +2,8 @@
 // Tap a bead, or pick a word from the list, to pull threads to its four closest words.
 import { h, P } from '../../lib/ui.js';
 
-const COLORS = [0xd42f4a, 0xf2b51d, 0x2b6fd6, 0x8a3fa0, 0x1c7a5a, 0x0f3b36, 0xe07a2e, 0x5b8fa8];
-const CSS = ['#d42f4a', '#f2b51d', '#2b6fd6', '#8a3fa0', '#1c7a5a', '#0f3b36', '#e07a2e', '#5b8fa8'];
+const COLORS = [0xd42f4a, 0xf2b51d, 0x2b6fd6, 0x8543de, 0x1c7a5a, 0x282460, 0xe07a2e, 0x5b8fa8];
+const CSS = ['#d42f4a', '#f2b51d', '#2b6fd6', '#8543de', '#1c7a5a', '#282460', '#e07a2e', '#5b8fa8'];
 
 export function wordMap(map) {
   const { words, groups } = map;
@@ -34,7 +34,7 @@ export function wordMap(map) {
     // spread each of the 3 directions evenly (same shape, just stretched), so a few far-out words don't squash the rest
     const sd = [0, 1, 2].map((k) => Math.sqrt(words.reduce((a, w) => a + w.p[k] ** 2, 0) / words.length));
     const at = (p) => p.map((x, k) => Math.max(-2.4, Math.min(2.4, x / sd[k])) * 1.25);
-    const label = (text, size = 0.32, ink = '#0f3b36') => {
+    const label = (text, size = 0.32, ink = '#282460') => {
       const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 48px Barlow';
       c.width = Math.ceil(g.measureText(text).width) + 24; c.height = 64;
       g.font = '600 48px Barlow'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(211,232,224,.95)'; g.strokeText(text, 12, 34); g.fillStyle = ink; g.fillText(text, 12, 34);

@@ -1,15 +1,42 @@
 // The opening: finish the sentence yourself, then see what GPT-2 thinks of your word.
+import { guide } from '../../transformer/art.js';
 import { h, P, percent } from '../../lib/ui.js';
 
-export const bars = (rows, mark) => {
-  const most = Math.max(...rows.map((r) => r[1]));
-  return h('ol', { class: 'bars' }, rows.map(([w, v]) => h('li', { class: w === mark ? 'mine' : null }, h('span', { text: w }), h('i', { style: `--w:${v / most}` }), h('b', { text: percent(v) }))));
-};
+// Both context windows share a 0–20% axis.
+function bars(rows, mark) {
+  return h('ol', { class: 'bars' }, rows.map(([w, v], i) =>
+    h('li', { class: w === mark ? 'mine' : null },
+      h('span', { text: w }), h('div', {}, h('i', { style: `--w:${v / 20};animation-delay:${i * 65}ms` })),
+      h('b', { text: percent(v) }))));
+}
+
+export function context({ sentence, compare }) {
+  const plot = h('div', { role:'status' });
+  const controls = ['Last four words', 'Full sentence'].map((label, i) =>
+    h('button', { text:label, onclick:()=>show(i) }));
+  function show(full) {
+    controls.forEach((el,i)=>el.setAttribute('aria-pressed', String(i===full)));
+    const rows = full ? compare.all : compare.short.top;
+    const suffix = compare.short.text;
+    plot.replaceChildren(
+      h('p', {class:'scope-line'}, h('span', {class:full?'':'masked',text:sentence.slice(0,-suffix.length).replace("'",'’')}),suffix,' ',h('strong',{text:rows[0][0]})),
+      bars(rows.slice(0,3)),
+      P(full ? 'With the animal and the street in view, “scared” takes the lead.' : 'With just “because it was too”, GPT-2 favours “late”.', 'small'));
+  }
+  show(0);
+  return h('section',{class:'scope block'},h('h2',{text:'What if it forgets the start?'}),
+    P('Change how much GPT-2 can read. Watch its three most likely next words change.'),
+    h('div',{class:'switch'},controls),plot);
+}
 
 export function opening({ sentence, words, compare }) {
   const out = h('div', { class: 'verdict', role: 'status' });
   const input = h('input', { id: 'my-word', type: 'text', maxlength: 24, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' });
-  const gap = h('span', { text: '?' });
+  const art = h('div', { class:'guide' });
+  art.innerHTML = guide;
+  const gap = h('span', { text: '____' });
+  input.placeholder = 'Your next word';
+  input.setAttribute('aria-label','Your next word');
   const check = (e) => {
     e.preventDefault();
     const w = input.value.trim().toLowerCase().replace(/[.,!?…]+$/, '');
@@ -22,10 +49,11 @@ export function opening({ sentence, words, compare }) {
       : `GPT-2 gives “${w}” a [[chance]] of ${percent(hit[0])}. That makes it number ${hit[1].toLocaleString('en-US')} on its list.`;
     out.replaceChildren(P(say), h('p', { class: 'small', text: 'GPT-2’s five favourites:' }), bars(top, w));
   };
-  return h('div', { class: 'opening' },
-    h('h1', { text: 'What comes next?' }),
-    h('ul', { class: 'string', 'aria-label': `${sentence}, blank` }, sentence.replace("'", '’').split(' ').map((w) => h('li', {}, h('span', { text: w }))), h('li', { class: 'gap' }, gap)),
-    P('You can probably fill that gap without thinking. A computer that can do it is called a [[language model]]. It’s the heart of every chatbot.', 'lede'),
-    h('form', { class: 'ask', onsubmit: check }, h('label', { for: 'my-word', text: 'Your word' }), input, h('button', { type: 'submit', class: 'btn go', text: 'Ask GPT-2' })),
+  return h('section', { class: 'first-guess' },
+    h('div',{class:'prompt'},art,
+      h('h1',{text:'What comes next?'}),
+      h('p',{class:'sentence'},sentence.replace("'", '’')+' ',gap),
+      h('form',{class:'ask',onsubmit:check},input,h('button',{type:'submit',class:'btn go',text:'Check my guess →'})),
+      P('Try a word and see how GPT-2 ranks it.','small')),
     out);
 }

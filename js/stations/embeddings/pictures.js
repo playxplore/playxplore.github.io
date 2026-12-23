@@ -1,6 +1,6 @@
 // Drawings for station 4: the in → what happens → out strip, and the three questions at the end.
-const INK = '#0f3b36', RED = '#d42f4a', GOLD = '#f2b51d', BLUE = '#2b6fd6', LINE = '#7fa39b';
-const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Barlow, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
+const INK = '#292460', RED = '#7541cd', GOLD = '#ffcc46', BLUE = '#2b6fd6', LINE = '#848bc8';
+const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Orbit, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
 const bead = (x, y, w, t, fill = INK, ink = '#fff') => `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${fill}"/><text x="${x}" y="${y + 5.5}" fill="${ink}">${t}</text>`;
 const dot = (x, y, t, fill, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/><text x="${x + 13}" y="${y + 5}" text-anchor="start" font-size="14" fill="${INK}">${t}</text>`;
 const column = (x, y, nums) => nums.map((n, i) => `<rect x="${x - 34}" y="${y + i * 22}" width="68" height="20" rx="4" fill="#fff" stroke="${LINE}"/><text x="${x}" y="${y + 15 + i * 22}" font-size="13" fill="${INK}">${n}</text>`).join('');

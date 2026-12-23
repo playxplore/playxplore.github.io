@@ -1,0 +1,229 @@
+@font-face {font-family: OrbitTitle; src:url(../fonts/edulater-harbour-latin-400-normal.woff2); font-display:swap}
+@font-face {font-family: Orbit; src:url(../fonts/outfit-latin-400-normal.woff2); font-display:swap}
+@font-face {font-family: Orbit; font-weight:600; src:url(../fonts/outfit-latin-600-normal.woff2); font-display:swap}
+[data-course=transformer] {
+  --cloth:#eff1ff; --ink:#1f2153; --soft:#525885; --line:#c4c8ee; --gold:#ffcb42; --blue:#4057de; --plum:#773cce; --red:#ce285d;
+  --sky: url(stars.svg), radial-gradient(ellipse 60% 50% at 14% 50%,#493187 0,transparent 100%),radial-gradient(ellipse 65% 50% at 93% 50%,#263f94 0,transparent 100%),#101542;
+  --display:400 1em/1.12 OrbitTitle, sans-serif;
+}
+[data-course=transformer] body {font-family:Orbit,sans-serif; background:var(--sky); background-size:820px 730px,100% 1100px,100% 1350px,auto}
+[data-course=transformer] .top {color:white; padding-block:8px; font-size:15px}
+[data-course=transformer] .logo {font:var(--display); font-size:23px}
+[data-course=transformer] .sound {color:#dee6ff}
+[data-course=transformer] :is(h1,h2,h3,.result h3) {font-family:OrbitTitle,sans-serif; font-weight:400; letter-spacing:0}
+.tf-defs {position:absolute}
+#app:has(.tf-map) {max-width:none; padding:0; color:white}
+.tf-bar,.tf-level {display:flex; align-items:center; gap:14px; background:#151947f5; color:white; border:1px solid #ffffff38; border-radius:22px; padding:12px 18px; margin:auto; max-width:1000px; box-shadow:0 5px #0b0f39aa}
+.tf-bar {position:sticky; top:0; z-index:5}
+.tf-bar h1 {font-size:clamp(19px,3vw,27px); max-width:none; margin:0}
+.tf-bar :is(button,a,summary),.tf-level :is(a,button) {display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 14px; border-radius:14px; text-decoration:none; font-size:15px; font-weight:600; border:1px solid #ffffff3b; background:#363875; cursor:pointer}
+.tf-bar .tf-back {font-size:24px; line-height:1; padding:5px 10px}
+.tf-bar .tf-about {border-radius:50%; min-height:24px; width:24px; padding:0; font:italic bold 16px Georgia}
+.tf-bar .tf-progress {margin-left:auto; color:#90ffff}
+.tf-score {font-weight:600; font-size:15px; display:flex; align-items:center; gap:7px; color:#ffdf81}
+.tf-score:before {content:''; width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 30% 25%,white,#ffdc4e 27%,#fa8a0c 72%); box-shadow:0 0 10px #ffa83870}
+.tf-menu {position:relative}
+.tf-menu summary::after {content:'⌄'; margin:-5px 0 0 9px}
+.tf-menu summary::-webkit-details-marker {display:none}
+.tf-menu div {position:absolute; display:grid; right:0; top:110%; background:#191c51; padding:10px; border-radius:18px; width:min(310px,89vw); gap:6px; box-shadow:0 8px 24px #080a36aa}
+.tf-menu button {justify-content:start; text-align:left; white-space:pre-wrap}
+.tf-bar :is(a,button,summary):hover,.tf-level :is(button,a):hover {background:#5750ac}
+.tf-info {background:var(--cloth); border:0; border-radius:24px; color:var(--ink); padding:30px; width:min(92%,510px)}
+.tf-info::backdrop {background:#070933ac}
+.tf-info h2 {margin:0 0 20px}
+.tf-info button {float:right; border:none; background:none; font-size:28px}
+.tf-map {max-width:960px; margin:auto; --row:clamp(210px,30vw,278px); --gap:116px; --span:48%; --size:clamp(158px,31vw,289px); padding-bottom:90px}
+.tf-sector {position:relative; padding-top:var(--gap); scroll-margin-top:80px}
+.tf-sector h2 {position:absolute; left:0; top:25px; margin:0; padding:12px 44px 13px 24px; font-size:clamp(19px,3vw,25px); background:linear-gradient(110deg,#5933bc,#8051ed); border-left:9px solid #ffce57; clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%); max-width:70%; line-height:1.08}
+.tf-sector small {display:block; font:600 14px Orbit; color:#ffe496; margin-bottom:3px; text-transform:uppercase; letter-spacing:1.6px}
+.tf-meter {display:flex; gap:5px; margin-top:10px}
+.tf-meter i {width:26px; height:6px; background:#291a7599; border-radius:3px}
+.tf-meter .on {background:#79ffeb}
+.tf-planet {position:absolute; width:18%; top:45px; right:3%; filter:drop-shadow(0 0 30px #c582ff42)}
+.tf-sector:nth-child(2) .tf-planet {filter:hue-rotate(-70deg)}
+.tf-sector:nth-child(3) .tf-planet {filter:hue-rotate(90deg)}
+.tf-map ol {margin:0; padding:0; list-style:none}
+.tf-map li {position:relative; height:var(--row)}
+.tf-trail {position:absolute; width:var(--span); left:calc(50% - var(--span)/2); top:94%; height:100%; pointer-events:none}
+.tf-trail svg {width:100%; height:100%; overflow:visible; fill:none; stroke:#c6dcff; stroke-width:5; stroke-dasharray:9 14; stroke-linecap:round}
+.tf-map li:nth-child(even) .tf-trail {transform:scaleX(-1)}
+.tf-map li:last-child .tf-trail {height:calc(100% + var(--gap))}
+.tf-stop {position:absolute; display:block; height:100%; width:var(--size); left:calc(50% - var(--span)/2); transform:translateX(-50%); text-decoration:none; border-radius:40%}
+.tf-map li:nth-child(even) .tf-stop {left:calc(50% + var(--span)/2)}
+.tf-world {display:block; position:absolute; width:100%; bottom:7%; filter:drop-shadow(0 10px 10px #08093866); transition:transform .25s}
+.tf-map svg,.tf-mini svg {display:block; overflow:visible}
+.tf-pad {position:absolute; left:50%; top:94%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(52px,8vw,74px); aspect-ratio:1.35; font:var(--display); font-size:clamp(23px,3.6vw,33px); color:var(--ink); background:linear-gradient(white,#e3eeff); border-radius:50%; box-shadow:0 6px #908ace,0 9px #151746; border:3px solid white}
+.tf-lock {width:24px}
+.tf-sign,.tf-hint {position:absolute; left:98%; top:43%; transform:translateY(-50%); color:var(--ink); width:max-content; max-width:min(37vw,340px)}
+.tf-map li:nth-child(even) :is(.tf-sign,.tf-hint) {left:auto; right:98%; text-align:right}
+.tf-sign b {display:block; background:#fffdf6; padding:10px 20px; font:var(--display); font-size:clamp(20px,3.6vw,32px); clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.tf-sign em {display:inline-block; background:#75f8e1; font:600 16px/1.25 Orbit; padding:4px 12px; margin:0 10px; border-radius:0 0 9px 9px}
+.tf-stop[aria-current] .tf-sign b,.tf-stop[aria-current] .tf-pad {background:linear-gradient(#ffe679,#ffab28); border-color:#ffed91}
+.tf-stop[aria-current] .tf-sign em {background:#ff932b}
+.tf-stop[aria-current] .tf-pad {box-shadow:0 6px #cb5c14,0 0 0 10px #ffad3940,0 0 0 13px #ffcc58,0 0 34px #ffa530}
+.tf-rocket {position:absolute; width:19%; bottom:-14%; left:4%; transform:rotate(40deg)}
+.tf-hint {display:none; background:#10133a; color:white; top:66%; transform:none; padding:12px 16px; border-radius:14px; font-size:16px; line-height:1.35; box-shadow:0 4px 20px #08082488}
+.tf-stop:focus-visible .tf-hint {display:block}
+@media (hover:hover) {
+  .tf-stop:hover .tf-world {transform:translateY(-7px) scale(1.055)}
+  .tf-stop:hover .tf-hint {display:block}
+}
+.tf-stop:is(:hover,:focus-visible) {z-index:2}
+.tf-map :focus-visible,.tf-bar :focus-visible,.tf-level :focus-visible {outline-color:#ffd055}
+@media (prefers-reduced-motion:no-preference) {
+  .tf-object,.tf-planet {animation:tf-float 3s ease-in-out infinite alternate}
+  .tf-map li:nth-child(even) .tf-object {animation-delay:-2s}
+  .tf-rocket svg {animation:tf-float .85s ease-in-out infinite alternate}
+  @keyframes tf-float {to {transform:translateY(-7px)}}
+}
+
+/* Level pages share the map's sky, with a light surface for the teaching diagrams. */
+[data-course=transformer] main:has(.tf-level) {background:var(--cloth); border-radius:26px; padding:0 clamp(18px,4vw,44px) 48px; margin:0 auto 60px; max-width:1000px}
+.tf-level {position:relative; flex-wrap:wrap; margin:0 clamp(-44px,-4vw,-18px) 32px; padding:20px 146px 20px 24px; border-radius:24px 24px 0 0; background:url(stars.svg),linear-gradient(115deg,#262059,#5334af); box-shadow:0 5px #a59be8}
+.tf-mini {position:absolute; right:12px; width:128px; bottom:0}
+.tf-level strong {font:var(--display); font-size:clamp(22px,3.5vw,32px); color:#ffdc67}
+.tf-level nav {display:flex; flex-wrap:wrap; gap:8px; width:100%}
+.tf-level button {background:#fff2; border-radius:30px}
+[data-course=transformer] h1:not(.tf-bar h1) {font-size:clamp(37px,6vw,60px); max-width:19ch}
+[data-course=transformer] :is(.block,.why-step)>h2 {color:#443293}
+[data-course=transformer] .btn {border-radius:15px; box-shadow:0 3px var(--ink); font-weight:600}
+[data-course=transformer] .btn.go,[data-course=transformer] .film-play span {background:linear-gradient(#ffe780,#ffb937); color:var(--ink)}
+[data-course=transformer] .film-play span:before {border-left-color:var(--ink)}
+[data-course=transformer] .btn.go:hover {background:#ffdc64}
+[data-course=transformer] :is(.btn,.opt):active {transform:translateY(2px); box-shadow:none}
+[data-course=transformer] .term {color:inherit; border-color:#9772ef}
+[data-course=transformer] .string span {border-radius:12px; box-shadow:0 4px #8682bd}
+[data-course=transformer] .string li:before {background:#9274f3}
+[data-course=transformer] :is(.qcard,.game,.film-box,.compare>div,.flow li) {box-shadow:0 5px #c3c5ed; border:2px solid #c4c8ec}
+[data-course=transformer] .game-head {background:url(stars.svg),linear-gradient(115deg,#222158,#5938ad)}
+[data-course=transformer] .opt:not(:disabled) {box-shadow:0 3px var(--line)}
+[data-course=transformer] .opt:hover:not(:disabled) {background:#efedff; border-color:#7252eb}
+[data-course=transformer] .beads .won {background:radial-gradient(circle at 30% 25%,white,#ffdc4e 27%,#fa8a0c 72%)}
+[data-course=transformer] .next {justify-content:space-between; border-top:2px dashed #b0b4df; padding-top:24px}
+@media(max-width:760px) {
+  .tf-bar {display:grid; grid-template-columns:auto 1fr auto; padding:8px 12px; gap:6px; border-radius:16px}
+  .tf-bar .tf-back {grid-area:1/1}
+  .tf-bar h1 {grid-column:2/4; grid-row:1; padding-right:30px; font-size:clamp(16px,5.3vw,24px)}
+  .tf-bar .tf-progress {grid-column:1/3; grid-row:2; justify-self:start; margin:0}
+  .tf-score {grid-column:2/4; grid-row:2; justify-self:center; margin-right:38px}
+  .tf-bar :is(.tf-progress,summary),.tf-score {font-size:14px; padding:4px 8px; min-height:34px}
+  .tf-bar .tf-about {grid-column:3; grid-row:1; justify-self:end}
+  .tf-menu {grid-column:3; grid-row:2; justify-self:end}
+  .tf-sector {scroll-margin-top:110px}
+  .tf-map {--size:42vw; --row:clamp(177px,40vw,274px); --span:51%}
+  .tf-sector h2 {padding:10px 26px 10px 14px}
+  .tf-sign,.tf-hint {max-width:49vw}
+  .tf-map {--gap:136px}
+  .tf-map li:has([aria-current]) .tf-rocket {left:0}
+  [data-course=transformer] .string span {padding:6px 11px}
+  [data-course=transformer] .ask input {flex:1; min-width:125px}
+  .tf-sign b {font-size:clamp(17px,4.9vw,28px); padding:9px 14px}
+  .tf-sign em {font-size:14px; padding:4px 8px}
+  .tf-hint {font-size:14px; top:68%}
+  .tf-trail svg {stroke-width:4; stroke-dasharray:6 11}
+  .tf-level {padding:16px; gap:10px}
+  .tf-level strong {width:100%; padding-right:92px}
+  .tf-mini {width:98px; top:6px; right:6px}
+  .tf-level :is(button,a) {font-size:14px; padding:5px 10px}
+}
+
+@media(max-width:360px) {
+  .tf-bar {padding:6px}
+  .tf-bar :is(.tf-progress,summary),.tf-score {padding:3px 5px; font-size:12px}
+  .tf-score {gap:4px}
+}
+
+/* Level one. The station toolbar and the prediction share one sky. */
+[data-course=transformer] main:has(.first-level) {background:#faf9ff; --edge:clamp(18px,4vw,44px)}
+[data-course=transformer] .tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) {background:#171942; box-shadow:none; margin-bottom:0; padding:16px var(--edge); border:none; border-bottom:1px solid #ffffff24}
+.tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) .tf-mini {display:none}
+.tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) strong {font:600 17px Orbit; color:white; width:auto; padding:0}
+.tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) nav {margin-left:auto; width:auto}
+.tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) button {border:0; background:none; padding:6px 10px; color:#cfceff}
+.tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) button:hover {background:#484e96}
+.first-guess {margin-inline:calc(-1 * var(--edge)); background:linear-gradient(90deg,#171942ef 0%,#171942df 44%,transparent 70%),url(stars.svg),radial-gradient(circle at 79% 54%,#5642ac,transparent 40%),#171942; color:white; padding:0 var(--edge)}
+.prompt {position:relative; padding:54px 36% 48px 0}
+.prompt .guide {position:absolute; width:35%; top:50%; right:0; transform:translateY(-50%)}
+[data-course=transformer] .first-level .prompt h1 {font-size:clamp(36px,5.7vw,56px); max-width:none; margin:0 0 25px}
+.sentence {font-size:clamp(23px,3.2vw,32px); line-height:1.44; max-width:28ch; text-wrap:balance}
+.sentence span {color:var(--gold); overflow-wrap:anywhere}
+.prompt .ask {margin-top:30px; gap:10px}
+.prompt .ask input {color:var(--ink); width:min(230px,100%); min-width:145px; border:none; border-radius:12px; height:54px; padding:0 16px}
+.prompt .small,.first-guess .small {color:#cfceff; margin:12px 0 0}
+.first-level .verdict:not(:empty) {margin:0; padding:24px 0 36px; border-top:1px solid #ffffff44; display:grid; grid-template-columns:1fr 1fr; gap:8px 40px}
+.first-level .verdict>p:first-child {grid-row:1/3; font-size:22px; align-self:center; margin:0}
+.first-level .bars {max-width:none; margin:10px 0}
+.first-level .bars li {padding:6px 0; font-size:16px; grid-template-columns:86px 1fr 54px; gap:10px}
+.first-level .bars div {background:#827bca30; border-radius:4px; overflow:hidden}
+.first-level .bars i {display:block; height:14px; background:#8773fc; border-radius:4px; transform-origin:left}
+.first-level .bars li:first-child i {background:#4853dc}
+.first-level .verdict .bars i {background:#79ddff}
+.first-level .verdict .bars .mine i {background:#ffcf53}
+.first-level .bars b {font-variant-numeric:tabular-nums}
+.explain {display:grid; grid-template-columns:1fr 1.15fr; gap:6%; padding:44px 0 28px; border-bottom:1px solid var(--line); align-items:center}
+.explain h2,.explain .film {margin-top:0}
+.first-level h2 {font-size:clamp(26px,3.2vw,35px)}
+.first-level .words {font-size:16px; margin:10px 0}
+.first-level .film-play span {font-size:14px; left:10px; bottom:10px; padding:8px 14px}
+.first-level .scope {margin:42px auto; max-width:680px}
+.switch {display:inline-flex; border-radius:12px; background:#e6e5fa; padding:4px; gap:4px}
+.switch button {background:none; border:0; font-weight:600; font-size:16px; padding:10px 14px; border-radius:9px}
+.switch [aria-pressed=true] {background:#36317d; color:white}
+.scope-line {margin:24px 0 16px; font-size:22px}
+.scope-line strong {color:#553abe}
+.masked {color:transparent; background:repeating-linear-gradient(110deg,#dad9ea 0 4px,#ecebf8 4px 7px); border-radius:4px}
+.first-level .stage3d {background:url(stars.svg),#191a44; border-radius:20px; margin-block:18px}
+.first-level .qcard .pic {background:#e9e8ff}
+.first-level .slot {border-color:#8685ba}
+@media(prefers-reduced-motion:no-preference) {
+ .guide-float {animation:tf-float 2s ease-in-out infinite alternate}
+ .first-level .bars i {animation:draw-bar .55s ease-out backwards}
+ @keyframes draw-bar {from {transform:scaleX(0)}}
+ .first-level .qcard svg path {stroke-dasharray:8 6; animation:signal 2s linear infinite}
+ @keyframes signal {to {stroke-dashoffset:-42}}
+}
+@media(max-width:720px) {
+ .tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) nav {margin:0; gap:4px}
+ .tf-level:is([data-station=problem],[data-station=basics],[data-station=tokens],[data-station=embeddings]) button {min-height:34px}
+ .prompt {padding:36px 0 26px}
+ .prompt .guide {top:14px; transform:none; width:min(32%,135px)}
+ [data-course=transformer] .first-level .prompt h1 {max-width:65%; margin-bottom:36px}
+ .prompt .ask input {flex:1}
+ .prompt .ask button {font-size:16px; padding:12px}
+ .explain,.first-level .verdict:not(:empty) {display:block}
+ .explain {padding:30px 0 10px}
+ .explain .film {margin-top:22px}
+ .first-level .bars li {gap:6px; grid-template-columns:80px 1fr 48px}
+}
+
+.lab {display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:center; padding:40px 0}
+[data-course=transformer] .lab h1 {font-size:clamp(34px,5vw,49px); margin:0 0 18px}
+.lab p {font-size:20px; max-width:36ch}
+.lab output {display:block; color:#ffdb65; font-size:23px; font-variant-numeric:tabular-nums}
+.lab input {width:100%; accent-color:var(--gold); height:38px; margin:0}
+.angle-chart svg {display:block; max-height:275px; width:100%}
+.samples,.pieces {display:flex; flex-wrap:wrap; gap:10px}
+.samples button {border:1px solid #8588c9; background:#282958; border-radius:12px; padding:10px 14px; font-size:16px}
+.samples [aria-pressed=true] {background:#ffcf53; color:var(--ink)}
+.pieces {justify-content:center; align-items:center; min-height:116px}
+.pieces span {background:#70efff; color:#171942; font:600 clamp(20px,3vw,30px) Orbit; padding:12px 16px; border-radius:15px; box-shadow:0 5px #369dd0; text-align:center}
+.pieces span:nth-child(even) {background:#ffcf53; box-shadow:0 5px #df8c38}
+.pieces small {display:block; font-size:15px; margin-top:7px}
+[data-course=transformer] .first-level .flow .pic,[data-course=transformer] .first-level .arrows3d {background:#e5e5ff}
+[data-course=transformer] .st-tokens .tok.c1 .face {background:#4741b0}
+@media(prefers-reduced-motion:no-preference){
+ .pieces span {animation:piece-in .38s ease-out backwards}
+ @keyframes piece-in {from {transform:translateY(-20px) rotate(-6deg); opacity:0}}
+}
+@media(max-width:720px){
+ .lab {grid-template-columns:1fr; padding:24px 0; gap:10px}
+ .angle-chart svg {height:178px}
+ .pieces span {padding:10px}
+}
+.near-plot {font-variant-numeric:tabular-nums; font-size:16px; text-shadow:0 1px 3px #161441}
+.near-plot strong {color:#ffda70; font-size:20px}
+.near-plot>div {display:grid; grid-template-columns:82px 1fr 44px; align-items:center; gap:10px; margin:15px 0}
+.near-plot span {background:#ffffff21; border-radius:5px}
+.near-plot i {display:block; height:14px; background:#77edff; border-radius:5px; transform-origin:left}
+.near-plot>div:first-of-type i {background:#ffca43}
+@media(prefers-reduced-motion:no-preference){.near-plot i {animation:draw-bar .5s ease-out backwards}}

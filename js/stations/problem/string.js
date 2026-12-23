@@ -1,7 +1,7 @@
 // The sentence as real beads on a thread. Grab one, let the old model's memory fade, or let the last word look back.
 import { h, calm } from '../../lib/ui.js';
 
-const DARK = 0x0f3b36, RED = 0xd42f4a, GOLD = 0xf2b51d;
+const DARK = 0x4830b0, RED = 0xdf356d, GOLD = 0x33deff;
 export function string(sentence) {
   const words = sentence.replace("'", '’').split(' '), last = words.length - 1;
   let mode = 'old', keep = 0.75;
@@ -41,7 +41,7 @@ export function string(sentence) {
       const mine = words.slice(n, n + count), len = mine.map(size), sum = rowWidth(mine), y = ((rows.length - 1) / 2 - r) * gapY;
       let x = -sum / 2; const row = [];
       mine.forEach((w, i) => {
-        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i], '#fff'), dim = face(w, len[i], '#0f3b36');      // dim: a soft dark label that stays when the bead has faded
+        const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, len[i] - 1, 10, 28).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: n === last ? RED : DARK, roughness: 0.35, clearcoat: 0.7, transparent: true })), f = face(w, len[i], '#fff'), dim = face(w, len[i], '#dcddff');      // dim: a soft dark label that stays when the bead has faded
         f.position.z = dim.position.z = 0.52; f.renderOrder = dim.renderOrder = 2; g.add(body, f, dim); group.add(g);
         const home = V(x + len[i] / 2, y - Math.sin((x + len[i] / 2 + sum / 2) / sum * Math.PI) * 0.35, 0);
         const b = { i: n, g, body, f, dim, home, p: home.clone(), v: V(0, 0, 0), k: 1 }; body.userData.bead = b; beads.push(b); row.push(b); x += len[i] + 0.45; n++;

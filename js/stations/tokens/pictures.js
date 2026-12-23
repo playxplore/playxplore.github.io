@@ -1,6 +1,6 @@
 // Drawings for station 3: the in → what happens → out strip, and the three questions at the end.
-const INK = '#0f3b36', RED = '#d42f4a', GOLD = '#f2b51d', CLOTH = '#fffaf0';
-const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Barlow, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
+const INK = '#292460', RED = '#7541cd', GOLD = '#ffcc46', CLOTH = '#fffaf0';
+const svg = (alt, inside, w = 320, h = 170) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" font-family="Orbit, sans-serif" font-weight="600" font-size="16" text-anchor="middle">${inside}</svg>`;
 const bead = (x, y, w, t, fill = INK, ink = '#fff') => `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${fill}"/><text x="${x}" y="${y + 5.5}" fill="${ink}">${t}</text>`;
 const thread = (y, x1 = 0, x2 = 320) => `<path d="M${x1},${y}H${x2}" stroke="${RED}" stroke-width="4"/>`;
 const row = (y, items, gap = 8) => { const total = items.reduce((a, [, w]) => a + w + gap, -gap); let x = 160 - total / 2; return items.map(([t, w, f, i]) => { const s = bead(x + w / 2, y, w, t, f, i); x += w + gap; return s; }).join(''); };

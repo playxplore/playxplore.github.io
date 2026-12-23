@@ -6,7 +6,7 @@ import { STATIONS as RAG } from './rag/stations.js';
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
   {
-    id: 'transformer',                       // its address: #transformer, and #transformer/<station> for a station
+    id: 'transformer', css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     about: 'The AI behind chatbots, taken apart. Follow one unfinished sentence through every step, until the machine picks its next word.',
     cover: { src: 'film/attention.jpg', alt: 'Words pinned to a board. A thick red thread runs from “it” to “animal”.' },

@@ -1,3 +1,4 @@
+import { split } from '../../transformer/labs.js';
 // Station 3: text is cut into tokens, and every token gets a number.
 import { h, P, block, term } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -42,10 +43,13 @@ export async function build(root) {
   [data] = await Promise.all([data || load(), style()]);
   root.classList.add('st-tokens');      // css/tokens.css only applies inside this page
   const n = data.vocab.toLocaleString('en');
+  root.classList.add('first-level');
   root.append(
-    P(`GPT-2 can’t read letters, or even words. Before it sees anything, our sentence is cut into [[token|tokens]]: pieces from a fixed list of ${n}. Then every piece is swapped for its number.`),
+    split([data.chop[1],data.chop[0],data.chop[2],data.chop[5]]),
+    h('section',{class:'explain'},h('div',{},h('h2',{},'From text to IDs'),
+      P('A [[tokenizer]] cuts text into pieces called [[token|tokens]]. Each piece has its own number in GPT-2’s list of 50,257 tokens.')),
+      film('tokens', 'Tokens', 33, '?v=orbit1')),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['token', 'tokenizer', 'vocabulary'].map((w) => term(w))),
-    film('tokens', 'Tokens', 33),
     h('div', { class: 'flow tk' }, FLOW.map((f) => h('figure', {}, pic(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))),
 
     block('Our sentence, as GPT-2 sees it', `Eleven beads, each with its number. Most words are one token. “didn’t” is cut in two, and a space belongs to the word after it (the small dot).`,

@@ -3,8 +3,8 @@ import { h } from './ui.js';
 const secs = (t) => { const [m, s] = t.split(':').slice(-2); return +m * 60 + +s; };
 const cues = (text) => text.split(/\r?\n\r?\n/).slice(1).map((b) => { const [t, ...say] = b.trim().split(/\r?\n/), [a, z] = (t || '').split(' --> '); return z && { a: secs(a), z: secs(z), say: say.join(' ') }; }).filter(Boolean);
 
-export function film(id, name, length) {
-  const src = (x) => new URL(`film/${id}.${x}`, document.baseURI).href;
+export function film(id, name, length, version = '') {
+  const src = (x) => new URL(`film/${id}.${x}${version}`, document.baseURI).href;
   const v = h('video', { playsinline: true, preload: 'none', poster: src('jpg'), width: 1280, height: 720, 'aria-label': `Film: ${name}, ${length} seconds, with captions` },
     h('source', { src: src('mp4'), type: 'video/mp4' }), h('track', { kind: 'captions', src: src('vtt'), srclang: 'en', label: 'English', default: true }));
   const play = h('button', { type: 'button', class: 'film-play', onclick: () => start() }, h('span', { text: `Watch the film (${length} seconds)` }));
