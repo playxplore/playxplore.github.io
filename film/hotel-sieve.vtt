@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.180 --> 00:00:06.510
+In this hotel, a question travels by air, from station to station.
+
+00:00:06.720 --> 00:00:08.250
+You write select first.
+
+00:00:08.250 --> 00:00:09.638
+But it isn’t read first.
+
+00:00:09.858 --> 00:00:10.888
+First comes from:
+
+00:00:10.888 --> 00:00:11.738
+fetch the book.
+
+00:00:11.738 --> 00:00:12.438
+Then where:
+
+00:00:12.438 --> 00:00:13.938
+throw out single rows.
+
+00:00:14.148 --> 00:00:17.676
+Then group by makes piles, and having throws out whole piles.
+
+00:00:17.886 --> 00:00:21.897
+Only now does select pick the columns, and order by puts them in line.
+
+00:00:22.097 --> 00:00:24.497
+That’s why where doesn’t know any totals yet.
+
+00:00:24.497 --> 00:00:25.654
+But having does.

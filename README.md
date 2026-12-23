@@ -30,6 +30,9 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/rag/*/` small games | Besides its main game, a RAG station can have a short second one about a point that is hard to grasp: `vectors/votes.js`, `index/shifts.js`, `search/follow.js`, `augment/customs.js`, `answer/tip.js` and `checks/room.js`. Their numbers and answers come from `tools/rag_more.py`. |
 | `js/learn/` | The third course, "How supervised and unsupervised learning work", finished, films included. `stations.js` is its plan, `words.js` its new words, `stem.js` the course page (a rainforest: every level is a monstera leaf on one liana), `trail.js` the forest behind a lesson, with the liana that holds its headings and its game, `liana.js` draws lianas and twigs for both, `jungle.js` draws the forest and the jaguar, `monstera.js` the leaf of a level, `flower.js` draws an iris from its measurements, and `kit.js` has the parts that levels share (maps, handles, dials, the frame of a game). The machines are real and learn in the browser: `line.js`, `near.js` (nearest neighbours), `fit.js` (lines), `branch.js` (trees), `halves.js` (old and new flowers), `groups.js` (k-means), `shadow.js` (PCA) and `bee.js` (rewards). Its look is `css/learn.css`, and its 150 flowers are `data/iris.json` (made by `tools/make_iris.py`) |
 | `js/kitchen/boss/` | The final boss of course 4: one Saturday night. `night.js` is the evening from start to end, `hours.js` the seven small games, `midnight.js` the last one, `stage.js` the canvas they're drawn on. To try it on your own computer: `?boss=1#kitchen/boss`, or `?boss=5` for the fifth hour. The program you build is `js/kitchen/code/night.py` and `night.ts` |
+| `js/hotel/` | The fifth course, "SQL basics", in a grand hotel in 1928. `stations.js` is its plan, `lobby.js` the course page (the key rack), `parts.js` what every level is made of, `desk.js` the front desk: answers as tables, questions made of tiles, and a place to type SQL. `wall.js` shows all 72 rooms, `ribbons.js` two tables with ribbons between matching rows, `draw.js` has the small drawings |
+| `js/hotel/db.js`, `db-worker.js` | The hotel's books: a real SQLite database (`vendor/sqljs/`) that runs in the visitor's browser. `main` is read only, `sand` is a copy that may be changed. The data is `data/hotel.sql`, made by `tools/make_hotel.py`. Everybody in it is made up |
+| `js/hotel/boss/` | The final boss of course 5: the case of suite 312. `case.js` has the ten steps, `night.js` runs them, `serenade.js` plays the ending. To try it on your own computer: `?boss=1#sql/boss`, or `?boss=5` for the fifth step |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
 | `js/lib/fresh.js` | Tells visitors when Edulater was updated while their page was open. It works by itself after every publish |
 | `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
@@ -44,7 +47,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
-| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences |
+| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
 Older links such as `#attention` still work.
@@ -117,6 +120,15 @@ node films/web.mjs kitchen-cook 20.3
 ```
 
 The last number is the second of the film that becomes its poster.
+
+The films of course 5 (`hotel-…`) play in the painted hotel: `films/hotel.json` has the words, `films/hotel.js` draws the rooms, figures, tables and brass signs,
+`films/scenes/hotel-<id>.js` says what happens, and `films/hotel.py` composes the swing music. The paintings are in `films/assets/hotel/` (Raunak has them). With the site running on port 8770:
+
+```
+SET=hotel node films/paradee.mjs keyrack
+bash films/hotel-render.sh keyrack
+node films/hotel-web.mjs keyrack
+```
 
 ## Work together
 
