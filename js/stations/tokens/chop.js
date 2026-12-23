@@ -12,7 +12,7 @@ export const chop = (rounds) => game({
     let at = 0, points = 0;
     const next = () => {
       const r = rounds[at], letters = [...r.pieces.join('')], mine = new Set(), real = cutsOf(r.pieces);
-      const hud = h('p', { class: 'hud', text: `Word ${at + 1} of ${rounds.length} · ${points} points` });
+      const hud = h('p', { class: 'hud', text: `Word ${at + 1} of ${rounds.length} · ${points} ${points === 1 ? 'point' : 'points'}` });
       const word = h('div', { class: 'chopword', role: 'group', 'aria-label': `The word ${r.word}. Buttons between the letters cut there.` });
       const gaps = [];
       letters.forEach((c, i) => {
@@ -27,7 +27,7 @@ export const chop = (rounds) => game({
         check.remove(); gaps.forEach(([i, g]) => { g.disabled = true; g.classList.toggle('real', real.has(i)); });
         const exact = mine.size === real.size && [...mine].every((i) => real.has(i)), count = mine.size === real.size;
         const got = exact ? 2 : count ? 1 : 0; points += got; (exact ? right : wrong)();
-        hud.textContent = `Word ${at + 1} of ${rounds.length} · ${points} points`;
+        hud.textContent = `Word ${at + 1} of ${rounds.length} · ${points} ${points === 1 ? 'point' : 'points'}`;
         const n = r.pieces.length, say = exact ? '**Exactly how GPT-2 cuts it.**' : count ? `**Right number of pieces, different places.**` : `**GPT-2 cuts it into ${n === 1 ? 'one piece: it keeps it whole' : `${n} pieces`}.**`;
         at++;
         const go = btn(at < rounds.length ? 'Next word' : 'See how you did', () => (at < rounds.length ? next() : done()), 'go');

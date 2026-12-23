@@ -20,7 +20,7 @@ export const hill = () => game({
     let round = 0, steps = 0, total = 0, p = [...STARTS[0]], path = [], api = null;
     const draw = () => api?.(p, path);
     const status = () => {
-      hud.textContent = `Landscape start ${round + 1} of ${STARTS.length} · ${steps} steps · ${total} steps in all`;
+      hud.textContent = `Landscape start ${round + 1} of ${STARTS.length} · ${steps} ${steps === 1 ? 'step' : 'steps'} · ${total} in all`;
       read.textContent = `Loss here: ${loss(...p).toFixed(3)}. Lowest possible: ${LOW[2].toFixed(3)}.`;
       shown.value = (+rate.value).toFixed(1);
     };
@@ -40,7 +40,7 @@ export const hill = () => game({
           // the count moves on only when you press the button, so it never says "start 4 of 3"
           const more = round + 1 < STARTS.length;
           const go = btn(more ? 'Next start' : 'See how you did', () => { if (more) { round++; reset(); } else done(); }, 'go');
-          out.replaceChildren(P(`**Down in ${steps} steps.** ${steps > 30 ? 'Small, careful steps get there, but slowly.' : 'A good step size: big enough to move, small enough not to bounce out.'}`), go);
+          out.replaceChildren(P(`**Down in ${steps} ${steps === 1 ? 'step' : 'steps'}.** ${steps > 30 ? 'Small, careful steps get there, but slowly.' : 'A good step size: big enough to move, small enough not to bounce out.'}`), go);
           go.focus({ preventScroll: true });
           return;
         }
