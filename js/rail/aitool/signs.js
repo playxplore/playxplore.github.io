@@ -5,7 +5,7 @@ import { frame, code, answer } from '../kit.js';
 import { railway, CODES } from '../railway.js';
 import { choose } from './match.js';
 
-const WHO = [['Understands that “my train” means the 21:40', 0, 'The AI reads the conversation. That’s what it’s good at.'], ['Sends GET /trains/2140 to the railway', 1, 'The AI can’t send anything. It writes a call, and the app sends it.'], ['Writes { "tool": "get_train", "number": 2140 }', 0, 'It’s only text, so the AI can write it.'], ['Checks if this AI may use the tool at all', 1, 'Rules belong into a normal program. An AI can be talked into things.']];
+const WHO = [['Understands that “my train” means the 21:40', 0, 'The AI reads the conversation. That’s what it’s good at.'], ['Sends GET /trains/2140 to the railway', 1, 'The AI can’t send anything. It writes a call, and the app sends it.'], ['Writes { "tool": "get_train", "number": 2140 }', 0, 'It’s only text, so the AI can write it.'], ['Checks if this AI may use the tool at all', 1, 'Rules belong in a normal program. An AI can be talked into things.']];
 export const TOOLS = [
   ['get_train', ['Does train things.', 'How late one train is, and which platform it leaves from.', 'Knows everything: trains, stations, times, messages.']],
   ['list_trains', ['Gets data.', 'How late trains are tonight.', 'Which trains go to a place tonight, and when they leave.']],
