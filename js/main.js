@@ -48,7 +48,7 @@ function startAgain() {
 
 const stops = (c) => [...c.stations, c.boss];      // the final boss comes after the last station
 async function station(c, i) {
-  const all = stops(c), s = all[i], prev = all[i - 1], next = all[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div');
+  const all = stops(c), s = all[i], prev = all[i - 1], next = all[i + 1], to = (x) => (x ? `#${c.id}/${x.id}` : `#${c.id}`), body = h('div'), stop = c.stop || 'level';
   let mod = {};
   try {
     ahead(c, s);
@@ -57,7 +57,7 @@ async function station(c, i) {
   } catch (err) {
     if (/import|export|module/i.test(err) && startAgain()) return new Promise(() => {});      // the page is about to reload
     console.error(err);
-    body.replaceChildren(h('p', {}, 'This station didn’t load. Please reload the page.'));
+    body.replaceChildren(h('p', {}, `This ${stop} didn’t load. Please reload the page.`));
   }
   const header = c.id === 'transformer'
     ? [(await import('./transformer/map.js')).levelHeader(c, i, body)]
@@ -66,9 +66,9 @@ async function station(c, i) {
   return [
     ...header,
     ...(mod.opening ? [] : [h('h1', { style: 'margin-top:12px' }, s.name), h('p', { class: 'lede' }, s.teaches)]), body,
-    h('nav', { class: 'next', 'aria-label': 'Stations' },
-      h('a', { class: 'btn', href: to(prev) }, prev ? `Back to ${prev.name}` : 'All stations'),
-      h('a', { class: 'btn go', href: to(next) }, next ? `Next: ${next.name}` : 'All stations')),
+    h('nav', { class: 'next', 'aria-label': stop === 'level' ? 'Levels' : 'Stations' },
+      h('a', { class: 'btn', href: to(prev) }, prev ? `Back to ${prev.name}` : `All ${stop}s`),
+      h('a', { class: 'btn go', href: to(next) }, next ? `Next: ${next.name}` : `All ${stop}s`)),
   ];
 }
 

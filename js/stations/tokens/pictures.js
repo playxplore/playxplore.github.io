@@ -26,5 +26,5 @@ export const QUESTIONS = [
   { q: 'What does a token’s number tell GPT-2?', a: 1,
     pic: svg('The word street with the number 4675 under it', bead(160, 52, 'street', { f: C.cyan, w: 92 }), arrow(160, 78, 160, 102), text(160, 138, '4675', { s: 26 })),
     o: ['What the word means', 'Which piece it is, like a locker number', 'How many letters it has'],
-    why: 'The number is only a label. “street” is 4675 and “road” is 2975, but nothing in those numbers says they mean similar things. Meaning comes next, in station 4.' },
+    why: 'The number is only a label. “street” is 4675 and “road” is 2975, but nothing in those numbers says they mean similar things. Meaning comes next, in level 4.' },
 ];

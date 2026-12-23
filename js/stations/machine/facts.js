@@ -23,11 +23,11 @@ export const facts = (rounds) => game({
     };
     // i: the piece in front of which the thread was cut, or -1 for “all true”. 2 points for the right place, 1 for knowing it's made up
     const judge = (i) => {
-      const r = order[at], [a, b] = r.cut || [-1, -1], got = r.true ? (i < 0 ? 2 : 0) : i < 0 ? 0 : i >= a && i <= b ? 2 : 1, word = (r.pieces[a] || r.pieces[0])[0].trim(), chance = (r.pieces[a] || r.pieces[0])[1];
+      const r = order[at], [a, b] = r.cut || [-1, -1], got = r.true ? (i < 0 ? 2 : 0) : i < 0 ? 0 : i >= a && i <= b ? 2 : 1, word = (r.pieces[a] || r.pieces[0])[0].trim(), chance = (r.pieces[a] || r.pieces[0])[1], minus = word === '-', from = minus ? `−${r.pieces[a + 1][0].trim()}` : word;      // a lone “-” says nothing, so name the number it belongs to
       asked = false; points += got; at++; count(at); (got ? right : wrong)(); if (!got) fx.play('bad');
       table.show({ from: a, fix: r.fix, good: got === 2 });
-      const verdict = got === 2 ? (r.true ? 'Yes, all of it is true.' : 'Exactly there.') : got === 1 ? `It is made up, but it starts ${i > b ? 'earlier' : 'later'}, at “${word}”.` : r.true ? 'That one was true.' : `No, it’s made up from “${word}” on.`;
-      tell(`**${verdict}** ${r.note}${r.true ? '' : ` GPT-2’s chance for “${word}” was ${chance}%.`}`);
+      const verdict = got === 2 ? (r.true ? 'Yes, all of it is true.' : 'Exactly there.') : got === 1 ? `It is made up, but it starts ${i > b ? 'earlier' : 'later'}, at “${from}”.` : r.true ? 'That one was true.' : `No, it’s made up from “${from}” on.`;
+      tell(`**${verdict}** ${r.note}${r.true ? '' : ` GPT-2’s chance for ${minus ? 'the minus sign in ' : ''}“${from}” was ${chance}%.`}`);
       go.textContent = at < order.length ? 'Next sentence' : 'See how you did'; go.focus({ preventScroll: true });
     };
     const done = () => {

@@ -21,7 +21,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
   },
   {
-    id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
+    id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'], stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
     name: 'How RAG works',
     line: 'Teach AI to look things up first.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },

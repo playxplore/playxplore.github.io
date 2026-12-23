@@ -35,7 +35,7 @@ export async function build(root) {
     { q: 'Which two lists are compared to get a score?', a: 0, pic: svg('Query, key and value', slab(60, 85, 90, 'query', C.gold), slab(160, 85, 90, 'key', C.cyan), slab(260, 85, 90, 'value', C.pink)), o: ['Query and key', 'Key and value', 'Query and value'], why: 'Query times key gives the score. The value is what comes across afterwards.' },
     { q: 'Why can’t a word look ahead?', a: 2, pic: svg('The word after was is covered', bead(60, 85, 'it'), bead(150, 85, 'was'), bead(250, 85, '?', { f: C.pale, w: 80 }), thread('M196,40V130', 6, C.pink, { run: false })), o: ['It would take too long', 'Later words don’t matter', 'It would see the answer it has to guess'], why: 'GPT-2 learns by guessing the next word. If it could look ahead, it would copy instead of learn.' },
   ])),
-  P('All percentages come from GPT-2 small. The threads show head 4 on floor 5. What heads and floors are comes in the next two stations. Attention shows where a word looks, but that alone doesn’t prove why GPT-2 chose its answer.', 'source'));
+  P('All percentages come from GPT-2 small. The threads show head 4 on floor 5. What heads and floors are comes in the next two levels. Attention shows where a word looks, but that alone doesn’t prove why GPT-2 chose its answer.', 'source'));
 }
 const look = () => [thread('M266,94C240,14 90,8 60,94', 10, C.gold), thread('M266,94C245,56 190,56 170,94', 3, C.gold), bead(60, 110, 'animal'), bead(170, 110, 'street'), bead(266, 110, 'it', { f: C.gold })];
 function ahead(grids, words) {
