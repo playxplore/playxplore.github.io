@@ -91,7 +91,7 @@ async function show(moved) {
   if (location.hash === '#app') return;                      // the "skip to content" link
   const mine = ++turn, { c, i } = where(); await dress(c); if (c && !app.querySelector('h1')) document.documentElement.dataset.course = c.id; if (c && i >= 0) document.documentElement.dataset.prize = (c.prize || ['bead', 'beads']).join(); const page = !c ? front.home() : i < 0 ? await front.course(c, crumbs(['Courses', '#home'])) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
-  document.documentElement.dataset.course = c?.id || ''; app.replaceChildren(...page);
+  document.documentElement.dataset.course = c?.id || ''; if (c && i >= 0) document.documentElement.dataset.deep = 1; else delete document.documentElement.dataset.deep; app.replaceChildren(...page);
   if (!c) front.lively().catch((e) => console.warn('3D home page', e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));
   document.title = !c ? 'Edulater: learn how things work by playing' : `${i < 0 ? '' : `${stops(c)[i].name} · `}${c.name} · Edulater`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
@@ -107,5 +107,6 @@ async function go(moved) {
 wireGlossary();
 document.querySelector('.tools').append(voiceToggle(), toggle());      // at the bottom of the page
  readAloud(); watch();
-addEventListener('hashchange', () => go(true));
+let place = location.hash.slice(1).split('/')[0];
+addEventListener('hashchange', async () => { const { c, i } = where(), from = place, wait = front.passage(document.documentElement.dataset.course && !document.documentElement.dataset.deep ? from : '', c?.id || '', c && i >= 0); place = c?.id || ''; if (wait) await wait; go(true); });      // js/home/stage.js flies into a course, and back
 go(false);
