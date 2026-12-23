@@ -6,7 +6,7 @@ import { railway } from '../railway.js';
 
 const PLACES = [
   ['In the address', 'GET /trains?key=rail-7f3a', 1, 'Addresses are saved in many places, such as the history of a browser.'], ['In a setting on your server', 'RAILWAY_KEY=rail-7f3a', 0, 'Safe. Only your own program can read it there.'], ['In code that everyone can see', 'const key = "rail-7f3a";', 1, 'Programs search public code for keys, day and night.'],
-  ['In the code of a web page', '<script> key = "rail-7f3a"', 1, 'Everybody who opens the page can read all of its code.'], ['In a password manager', 'Railway key: ••••••••', 0, 'Safe. It’s made for exactly this.'], ['On a picture of your screen', 'Look what I built! 📷', 1, 'You can read a key on a picture, and pictures get passed on.'],
+  ['In the code of a web page', '<script> key = "rail-7f3a"', 1, 'Everybody who opens the page can read all of its code.'], ['In a password manager', 'Railway key: ••••••••', 0, 'Safe. It’s made for exactly this.'], ['In a picture of your screen', 'Look what I built! 📷', 1, 'You can read a key in a picture, and pictures get passed on.'],
 ];
 const J = { 'Content-Type': 'application/json' }, MAY = ['read trains', 'send messages', 'switch signals'], REQ = [{ path: '/trains' }, { method: 'POST', path: '/messages', headers: J, body: '{"to":"a","text":"b"}' }, { method: 'PUT', path: '/signals/7', headers: J, body: '{"show":"go"}' }];
 const APPS = [['The board in the station hall', 'It shows which trains leave next.', [1, 0, 0]], ['Mira’s travel helper', 'It looks up her train and tells her when it’s late.', [1, 1, 0]], ['The birthday bot', 'It says happy birthday to everybody who works here.', [0, 1, 0]], ['The signal tower', 'It sees where the trains are and sets the signals.', [1, 0, 1]]];
