@@ -13,5 +13,5 @@ export const STATIONS = [
   { id: 'augment', name: 'The prompt', owner: 'Raunak', teaches: 'The pages and the question go to the model together, with clear rules, and there’s only so much room.', games: ['Pack the prompt: what goes in, and in which order?'] },
   { id: 'answer', name: 'The answer', owner: 'Raunak', teaches: 'The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so.', games: ['Tie every sentence of an answer to its source'] },
   { id: 'checks', name: 'When it goes wrong', owner: 'Raunak', teaches: 'Wrong page, old page, or a right page and a wrong answer: how to find the broken step.', games: ['Repair five broken RAG systems'] },
-  { id: 'exam', name: 'The interview', owner: 'Raunak', teaches: 'A practice job interview about everything above, and a final boss behind it.', games: ['New questions every time', 'Final boss: build the answering machine for a whole island in one night'] },
+  { id: 'exam', name: 'The interview', owner: 'Raunak', teaches: 'A practice job interview about everything above.', games: ['New questions every time'] },
 ];

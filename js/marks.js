@@ -31,6 +31,10 @@ export const MARKS = {
   // a question and an answer
   interview: wrap(fill('M4 8h36v24H20l-9 9v-9H4z') + fill('M26 26h34v22h-6v10L43 48H26z', 'var(--k)') + fill('M29 29h28v16h-6v7l-8-7H29z', 'var(--m)')),
 
+  // the final boss: a padlock while it's shut, a crown once it's open
+  lock: wrap(line('M20 30V20a12 12 0 0 1 24 0v10', 6) + fill('M10 28h44v30H10z') + dot(32, 40, 5, 'var(--k)') + line('M32 41v8', 4, 'var(--k)')),
+  boss: wrap(fill('M6 16l13 13L32 8l13 21 13-13-5 30H11z') + fill('M11 50h42v8H11z', 'var(--m)') + dot(32, 36, 4.500, 'var(--m)')),
+
   /* ---- How RAG works ---- */
   // a head with a gap in it
   memory: wrap(line('M12 34a20 20 0 1 1 40 0c0 8-5 11-7 16H25', 5) + line('M27 26a6 6 0 1 1 8 5.600c-2 1-3 2-3 4.400', 4, 'var(--m)') + dot(32, 43, 2.600, 'var(--m)')),

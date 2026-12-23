@@ -3,6 +3,7 @@
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
 
+// boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
   {
     id: 'transformer',                       // its address: #transformer, and #transformer/<station> for a station
@@ -16,6 +17,7 @@ export const COURSES = [
     // the course page shows the stations as a path in sections: [name, how many stations]
     sections: [['Words become numbers', 4], ['Inside the machine', 4], ['The answer, and how it was learned', 4]],
     stations: STATIONS,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
   },
   {
     id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
@@ -28,5 +30,6 @@ export const COURSES = [
     folder: 'rag',
     sections: [['An open book', 4], ['Finding the right page', 4], ['A good answer', 4]],
     stations: RAG,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build the answering machine for the whole island in one night.', key: 'rag-boss', won: 'exam-boss' },
   },
 ];
