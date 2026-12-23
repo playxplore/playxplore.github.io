@@ -9,7 +9,7 @@ const chair = (x, y, who) => `<g transform="translate(${x} ${y})"><path d="M-16 
 export async function build(root) {
   root.append(top(), sheet(
     newWords('left join', 'join', 'null'),
-    movie('noshow', 'Who never came?', 34),
+    movie('noshow', 'Who never came?', 24),
     block('The left book is complete', ['An ordinary JOIN shows only pairs. Whoever has no partner disappears, without a word. Often that’s exactly the interesting part: guests who never came, rooms that nobody books, goods that nobody buys.', '`LEFT JOIN` keeps **every** row of the first book. If there’s no partner, the columns of the second book are filled with NULL: an empty chair.'],
       flow('Set the table for everybody', [
         ['JOIN: only those who came', pic('Two chairs with guests', chair(110, 88, '#cf8a6a'), chair(210, 88, '#b9c7d6'), words(160, 152, 'Dora is missing', { s: 15 }))],

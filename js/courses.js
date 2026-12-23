@@ -60,7 +60,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
   {
-    id: 'sql', css: 'css/hotel.css', rack: true, prize: ['key', 'keys'], hidden: true,      // rack: its course page is js/hotel/lobby.js
+    id: 'sql', css: 'css/hotel.css', rack: true, prize: ['key', 'keys'],      // rack: its course page is js/hotel/lobby.js
     name: 'SQL basics',
     line: 'Ask a database anything.',
     question: 'Who has the key to 312?',

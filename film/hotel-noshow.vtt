@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.200 --> 00:00:04.400
+Dinner for everybody in the guest book.
+
+00:00:04.400 --> 00:00:05.924
+But some of them never came.
+
+00:00:06.274 --> 00:00:08.604
+An ordinary join doesn’t mention them.
+
+00:00:08.604 --> 00:00:10.062
+It only shows pairs.
+
+00:00:10.442 --> 00:00:14.277
+Left join sets a chair for every guest, with or without a partner.
+
+00:00:14.677 --> 00:00:17.285
+Where nobody sits, the database writes null.
+
+00:00:17.685 --> 00:00:18.735
+And now the trick:
+
+00:00:18.735 --> 00:00:20.318
+keep only the empty chairs.
+
+00:00:20.728 --> 00:00:22.511
+That’s how you find what isn’t there.

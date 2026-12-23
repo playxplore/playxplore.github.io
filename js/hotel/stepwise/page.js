@@ -8,7 +8,7 @@ const step = (x, y, w, t) => `<path d="M${x} ${y}H${x + w}V168H${x}Z" fill="${C.
 export async function build(root) {
   root.append(top(), sheet(
     newWords('cte', 'subquery', 'sql query'),
-    movie('stepwise', 'One step at a time', 34),
+    movie('stepwise', 'One step at a time', 25),
     block('Give every step a name', ['“Which stays spent more than the average?” You can’t answer that in one go. First you need the bill of each stay. Then the average of all bills. And only then can you compare.', 'With `WITH` you write down each step and give it a name. After that you can use the name like a table. Such a named step is called a [[cte|CTE]]. It exists only for this one question, and nothing is saved.'],
       flow('A staircase of questions', [
         ['Step 1: a bill for each stay', pic('The first step', step(24, 118, 90, 'bill'))],

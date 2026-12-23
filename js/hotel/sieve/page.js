@@ -7,7 +7,7 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(await top(), sheet(
     newWords('group', 'condition', 'aggregate'),
-    movie('sieve', 'Which piles?', 35),
+    movie('sieve', 'Which piles?', 27),
     block('WHERE for rows, HAVING for piles', ['WHERE is the doorman at the entrance: it looks at single rows, before anything is sorted. But what if you only want **piles** with at least ten rows? Nobody can know that at the entrance.', 'That’s what `HAVING` is for. It comes after GROUP BY and looks at finished piles. That’s why it may use `COUNT(*)` and `SUM(…)`, and WHERE may not.'],
       flow('Two sieves, one after the other', [
         ['WHERE: throws out rows', pic('A sieve for rows', table(40, 34, ['room', 'nights'], [['610', '3'], ['204', '1'], ['610', '2'], ['105', '1']], { w: 66, h: 23, gone: [1, 3] }), arrow(196, 88, 226, 88), words(268, 96, 'nights > 1', { s: 14 }))],

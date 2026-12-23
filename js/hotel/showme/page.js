@@ -7,7 +7,7 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(top(), sheet(
     newWords('sql query', 'column', 'sql'),
-    movie('showme', 'Show me', 33),
+    movie('showme', 'Show me', 29),
     block('You say what, not how', ['A question to the database is called a [[sql query|query]]. The most important word is `SELECT`: show me. After it come the columns you want to see, with commas in between. Then `FROM`: out of which book.', 'You never tell the database how to search. You order a dish, and what happens in the kitchen is its own business.'],
       flow('From the question to the answer', [
         ['SELECT: which columns?', pic('Two of four columns are chosen', table(36, 38, ['room', 'floor', 'kind', 'price'], [['311', '3', 'double', '17'], ['312', '3', 'suite', '35'], ['401', '4', 'double', '18']], { h: 26 }), '<rect x="34" y="34" width="66" height="112" fill="#f2cd7833" stroke="#ffe9ae" stroke-width="3"/><rect x="220" y="34" width="66" height="112" fill="#f2cd7833" stroke="#ffe9ae" stroke-width="3"/>')],

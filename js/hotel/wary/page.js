@@ -8,7 +8,7 @@ const envelope = (x, y, c = C.CREAM) => `<g transform="translate(${x} ${y})"><re
 export async function build(root) {
   root.append(top(), sheet(
     newWords('injection', 'sql parameter', 'sql query'),
-    movie('wary', 'SQL and AI', 36),
+    movie('wary', 'SQL and AI', 28),
     block('An assistant that’s never unsure', ['You can ask an AI in plain words, and it writes the SQL for you. That’s handy, and it often works. But it doesn’t know your books: it doesn’t know that a city may be empty, or that a join copies rows. And a wrong question looks exactly as tidy as a right one.', 'So you stay the night porter. Read the SQL, and check the number in a second way.'],
       h('ol', { class: 'hh-checks' }, [['Count first', 'How many rows are there before the join, and how many after it?'], ['Ask about the empty hooks', 'Is there a column with NULL in the condition? Who drops out?'], ['Try a small case', 'Take one guest you know, and follow the number by hand.'], ['Look at the edges', 'The first and the last day, zero visits, guests with the same name.'], ['Only let it read', 'An assistant that answers questions doesn’t need the right to change anything.']].map(([a, b]) => h('li', {}, h('b', { text: a }), h('span', { text: b }))))),
     game({ id: 'wary-robot', title: 'The automaton at the desk', how: 'The new automaton answers questions at once, and never doubts itself. Which answers can you trust? Then repair its mistakes, and seal the envelope.', start: robot }),

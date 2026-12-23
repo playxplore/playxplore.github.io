@@ -8,7 +8,7 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(top(), sheet(
     newWords('join', 'foreign key', 'table'),
-    movie('match', 'The match', 34),
+    movie('match', 'The match', 27),
     block('Two books become one', ['In the book “stays” there’s only the number of the guest. In the book “guests” there’s the name. `JOIN` lays both books side by side, and `ON` says what has to fit: `ON stays.guest_id = guests.guest_id`.', 'For every pair that fits you get one row, with the columns of both books. Long names get tiring, so everybody gives the tables short ones: `stays s` means “I’ll call it s from now on”.'],
       flow('How a pair is found', [
         ['Two books, one number in common', pic('Two tables', table(14, 48, ['guest_id', 'name'], [['17', 'Ada'], ['18', 'Bruno']], { w: 66, h: 26 }), table(174, 48, ['guest_id', 'room'], [['18', '312'], ['17', '204']], { w: 66, h: 26 }))],

@@ -9,7 +9,7 @@ const clock = (x, y, r, a) => `<g transform="translate(${x} ${y})"><circle r="${
 export async function build(root) {
   root.append(top(), sheet(
     newWords('transaction', 'rollback', 'primary key'),
-    movie('change', 'Changing things', 35),
+    movie('change', 'Changing things', 26),
     block('Three verbs that write', ['So far you’ve only looked. Now you take the pen. `INSERT` writes a new row, `UPDATE` changes rows, and `DELETE` strikes rows out.', 'All three do what they’re told, without asking again. `UPDATE` and `DELETE` need a WHERE, exactly like SELECT. Without it, they mean **every** row in the book.'],
       flow('The pen of the night porter', [
         ['INSERT: a new row', pic('A new row appears', table(80, 38, ['room', 'price'], [['311', '17'], ['312', '35'], ['313', '18']], { w: 80, h: 28, lit: [2] }))],

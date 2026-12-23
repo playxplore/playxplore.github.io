@@ -9,7 +9,7 @@ export async function build(root) {
   const cities = await ask("SELECT name, city FROM guests WHERE guest_id IN (3, 88, 231, 12)"), counts = await ask('SELECT COUNT(*) AS guests, COUNT(city) AS with_city FROM guests');
   root.append(top(), sheet(
     newWords('null', 'unknown', 'condition'),
-    movie('emptyhook', 'The empty hook', 34),
+    movie('emptyhook', 'The empty hook', 30),
     block('Nothing written is not zero', ['In the key log there’s a column `back_at`: when did the key come back? For 312 nobody wrote anything there. The database marks such an empty field with [[NULL]]. It doesn’t mean zero, and it isn’t an empty text either. It means: we don’t know.', 'That’s why `back_at = NULL` finds nothing. You’re asking “Is this unknown thing the same as that unknown thing?” The only honest answer is: no idea. And WHERE keeps a row only if the answer is a clear yes.'],
       flow('Three things that look alike', [
         ['0: somebody counted, and there were none', pic('A shelf with a zero on it', at(160, 66, plate(0, 0, '0 bags', { s: 24, w: 130 })), words(160, 124, 'We looked. There are none.', { s: 16 }))],

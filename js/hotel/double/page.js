@@ -8,7 +8,7 @@ export async function build(root) {
   const [a, b] = await Promise.all([ask('SELECT SUM(nights) AS nights FROM stays'), ask('SELECT SUM(s.nights) AS nights FROM stays s JOIN orders o ON o.stay_id = s.stay_id')]);
   root.append(top(), sheet(
     newWords('fan-out', 'join', 'cte'),
-    movie('double', 'Counted twice', 34),
+    movie('double', 'Counted twice', 26),
     block('One row becomes many', ['A join makes one row for each pair. If a stay has three orders, the stay is there three times afterwards, with all its nights. If you now add up the nights, you count them three times. That’s called [[fan-out]].', 'The nasty thing is: nothing breaks. No error, no warning. Only a number that’s too big, and that looks quite normal.'],
       pair(live('SELECT SUM(nights) AS nights\nFROM stays', a), live('SELECT SUM(s.nights) AS nights\nFROM stays s\nJOIN orders o\n  ON o.stay_id = s.stay_id', b))),
     game({ id: 'double-mirrors', title: 'Which number is lying?', how: 'In the hall of mirrors, some things are there several times. Find the totals that are too high, and repair them.', start: mirrors }),

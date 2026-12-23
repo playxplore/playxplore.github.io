@@ -8,7 +8,7 @@ const drawer = (x, y, t, on) => `<g transform="translate(${x} ${y})"><rect x="-3
 export async function build(root) {
   root.append(await top(), sheet(
     newWords('db index', 'query plan', 'primary key'),
-    movie('fast', 'Fast', 35),
+    movie('fast', 'Fast', 28),
     block('A list that’s already sorted', ['Where are the entries for room 312? In the ledger they stand in the order in which they were written, so you have to read **every** line. That’s a full scan. An [[db index|index]] is a second, small list beside it: sorted by room, and with a note where each line stands.', 'In a sorted list you can open the middle and throw away one half, again and again. 1,877 lines need about 11 looks. And a billion lines? About 30.'],
       flow('Halve it, and halve it again', [
         ['Open the middle: 406? Too high', pic('Seven drawers, the middle one is open', ...[104, 207, 312, 406, 503, 588, 611].map((n, i) => drawer(38 + i * 41, 88, n, i === 3).replace(/scale\(1\)/, '')).map((s) => s.replace('<g transform="translate(', '<g transform="translate(')).map((s) => s.replace('width="60"', 'width="38"').replace('x="-30"', 'x="-19"').replace('x="-18"', 'x="-15"').replace('width="36"', 'width="30"')))],

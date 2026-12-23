@@ -8,7 +8,7 @@ export async function build(root) {
   const [a, b] = await Promise.all([ask('SELECT COUNT(*) AS stays,\n       COUNT(DISTINCT guest_id) AS people\nFROM stays'), ask("SELECT SUM(amount) AS total\nFROM orders\nWHERE item = 'caviar'")]);
   root.append(top(), sheet(
     newWords('aggregate', 'null', 'column'),
-    movie('howmany', 'How many?', 34),
+    movie('howmany', 'How many?', 29),
     block('Many rows in, one number out', ['Until now, every row of your answer was a row from the book. An [[aggregate|aggregate function]] does something else: it eats all rows and gives you one single value.', '`COUNT` counts, `SUM` adds up, `AVG` takes the average, `MIN` and `MAX` find the smallest and the biggest. `WHERE` still comes first: only rows that got past the doorman are counted.'],
       flow('Into the till', [
         ['Rows go in', pic('Three bills', table(84, 34, ['item', 'amount'], [['dinner', '6'], ['laundry', '3'], ['champagne', '11']], { w: 76, h: 27 }))],

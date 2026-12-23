@@ -8,7 +8,7 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(top(), sheet(
     newWords('database', 'table', 'row', 'column', 'primary key', 'sql'),
-    movie('keyrack', 'The key rack', 34),
+    movie('keyrack', 'The key rack', 28),
     block('Everything is a table', ['A [[database]] keeps what it knows in [[table|tables]]. A table has [[column|columns]], and each one holds one kind of information, such as the price. And it has [[row|rows]]. Each row is one thing, here one room.', 'That sounds simple, and it is. But it’s strict: every row has the same columns, and in every field there’s exactly one value.'],
       flow('Rows, columns, fields', [
         ['A row: everything about one room', pic('A table with one row lit up', table(36, 26, ['room', 'floor', 'kind', 'price'], [['311', '3', 'double', '17'], ['312', '3', 'suite', '35'], ['401', '4', 'double', '18'], ['402', '4', 'double', '18']], { lit: [1], h: 24 }))],

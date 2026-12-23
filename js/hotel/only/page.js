@@ -9,7 +9,7 @@ const rooms = async (cond) => { const r = await ask(`SELECT room FROM rooms WHER
 export async function build(root) {
   root.append(top(), sheet(
     newWords('condition', 'sql query', 'row'),
-    movie('only', 'Only these', 34),
+    movie('only', 'Only these', 27),
     block('A doorman for rows', ['`WHERE` stands between the table and your answer like a doorman. It looks at one row after another and asks: does the [[condition]] fit? Yes: come in. No: stay outside.', 'Numbers are compared with `=`, `<`, `>`, `<=`, `>=` and `<>`, which means “not equal”. Texts stand in single quotes: `\'suite\'`. Without quotes, the database thinks you mean a column.'],
       flow('Three ways to join conditions', [
         ['AND: both have to be true', pic('Two lamps, both on', lamp(100, 84), lamp(220, 84), words(160, 92, 'AND', { s: 22 }), words(160, 146, 'strict: fewer rows', { s: 15 }))],

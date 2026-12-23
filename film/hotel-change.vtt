@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.220 --> 00:00:03.950
+So far, we’ve only looked.
+
+00:00:03.950 --> 00:00:05.048
+Now you get the pen.
+
+00:00:05.258 --> 00:00:07.378
+Update rooms, set price to one.
+
+00:00:07.378 --> 00:00:08.158
+Oh no.
+
+00:00:08.158 --> 00:00:09.469
+Somebody forgot the where!
+
+00:00:09.929 --> 00:00:12.855
+Seventy two rooms, and each of them costs one coin.
+
+00:00:13.085 --> 00:00:14.935
+Luckily, we had said begin.
+
+00:00:14.935 --> 00:00:16.579
+So it’s only written in pencil.
+
+00:00:17.019 --> 00:00:17.719
+Rollback!
+
+00:00:17.719 --> 00:00:20.675
+The clock turns back, and every price is as it was.
+
+00:00:20.905 --> 00:00:22.525
+Look first, change second.
+
+00:00:22.525 --> 00:00:23.932
+And only then, commit.

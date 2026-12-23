@@ -8,7 +8,7 @@ export async function build(root) {
   const days = await ask("SELECT arrived AS day, COUNT(*) AS arrivals FROM stays WHERE arrived >= '1928-11-04' GROUP BY arrived ORDER BY arrived");
   root.append(await top(), sheet(
     newWords('window function', 'group', 'aggregate'),
-    movie('ranking', 'Ranking', 35),
+    movie('ranking', 'Ranking', 29),
     block('Compare, without squeezing together', ['GROUP BY makes one row out of a pile. Then you know the best number, but the single rows are gone. A [[window function]] looks at the neighbours too, but leaves every row where it is, and simply writes the result beside it.', 'You recognise it by `OVER`. In the brackets stands who the neighbours are: `PARTITION BY floor` means each floor on its own, `ORDER BY` says how they line up.'],
       flow('The same rows, two ways', [
         ['GROUP BY: the pile becomes one row', pic('Three rows become one', table(16, 40, ['floor', 'stays'], [['3', '9'], ['3', '7'], ['3', '7']], { w: 56, h: 25 }), arrow(140, 90, 172, 90), table(184, 64, ['floor', 'max'], [['3', '9']], { w: 56, h: 25 }))],

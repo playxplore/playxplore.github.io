@@ -8,7 +8,7 @@ const TONE = { suitcase: '#8a2239', trunk: '#1c6b5a', 'hat box': '#d8c393', 'tra
 export async function build(root) {
   root.append(top(), sheet(
     newWords('group', 'aggregate', 'row'),
-    movie('piles', 'Into piles', 34),
+    movie('piles', 'Into piles', 28),
     block('One answer for every pile', ['`COUNT` and `SUM` gave you one number for everything. But the interesting questions sound different: how much **for each** dish, how many **on each** floor, how long **per** guest?', '`GROUP BY` sorts the rows into [[group|piles]]. Everything with the same value goes on the same pile. Then the function works on each pile alone, and each pile becomes one row of the answer.'],
       flow('From rows to piles', [
         ['All the rows', pic('Mixed luggage', bag(60, 80, C.RED), bag(118, 104, '#1c6b5a'), bag(176, 74, C.RED), bag(236, 106, '#33425e'), bag(270, 60, '#1c6b5a'))],

@@ -7,7 +7,7 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(top(), sheet(
     newWords('sql normalising', 'foreign key', 'primary key'),
-    movie('registers', 'Why many books?', 34),
+    movie('registers', 'Why many books?', 28),
     block('Every fact in one place', ['It’s tempting to write everything into one big book: guest, city, room, price, date. But then the same thing is written down again and again. If Ada moves to Oslo, you have to change every row. Forget one, and the book contradicts itself.', 'So we split it up. Guests get a book, rooms get a book, stays get a book. That’s called [[sql normalising|normalising]]. How do they stay connected? In the book of stays, there’s only the **number** of the guest. A column that holds the key of another table is a [[foreign key]].'],
       flow('One book becomes three', [
         ['One book: Ada’s city three times', pic('A table with repeated values', table(28, 32, ['name', 'city', 'room', 'price'], [['Ada', 'Paris', '204', '16'], ['Ada', 'Paris', '312', '35'], ['Ada', 'Oslo', '610', '20']], { w: 66, h: 26, lit: [2] }), words(160, 154, 'Paris or Oslo?', { s: 17, c: '#ff9fb0' }))],
