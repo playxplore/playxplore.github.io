@@ -47,7 +47,7 @@ export function chart({ c, seen, next, opened, beadsOf, total, boss, days }) {
     const first=at;
     at+=count;
     const list=c.stations.slice(first,at);
-    return h('section',{class:'tf-sector'},
+    return h('section',{class:'tf-sector no-voice'},
       art(planet,'tf-planet'),
       h('h2',{},h('small',{},'Chapter '+(k+1)),name,
         h('span',{class:'tf-meter', role:'img','aria-label':opened(list)+' of '+count+' visited'},list.map(s=>h('i',{class:seen(s)?'on':''})))),

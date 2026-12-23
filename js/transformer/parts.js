@@ -9,7 +9,7 @@ export const lab = ({ title, text, tools = [], plot, wide = false, cls = '' }) =
 // movie: [file, name, seconds]. flow: three pictures, [{ title, text, pic }]
 export const about = ({ title, text, movie: [id, name, secs], words, flow = [] }) => [
   h('section', { class: 'explain' }, h('div', {}, h('h2', { text: title }), [text].flat().map((t) => P(t))), film(id, name, secs, '?v=space1')),
-  h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), words.map((w) => term(w))),
+  h('p', { class: 'words no-voice' }, h('b', { text: 'New words here. Tap one: ' }), words.map((w) => term(w))),
   flow.length ? h('div', { class: 'strip', role: 'group', 'aria-label': 'This step in three pictures' }, flow.map((f) => h('figure', {}, art(f.pic), h('figcaption', {}, h('b', { text: f.title }), f.text)))) : null,
 ].filter(Boolean);
 const art = (svg) => { const d = h('div', { class: 'pic' }); d.innerHTML = svg; return d; };      // our own drawings, never outside text
