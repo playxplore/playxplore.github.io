@@ -3,7 +3,7 @@
   --cloth: #fbf1dc; --ink: #1d2b3f; --soft: #4a5a6b; --line: #dccba6; --paper: #fffaf0; --panel: #f4e6c8;
   --board: #f5c431; --black: #16130d; --red: #b03a2b; --green: #2f6650; --blue: #1f4d6c; --gold: #f5c431; --plum: #6d4a6b;
 }
-html[data-course=apis] { background: #fbf1dc; } html[data-course=apis]:has(.rw-land) { background: #3c4463; } [data-course=apis] body { position: relative; isolation: isolate; overflow-x: clip; background: #fbf1dc; color: var(--ink); }
+html[data-course=apis] { background: #fbf1dc; overflow-x: clip; } html[data-course=apis]:has(.rw-land) { background: #3c4463; } [data-course=apis] body { overflow-x: clip; position: relative; isolation: isolate; overflow-x: clip; background: #fbf1dc; color: var(--ink); }
 [data-course=apis] :is(main, .top) { max-width: 1160px; } [data-course=apis] :is(.crumbs a, .crumbs li + li::before) { color: var(--ink); } [data-course=apis] :focus-visible { outline-color: #0b63b8; } [data-course=apis] main p { text-wrap: pretty; }
 
 /* what the whole site shares, on this railway */

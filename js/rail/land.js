@@ -29,10 +29,14 @@ export function land(box, plan) {
   const behind = (x, y, m) => boards.some((b) => x > b.x - m && x < b.x + b.w + m && y > b.y - 4 && y < b.b + 16) || (y > end.y - end.high && Math.abs(x - end.x) < end.w / 2 + 14);
   const zone = (y) => (y < parts[1] ? 0 : y < parts[2] ? 1 : 2), dusk = (y) => smooth(H * 0.5, H * 0.93, y);
 
+  /* open places in the tea: a village, a pond, another village. Each one lies beside the sign of a level, so only where there's room */
+  const open = phone || W < 1000 ? [] : boards.slice(1, 4).map((b, i) => ({ x: b.x + b.w / 2 < W / 2 ? W * 0.68 : W * 0.29, y: (b.y + b.b) / 2 + 20, a: i === 1 ? 172 : 196, b: i === 1 ? 56 : 62, pond: i === 1, s: i })).filter((o) => o.y < parts[1] - 90);
+  const rim = (o, w) => 1 + 0.26 * (layers(n, 3 + Math.cos(w) * 1.3 + o.s * 9, 3 + Math.sin(w) * 1.3) - 0.5) * 2, within = (o, x, y, m = 1) => { const u = (x - o.x) / o.a, v = (y - o.y) / o.b; return Math.hypot(u, v) < rim(o, Math.atan2(v, u)) * m; }, bare = (x, y) => open.some((o) => within(o, x, y));
+
   /* everything that grows or stands there, from far to near */
   const R = random(7), tea = [], tall = [], lights = [];
   const size = phone ? 0.72 : 1;
-  for (let y = deck - 40, i = 0; y < parts[1] + 60; i++) { const far = smooth(deck - 40, deck + 420, y), w = (8 + 15 * far) * size; for (let x = -10 + (i % 2) * w * 0.5; x < W + 20; x += w * (0.86 + R() * 0.16)) { const yy = y + (18 * Math.sin(x / 230 + i * 0.045 + 1) + 16 * (layers(n, x / 140, i * 0.06 + 40, 3) - 0.5) * 2) * (0.4 + 0.6 * far); if (yy < slope(x) + 5 || n(x / 46 + i * 3.1, i * 0.31 + 7) < 0.2 || !free(x, yy, 46) || inside(x, yy, 6)) { R(); continue; } if (yy > parts[1] - 40 * R()) continue; tea.push([x, yy, w, Math.min(SHADES - 1, Math.floor((far * 0.8 + (R() - 0.5) * 0.2) * SHADES)), R() * BUSH | 0]); } y += w * 0.46; }
+  for (let y = deck - 40, i = 0; y < parts[1] + 60; i++) { const far = smooth(deck - 40, deck + 420, y), w = (8 + 15 * far) * size; for (let x = -10 + (i % 2) * w * 0.5; x < W + 20; x += w * (0.86 + R() * 0.16)) { const yy = y + (18 * Math.sin(x / 230 + i * 0.045 + 1) + 16 * (layers(n, x / 140, i * 0.06 + 40, 3) - 0.5) * 2) * (0.4 + 0.6 * far); if (yy < slope(x) + 5 || n(x / 46 + i * 3.1, i * 0.31 + 7) < 0.2 || !free(x, yy, 46) || inside(x, yy, 6) || bare(x, yy - 4)) { R(); continue; } if (yy > parts[1] - 40 * R()) continue; tea.push([x, yy, w, Math.min(SHADES - 1, Math.floor((far * 0.8 + (R() - 0.5) * 0.2) * SHADES)), R() * BUSH | 0]); } y += w * 0.46; }
   tea.sort((a, b) => a[1] - b[1]);
   const stand = (what, x, y, h, more = 0) => tall.push({ what, x, y, h, more, s: R() * 1e6 | 0 });
   for (let x = 4; x < x0 - 18; x += 9 * size) if (n(x / 30, 33) > 0.42) stand('pine', x, slope(x) + 5, (22 + R() * 30) * size, R());
@@ -42,6 +46,9 @@ export function land(box, plan) {
     if (z === 0 && side > 0.55 && roll < 0.16) stand('oak', x, y, (54 + h * 34) * size); else if (z === 1 && bunch > 0.5 - side * 0.12) stand('fir', x, y, (46 + h * 52) * size); else if (z === 1 && roll < 0.05) stand('oak', x, y, (44 + h * 26) * size);
     else if (z === 2 && bunch > 0.56 && roll < 0.5 && !tall.some((o) => o.what === 'house' && Math.abs(o.x - x) < 96 * size && Math.abs(o.y - y) < 54 * size)) stand('house', x, y, (0.95 + h * 0.3) * size); else if (z === 2 && bunch < 0.4 && roll < 0.55) stand(roll < 0.2 ? 'poplar' : 'oak', x, y, (40 + h * 28) * size);
   }
+  { const V = random(31), put = (what, o, u, v, h) => tall.push({ what, x: o.x + u * o.a, y: o.y + v * o.b, h, more: V(), s: V() * 1e6 | 0 });
+    for (let i = tall.length - 1; i >= 0; i--) if (open.some((o) => within(o, tall[i].x, tall[i].y, 1.15))) tall.splice(i, 1);
+    for (const o of open) if (o.pond) { for (const [u, v, h] of [[-0.98, 0.1, 58], [-0.84, 0.5, 50], [0.92, -0.2, 60], [0.98, 0.3, 46]]) put('oak', o, u, v, h); } else for (const [what, u, v, h] of o.s ? [['house', -0.42, -0.1, 0.92], ['house', 0.12, -0.34, 0.84], ['oak', 0.5, -0.12, 62], ['house', 0.5, 0.42, 1], ['oak', -0.78, 0.2, 54], ['pine', 0.86, 0.1, 44]] : [['oak', -0.72, -0.12, 60], ['house', -0.32, -0.36, 0.84], ['house', 0.3, -0.24, 0.92], ['house', -0.06, 0.34, 1], ['pine', 0.7, 0.04, 50], ['pine', 0.8, 0.26, 40]]) put(what, o, u, v, h); }
   tall.sort((a, b) => a.y - b.y);
 
   /* the parts of the picture */
@@ -62,6 +69,12 @@ export function land(box, plan) {
   function ground(g, y0, y1) {
     g.beginPath(); g.moveTo(-5, H + 5); for (let x = -5; x <= W + 5; x += 3) g.lineTo(x, slope(x)); g.lineTo(W + 5, H + 5); g.closePath(); const at = (y) => clamp((y - deck + 40) / (H - deck + 40));
     g.fillStyle = fade(g, deck - 40, H, [0, '#5d8465'], [at(deck + 260), '#3f6d56'], [at(parts[1] - 60), '#386450'], [at(parts[1] + 200), '#7c9c62'], [at(parts[2] - 260), '#86a266'], [at(parts[2] + 160), '#9aa365'], [1, '#8fa57c']); g.save(); g.fill(); g.clip();
+    for (const o of open) if (o.y - o.b * 1.5 < y1 && o.y + o.b * 1.5 > y0) {
+      const shape = (m, dy = 0) => { g.beginPath(); for (let j = 0; j < 90; j++) { const w = j / 90 * 2 * Math.PI, q = rim(o, w) * m; g.lineTo(o.x + Math.cos(w) * o.a * q, o.y + dy + Math.sin(w) * o.b * q); } g.closePath(); };
+      shape(1.04, 5); g.fillStyle = '#2b5546'; g.fill(); shape(1.02); g.fillStyle = fade(g, o.y - o.b, o.y + o.b, [0, '#8fae69'], [1, '#7a9c5f']); g.fill();
+      if (o.pond) { shape(0.8, 3); g.fillStyle = '#5b7d52'; g.fill(); shape(0.76, 4); g.fillStyle = fade(g, o.y - o.b, o.y + o.b, [0, '#b7d3c8'], [1, '#6a9ea6']); g.fill(); g.save(); g.clip(); const S = random(12); for (let j = 0; j < 22; j++) { g.fillStyle = '#f4f3dc5c'; g.fillRect(o.x + (S() - 0.5) * 1.5 * o.a, o.y + (S() - 0.4) * 1.3 * o.b, 14 + S() * 40, 1.6); } g.restore(); }
+      else { const S = random(40 + o.s); g.strokeStyle = '#cdb98a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(o.x - 0.5 * o.a, o.y + 0.08 * o.b); g.quadraticCurveTo(o.x, o.y + 0.3 * o.b, o.x + 0.36 * o.a, o.y + 0.02 * o.b); g.moveTo(o.x - 0.02 * o.a, o.y + 0.2 * o.b); g.quadraticCurveTo(o.x + 0.06 * o.a, o.y + 0.6 * o.b, o.x + 0.02 * o.a, o.y + 0.95 * o.b); g.stroke(); for (let j = 0; j < 60; j++) { const w = S() * 7, q = Math.sqrt(S()) * 0.86, x = o.x + Math.cos(w) * o.a * q, y = o.y + Math.sin(w) * o.b * q; g.strokeStyle = '#c9d08a88'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2, y - 6); g.stroke(); } }
+    }
     const Q = random(17);      // soft folds in the land, and strips of fields further down
     for (let i = 0; i < 150; i++) { const y = parts[1] - 60 + Q() * (H - parts[1]), x = Q() * W, w = 120 + Q() * 300, z = zone(y), o = 0.1 + Q() * 0.12, up = Q() > 0.5; if (y < y0 - 90 || y > y1 + 90) continue; g.fillStyle = up ? `rgba(240,232,170,${o})` : `rgba(38,82,66,${o})`; g.beginPath(); g.ellipse(x, y, w, (z === 1 ? 26 : 16) + (x % 14), -0.05, 0, 7); g.fill(); }
     for (let i = 0; i < 26; i++) { const y = parts[2] + 60 + Q() * (H - parts[2] - 120), x = Q() * W, w = (130 + Q() * 150) * size, h = (44 + Q() * 34) * size, c = ['#c9ad55', '#8f9a4c', '#b98f4a', '#7d9152'][Q() * 4 | 0], s = 40 + Q() * 30; if (y < y0 - 90 || y > y1 + 90) continue; g.save(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y - 8); g.lineTo(x + w + s, y + h); g.lineTo(x + s, y + h + 10); g.closePath(); g.fillStyle = c; g.globalAlpha = 0.75; g.fill(); g.clip(); g.strokeStyle = '#3e4a2c44'; g.lineWidth = 2; for (let j = 0; j < w + s; j += 11) { g.beginPath(); g.moveTo(x + j - 10, y - 12); g.lineTo(x + j + s - 10, y + h + 12); g.stroke(); } g.restore(); }
