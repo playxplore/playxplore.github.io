@@ -5,6 +5,7 @@ import { top } from '../../lib/station.js';
 import { questions } from '../../lib/questions.js';
 import { svg, bead, thread, slab, text, C } from '../draw.js';
 import { hop } from './hop.js';
+import { shifts } from './shifts.js';
 
 const dot = (x, y, r = 6, f = C.ink) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
 export async function build(root) {
@@ -23,6 +24,7 @@ export async function build(root) {
   }),
   h('div', { class: 'block' }, hop()),
   block('Is it really that slow?', 'Your own device compares one question with that many pages, 384 numbers each. The numbers are random, but the work is real.', bar, out, P('Computers with special chips are much faster. But thousands of visitors may ask at the same time.')),
+  block('Night shift and day shift', 'The search is quick because most of the work was done long before you asked. But when something changes, part of that work has to be done again.', shifts()),
   block('Three quick questions', null, questions('index', [
     { q: 'What do you pay for the speed of an index?', a: 1, pic: svg('Fast, but one point is missed', thread('M40,85L120,60L200,95', 4, C.red), dot(40, 85, 8), dot(120, 60, 8), dot(200, 95, 8), dot(262, 70, 10, C.gold)), o: ['The answers get shorter', 'Sometimes it misses the very best page', 'It can only hold 1,000 pages'], why: 'It’s called approximate search: nearly always right, and much faster. You can tune how careful it is.' },
     { q: 'A page is deleted from the handbook. What about the index?', a: 0, pic: svg('A page crossed out', slab(160, 85, 110, 'old page', C.pale), thread('M100,120L220,50', 5, C.red)), o: ['Delete it there, too', 'Nothing, it notices by itself', 'Build a new language model'], why: 'Otherwise the finder keeps bringing a page that no longer exists.' },

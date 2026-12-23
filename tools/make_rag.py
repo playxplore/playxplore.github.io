@@ -69,6 +69,7 @@ def save(name, x):
 if __name__ == '__main__':
     import sys
     from rag_parts import PARTS
+    from rag_more import MORE; PARTS |= MORE
     vec = None
     for name in sys.argv[1:] or ['memory', 'recipe', *PARTS]:
         print(f'== {name}', flush=True)

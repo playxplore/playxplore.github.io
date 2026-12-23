@@ -33,6 +33,7 @@
   <header class="top"><a class="logo" href="#home">Edulater</a><span class="tools"><a href="https://github.com/raunakpatil/edulater">Code on GitHub</a></span></header>
   <main id="app" tabindex="-1"><noscript>This site needs JavaScript.</noscript></main>
   <div id="pop" class="pop" role="status" hidden></div>
-  <script type="module" src="js/main.js"></script>
+  <script>function again() { try { if (Date.now() - Number(sessionStorage.getItem('edulater-again')) < 20000) return; sessionStorage.setItem('edulater-again', Date.now()); setTimeout(() => location.reload(), 900); } catch { /* private window */ } }      // a file didn't come through: try once more</script>
+<script type="module" src="js/main.js" onerror="again()"></script>
 </body>
 </html>

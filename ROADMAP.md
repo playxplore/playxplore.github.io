@@ -109,13 +109,13 @@ final boss, at dusk. New things for this course should use `css/rag.css`, `js/ra
 | 1 | The problem | A language model only knows what it read in training. Ask about anything else, and it may make something up. | Hand the model the right page |
 | 2 | The recipe | Search first, then answer. Three steps: find the right page, add it to the question, write the answer. | Build the answering machine out of three parts, find its mistake, and repair it |
 | 3 | Chunks | Long documents are cut into pieces. Too big and the answer drowns, too small and it falls apart. | Cut the handbook, and see which answers survive |
-| 4 | Meaning as numbers | Every piece becomes a list of 384 numbers, so that a computer can compare what texts mean. | Hang questions next to the pages they belong to |
-| 5 | The index | All those lists go into a store that finds neighbours fast, even among millions. | Find the nearest page without looking at all of them |
-| 6 | Search | The question becomes numbers too, and the closest pieces come back. How many should you take? | Throw a net: catch the right pages, and as little else as you can |
+| 4 | Meaning as numbers | Every piece becomes a list of 384 numbers, so that a computer can compare what texts mean. | Hang questions next to the pages they belong to; call the winner of 384 votes |
+| 5 | The index | All those lists go into a store that finds neighbours fast, even among millions. | Find the nearest page without looking at all of them; once beforehand, or for every question? |
+| 6 | Search | The question becomes numbers too, and the closest pieces come back. How many should you take? | Throw a net: catch the right pages, and as little else as you can; complete a follow-up question |
 | 7 | Words and meaning | Sometimes the exact word counts, sometimes the meaning. Good systems search for both. | Mix two searches until every question finds its page |
 | 8 | A second look | The first search is fast but rough. A second model reads the best few again and puts them in order. | Beat the search: sort its results better than it did |
-| 9 | The prompt | The pages and the question go to the model together, with clear rules, and there’s only so much room. | Pack the prompt: what goes in, and in which order? |
-| 10 | The answer | The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so. | Tie every sentence of an answer to its source |
-| 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems |
+| 9 | The prompt | The pages and the question go to the model together, with clear rules, and there’s only so much room. | Pack the prompt: what goes in, and in which order?; harbour customs: find the smuggled order |
+| 10 | The answer | The model writes from the pages and says where each fact comes from. If it isn’t there, it should say so. | Tie every sentence of an answer to its source; tip the writer with pages on its desk |
+| 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems; the control room: tune the whole machine |
 | 12 | The interview | A practice job interview about everything above. | New questions every time |
 | 13 | The final boss | Locked until all eight interview answers are right in one go. | Build the answering machine for a whole island in one night |
