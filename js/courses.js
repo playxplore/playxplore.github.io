@@ -35,14 +35,14 @@ export const COURSES = [
   },
   {
     id: 'learning', css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
-    name: 'How machines learn',
-    line: 'Four ways to learn from examples.',
-    question: 'How does a machine learn?',
+    name: 'How supervised and unsupervised learning work',
+    line: 'And learning from rewards.',
+    question: 'How do supervised and unsupervised learning work?',
     ask: 'Which kind of iris is this?',      // this question travels through the course
-    intro: 'Nobody can write down every rule. So we show machines examples, and they find the rules themselves. Here you’ll do it with 150 real flowers: with name tags, without them, with rewards, and with a part hidden.',
+    intro: 'Machines can find a rule themselves if you show them examples. With name tags on the examples, it’s supervised learning. Without them, it’s unsupervised. You’ll try both with 150 real flowers, and then two more ways: with rewards, and with a part hidden.',
     folder: 'learn',
-    sections: [['First steps', 2], ['Learning with answers', 5], ['Learning without answers', 5]],
+    sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
     stations: LEARN,
-    boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the glasshouse.', key: 'learn-boss', won: 'viva-boss' },
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
 ];

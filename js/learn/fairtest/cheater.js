@@ -7,7 +7,7 @@ import { right } from '../halves.js';
 import { frame, cards } from '../kit.js';
 
 export const cheater = (flowers) => game({
-  id: 'fairtest-cheat', title: 'Catch the cheater', how: 'Three machines want to work in the glasshouse, and all of them say they’re good. Find out who really is.',
+  id: 'fairtest-cheat', title: 'Catch the cheater', how: 'Three machines want a job in the treetop lab, and all of them say they’re good. Find out who really is.',
   start(api) {
     const f = frame(api, 3), row = (list) => `<svg viewBox="0 0 300 96" aria-hidden="true">${list.map((x, i) => `<g transform="translate(${20 + (i % 10) * 29} ${20 + Math.floor(i / 10) * 29})">${flower(x, 2)}</g>`).join('')}</svg>`;
     const one = () => {

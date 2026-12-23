@@ -1,11 +1,11 @@
-// How machines learn, level 4: supervised learning with a number as the answer. The machine is js/learn/fit.js, and it learns live.
+// How supervised and unsupervised learning work, level 4: supervised learning with a number as the answer. The machine is js/learn/fit.js, and it learns live.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { flower } from '../flower.js';
 import { fit, miss, walk } from '../fit.js';
-import { pic, at, flow, words, opening, sheet, dial, map, wait } from '../kit.js';
+import { pic, at, flow, words, opening, sheet, cinema, dial, map, wait } from '../kit.js';
 import { ruler } from './ruler.js';
 import { play } from '../../lib/sound.js';
 
@@ -13,6 +13,7 @@ export async function build(root) {
   const { flowers } = await load('iris'), c = flowers[120], dots = [[70, 128], [104, 112], [138, 104], [176, 78], [214, 66], [252, 40]].map(([x, y]) => `<circle class="gh-stopper" cx="${x}" cy="${y}" r="6"/>`).join('');
   const line = '<path class="gh-cut" d="M46 142L286 24"/>', axis = '<path class="gh-axis-line" d="M34 14V152H306"/>', gaps = '<path class="gh-gap" d="M70 128V130M104 112V113.500M138 104V97M176 78V78.500M214 66V59.500M252 40V41"/>';
   root.append(start(flowers), sheet(
+    cinema('regress', 'How big will it be?', 41),
     words('regression', 'error', 'training loop', 'outlier'),
     block('When the answer is a number', 'In level 3, the machine chose a name. Here it says how many centimetres. That’s called [[regression]]. It’s still supervised learning, because every example comes with the right number.',
       flow('How a line learns in three pictures', [['Start with any line', pic('Dots and a flat line', axis + '<path class="gh-cut" d="M46 92H286"/>' + dots)], ['Measure how far it misses', pic('Gaps between the dots and the line', axis + '<path class="gh-cut" d="M46 92H286"/><path class="gh-gap" d="M70 92V128M104 92V112M138 92V104M176 92V78M214 92V66M252 92V40"/>' + dots)], ['Move it a little, and repeat', pic('The line now fits the dots', axis + line + gaps + dots)]])),

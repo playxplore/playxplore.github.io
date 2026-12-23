@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:01.180 --> 00:00:02.964
+Here's a flower without a name.
+
+00:00:02.964 --> 00:00:04.055
+Which kind is it?
+
+00:00:04.285 --> 00:00:07.277
+The machine knows a hundred and fifty other flowers.
+
+00:00:07.277 --> 00:00:09.005
+Each of them has a name tag.
+
+00:00:09.835 --> 00:00:13.585
+It puts the new one on the map, and asks the five nearest neighbours.
+
+00:00:13.815 --> 00:00:16.646
+Two say versicolor, three say virginica.
+
+00:00:16.646 --> 00:00:18.133
+So virginica it is.
+
+00:00:18.363 --> 00:00:22.283
+But if it only asks the nearest one, the answer is versicolor.
+
+00:00:22.283 --> 00:00:24.005
+It matters how many you ask.
+
+00:00:24.835 --> 00:00:27.531
+All the examples came with the right answer.
+
+00:00:27.531 --> 00:00:29.797
+That's why it's called supervised learning.

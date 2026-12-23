@@ -120,21 +120,21 @@ final boss, at dusk. New things for this course should use `css/rag.css`, `js/ra
 | 12 | The interview | A practice job interview about everything above. | New questions every time |
 | 13 | The final boss | Locked until all eight interview answers are right in one go. | Build the answering machine for a whole island in one night |
 
-# Course 3: how machines learn
+# Course 3: how supervised and unsupervised learning work
 
-Status: started on 23 December 2026. All 12 levels and the final boss are built. The films are still to come. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
-The course is on the start page since December 2026. Its films are still to come.
+Status: started on 23 December 2026. All 12 levels, 11 films and the final boss are built. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
+The course is on the start page since December 2026.
 
 **Goal:** someone who knows nothing about AI can name the four ways a machine learns, say which one fits a problem, and explain how you
 check that it really learned something. It's the easiest of the three courses, so it's the best place for a beginner to start.
 
-**The story:** a glasshouse with 150 iris flowers of three kinds. Two of the kinds look almost the same. The question that travels
+**The story:** a lab in the treetops of a rainforest, with 150 iris flowers of three kinds. Two of the kinds look almost the same. The question that travels
 through the course: "Which kind of iris is this?" You learn to answer it with the answers given, without any answers, and with the
-answer hidden. A bee, which has to find its own way through the glasshouse, shows how learning from rewards works.
+answer hidden. A bee, which has to find its own way through a clearing, shows how learning from rewards works.
 
 **The four ways of learning**
 
-| Way | What the machine gets | In the glasshouse |
+| Way | What the machine gets | In the lab |
 |---|---|---|
 | Supervised | Examples with the right answers | Flowers with name tags |
 | Unsupervised | Examples without answers | The same flowers, tags removed |
@@ -163,9 +163,9 @@ Every machine in this course is small enough to learn live in the visitor's brow
 | 10 | Nectar | Reinforcement learning: try, get a reward, do better. Rewards can go wrong too. | Place the rewards, and watch the bee learn its way, or learn to cheat |
 | 11 | The hidden part | Self-supervised learning: cover a part and guess it. GPT-2 learned like this, with words. | Cover a measurement, then a word; then choose the right way of learning for six problems |
 | 12 | The interview | Everything above, tested. | New questions every time |
-| 13 | The final boss | A whole glasshouse of problems. | Choose and train the right machine for each of six rooms |
+| 13 | The final boss | A whole treetop lab full of problems. | Choose and train the right machine for each of six rooms |
 
-**Its own look:** a glasshouse full of rainforest: big layered leaves with fine veins, teal mist and sunlight from the top right. The course page goes from the treetops down to the dark
+**Its own look:** a rainforest: big layered leaves with fine veins, teal mist and sunlight from the top right. The course page goes from the treetops down to the dark
 forest floor. Every level is a large monstera leaf on one long liana, with its words on it, and a real iris opens at each level you've finished. The leaf keeps its
 true shape at every size (`js/learn/monstera.js`), and the forest is in `js/learn/jungle.js`.
 Flowers are drawn from their real measurements. You win seeds instead of beads. Styles are in `css/learn.css`, code is in `js/learn/`.

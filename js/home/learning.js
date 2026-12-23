@@ -1,4 +1,4 @@
-// The poster of the course "How machines learn": a plant nursery. A little gardener, built from flowerpots, looks at three seed packets: the examples. Then it
+// The poster of the course "How supervised and unsupervised learning work": a plant nursery. A little gardener, built from flowerpots, looks at three seed packets: the examples. Then it
 // waters a sprout that has no name yet. The sprout becomes an iris, and the gardener knows its kind.
 // The way in is the eye of the bee, wherever it is flying: it holds still for a visitor, and flies on from there afterwards.
 import * as THREE from 'three';

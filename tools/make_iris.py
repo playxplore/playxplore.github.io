@@ -1,4 +1,4 @@
-"""Writes data/iris.json: the 150 iris flowers that course 3, "How machines learn", uses everywhere.
+"""Writes data/iris.json: the 150 iris flowers that course 3, "How supervised and unsupervised learning work", uses everywhere.
 Run: python tools/make_iris.py <iris.csv>   (the copy that comes with scikit-learn: sklearn/datasets/data/iris.csv)
 Measured by Edgar Anderson, published by R. A. Fisher in 1936: "The use of multiple measurements in taxonomic problems"."""
 import json, pathlib, sys

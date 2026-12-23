@@ -1,4 +1,4 @@
-// How machines learn, level 7: a fair test. All tests run live, with the machine from level 3.
+// How supervised and unsupervised learning work, level 7: a fair test. All tests run live, with the machine from level 3.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -6,12 +6,13 @@ import { load } from '../../lib/data.js';
 import { flower } from '../flower.js';
 import { dice, mixed, mean } from '../chance.js';
 import { right } from '../halves.js';
-import { pic, at, tag, arrow, flow, words, opening, sheet, dial, drawn } from '../kit.js';
+import { pic, at, tag, arrow, flow, words, opening, sheet, cinema, dial, drawn } from '../kit.js';
 import { cheater } from './cheater.js';
 
 export async function build(root) {
   const { flowers } = await load('iris'), a = flowers[7], b = flowers[60], c = flowers[120], crowd = (list, x, y) => list.map((f, i) => at(x + (i % 4) * 34, y + Math.floor(i / 4) * 38, flower(f, 3.4))).join('');
   root.append(start(flowers), sheet(
+    cinema('fairtest', 'A fair test', 39),
     words('training set', 'test set', 'accuracy', 'overfitting'),
     block('Keep some flowers back', 'Before the machine learns, we put some flowers aside. That’s the [[test set]]. The machine learns from the others, the [[training set]]. Only at the end does it see the test flowers, once.',
       flow('A fair test in three pictures', [
