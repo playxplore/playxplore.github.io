@@ -2,14 +2,14 @@
 import { h, calm } from '../lib/ui.js';
 import { random, hex, clamp, smooth, fade, glow, snow, halo, aurora, stars, cast, rover, base, outpost, tent, flag, penguin, mast, sledge, drums, signpost, wall, tread, grain, mountains } from './ice.js';
 
-const TIME = {
+export const TIME = {
   day: { sky: ['#8dbfe0', '#bedbec', '#e4f0f5', '#fbf2e6'], snow: ['#8fb6da', '#c3dbec', '#eff5f8', '#ffffff'], mist: '240,246,249', sun: 1, tint: null },
   noon: { sky: ['#a4cfe8', '#cfe5f1', '#e9f3f7', '#f7f6ef'], snow: ['#93b9dc', '#c8deee', '#f1f7fa', '#ffffff'], mist: '241,247,250', sun: 0.8, tint: null },
   dusk: { sky: ['#a9b2de', '#d3c4e4', '#f1cfd4', '#fbdcc0'], snow: ['#6f7fbd', '#a7a9d6', '#dccfe2', '#fbe6df'], mist: '240,216,224', sun: 0, tint: ['#8a86c4', 0.42] },
   storm: { sky: ['#a9bccb', '#c3d1db', '#d5dfe6', '#e0e7ec'], snow: ['#90abc2', '#b9ccdb', '#dbe5ec', '#eef3f6'], mist: '218,228,235', sun: 0, tint: ['#c3d1db', 0.72] },
   night: { sky: ['#050c22', '#0a1a3c', '#0f2c54', '#1a4a6c'], snow: ['#0c1a3c', '#132a52', '#1d3f6d', '#2d5c8c'], mist: '30,72,110', sun: 0, tint: ['#0c1d40', 0.8], night: true },
 };
-const DRAW = {
+export const DRAW = {
   rover: [220, 90, (g, x, y, s, l) => rover(g, x, y, s, { lit: l })], tent: [110, 70, tent], mast: [60, 112, mast], sledge: [110, 50, (g, x, y, s) => sledge(g, x, y, s)], drums: [90, 34, (g, x, y, s) => drums(g, x, y, s)], signpost: [120, 98, (g, x, y, s) => signpost(g, x, y, s)], wall: [160, 42, (g, x, y, s) => wall(g, x, y, s)], outpost: [230, 160, (g, x, y, s, l) => outpost(g, x, y, s, { lit: l })], base: [500, 130, base],
   flag: [70, 70, (g, x, y, s) => flag(g, x, y, s)], bird: [30, 34, (g, x, y, s) => penguin(g, x, y, 30 * s, -1)], birdr: [30, 34, (g, x, y, s) => penguin(g, x, y, 30 * s, 1)],
 };

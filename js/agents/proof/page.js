@@ -6,10 +6,11 @@ import { game } from '../../lib/game.js';
 import { play as sound } from '../../lib/sound.js';
 import { scene } from '../scene.js';
 import { STATION } from '../goal/orders.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, frame, code, wait } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, frame, code, wait, cinema } from '../kit.js';
 
 export async function build(root) {
   root.append(opening({ title: 'Is it really done?', lede: 'A message comes in from the ice: “Done! Station 4 works again.” That sounds good. But an AI writes “done” when it thinks that it’s done, and it can be wrong about that, just like you.', desk: desk(), scene: scene('dusk', [['outpost', 0.72, 0.2, 1], ['rover', 0.5, 0.42, 1], ['mast', 0.92, 0.6, 1.1], ['drums', 0.18, 0.4, 1.1], ['sledge', 0.28, 0.72, 1.1], ['bird', 0.06, 0.9, 1.1]]) }), sheet(
+    cinema('proof', 'Is it really done?', 35),
     words('verification', 'success check'),
     block('Proof comes from outside', 'If you ask the agent whether it’s sure, you ask the same head again. It’ll look at the same things, and mostly say yes. Proof is something that would look different if the work were wrong.', flow('From “I think so” to “it’s true”', [
       ['“I’m sure!” is no proof', pic('The agent says that it is sure', at(80, 98, aiPic, 1.2) + at(204, 74, chatPic('Yes, I’m sure!', 134)), 'dusk')],

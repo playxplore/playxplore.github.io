@@ -7,13 +7,14 @@ import { play as sound } from '../../lib/sound.js';
 import { MAPS, world } from '../world.js';
 import { drive, script } from '../brain.js';
 import { scene } from '../scene.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, crackPic, chatPic, aiPic, checkPic, loopPic, flow, words, picks, sheet, opening, chips, table, chartOf, trace, play, frame } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, crackPic, chatPic, aiPic, checkPic, loopPic, flow, words, picks, sheet, opening, chips, table, chartOf, trace, play, frame, cinema } from '../kit.js';
 
 const map = world(MAPS.first), YESTERDAY = ['east', 'east', 'east', 'east', 'east', 'east', 'north', 'north'];
 const list = (rows) => rows.map((r, i) => `<g transform="translate(0 ${i * 19})"><circle r="4.500" fill="#0e2440"/><path stroke="#0e2440" stroke-width="3" d="M12 0h${r}"/></g>`).join('');
 
 export async function build(root) {
   root.append(opening({ title: 'What is an agent?', lede: 'Station 4 has been silent since Tuesday. It’s eight kilometres away, over ice that moves. Three kinds of AI program would like to help. Send each of them, and watch what it does.', desk: desk(), scene: view }), sheet(
+    cinema('agent', 'What is an agent?', 38),
     words('agent', 'workflow', 'agent tool'),
     block('Who decides what comes next?', 'This one question tells the three apart. It isn’t about how clever they are.', flow('Three programs, three ways to work', [
       ['The chatbot answers you. Then it waits for you.', pic('You ask something, and an answer comes back', at(74, 66, chatPic('Why silent?', 118)) + at(228, 74, aiPic) + arrow(144, 66, 46) + arrow(144, 90, 46, true))],

@@ -106,7 +106,7 @@ To look at a film without its sound, open `films/forest/index.html?film=rules&t=
 time to understand it before the picture moves on, and something alive in every scene. They follow the guide of
 [Claude Animation Base](https://github.com/JohnHeibel/ClaudeAnimationBase).
 
-The films of course 5 (`rail-…`) are one journey along the railway. `films/rail/kit.js` has the line, the trains that carry the messages, the boards, the signals and
+The films of "How APIs and MCP work" (`rail-…`) are one journey along the railway. `films/rail/kit.js` has the line, the trains that carry the messages, the boards, the signals and
 the weather, all drawn with the course's own code; `films/rail/scenes.js` says what happens in each film. They are made like the films of course 3, with the same
 sounds (`films/forest/sound.py`) and the same recorder (`films/render.mjs`):
 
@@ -116,6 +116,10 @@ node films/render.mjs rail api
 ```
 
 Copy the new times to `films/rail/times.json` in between. To look at a film without its sound, open `films/rail/index.html?film=api&t=0`.
+
+The films of "How AI agents work" (`ice-…`) work the same way: `films/ice/kit.js` has the ice, the rover that really drives, the boards and the maps, all drawn with
+`js/agents/ice.js`, and `films/ice/scenes.js` says what happens. The two agents in film 12 really drive their hundred nights (`js/agents/rate/trials.js`).
+Record one with `node films/render.mjs ice agent`; its times are in `films/ice/times.json`.
 
 The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.
 `films/kitchen.json` has the words, `films/kitchen.js` the cast, the places and the props, and `films/scenes/kitchen-<id>.js` what happens. Paradee reads them,

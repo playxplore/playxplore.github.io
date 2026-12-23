@@ -6,11 +6,12 @@ import { game } from '../../lib/game.js';
 import { play as sound } from '../../lib/sound.js';
 import { scene } from '../scene.js';
 import { cheapest, ROUNDS, LOOPHOLE, STATION } from './orders.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flagPic, paperPic, flow, words, picks, sheet, opening, chips, frame, code, wait, drawn } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flagPic, paperPic, flow, words, picks, sheet, opening, chips, frame, code, wait, drawn, cinema } from '../kit.js';
 
 const state = (rows) => h('ul', { class: 'ag-state' }, rows.map(([name, v, ok]) => h('li', { class: ok ? 'ok' : 'no' }, name, h('b', { text: v })))), does = (list) => h('ol', { class: 'ag-does no-voice' }, list.length ? list.map((t) => h('li', {}, code(t))) : h('li', { text: 'nothing at all' }));
 export async function build(root) {
   root.append(opening({ title: 'A goal it can check', lede: 'You tell a friend: “Look after the station.” They know what you mean. An agent only has your words. It looks for the quickest way to make them true, and then it stops.', desk: desk(), scene: view }), sheet(
+    cinema('goal', 'A goal it can check', 31),
     words('success check', 'loophole'),
     block('What a good order says', 'A wish becomes a goal when you can answer three questions. The third one is forgotten most often.', flow('Three parts of a good goal', [
       ['What should be true at the end?', pic('A station that sends', at(150, 140, stationPic, 1.15) + at(150, 140, lampPic(true), 1.15))],

@@ -5,7 +5,7 @@ import { questions } from '../../lib/questions.js';
 import { game } from '../../lib/game.js';
 import { scene } from '../scene.js';
 import { test } from './trials.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, chips, frame, drawn, wait } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, chips, frame, drawn, wait, cinema } from '../kit.js';
 
 const INK = { A: '#2f66a3', B: '#e2562b' };
 // every test is one dot for each agent, between 50 and 100 percent. The newest ones have a ring
@@ -16,6 +16,7 @@ function scale(tests, n) {
 const bars = () => `<svg viewBox="0 0 560 236" role="img" aria-label="The chance that every one of 1 to 8 trips works, if a single trip works 90 times out of 100">${Array.from({ length: 8 }, (_, i) => { const v = 0.9 ** (i + 1), hgt = v * 160; return `<rect x="${24 + i * 66}" y="${188 - hgt}" width="50" height="${hgt}" rx="4" fill="#2f66a3"/>${text(49 + i * 66, 180 - hgt, String(Math.round(v * 100)))}${text(49 + i * 66, 208, i ? `${i + 1} in a row` : '1 trip', 'small')}`; }).join('')}<path stroke="#0e2440" stroke-width="2" d="M14 189H546"/>${text(280, 231, 'So many times out of 100, all of them work', 'small')}</svg>`;
 export async function build(root) {
   root.append(opening({ title: 'How good is it?', lede: 'Two agents, and one of them is better. Which one? A single trip says almost nothing: a good agent can have a bad night, and a weak one can be lucky. Test them, and watch the dots.', desk: desk(), scene: scene('night', [['base', 0.16, 0.02, 0.6], ['outpost', 0.9, 0.1, 0.7], ['rover', 0.36, 0.42, 0.95], ['rover', 0.56, 0.66, 1.05], ['mast', 0.74, 0.5, 1.1], ['flag', 0.1, 0.72, 1.05]]) }), sheet(
+    cinema('rate', 'How good is it?', 34),
     words('success rate', 'agent eval'),
     block('Test it like a driver, not like a book', 'You can ask a book what it knows. With an agent, you have to see what it does. So you give it real tasks for which you know what the result has to be, and count how often it gets there.', flow('How to test an agent', [
       ['Collect tasks from real life, easy ones and hard ones', pic('A stack of tasks', at(160, 88, [2, 1, 0].map((i) => `<rect x="${-70 + i * 9}" y="${-44 + i * -7 + 10}" width="128" height="84" rx="5" fill="#fff" stroke="#0e2440" stroke-width="2.400"/>`).join('') + text(-6, 2, 'Task 1') + '<path stroke="#9fb4c5" stroke-width="4" d="M-46 18h80"/>'), 'night')],

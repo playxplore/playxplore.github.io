@@ -6,11 +6,12 @@ import { game } from '../../lib/game.js';
 import { play as sound } from '../../lib/sound.js';
 import { scene } from '../scene.js';
 import { live, TIRED } from './day.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, frame, facts, listing } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, frame, facts, listing, cinema } from '../kit.js';
 
 const BIN = '<path fill="#8d9ab0" d="M-24 -22H24L19 34H-19z"/><path fill="#5b6b84" d="M-30 -30H30V-22H-30zM-9 -37H9V-30H-9z"/><path stroke="#33425a" stroke-width="3" d="M-9 -12L-7 24M9 -12L7 24M0 -12V24"/>';
 export async function build(root) {
   root.append(opening({ title: 'How much freedom?', lede: 'An agent that asks before every step is no help. One that never asks can do a lot of harm. Here’s a day with twelve small jobs. In two of them, the agent is wrong. When should it have to ask you?', desk: desk(), scene: scene('night', [['outpost', 0.78, 0.24, 1], ['signpost', 0.46, 0.5, 1.15], ['rover', 0.24, 0.36, 0.95], ['tent', 0.62, 0.74, 1.1], ['drums', 0.94, 0.7, 1.1]]) }), sheet(
+    cinema('freedom', 'How much freedom?', 39),
     words('reversible', 'approval', 'dry run'),
     block('Two questions decide', 'Don’t ask how clever the agent is. Ask what happens if it’s wrong.', flow('What to think about', [
       ['Can it be undone? A draft can, a mail that’s been sent can’t', pic('A draft on the left, a sent mail on the right', at(94, 88, '<rect x="-40" y="-44" width="80" height="88" rx="4" fill="#fff" stroke="#0e2440" stroke-width="2.400"/><path stroke="#9fb4c5" stroke-width="4" d="M-26 -26h50M-26 -10h40M-26 6h46"/>' + text(0, 32, 'Draft', 'small')) + at(226, 88, '<rect x="-46" y="-30" width="92" height="60" rx="4" fill="#fff" stroke="#0e2440" stroke-width="2.400"/><path fill="none" stroke="#0e2440" stroke-width="2.400" d="M-46 -28L0 8L46 -28"/>') + arrow(280, 88, 24, false, '#f3f8fb'), 'night')],

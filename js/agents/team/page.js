@@ -5,11 +5,12 @@ import { questions } from '../../lib/questions.js';
 import { game } from '../../lib/game.js';
 import { scene } from '../scene.js';
 import { share, shift, JOBS, TASKS } from './share.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, slider, frame, facts, table } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, slider, frame, facts, table, cinema } from '../kit.js';
 
 const rowsOf = (rows, max, name) => h('ol', { class: 'ag-gantt no-voice' }, rows.map((r, i) => h('li', {}, h('b', { text: `Rover ${i + 1}` }), h('div', {}, r.map(([from, long, what]) => h('span', { class: what === 'wait' ? 'wait' : null, style: `left:${from / max * 100}%;width:${long / max * 100}%`, text: name(what) }))))));
 export async function build(root) {
   root.append(opening({ title: 'More than one agent', lede: 'Night has come, and there are more rovers in the hall. Will five of them be five times as fast? That depends on the work. Try it with two very different jobs.', desk: desk(), scene: scene('night', [['base', 0.16, 0.02, 0.6], ['rover', 0.34, 0.3, 0.85], ['rover', 0.5, 0.48, 0.95], ['rover', 0.7, 0.7, 1.05], ['flag', 0.9, 0.5, 1], ['mast', 0.08, 0.7, 1.1]]) }), sheet(
+    cinema('team', 'More than one agent', 37),
     words('orchestrator', 'subagent'),
     block('One who leads, several who go', 'When agents work together, there’s usually one that has the whole picture. It splits up the work, sends the others off, and puts together what they bring back.', flow('How several agents share a job', [
       ['The orchestrator splits the job into parts', pic('An AI with three slips', at(80, 88, aiPic, 1.2) + [[212, 40, 'North'], [226, 88, 'East'], [212, 136, 'South']].map(([x, y, t]) => note(x, y, t, 84)).join('') + '<path fill="none" stroke="#9fd3f5" stroke-width="3.400" stroke-dasharray="5 7" d="M118 78L164 48M120 88H178M118 98L164 128"/>', 'night')],

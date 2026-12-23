@@ -8,11 +8,12 @@ import { MAPS, world } from '../world.js';
 import { drive } from '../brain.js';
 import { scene } from '../scene.js';
 import { send, SAYS } from './ten.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, loopPic, flagPic, picks, words, sheet, opening, chips, slider, chartOf, trace, play, frame, facts, drawn, listing } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, lampPic, chatPic, aiPic, checkPic, loopPic, flagPic, picks, words, sheet, opening, chips, slider, chartOf, trace, play, frame, facts, drawn, listing, cinema } from '../kit.js';
 
 const map = world(MAPS.pocket), battery = (n, c) => `<rect x="-34" y="-17" width="64" height="34" rx="5" fill="#fff" stroke="#0e2440" stroke-width="3"/><path fill="#0e2440" d="M30 -7h7v14h-7z"/><rect x="-29" y="-12" width="${n * 54}" height="24" rx="2" fill="${c}"/>`;
 export async function build(root) {
   root.append(opening({ title: 'When to stop', lede: 'The circle turns again and again. Something has to end it. This rover has a weak spot: it forgets everything but the last thing it saw. Send it out, and see what its limits are good for.', desk: desk(), scene: view }), sheet(
+    cinema('stop', 'When to stop', 38),
     words('step limit', 'budget'),
     block('Four good reasons to stop', 'Only one of them is “done”. The other three are just as important.', picks([
       ['It’s done', 'The check says yes. Then it should stop at once, and not polish the result for another hour.', pic('Station 4 sends, and there’s a tick beside it', at(130, 140, stationPic, 1.1) + at(130, 140, lampPic(true), 1.1) + at(258, 84, checkPic(true, 1.7)))],

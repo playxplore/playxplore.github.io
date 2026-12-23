@@ -6,7 +6,7 @@ import { game } from '../../lib/game.js';
 import { play as sound } from '../../lib/sound.js';
 import { scene } from '../scene.js';
 import { JOBS, LIGHT, day } from './jobs.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, frame, facts } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, frame, facts, cinema } from '../kit.js';
 
 const list = (rows, on = -1) => `<rect x="-70" y="-58" width="140" height="${rows.length * 24 + 18}" rx="5" fill="#fff" stroke="#0e2440" stroke-width="2.400"/>${rows.map((r, i) => `${i < on ? at(-54, -38 + i * 24, checkPic(true, 0.55)) : `<circle cx="-54" cy="${-38 + i * 24}" r="6" fill="none" stroke="#0e2440" stroke-width="2.400"/>`}${text(-40, -33 + i * 24, r, 'small', 'start')}`).join('')}`;
 // the day as a bar: drives are striped, jobs are full
@@ -14,6 +14,7 @@ const bar = (d) => h('div', { class: 'ag-day no-voice', role: 'img', 'aria-label
 const rowsOf = (d) => h('ol', { class: 'ag-hours no-voice' }, d.rows.map(([t, what, n, drive]) => h('li', { class: drive ? 'drive' : null }, h('i', { text: `${t} h` }), h('span', { text: what }), h('b', { text: `${n} h` }))));
 export async function build(root) {
   root.append(opening({ title: 'Making a plan', lede: 'Six jobs, two places, and three hours of driving between them. The light lasts for 14 hours. You can start with whatever comes to mind first. Or you can think for a moment.', desk: desk(), scene: scene('dusk', [['base', 0.17, 0.02, 0.6], ['outpost', 0.9, 0.06, 0.66], ['drums', 0.3, 0.6, 1.1], ['rover', 0.52, 0.45, 0.95], ['birdr', 0.74, 0.86, 1.1], ['bird', 0.78, 0.95, 1.1], ['birdr', 0.7, 0.96, 1]]) }), sheet(
+    cinema('plan', 'Making a plan', 31),
     words('agent plan', 'dependency', 'replanning'),
     block('Think first, then drive', 'Without a plan, an agent takes the step that looks best right now. That’s fine for a short way. For a long job, it helps to write the steps down first and to put them in order.', flow('How an agent plans', [
       ['It writes down what has to be done', pic('A list with four jobs', at(160, 92, list(['Cable', 'Charge', 'Look', 'Swap'])), 'dusk')],

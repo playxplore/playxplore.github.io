@@ -63,6 +63,11 @@ html[data-course=agents]:has(.ag-scene.dark) :is(.top, .crumbs, .ag-intro), html
 .ag-slide { display: block; margin: 0 0 14px; font-weight: 600; font-size: 17px; } .ag-slide b { float: right; font-size: 20px; } .ag-slide input { display: block; width: 100%; margin: 10px 0 0; accent-color: var(--blue); height: 24px; }
 @media (max-width: 1019px) { .ag-open { column-gap: 36px; } }
 @media (max-width: 899px) { .ag-open { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .ag-two { grid-template-columns: minmax(0, 1fr); } }
+/* the film of a level */
+.ag-sheet .film { margin-top: 0; max-width: 880px; } .ag-sheet > .film + .words { margin-top: 40px; } .ag-sheet .film-box { background: var(--night); border: 5px solid var(--ink); border-radius: 10px; box-shadow: 0 1px 0 #0e244014, 0 18px 40px -18px #0e244066; }
+.ag-sheet .film-play span { left: 18px; bottom: 18px; border-radius: 6px; padding: 12px 20px; background: var(--ink); color: #fff; font-weight: 700; box-shadow: 0 0 0 2px #fff; } .ag-sheet .film-play span::before { border-left-color: #ffb08f; } .ag-sheet .film-play:hover span { background: #1d446f; } .ag-sheet .film-play:focus-visible { outline: 3px solid #1257c4; outline-offset: 3px; }
+@media (max-width: 560px) { .ag-sheet .film-play span { left: 10px; bottom: 10px; padding: 7px 12px; font-size: 15px; } }
+.ag-sheet .film-read summary { width: max-content; } .ag-sheet .film-say button { color: var(--ink); border-radius: 6px; } .ag-sheet .film-say button:hover { background: var(--panel); } .ag-sheet .film-say .on button { background: #ffd9cc; color: var(--ink); }
 @media (max-width: 699px) { .ag-plain { height: 150px; } .ag-desk { padding: 16px 16px 18px; border-radius: 10px; } .ag-intro .lede { font-size: 19px; } [data-course=agents] .opts.three { grid-template-columns: minmax(0, 1fr); } .ag-sheet { padding-top: 22px; } }
 .ag-out.tall { min-height: 84px; }
 .ag-listing { margin: 20px 0 0; background: var(--night); border-radius: 10px; color: #e6f1f9; overflow: hidden; } .ag-listing figcaption { padding: 10px 18px 0; color: #9fc3df; font-size: 15px; font-weight: 600; } .ag-listing pre { margin: 0; padding: 12px 18px 16px; overflow-x: auto; font: 500 16px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }

@@ -233,9 +233,9 @@ and record what it says. The AI's choices in level 6 are a fixed script unless w
 
 # Course: how AI agents work
 
-Status: built in the night of 24 December 2026, all 13 levels and the final boss, without films so far. Its address is
+Status: built in the night of 24 December 2026: all 13 levels, 12 films (levels 1 to 12) and the final boss. Its address is
 `#agents`, and its poster on the start page is `js/home/agents.js`. Look: a polar expedition, from a bright day over dusk into a night with northern lights. The look and the
-content were decided without Ghanshyam, who hasn't seen them yet. Files: `js/agents/`, `css/agents.css`, `art/agents/`, `film/ice-boss.jpg`.
+content were decided without Ghanshyam, who hasn't seen them yet. Files: `js/agents/`, `css/agents.css`, `art/agents/`, `films/ice/`, `film/ice-*`.
 
 **Goal:** someone who has never written a program can say what an agent is, give it a goal it can check, set its limits, decide what it may do alone, read the
 record of a trip that went wrong, and tell a fair test from an unfair one.
@@ -265,9 +265,9 @@ where they stop: what happens when an AI uses tools again and again on its own.
 
 **What is real in it:** the agent on the pages has no language model. It follows a few rules (`js/agents/brain.js`), and level 1 and 2 say so. Everything else is
 worked out while you watch: the trips on the ice, the cheapest way to fulfil an order (`goal/orders.js`), the hours of a plan, the teams, the hundred rovers, and
-the tests in level 12. Outside facts have their source on the page (Anthropic's articles on agents, context and multi-agent systems, and τ-bench).
+the tests in level 12, on the page and in its film. Outside facts have their source on the page (Anthropic's articles on agents, context and multi-agent systems, and τ-bench).
 
 **Tested in Chrome on 24 December:** every game with right and with wrong answers, and all pages at 1280 and 375 px, without errors and without anything sticking out.
 Not tested: Safari, Firefox, a real phone, and the voice.
 
-**Still open:** Ghanshyam's opinion on the look, films, and then the full test again.
+**Still open:** Ghanshyam's opinion on the look, and someone who watches and listens to all the films.

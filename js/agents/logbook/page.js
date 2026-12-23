@@ -7,11 +7,12 @@ import { play as sound } from '../../lib/sound.js';
 import { MAPS, world, place } from '../world.js';
 import { drive } from '../brain.js';
 import { scene } from '../scene.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, chartOf, play, frame, facts } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, flow, words, picks, sheet, opening, chips, chartOf, play, frame, facts, cinema } from '../kit.js';
 
 const map = world(MAPS.wide), first = drive(map), cells = (kind) => Object.entries(first.trip.seen).filter(([, k]) => k === kind).map(([c]) => place(...c.split(',').map(Number))).sort(), BOOK = '<rect x="-46" y="-52" width="92" height="104" rx="6" fill="#e2562b"/><rect x="-34" y="-52" width="80" height="104" rx="4" fill="#fff" stroke="#0e2440" stroke-width="2.400"/><path stroke="#9fb4c5" stroke-width="3.600" d="M-20 -30h52M-20 -14h44M-20 2h50M-20 18h34"/>';
 export async function build(root) {
   root.append(opening({ title: 'Memory', lede: 'The rover found its way to Station 4, with a detour. Next week it has to go there again. But to the agent, every trip is the very first one, unless somebody wrote something down.', desk: desk(), scene: view }), sheet(
+    cinema('logbook', 'Memory', 34),
     words('long-term memory', 'working memory'),
     block('Two kinds of memory', 'What’s in the [[working memory|context window]] is gone when the trip is over. What’s in the notes is still there tomorrow.', flow('How notes work', [
       ['On the way, the agent finds something out', pic('The rover finds a crack', at(92, 138, roverPic, 1) + at(222, 142, crackPic, 1.4), 'dusk')],

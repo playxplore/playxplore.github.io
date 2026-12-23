@@ -6,7 +6,7 @@ import { game } from '../../lib/game.js';
 import { MAPS, world, place } from '../world.js';
 import { drive } from '../brain.js';
 import { scene } from '../scene.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, crackPic, flow, words, picks, sheet, opening, chips, slider, frame } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, chatPic, aiPic, checkPic, crackPic, flow, words, picks, sheet, opening, chips, slider, frame, cinema } from '../kit.js';
 
 const tokens = (t) => Math.ceil(t.length / 4), map = world(MAPS.wide), trip = drive(map), ROOM = 260, ORDER = 'Go to Station 4 at H1. Find out why it’s silent, and mend it.';
 const STEPS = trip.steps.map((s, i) => ({ name: `Step ${i + 1}`, text: `${s.think} ${s.act} ${s.see}` })), cracksIn = (list) => { const out = new Set(); list.forEach((i) => { const s = trip.steps[i]; for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) if (map.at(s.x + dx, s.y + dy) === 'c') out.add(place(s.x + dx, s.y + dy)); }); return [...out].sort(); };
@@ -19,6 +19,7 @@ export function windowAt(n, mode) {
 }
 export async function build(root) {
   root.append(opening({ title: 'What it can keep in mind', lede: 'An AI has no memory between two steps. Before each one, it gets everything to read again: the order, and all that happened so far. There’s only so much room for that. Watch what happens when it’s full.', desk: desk(), scene: scene('dusk', [['outpost', 0.88, 0.08, 0.7], ['sledge', 0.24, 0.5, 1.3], ['drums', 0.4, 0.72, 1], ['tent', 0.62, 0.55, 1.15], ['bird', 0.1, 0.92, 1.1]]) }), sheet(
+    cinema('context', 'What it can keep in mind', 33),
     words('working memory', 'compaction'),
     block('Everything has to fit on the desk', 'The room for text is called the [[working memory|context window]]. All of this has to share it, before every single step.', flow('What’s in the window', [
       ['The order, and the tools it may use', pic('A slip with the order, and one with tools', note(106, 66, 'Go to Station 4', 150) + note(206, 110, 'go, fix, call', 130), 'dusk')],

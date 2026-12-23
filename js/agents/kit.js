@@ -1,9 +1,11 @@
 // Parts that the levels of this course share: small drawings, the map of the ice, the record of a trip, and the frame of a game with parts.
 import { h, P, btn, term, calm } from '../lib/ui.js';
+import { film } from '../lib/film.js';
 import { DIRS, WHAT, place } from './world.js';
 
 export const wait = (ms) => new Promise((ok) => setTimeout(ok, calm() ? 0 : ms));
 export const code = (text, cls = '') => h('code', { class: `ag-code ${cls}`, text });
+export const cinema = (id, name, seconds) => film(`ice-${id}`, name, seconds);      // the film of a level (films/ice)
 export const drawn = (cls, html) => { const d = h('div', { class: cls }); d.innerHTML = html; return d; };      // only for our own drawings
 
 /* ---------- small drawings, each on its own piece of ice ---------- */

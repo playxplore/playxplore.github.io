@@ -7,11 +7,12 @@ import { play as sound } from '../../lib/sound.js';
 import { MAPS, FULL, world, trip, go, place } from '../world.js';
 import { drive } from '../brain.js';
 import { scene } from '../scene.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, loopPic, paperPic, flow, words, picks, sheet, opening, chartOf, frame, code, wait, listing } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, chatPic, aiPic, checkPic, loopPic, paperPic, flow, words, picks, sheet, opening, chartOf, frame, code, wait, listing, cinema } from '../kit.js';
 
 const map = world(MAPS.first);
 export async function build(root) {
   root.append(opening({ title: 'Look, think, act', lede: 'From the outside, an agent seems to know the way. It doesn’t. It takes one small step, looks at what came back, and thinks again. Go through one trip with it, step by step.', desk: desk(), scene: view }), sheet(
+    cinema('loop', 'Look, think, act', 33),
     words('agent loop', 'observation'),
     block('The same circle, every time', 'However big the task is, an agent only ever does these three things. Then it starts again.', flow('One round of the circle', [
       ['It looks: what came back from the last step?', pic('The rover in front of a crack', at(92, 136, roverPic, 1.05) + at(226, 138, crackPic, 1.5) + '<path fill="#9fd3f5" opacity=".5" d="M112 80L250 118L112 96z"/>')],

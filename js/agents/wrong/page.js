@@ -6,7 +6,7 @@ import { game } from '../../lib/game.js';
 import { scene } from '../scene.js';
 import { run, chance, MOST } from './hundred.js';
 import { RECORDS, CAUSES } from './records.js';
-import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, chips, slider, frame, facts, code, drawn } from '../kit.js';
+import { pic, at, text, note, arrow, roverPic, stationPic, crackPic, aiPic, checkPic, flow, words, picks, sheet, opening, table, chips, slider, frame, facts, code, drawn, cinema } from '../kit.js';
 
 // where each of the hundred ends up: on the left at the step where it went wrong, on the right if it arrived
 function field(ends, n) {
@@ -17,6 +17,7 @@ function field(ends, n) {
 }
 export async function build(root) {
   root.append(opening({ title: 'When agents go wrong', lede: 'One small mistake is no big thing. But an agent takes many steps, and each one builds on the last. Send a hundred rovers off, and see how many of them arrive without a single mistake.', desk: desk(), scene: scene('night', [['outpost', 0.92, 0.12, 0.7], ['rover', 0.2, 0.34, 0.85], ['rover', 0.44, 0.62, 1], ['flag', 0.62, 0.36, 0.95], ['signpost', 0.76, 0.66, 1.1], ['drums', 0.08, 0.76, 1.1]]) }), sheet(
+    cinema('wrong', 'When agents go wrong', 36),
     words('agent trace', 'observation'),
     block('A mistake travels along', 'The step that goes wrong is often a small one, somewhere in the middle. The steps after it can all be done well, and the result is still wrong.', flow('How one mistake spoils the rest', [
       ['It looks up a number for the wrong station', pic('A slip for Station 3 with a cross', note(140, 88, 'Station 3: −24°', 146) + at(250, 88, checkPic(false, 1.5)), 'night')],
