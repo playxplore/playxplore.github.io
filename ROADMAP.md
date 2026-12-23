@@ -182,9 +182,9 @@ Flowers are drawn from their real measurements. You win seeds instead of beads. 
 
 # Course 5: how APIs and MCP work
 
-Status: planned on 23 December 2026. Look: a mountain railway, like on an old travel poster. The course page and level 1 are built (24 December); the course is hidden
-from the start page until it's finished (`hidden` in `js/courses.js`), and its address is `#apis`. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
-(Course 4, "Python & TypeScript basics", is Raunak's, on the branch `course/code`.)
+Status: planned on 23 December 2026. Look: a mountain railway, like on an old travel poster. All 13 levels and the final boss are built (24 December), without films so far. The course is hidden
+from the start page (`hidden` in `js/courses.js`), and its address is `#apis`. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
+(Course 4, "Python & TypeScript basics", is Raunak's.) The server in level 11 was really run: `tools/run_rail_servers.py` does it again.
 
 **Goal:** someone who has never written a program can say what happens when one program asks another for something, read a real request and its
 answer, and explain how an AI gets tools through MCP. At the end they can read a small MCP server line by line, and know when a person should say no.
