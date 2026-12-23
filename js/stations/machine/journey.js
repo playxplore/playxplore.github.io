@@ -9,15 +9,15 @@ export function journey(j) {
   const n = j.tokens.length, more = j.width - j.embedding.length;
   const STEPS = [
     ['Text', 'It starts as text, exactly as you’d type it.', () => h('p', { class: 'jline', text: 'The animal didn’t cross the street because it was too' })],
-    ['Tokens', `The [[tokenizer]] cuts it into ${n} [[token|tokens]] and swaps each one for its number in GPT-2’s list. (Station 3)`,
+    ['Tokens', `The [[tokenizer]] cuts it into ${n} [[token|tokens]] and swaps each one for its number in GPT-2’s list. (Level 3)`,
       () => h('div', { class: 'jrow' }, j.tokens.map((t) => h('span', { class: 'jtok' }, bead(t.text.trim()), h('small', { text: String(t.id) }))))],
-    ['Embeddings and position', `Each number becomes a list of ${j.width} numbers, its [[embedding]]. Then the list for its place in the sentence is added. Here are the first 6 for “too”, the last token. (Stations 4 and 5)`,
+    ['Embeddings and position', `Each number becomes a list of ${j.width} numbers, its [[embedding]]. Then the list for its place in the sentence is added. Here are the first 6 for “too”, the last token. (Levels 4 and 5)`,
       () => h('div', { class: 'jsum' }, h('span', {}, h('b', { text: '“too”' }), nums(j.embedding, more)), h('span', {}, h('b', { text: '+ place 11' }), nums(j.position, more)), h('span', { class: 'eq' }, h('b', { text: '=' }), nums(j.together, more)))],
-    ['Twelve floors', `Now the lists climb 12 [[block|blocks]]. On each floor, attention lets every token take in the ones before it, and a small network works on each. On floor 5, one head sends ${j.it_to_animal}% of “it”’s attention to “animal”. Here is what GPT-2 would guess after each floor. (Stations 6, 7 and 8)`,
+    ['Twelve floors', `Now the lists climb 12 [[block|blocks]]. On each floor, attention lets every token take in the ones before it, and a small network works on each. On floor 5, one head sends ${j.it_to_animal}% of “it”’s attention to “animal”. Here is what GPT-2 would guess after each floor. (Levels 6, 7 and 8)`,
       () => h('ol', { class: 'jfloors' }, j.floors.map(([w, v], i) => h('li', { class: i === 11 ? 'last' : null }, h('small', { text: `floor ${i + 1}` }), bead(w), h('b', { text: `${v.toFixed(0)}%` }))))],
-    ['Scores, then chances', 'At the top, every one of GPT-2’s 50,257 tokens gets a score. [[softmax|Softmax]] turns them into chances. (Stations 2 and 9)',
+    ['Scores, then chances', 'At the top, every one of GPT-2’s 50,257 tokens gets a score. [[softmax|Softmax]] turns them into chances. (Levels 2 and 9)',
       () => h('ol', { class: 'jbars' }, j.top.map((t) => h('li', {}, h('span', { text: t.word }), h('i', { style: `--w:${t.chance / j.top[0].chance}` }), h('b', { text: `${t.chance.toFixed(1)}%` }), h('small', { text: `score ${num(t.score).slice(0, -1)}` }))))],
-    ['Pick, and go again', 'One piece is picked, following the chances. It joins the sentence, and everything above runs again for the next piece. (Station 9)',
+    ['Pick, and go again', 'One piece is picked, following the chances. It joins the sentence, and everything above runs again for the next piece. (Level 9)',
       () => h('p', { class: 'jline' }, 'The animal didn’t cross the street because it was too ', bead(j.top[0].word, 'gold'), ' …')],
   ];
   let at = 0;

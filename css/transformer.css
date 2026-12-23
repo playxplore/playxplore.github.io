@@ -230,7 +230,10 @@
 
 /* the openings of levels 5 to 8 */
 .lab .say {font-size:21px; font-weight:600; max-width:none; margin:18px 0 6px}
-.first-guess .loom small {color:var(--lilac)}
+/* the threads pass under the numbers */
+[data-course=transformer] .loom small {width:max-content; min-width:0; margin:5px auto 0; padding:0 7px; border-radius:99px; background:#fff; line-height:1.35}
+[data-course=transformer] .first-guess .loom small {background:#14163f; color:var(--lilac)}
+[data-course=transformer] .loom small.none {background:none}
 [data-course=transformer] .first-guess .loom button {box-shadow:0 4px #5a5cae; background:color-mix(in srgb,#3b3d8a,#8f6dff calc(var(--glow,0) * 100%))}
 [data-course=transformer] .first-guess .loom button.from {background:var(--sun); box-shadow:0 4px #df9a38}
 [data-course=transformer] .first-guess .loom button.later {background:#2a2c66; color:#a5a8e0; box-shadow:none}
