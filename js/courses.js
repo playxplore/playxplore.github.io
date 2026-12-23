@@ -8,7 +8,7 @@ export const COURSES = [
   {
     id: 'transformer', css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
-    about: 'The AI behind chatbots, taken apart. Follow one unfinished sentence through every step, until the machine picks its next word.',
+    line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
     cover: { src: 'film/attention.jpg', alt: 'Words pinned to a board. A thick red thread runs from “it” to “animal”.' },
     question: 'How does a machine guess the next word?',
     intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.',
@@ -22,7 +22,7 @@ export const COURSES = [
   {
     id: 'rag', css: 'css/rag.css', chart: true, prize: ['shell', 'shells'],
     name: 'How RAG works',
-    about: 'How a chatbot answers from documents it has never read. Give it the handbook of a small island, and build the search behind it, step by step.',
+    line: 'Teach AI to look things up before it answers.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },
     question: 'How can an AI know what it never read?',
     ask: 'It’s a Sunday in July. When does the last boat leave Tindle Island?',      // this question travels through the course
