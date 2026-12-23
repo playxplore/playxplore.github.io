@@ -1,5 +1,6 @@
 // The parts that every level of the kitchen course is made of.
 import { h, P, btn, term, shuffle } from '../lib/ui.js';
+import { code, language, onLanguage, tabs } from './code.js';
 
 export const title = (name, lede) => h('div', { class: 'kn-title' }, h('h1', { text: name }), P(lede, 'lede'));
 export const newWords = (...list) => h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), list.map((w) => term(w)));
@@ -30,3 +31,21 @@ export function order(lines, { right, wrong, done, head = 'What the program prin
   let n = 0, bad = 0; const out = h('ol', { class: 'kn-printed no-voice' }), tiles = h('div', { class: 'kn-tiles' }); let mix; do mix = shuffle(lines.map((t, i) => [t, i])); while (lines.length > 2 && mix.every(([, i], k) => i === k));
   tiles.append(...mix.map(([t]) => { const b = h('button', { type: 'button', class: 'kn-tile', text: t, onclick: () => { if (t !== lines[n]) { bad++; wrong(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; } right(); b.disabled = true; out.append(h('li', { text: t })); n++; if (n === lines.length) { tiles.hidden = true; done(bad); } } }); return b; })); return h('div', { class: 'kn-order' }, tiles, h('div', { class: 'kn-screen' }, h('small', { text: head }), out));
 }
+// three programs, and only one is good. list: { py: [[text, good?, why not], …], ts: […] }
+export function variants(r, list, { yes, next, after, points = 2, label = 'Choose this program' }) {
+  const shift = Math.floor(Math.random() * 3), put = () => { let miss = 0; r.row(); const own = list[language()], all = own.map((_, i) => own[(i + shift) % 3]).map(([text, ok, why]) => { const b = h('button', { type: 'button', class: 'kn-variant', 'aria-label': label, onclick: () => { if (!ok) { miss++; r.wrong(); b.classList.add('wrong'); b.disabled = true; return r.say(why); } r.right(); r.add(miss ? points / 2 : points); b.classList.add('right'); all.forEach((x) => { x.disabled = true; }); r.say(yes); r.next(next, after); } }); b.append(code(text)); return b; }); r.show(h('div', { class: 'kn-bar-top' }, tabs()), h('div', { class: 'kn-three no-voice' }, all)); onLanguage(r.stage.firstChild, put); }; put();
+}
+// cards ride along on the belt and go into one of two bins. cards: [text, first bin?, why]; bins: [[text, drawing], [text, drawing]]. Then done(how many were right)
+export function sorter(r, cards, bins, done, last = 'Go on') {
+  const list = shuffle(cards); let n = 0, got = 0, card = null; const belt = h('div', { class: 'kn-belt' }), show = () => r.tell(got, `of ${list.length} right`), keys = bins.map(([text, svg], i) => { const art = h('div', { class: 'kn-bin-art', 'aria-hidden': 'true' }); art.innerHTML = svg; return h('button', { type: 'button', class: `kn-bin ${i ? 'kn-work' : 'kn-wait'}`, onclick: () => pick(!i) }, art, h('b', { text })); });      // our own drawings
+  const go = () => { card = h('div', { class: 'kn-job kn-saying' }, h('span', { text: list[n][0] })); belt.replaceChildren(card); keys.forEach((b) => { b.disabled = false; }); };
+  const pick = (v) => { if (!card) return; const [, first, why] = list[n], ok = v === first, mine = card; card = null; keys.forEach((b) => { b.disabled = true; }); if (ok) got++; (ok ? r.right : r.wrong)(); show(); mine.style.setProperty('--x', `${mine.getBoundingClientRect().left - belt.getBoundingClientRect().left}px`); mine.className = `kn-job kn-saying ${first ? 'stove' : 'hand'}`; r.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); n++; r.next(n < list.length ? 'Next card' : last, () => { r.row(); if (n < list.length) go(); else done(got); }); };
+  r.show(belt, h('div', { class: 'kn-bins' }, keys)); show(); go();
+}
+// lines that can be switched on and off, and a check. lines: [text, belongs?]. bad(which ones are on) says what's wrong
+export function choose(r, lines, { yes, no, next, after, points = 2, key = 'Check', code: mono = false }) {
+  const on = new Set(); let miss = 0; const all = lines.map(([t], i) => h('button', { type: 'button', class: 'kn-line', 'aria-pressed': 'false', onclick: (e) => { on.has(i) ? on.delete(i) : on.add(i); e.currentTarget.setAttribute('aria-pressed', String(on.has(i))); } }, h(mono ? 'code' : 'span', { text: t })));
+  r.row(btn(key, () => { if (!lines.every(([, ok], i) => on.has(i) === !!ok)) { miss++; r.wrong(); return r.say(typeof no === 'function' ? no(on) : no); } r.right(); r.add(miss === 0 ? points : miss < 3 ? points / 2 : 0); all.forEach((b, i) => { b.disabled = true; b.classList.add(lines[i][1] ? 'right' : 'off'); }); r.say(yes); r.next(next, after); }, 'go')); return h('div', { class: 'kn-lines no-voice' }, all);
+}
+// several quick questions about something that is shown. list: [what to show, question, options, why]
+export function several(r, list, last, after) { const ask = (i) => { const [show, q, opts, why] = list[i], place = h('div'), el = typeof show === 'function' ? show() : show; r.say(q); r.row(); r.show(...(Array.isArray(el) ? el : [el]), place); r.ask(opts, (ok) => { if (ok) r.add(1); r.say(`${ok ? 'Right.' : 'Not quite.'} ${why}`); r.next(i + 1 < list.length ? 'Next one' : last, () => (i + 1 < list.length ? ask(i + 1) : after())); }, place); }; ask(0); }
