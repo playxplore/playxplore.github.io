@@ -7,9 +7,10 @@ import { questions } from '../../lib/questions.js';
 import { svg, bead, thread, slab, text, C } from '../draw.js';
 import { nice } from '../rig.js';
 import { steer } from './steer.js';
+import { votes } from './votes.js';
 
 export async function build(root) {
-  const [book, d] = await Promise.all([load('rag'), load('rag-vectors')]), title = (id) => book.pages.find((p) => p.id === id).title;
+  const [book, d, v] = await Promise.all([load('rag'), load('rag-vectors'), load('rag-votes')]), title = (id) => book.pages.find((p) => p.id === id).title;
   const bars = (v) => h('div', { class: 'rag-numbers', role: 'img', 'aria-label': `The first ${v.length} of 384 numbers: ${v.slice(0, 4).join(', ')} and so on` }, v.map((x) => h('i', { title: String(x), style: `height:${Math.min(48, Math.abs(x) * 420)}px;${x < 0 ? 'align-self:end;background:var(--red)' : 'align-self:start;transform:translateY(-100%)'};` })));
   const pick = h('div', { class: 'row rag-asks' }), out = h('ol', { class: 'rag-near' });
   const show = (i) => { [...pick.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); const n = d.asks[i].near; out.replaceChildren(...d.pages.map((id, k) => [n[k], id]).sort((a, b) => b[0] - a[0]).slice(0, 4).map(([s, id], k) => h('li', { class: k ? null : 'first' }, h('span', { text: title(id) }), h('i', { style: `width:${Math.max(2, s * 100)}%` }), h('b', { text: s.toFixed(2) })))); };
@@ -25,6 +26,7 @@ export async function build(root) {
   }),
   h('div', { class: 'block' }, steer(d, book.pages)),
   block('What the numbers look like', 'These are the first 24 of the 384 numbers for “I lost my hat on Tindle Island. Where should I look for it?”. Up means above zero, down (red) means below.', bars(d.first), P('No single number means “hat” or “lost”. Only the whole list together says something, and only when you compare it with another list.')),
+  block('How do two lists become one number?', 'Put the question’s list next to a page’s list, and multiply the numbers that stand in the same place. Each result is a tiny vote for or against. Add up all 384, and you have the [[similarity]].', votes(v, book.pages)),
   block('Ask the real map', 'Tap a question. The bars show how [[similarity|similar]] its numbers are to those of each page: 1 would be the same meaning, around 0 has nothing to do with it.', pick, out, P('Look at the last one, the lost hat. The boats page comes first, and it’s wrong! “Tindle Island” is in the question, and that pulls it there. The next stations deal with exactly this kind of mistake.')),
   block('Three quick questions', null, questions('vectors', [
     { q: 'Which text is probably closest to “Where can I sleep?”', a: 1, pic: svg('A question looking for its neighbour', bead(160, 60, 'Where can I sleep?', { f: C.gold, w: 190 }), thread('M160,78V120', 4, C.red), bead(160, 128, '?', { w: 50 })), o: ['“Where can I swim?”', '“The guesthouse has four rooms.”', '“She sleeps well at night.”'], why: 'It’s the meaning that counts, not shared words. A good model puts the guesthouse closest. But no model is perfect, so test yours.' },
