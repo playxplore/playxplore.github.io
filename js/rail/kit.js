@@ -50,6 +50,19 @@ export const anatomy = (label, items) => h('ol', { class: 'rw-anatomy', 'aria-la
 export const table = (label, head, rows) => h('div', { class: 'rw-table' }, h('table', { 'aria-label': label }, h('thead', {}, h('tr', {}, head.map((t) => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c, i) => (i ? h('td', {}, c) : h('th', { scope: 'row' }, c))))))));
 export const listing = (lines, name) => h('figure', { class: 'rw-listing' }, name && h('figcaption', { text: name }), h('pre', {}, h('code', { text: lines.join('\n') })));
 
+// code whose lines can be tapped. lines: [text, what it means]. The meaning stands next to it
+export function tapcode(lines, name, first = 0) {
+  const says = h('div', { class: 'rw-linesays', role: 'status' }), all = lines.map(([t, m], i) => (m ? h('button', { type: 'button', class: 'ln', text: t, onclick: () => pick(i) }) : h('span', { class: 'ln', text: t || ' ' })));
+  const pick = (i) => { all.forEach((b, j) => b.classList.toggle('on', i === j)); says.replaceChildren(P(lines[i][1])); }; pick(first);
+  return h('div', { class: 'rw-tapcode' }, h('figure', { class: 'rw-listing' }, name && h('figcaption', { text: name }), h('div', { class: 'lines', tabindex: 0 }, all)), says);
+}
+// put things in the right order by tapping what comes next. items: in the right order. cls: how one looks
+export function sorter(items, mixed, { wrong, done, cls = '' }) {
+  const got = h('ol', { class: `rw-got ${cls}` }), left = h('div', { class: `rw-left ${cls}` }); let n = 0, over = false;
+  left.append(...mixed.map((i) => h('button', { type: 'button', class: 'rw-piece', text: items[i], onclick: (e) => { if (over) return; const b = e.currentTarget; if (items[i] !== items[n]) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return wrong(items[n], items[i]); } b.remove(); got.append(h('li', { text: items[n] })); if (++n === items.length) { over = true; left.remove(); done(); } } })));
+  return h('div', { class: 'rw-sorter' }, got, left);
+}
+
 /* ---------- the frame of a game with several parts ---------- */
 export function frame({ body, right, wrong, finish }, parts) {
   const hud = h('p', { class: 'hud' }), count = h('p', { class: 'rw-count no-voice', role: 'status' }), say = P('', 'say'), stage = h('div', { class: 'rw-stage' }), row = h('div', { class: 'row' }); let points = 0, tries = 0;

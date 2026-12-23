@@ -19,4 +19,13 @@ addWords({
   'tool call': ['Tool call', 'What an AI writes when it wants to use a tool: the name of the tool, and the values it needs.', 'Like a slip with an order: one train, number 2140.'],
   mcp: ['MCP', 'An agreed way for AI apps and tools to talk to each other. The letters stand for Model Context Protocol.', 'Like one kind of plug that fits every socket.'],
   standard: ['Standard', 'Something many people agree on, so that their parts fit together.', 'Like the size of a sheet of paper: every printer takes it.'],
+  host: ['Host', 'The app you use, with the AI in it. It decides which servers are connected, and asks you for permission.', 'Like the station: everything arrives there, and somebody is in charge.'],
+  client: ['Client', 'A part inside the host. There’s one for each server, and it only talks to that one.', 'Like a platform where only one line leaves.'],
+  'mcp server': ['MCP server', 'A program that offers tools and data in the MCP way. It can run on your computer or far away.', 'Like the place at the end of a line: you send something there, and something comes back.'],
+  stdio: ['stdio', 'A way for two programs on the same computer to talk: one writes lines of text, the other reads them.', 'Like passing notes across a table.'],
+  'streamable http': ['Streamable HTTP', 'The way MCP talks to a server far away. It uses the same requests as a web page.', 'Like sending letters: it works over any distance.'],
+  'json-rpc': ['JSON-RPC', 'The form that every MCP message has: a number, the name of what you want, and the details. It’s written in JSON.', 'Like a form with the same fields for everybody.'],
+  stateless: ['Stateless', 'The server doesn’t have to remember anything. Every message brings all that’s needed to understand it.', 'Like a ticket that says everything: any conductor can check it.'],
+  resource: ['Resource', 'Something to read that a server offers, such as a file or a timetable. The app decides if the AI gets it.', 'Like the leaflets in a station hall.'],
+  prompt: ['Prompt (in MCP)', 'A ready-made text that a server offers. You choose it, for example from a menu.', 'Like a form that’s filled in already, except for the name.'],
 });
