@@ -30,14 +30,17 @@ const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 /* ---------- the home page: choose a course, nothing else ---------- */
 
 export function home() {
-  return [
-    h('h1', {}, 'Choose a course'),
-    h('ul', { class: 'f-courses' }, COURSES.map((c) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'f-course', href: `#${c.id}` },
-      h('img', { src: c.cover.src, alt: '', width: 1280, height: 720 }),
-      h('span', {}, h('b', {}, c.name), h('span', { class: 'f-about' }, c.about), h('span', { class: 'f-count' }, built(c).length < all ? `Being built: ${built(c).length} of ${all} stations ready` : n ? `${n} of ${all} stations opened` : `${all} stations`)))); })),
-  ];
+  const two = (n) => String(n).padStart(2, '0');
+  return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
+    h('ul', { class: 'hm-list' }, COURSES.map((c, i) => { const n = opened(c.stations), all = c.stations.length; return h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
+      h('span', { class: 'hm-screen' }, h('img', { src: c.cover.src, alt: '', width: 1280, height: 720 })),
+      h('span', { class: 'hm-text' }, h('small', { 'aria-hidden': 'true' }, h('i', {}, two(i + 1)), ` / ${two(COURSES.length)}`), h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line), n ? h('span', { class: 'hm-count' }, `${n} of ${all} opened`) : null))); })))];
 }
-export const countReady = async () => {};      // nothing to mark on the home page
+// the ribbon and the 3D scenes come after the page itself. Without 3D graphics, the pictures stay
+export async function lively() {
+  const root = document.querySelector('.hm'); if (!root) return;
+  const { stage } = await import('./home/stage.js'); if (root.isConnected) await stage(root, COURSES);
+}
 
 /* ---------- a course: its stations as a path ---------- */
 

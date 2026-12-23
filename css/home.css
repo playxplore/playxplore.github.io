@@ -1,4 +1,4 @@
-/* The home page and the course path, in the same calm green as the stations. Every class here starts with "f-" (front). */
+/* The course path, in the same calm green as the stations ("f-" for front), and the home page ("hm-"), which has a look of its own. */
 .f-press { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; font-size: 20px; line-height: 1.25; text-align: center; text-decoration: none; padding: 15px 30px 16px; border-radius: 99px; box-shadow: 0 5px 0 #062321; margin-bottom: 5px; }
 .f-press:hover { background: #17504a; } .f-press:active { transform: translateY(5px); box-shadow: none; }
 
@@ -8,12 +8,21 @@
 .f-todo { --k: #cfe0da; --e: #a9c4bb; --m: #8fb0a7; color: #55766f; } .f-now { outline: 5px solid var(--gold); outline-offset: 5px; }
 a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filter: brightness(.96); } a:active > .f-coin { transform: translateY(8px); box-shadow: 0 0 0 var(--e); }
 
-/* ---------- home ---------- */
-.f-courses { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; }
-.f-course { display: grid; grid-template-columns: 1.2fr 1fr; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; transition: box-shadow .15s; }
-.f-course:hover { box-shadow: 0 0 0 4px var(--gold); } .f-course:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.f-course img { display: block; width: 100%; height: 100%; object-fit: cover; background: #050303; } .f-course > span { align-self: center; padding: 30px 34px; }
-.f-course b { display: block; font-weight: 800; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -.01em; } .f-about { display: block; margin: 14px 0 18px; color: var(--soft); } .f-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* ---------- home: a bright studio, a ribbon of glass, and a screen for every course (js/home/) ---------- */
+html:has(.hm) { background: radial-gradient(70vw 60vh at 82% 12%, #fbeef0, transparent 70%), radial-gradient(60vw 60vh at 8% 78%, #e4e2f6, transparent 70%), #ece8ec; min-height: 100%; } body:has(.hm) { --ink: #17141f; --soft: #57505f; background: none; overflow-x: clip; }
+main:has(.hm) { max-width: max(1240px, min(90vw, 1700px)); padding-top: 0; padding-bottom: 8px; } body:has(.hm) :is(.top, .foot) { max-width: max(1240px, min(90vw, 1700px)); }
+.hm { position: relative; } .hm h1 { font-size: clamp(32px, 3.4vw, 46px); margin: 0; max-width: none; }
+.hm-3d { position: absolute; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; } .hm-live .hm-3d { opacity: 1; }
+.hm-list { list-style: none; margin: clamp(44px, 8vh, 84px) auto 0; padding: 0 1.5vw; max-width: max(740px, calc((100vh - 420px) * 2.63 + 130px)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(56px, 8vw, 120px); }
+.hm-course { display: block; container-type: inline-size; text-decoration: none; border-radius: 28px; } .hm-course:focus-visible { outline: 3px solid #5b3fd6; outline-offset: 14px; }
+.hm-screen { display: block; aspect-ratio: 460 / 350; background: #101116; border-radius: 34px; padding: 11.5% 4% 4%; overflow: hidden; transition: background .3s; } .hm-screen img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; transition: opacity .3s; }
+.hm-live .hm-screen { background: none; } .hm-live .hm-screen img { opacity: 0; }
+.hm-text { display: block; margin-top: clamp(44px, 7.4vh, 72px); transition: opacity .25s; } .hm-text small { display: block; font-size: 16px; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; } .hm-text small i { font-style: normal; color: var(--ink); }
+.hm-text b { display: block; font-weight: 800; font-size: clamp(24px, 8.6cqw, 58px); line-height: 1.06; letter-spacing: -.022em; margin-top: 3px; text-wrap: balance; } .hm-line { display: block; font-size: 19px; line-height: 1.4; color: var(--soft); margin-top: 8px; } .hm-count { display: block; font-weight: 600; font-size: 16px; margin-top: 6px; }
+.hm-course:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .hm-leaving .hm-text, .hm-leaving h1 { opacity: 0; }
+@media (orientation: portrait), (max-width: 560px) { .hm-list { grid-template-columns: minmax(0, 1fr); max-width: min(560px, 78vw); padding: 0; gap: 84px; margin-top: 48px; } .hm-text { margin-top: 46px; } }
+@media (max-width: 560px) { .hm-list { max-width: none; padding: 0 16px; margin-top: 44px; } .hm-text { margin-top: 44px; } .hm-text b { font-size: clamp(30px, 10.4cqw, 40px); } .hm-line { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .hm-3d, .hm-screen, .hm-screen img, .hm-text { transition: none; } }
 
 /* ---------- a course ---------- */
 .f-head h1 { font-size: clamp(38px, 6vw, 64px); margin: 0 0 16px; } .f-head .lede { max-width: 62ch; color: var(--soft); }
@@ -28,7 +37,6 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 @media (max-width: 860px) {
   .f-split { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; } .f-side { order: -1; position: static; }
 }
-@media (max-width: 700px) { .f-course { grid-template-columns: minmax(0, 1fr); } .f-course img { height: auto; } .f-course > span { padding: 22px 22px 26px; } }
 @media (max-width: 520px) {
   .f-path { padding-left: 4px; } .f-path li { padding-left: calc(var(--x) * .4); } .f-stop { gap: 16px; } .f-stop .f-coin { width: 70px; height: 63px; } .f-stop b { font-size: 20px; } .f-teach { font-size: 16px; } .f-part h2 { font-size: 22px; padding: 12px 18px 15px; }
 }

@@ -1,17 +1,28 @@
 // Turns a sentence into speech, in the visitor's own browser: Paradee-8M, a tiny voice model (vendor/paradee/). Runs in a worker, so the page stays smooth.
-// Message in: { id, text, gb }. Out: { id, wav, times } with the start of every word in seconds, or { id, error }. { part } says how much is loaded.
+// Message in: { id, text, gb }. Out: { id, wav, times } with the start of every word in seconds, or { id, error }. { part } says how much is loaded. { hold } stops the downloads, or lets them go on.
 import { MisakiEnglish } from '../../vendor/paradee/misaki-en.js';
 
 // The files of the voice stay in the browser, so they are downloaded once. Raise the number when a file in vendor/paradee or vendor/ort changes.
 const STORE = 'edulater-voice-1', shelf = (async () => { try { for (const k of await caches.keys()) if (k.startsWith('edulater-voice-') && k !== STORE) await caches.delete(k); return await caches.open(STORE); } catch { return null; } })(), pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const here = (f) => new URL(`../../vendor/${f}`, import.meta.url).href;
-// a file as bytes. onPart hears how many have come. If the line drops or the server is busy, it asks again
-const bytes = async (f, onPart) => {
+// While a film loads, the downloads of the voice stop, so that the film gets the whole line. hold(false) lets them go on
+let held = null; const running = new Set();
+export const hold = (yes) => { if (yes === !!held) return; if (yes) { let go; held = new Promise((ok) => { go = ok; }); held.go = go; running.forEach((r) => r.abort()); } else { held.go(); held = null; } };
+// a file as bytes. onPart hears how many have come. If the line drops, the server is busy or a film goes first, it goes on later. full: the size of the
+// file. GitHub sends it packed, but a rest only unpacked, so it asks for the rest only where that is less to load than starting again
+const bytes = async (f, onPart, full = 0) => {
   const url = here(f), box = await shelf, old = await box?.match(url).catch(() => null); if (old) { const b = new Uint8Array(await old.arrayBuffer()); onPart?.(b.length); return b; }
-  for (let turn = 0; ; turn++) { try {
-    const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw new Error(`${f}: ${r.status}`); const parts = []; let n = 0; for (const s = r.body.getReader(); ;) { const { done, value } = await s.read(); if (done) break; parts.push(value); n += value.length; onPart?.(n); }
-    const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; } box?.put(url, new Response(all.slice(), { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } })).catch(() => {}); return all;
-  } catch (e) { if (turn > 3) throw e; await pause(600 * 2 ** turn); } }
+  let parts = [], n = 0, packed = 0, tag = '', turn = 0; const again = () => { parts = []; n = 0; }, mark = (r) => (r.headers.get('ETag') || '').replace(/^W\//, '');
+  for (;;) {
+    while (held) await held; if (!(full && tag && n && full - n < packed)) again(); const stop = new AbortController(); running.add(stop);
+    try {
+      const r = await fetch(url, { priority: 'low', signal: stop.signal, headers: n ? { Range: `bytes=${n}-` } : {} }); if (!r.ok) { if (n) again(); throw new Error(`${f}: ${r.status}`); }
+      if (n && (r.status !== 206 || r.headers.get('Content-Encoding') || mark(r) !== tag || !r.headers.get('Content-Range')?.startsWith(`bytes ${n}-`))) { if (r.status === 206) { tag = ''; again(); stop.abort(); continue; } again(); }
+      if (!n) { packed = +r.headers.get('Content-Length') || 0; tag = r.headers.get('Accept-Ranges') === 'bytes' ? mark(r) : ''; }
+      for (const s = r.body.getReader(); ;) { const { done, value } = await s.read(); if (done) break; parts.push(value); n += value.length; onPart?.(n); } if (full && n !== full) { again(); throw new Error(`${f}: ${n} bytes`); }
+      const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; } box?.put(url, new Response(all.slice(), { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } })).catch(() => {}); return all;
+    } catch (e) { if (stop.signal.aborted) continue; if (++turn > 4) throw e; await pause(300 * 2 ** turn); } finally { running.delete(stop); }
+  }
 };
 const json = async (f) => JSON.parse(new TextDecoder().decode(await bytes(f))), VOICE = { us: 0, gb: 1 }, RATE = 24000, FRAME = 600;
 // words that no dictionary has, [American, British], in the alphabet of misaki (A as in day, I as in eye, O and Q as in go, W as in now)
@@ -52,7 +63,7 @@ let model = null, queue = Promise.resolve();
 const wav = (a) => { const v = new DataView(new ArrayBuffer(44 + a.length * 2)), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); s(0, 'RIFF'); v.setUint32(4, 36 + a.length * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, a.length * 2, true); for (let i = 0; i < a.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, a[i] * 1.25)) * 32767, true); return v.buffer; };
 const start = () => (model ||= (async () => {
   const size = { net: 8462527, run: 12361745 }, got = { net: 0, run: 0 }, tell = (k) => (n) => { got[k] = n; postMessage({ part: Math.min(1, (got.net + got.run) / (size.net + size.run)) }); };
-  const [ort, net, run] = await Promise.all([import('../../vendor/ort/ort.wasm.min.mjs'), bytes('paradee/paradee-8m.onnx', tell('net')), bytes('ort/ort-wasm-simd-threaded.wasm', tell('run')), json('paradee/vocab.json').then((v) => { vocab = v; })]);
+  const [ort, net, run] = await Promise.all([import('../../vendor/ort/ort.wasm.min.mjs'), bytes('paradee/paradee-8m.onnx', tell('net'), size.net), bytes('ort/ort-wasm-simd-threaded.wasm', tell('run'), size.run), json('paradee/vocab.json').then((v) => { vocab = v; })]);
   ort.env.wasm.wasmPaths = here('ort/'); ort.env.wasm.wasmBinary = run.buffer; ort.env.wasm.numThreads = 1; ort.env.logLevel = 'error'; return { ort, net: await ort.InferenceSession.create(net, { executionProviders: ['wasm'] }) };
 })().catch((e) => { model = null; throw e; }));
 const make = async ({ text, gb }) => {
@@ -60,4 +71,4 @@ const make = async ({ text, gb }) => {
   const out = await net.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(ids.map(BigInt)), [1, ids.length]), speed: new ort.Tensor('float32', new Float32Array([1]), [1]), voice: new ort.Tensor('int64', BigInt64Array.from([BigInt(gb ? VOICE.gb : VOICE.us)]), [1]) }), d = out['/Clip_output_0'].data, t = [0]; for (const x of d) t.push(t.at(-1) + x * FRAME / RATE);
   const a = out.waveform.data; let i = 0, j = a.length; while (i < j && Math.abs(a[i]) < 0.006) i++; while (j > i && Math.abs(a[j - 1]) < 0.006) j--; i = Math.max(0, i - 700); j = Math.min(a.length, j + 1900); return { wav: wav(a.subarray(i, j)), times: at.map((k) => Math.max(0, Math.round((t[k] - i / RATE) * 100) / 100)) };
 };
-if (typeof WorkerGlobalScope !== 'undefined') self.onmessage = ({ data }) => { const job = async () => { try { const r = await make(data); postMessage({ id: data.id, ...r }, r.wav ? [r.wav] : []); } catch (e) { postMessage({ id: data.id, error: String(e?.message || e) }); } }; queue = queue.then(job); };
+if (typeof WorkerGlobalScope !== 'undefined') self.onmessage = ({ data }) => { if (data.hold != null) return hold(data.hold); const job = async () => { try { const r = await make(data); postMessage({ id: data.id, ...r }, r.wav ? [r.wav] : []); } catch (e) { postMessage({ id: data.id, error: String(e?.message || e) }); } }; queue = queue.then(job); };

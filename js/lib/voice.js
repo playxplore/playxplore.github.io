@@ -25,14 +25,17 @@ export const onLoad = (f) => { wants.add(f); f(loaded, !!now, broken, hint); ret
 // the speaker works beside the page. If it stumbles before it ever spoke (a file didn't come through), a new one takes over its work, a few times
 let falls = 0; const give = () => { broken = true; news(); asked.forEach(({ ok }) => ok({ error: 'the voice can’t run here' })); asked.clear(); };
 const fall = (why) => { if (!maker) return; maker.terminate?.(); maker = null; console.warn('voice', why); if (++falls > 4) return give(); setTimeout(() => { try { asked.forEach(({ job }) => worker().postMessage(job)); } catch { give(); } }, 500 * 2 ** falls); };
-const worker = () => { if (maker) return maker; const m = maker = new Worker(new URL('speaker.js', import.meta.url), { type: 'module' });
-  m.onmessage = ({ data }) => { if (m !== maker) return; if (data.part != null) { if (loaded < 1) { loaded = Math.min(0.99, data.part); news(); } return; } if (data.error && loaded < 1) return fall(data.error); if (loaded < 1) { loaded = 1; news(); } const a = asked.get(data.id); asked.delete(data.id); a?.ok(data); };
+const worker = () => { if (maker) return maker; const m = maker = new Worker(new URL('speaker.js', import.meta.url), { type: 'module' }); if (held) m.postMessage({ hold: true });
+  m.onmessage = ({ data }) => { if (m !== maker) return; if (data.part != null) { if (loaded < 1) { loaded = Math.max(loaded, Math.min(0.99, data.part)); news(); } return; } if (data.error && loaded < 1) return fall(data.error); if (loaded < 1) { loaded = 1; news(); } const a = asked.get(data.id); asked.delete(data.id); a?.ok(data); };
   m.onerror = (e) => { if (m === maker) fall(e.message || 'the speaker didn’t start'); }; return m; };
 // the speech for a sentence: { url, times }, or null if this browser can't make it. The last ones are kept
 const make = (text, gb) => { const k = `${gb ? 'gb' : 'us'} ${text}`; if (kept.has(k)) { const v = kept.get(k); kept.delete(k); kept.set(k, v); return v; } if (!broken && (typeof Worker !== 'function' || typeof WebAssembly !== 'object')) { broken = true; news(); } if (broken) return Promise.resolve(null);
   const v = new Promise((ok) => { const job = { id: ++count, text, gb }; asked.set(job.id, { ok, job }); try { if (!falls || maker) worker().postMessage(job); } catch { give(); } }).then((r) => { if (r.error) { console.warn('voice', r.error); kept.delete(k); return null; } return r.wav ? { url: URL.createObjectURL(new Blob([r.wav], { type: 'audio/wav' })), times: r.times } : { times: [] }; }); kept.set(k, v); if (kept.size > 48) { const [old, x] = kept.entries().next().value; kept.delete(old); x.then((y) => y?.url && setTimeout(() => URL.revokeObjectURL(y.url), 60000)); } return v; };
 // gets the voice ready while the page loads, with the words of this course, so that it answers at once
 export const warm = () => { make('Ready.', british()); };
+// A film goes first: while one is loading, the download of the voice waits. But not when somebody is waiting for the voice
+let held = false; const hold = (yes) => { if (yes === held || (yes && (loaded >= 1 || now))) return; held = yes; maker?.postMessage({ hold: yes }); };
+const film = (e) => { const v = e.target.closest?.('video'); if (!v) return; const b = v.buffered, all = b.length && v.duration && b.end(b.length - 1) >= v.duration - 0.5; if (e.type === 'play') stop(); if (/^(play|waiting)$/.test(e.type)) hold(!all); else if (e.type !== 'progress' || all) hold(false); };
 const player = globalThis.Audio ? new Audio() : {}; player.preload = 'auto'; let unlocked = false;
 // a phone only lets a page speak after a tap: the first tap opens the one player that everything uses
 // (a moment of real silence: on an iPhone a muted sound wouldn't count)
@@ -46,7 +49,7 @@ const clip = (job, url, times, light1) => new Promise((ok) => {
 export function stop() { const j = now; now = null; if (!j) return; j.dead = true; j.quit?.(); settle(); tip(''); j.done?.(false); }
 // say everything in these elements, one after the other. Returns true when it got to the end
 export function speak(list) {
-  stop(); const job = { dead: false, quit: null }, gb = british(), parts = [list].flat().flatMap((x) => { const src = typeof x === 'string' ? { text: x, at: [] } : read(x); return sentences(src.text).map((s) => ({ ...s, src, el: typeof x === 'string' ? null : x })); }); now = job;
+  stop(); hold(false); const job = { dead: false, quit: null }, gb = british(), parts = [list].flat().flatMap((x) => { const src = typeof x === 'string' ? { text: x, at: [] } : read(x); return sentences(src.text).map((s) => ({ ...s, src, el: typeof x === 'string' ? null : x })); }); now = job;
   return new Promise((done) => {
     job.done = done; if (loaded < 1 && !broken) news(); (async () => {
       for (const [n, p] of parts.entries()) {
@@ -58,4 +61,4 @@ export function speak(list) {
     })();
   });
 }
-if (globalThis.document) { addEventListener('online', () => { if (broken) { broken = false; falls = 0; news(); warm(); } }); addEventListener('hashchange', stop); addEventListener('pagehide', stop); document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); }); document.addEventListener('play', (e) => { if (e.target.tagName === 'VIDEO') stop(); }, true); }
+if (globalThis.document) { addEventListener('online', () => { if (broken) { broken = false; falls = 0; news(); warm(); } }); addEventListener('hashchange', () => { stop(); hold(false); }); for (const t of ['play', 'waiting', 'progress', 'suspend', 'pause', 'ended', 'error']) document.addEventListener(t, film, true); addEventListener('pagehide', stop); document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); }); }
