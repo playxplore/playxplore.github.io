@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race, language, onLanguage, tabs } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, words, cook, arrow } from '../draw.js';
 import { figure, actor } from '../cast.js';
 import { repair } from './repair.js';
@@ -16,6 +16,7 @@ export async function build(root) {
   const [data, labs] = await Promise.all([load('kitchen'), load('kitchen-labs')]);
   root.append(...film(['stall', 'belt']), chat(data), sheet(
     newWords('retry', 'validation', 'json', 'schema', 'token'),
+    movie('kitchen-nonsense', 'The AI sends nonsense', 30),
     block('It means well, but it doesn’t always fit', 'You ask an AI for data, and mostly you get exactly what you wanted. But sometimes there’s a friendly sentence in front, a word instead of a number, or a dish that doesn’t exist. That’s normal. So check every answer at the door. And if it doesn’t fit, send back the error message. An AI can read it, and it often repairs its own mistake.',
       flow('How you get a good answer in three pictures', [
         ['The AI answers', pic('A parrot talks', at(74, 90, figure('parrot', 'talk'), 0.64), bubble(238, 54, 146, 'bowls: "two"'))],

@@ -10,7 +10,7 @@ import { kitchen } from '../scene.js';
 import { timeline } from '../timeline.js';
 import { race } from '../code.js';
 import { pic, at, pot, bowl, cook, clock, arrow, words } from '../draw.js';
-import { spot } from '../level.js';
+import { spot, movie } from '../level.js';
 import { rush } from './rush.js';
 
 const NAMES = ['Aiko', 'Ben', 'Chen', 'Dana', 'Emil', 'Fay'];
@@ -18,6 +18,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['belt', 'stall']), opening(), h('div', { class: 'kn-sheet' },
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['blocking', 'async', 'api call', 'i/o', 'thread'].map((w) => term(w))),
+    movie('kitchen-cook', 'One cook, many pots', 33),
     block('Your program is this kitchen', 'A program usually has one pair of hands: a [[thread]]. When it asks an AI for an answer, that’s an [[api call|API call]], and the answer takes a while. The hands have nothing to do in that time. If they stand there anyway, we call it [[blocking]]. If they do something else, it’s [[async]].',
       h('ol', { class: 'flow', 'aria-label': 'Waiting well in three pictures' }, [
         ['Start something', pic('The cook puts noodles into a pot', at(86, 98, cook(), 1.15), arrow(142, 92, 34), at(236, 104, pot({ hot: false }), 1.15))],

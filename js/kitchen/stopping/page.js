@@ -7,7 +7,7 @@ import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { kitchen } from '../scene.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, words, pot, cook } from '../draw.js';
 import { figure } from '../cast.js';
 import { orders } from './orders.js';
@@ -17,6 +17,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['stall']), counter(), sheet(
     newWords('cancel', 'abortsignal', 'finally', 'await', 'timeout'),
+    movie('kitchen-stopping', 'Stop!', 32),
     block('Stopping is a skill, too', 'A guest closes the page while the AI is still writing. A search is out of date because somebody has typed one more letter. Then you want to [[cancel]] what’s running, because it costs money and time. But you can’t just pull the plug. Whoever is cooking must get the chance to turn off the gas.',
       flow('A good stop in three pictures', [
         ['Somebody says stop', pic('A guest is cross, a bell rings', at(92, 90, figure('guest1', 'cross', 250, 142), 0.6), bell(232, 88, 1.1))],

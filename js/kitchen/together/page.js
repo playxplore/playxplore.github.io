@@ -9,7 +9,7 @@ import { shift } from '../shift.js';
 import { kitchen } from '../scene.js';
 import { timeline } from '../timeline.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, pot, cook, bowl, arrow, clock, words } from '../draw.js';
 import { plan } from './plan.js';
 
@@ -18,6 +18,7 @@ export async function build(root) {
   const data = await load('kitchen'), tray = (x, y, list) => `<g transform="translate(${x} ${y})"><rect x="-86" y="6" width="172" height="13" rx="6" fill="#8a5230" stroke="#24121a" stroke-width="2.500"/>${list.map((b, i) => at(-55 + i * 55, -12, b, 0.62)).join('')}</g>`;
   root.append(...film(['cork']), table(), sheet(
     newWords('gather', 'promise', 'task', 'dependency', 'await'),
+    movie('kitchen-together', 'All at once', 32),
     block('One call, one tray', '[[gather|asyncio.gather]] in Python and Promise.all in TypeScript do the same: they start everything at once, and give you back one list with all the answers. The slowest dish decides how long it takes.',
       flow('Many at once in three pictures', [
         ['Put everything on at once', pic('Three pots start together', at(66, 108, pot({ done: 0.1 }), 0.95), at(160, 108, pot({ done: 0.1 }), 0.95), at(254, 108, pot({ done: 0.1 }), 0.95))],

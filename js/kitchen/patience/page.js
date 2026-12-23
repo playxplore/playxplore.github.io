@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, words, clock, cook, arrow } from '../draw.js';
 import { crate } from '../figures.js';
 import { figure, actor } from '../cast.js';
@@ -18,6 +18,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['store', 'stall', 'belt']), waves(), sheet(
     newWords('timeout', 'retry', 'backoff', 'jitter', 'idempotent', 'rate limit'),
+    movie('kitchen-patience', 'Wait, retry, give up', 34),
     block('Be patient, but not for ever', 'Other computers get tired, too. They’re overloaded, they restart, a line breaks. Often it helps to ask again. But how? You need three things: a [[timeout]], so that you never wait for ever. A pause that gets longer each time, the [[backoff]]. And a last try, after which you say clearly that it didn’t work.',
       flow('Patience in three pictures', [
         ['Don’t wait for ever', pic('A cook looks at a clock', at(104, 98, cook('bored'), 1.15), at(226, 84, clock(34, 200)))],

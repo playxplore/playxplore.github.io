@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, words } from '../draw.js';
 import { figure, actor } from '../cast.js';
 import { nights } from './nights.js';
@@ -17,6 +17,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['stall', 'belt']), service(), sheet(
     newWords('tool', 'tool loop', 'timeout', 'validation', 'exception', 'retry'),
+    movie('kitchen-toolloop', 'The tool loop', 36),
     block('The AI asks, your code acts', 'An AI can only write text. It can’t look into your order book, and it can’t send an email. But you can tell it which [[tool|tools]] there are. Then it writes: please run find_order for Ben. Your code does that, sends the result back, and asks again. That’s the whole [[tool loop]]. It’s the heart of every program that people call an agent.',
       flow('One round of the loop', [
         ['The AI wants a tool', pic('A parrot asks for a tool', at(74, 90, figure('parrot', 'talk'), 0.64), bubble(236, 54, 156, 'price("ramen")'))],

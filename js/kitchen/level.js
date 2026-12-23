@@ -10,7 +10,7 @@ export const flow = (label, list) => h('ol', { class: 'flow', 'aria-label': labe
 export const spot = (art) => { const d = h('div', { class: 'kn-spot', 'aria-hidden': 'true' }); d.innerHTML = art; return d; };
 export const sheet = (...parts) => h('div', { class: 'kn-sheet' }, parts);
 // the anime film of a level, on a cinema screen (made with films/anime.mjs)
-export const movie = (id, name, seconds) => h('div', { class: 'kn-cinema' }, film(id, name, seconds));
+export const movie = (id, name, seconds) => h('div', { class: 'kn-cinema' }, film(id, name, seconds), P('The pictures were painted with an AI, Nano Banana 3. Our own code makes them move.', 'kn-credit'));
 // the dark panel under a kitchen: buttons and what happened
 export const panel = (...parts) => h('div', { class: 'kn-under' }, parts);
 export const dial = (label, min, max, step, value, show, change) => { const out = h('output', { text: show(value) }), input = h('input', { type: 'range', min, max, step, value, 'aria-label': label, oninput: () => { out.textContent = show(+input.value); change(+input.value); } }), el = h('label', { class: 'kn-dial' }, h('span', { text: label }), out, input); el.input = input; return el; };

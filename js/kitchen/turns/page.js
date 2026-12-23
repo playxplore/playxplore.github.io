@@ -7,7 +7,7 @@ import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { kitchen } from '../scene.js';
 import { code, language, onLanguage, tabs } from '../code.js';
-import { title, newWords, flow, sheet, spot } from '../level.js';
+import { title, newWords, flow, sheet, spot, movie } from '../level.js';
 import { pic, at, pot, cook, bowl, arrow, clock, words } from '../draw.js';
 import { loop } from './loop.js';
 
@@ -15,6 +15,7 @@ export async function build(root) {
   const data = await load('kitchen'), note = (x, y, t, on) => `<g transform="translate(${x} ${y})"><rect x="-32" y="-15" width="64" height="30" rx="4" fill="${on ? '#ffc53d' : '#fffdf4'}" stroke="#24121a" stroke-width="2.500"/>${words(0, 6, t)}</g>`;
   root.append(...film([]), walk(data), sheet(
     newWords('coroutine', 'await', 'event loop', 'task', 'async'),
+    movie('kitchen-turns', 'Who’s next?', 32),
     block('Await means: I’ll wait, go and help someone else', 'A function with async in front of it is a [[coroutine]]. It can stop in the middle and go on later. The word [[await]] marks the places where it stops. Then the [[event loop]] looks at its list, and picks someone who is ready to go on.',
       flow('What await does in three pictures', [
         ['Aiko’s order comes to an await', pic('The cook at a pot that begins to boil', at(110, 98, cook(), 1.1), at(218, 104, pot({ done: 0.1 }), 1.1))],

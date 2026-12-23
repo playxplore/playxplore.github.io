@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, bowl, clock, words, cook, arrow } from '../draw.js';
 import { figure, actor } from '../cast.js';
 import { belt } from './belt.js';
@@ -15,6 +15,7 @@ export async function build(root) {
   const data = await load('kitchen'), talk = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="14" fill="#fffdf4" stroke="#24121a" stroke-width="3"/>${words(x + w / 2, y + 26, t, { s: 17 })}`;
   root.append(...film(['stall', 'belt']), seats(), sheet(
     newWords('streaming', 'async generator', 'token', 'await'),
+    movie('kitchen-stream', 'Bowl by bowl', 33),
     block('Same time, better feeling', 'An AI writes its answer one [[token]] after the other. You can wait until all of it is there, or you can show every piece as soon as it comes. That’s called [[streaming]]. The last word comes at the same moment. But the guest has something to read almost at once, and that changes everything.',
       flow('Streaming in three pictures', [
         ['The AI hands out small pieces', pic('The cook hands out three small bowls', at(66, 98, cook(), 1), arrow(112, 90, 28), at(184, 100, bowl, 0.6), at(236, 100, bowl, 0.6), at(288, 100, bowl, 0.6))],

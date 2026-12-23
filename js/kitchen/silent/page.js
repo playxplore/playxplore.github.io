@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race, language, onLanguage, tabs, code } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, words, pot } from '../draw.js';
 import { figure, actor } from '../cast.js';
 import { hunt } from './hunt.js';
@@ -17,6 +17,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['stall', 'store']), house(), sheet(
     newWords('exception', 'traceback', 'log', 'runtime'),
+    movie('kitchen-silent', 'No silent errors', 34),
     block('The worst error is the quiet one', 'An [[exception]] is loud by nature. It climbs up through your program, and if nobody catches it, everything stops and you see a [[traceback]]. That’s annoying, but honest. It gets dangerous when somebody catches it and says nothing. Then the program goes on with wrong numbers, and you hear about it weeks later, from an angry guest.',
       flow('Three things that can happen to an error', [
         ['Nobody catches it: loud', pic('Smoke and an alarmed owl', at(92, 92, figure('owl', 'alarm'), 0.64), smoke(238, 88, 1.35))],

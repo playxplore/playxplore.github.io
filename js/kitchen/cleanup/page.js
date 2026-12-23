@@ -7,7 +7,7 @@ import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { kitchen } from '../scene.js';
 import { race, language, onLanguage, tabs, code } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, pot, cook, arrow, words } from '../draw.js';
 import { tap, box } from '../crew.js';
 import { taps } from './taps.js';
@@ -16,6 +16,7 @@ export async function build(root) {
   const data = await load('kitchen'), door = '<g stroke="#24121a" stroke-width="3.500" stroke-linejoin="round"><rect x="-30" y="-54" width="60" height="104" fill="#8a5230"/><path d="M-30 -54L6 -42V62L-30 50Z" fill="#c98848"/><circle cx="-4" cy="8" r="4" fill="#edc766"/></g>', fire = '<path d="M0 34Q-30 26 -24 -4Q-14 4 -12 -8Q-14 -34 8 -48Q4 -26 18 -16Q32 0 22 18Q16 34 0 34Z" fill="#f07a35" stroke="#24121a" stroke-width="3.500" stroke-linejoin="round"/><path d="M0 30Q-14 22 -8 6Q0 10 2 -4Q14 6 10 20Q8 30 0 30Z" fill="#ffd45e"/>';
   root.append(...film([]), evening(), sheet(
     newWords('resource', 'leak', 'context manager', 'finally'),
+    movie('kitchen-cleanup', 'Always clean up', 35),
     block('Open, use, close. In every case', 'Files, connections and lines to an AI are like taps: you open them, use them, and close them. The last step gets lost easily, because an error jumps right over it. A forgotten tap is called a [[leak]]. One hurts nobody. After a few hundred, your app stands still, and nobody knows why.',
       flow('How a leak happens in three pictures', [
         ['Something gets opened', pic('A cook next to an open tap', at(96, 98, cook(), 1.15), at(214, 92, tap(true), 1.15))],

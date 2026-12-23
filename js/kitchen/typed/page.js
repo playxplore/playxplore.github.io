@@ -6,7 +6,7 @@ import { questions } from '../../lib/questions.js';
 import { load } from '../../lib/data.js';
 import { play } from '../../lib/sound.js';
 import { race, language, onLanguage, tabs, code } from '../code.js';
-import { title, newWords, flow, sheet, panel, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, spot, movie } from '../level.js';
 import { pic, at, words, arrow } from '../draw.js';
 import { crate } from '../figures.js';
 import { figure, actor } from '../cast.js';
@@ -17,6 +17,7 @@ export async function build(root) {
   const [data, labs] = await Promise.all([load('kitchen'), load('kitchen-labs')]);
   root.append(...film(['store', 'belt', 'stall']), office(labs), sheet(
     newWords('type', 'type checker', 'type hint', 'runtime', 'json'),
+    movie('kitchen-typed', 'What types can do', 31),
     block('An inspector who comes before the guests', 'With types, you write down what you mean: bowls is a whole number, dish is a text. A [[type checker]] reads your code before it runs, and finds every place where that doesn’t fit. It’s fast, it never gets tired, and it finds the mistakes that people overlook.',
       flow('What a type checker does in three pictures', [
         ['You write down what you mean', pic('A label on a jar', note(160, 56, 210, 'bowls: int'), note(160, 112, 210, 'dish: str'))],

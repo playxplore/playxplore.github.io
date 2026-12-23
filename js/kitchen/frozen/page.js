@@ -9,7 +9,7 @@ import { shift } from '../shift.js';
 import { kitchen } from '../scene.js';
 import { timeline } from '../timeline.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, pot, cook, arrow, clock, ice, words } from '../draw.js';
 import { hunt } from './hunt.js';
 
@@ -17,6 +17,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film([]), freezer(), sheet(
     newWords('blocking', 'await', 'event loop', 'thread'),
+    movie('kitchen-frozen', 'The frozen kitchen', 35),
     block('Async in front doesn’t make it async inside', 'You can write async in front of a function and still stop the whole kitchen. All it takes is one line that waits, or calculates for a long time, without an [[await]]. Then the [[event loop]] can’t call anybody. Other answers are ready, but nobody picks them up.',
       flow('How a kitchen freezes in three pictures', [
         ['Everything flows', pic('A cook and three pots', at(56, 110, pot({ done: 0.4 }), 0.82), at(132, 110, pot({ done: 0.7 }), 0.82), at(208, 110, pot({ done: 0.2 }), 0.82), at(280, 100, cook(), 0.85))],

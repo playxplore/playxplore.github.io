@@ -9,7 +9,7 @@ import { shift } from '../shift.js';
 import { kitchen } from '../scene.js';
 import { timeline } from '../timeline.js';
 import { race } from '../code.js';
-import { title, newWords, flow, sheet, panel, dial, spot } from '../level.js';
+import { title, newWords, flow, sheet, panel, dial, spot, movie } from '../level.js';
 import { pic, at, pot, cook, arrow, words } from '../draw.js';
 import { crate } from '../figures.js';
 import { figure } from '../cast.js';
@@ -19,6 +19,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['store', 'belt']), gas(), sheet(
     newWords('rate limit', '429', 'semaphore', 'api call'),
+    movie('kitchen-limits', 'Not too much at once', 30),
     block('More isn’t always faster', 'Now you know how to start a hundred things at once. Please don’t. Almost every API has a [[rate limit]]. If you ask too much at once, it sends back the number [[429]], and you get nothing. A [[semaphore]] is a gate in front of it: only a few go through, and the next one follows as soon as one comes back.',
       flow('A gate in three pictures', [
         ['Too many at once', pic('Many crates and an angry supplier', at(226, 92, figure('cat', 'angry'), 0.66), at(36, 60, crate(), 0.9), at(92, 54, crate('#b8743c'), 0.9), at(56, 108, crate('#d9a05e'), 0.9), at(116, 110, crate(), 0.9))],
