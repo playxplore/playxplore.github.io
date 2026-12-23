@@ -4,7 +4,7 @@ import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { railway, CODES } from '../railway.js';
-import { pic, at, text, note, station, board, picks, words, sheet, opening, answer, json, kind, code, wait } from '../kit.js';
+import { pic, at, text, note, station, board, picks, words, sheet, opening, answer, json, kind, code, wait, cinema } from '../kit.js';
 import { vista, field, rails, engine, runner } from '../scene.js';
 import { read, TRIP } from './read.js';
 
@@ -17,6 +17,7 @@ const CASES = [
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('response', 'Reading the answer', 37),
     words('status code', 'json', 'body'),
     block('The first digit tells you most', 'There are many status codes, and nobody knows them all. Look at the first digit, and you know whose turn it is. (A 3 is rarer: the thing has moved, and the answer says where.)', h('div', { class: 'rw-three' }, picks([
       ['2: it worked', '200 is the usual one. 201 means that something new was made, such as a message.', pic('A signal shows green', lamp(0, 110) + note(214, 60, '200', 74))], ['4: you change something', '400: the request makes no sense. 401: who are you? 404: this doesn’t exist.', pic('A signal shows yellow', lamp(1, 110) + note(214, 84, '404', 74))], ['5: they have a problem', '500: their program broke. 503: not available now. Try again in a while.', pic('A signal shows red', lamp(2, 110) + note(214, 108, '503', 74))],

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:01.030 --> 00:00:03.776
+A request is only a few lines of text.
+
+00:00:03.776 --> 00:00:05.579
+Let's load one onto a train.
+
+00:00:05.809 --> 00:00:07.128
+First, the method.
+
+00:00:07.128 --> 00:00:07.905
+GET means:
+
+00:00:07.905 --> 00:00:09.020
+give me something.
+
+00:00:09.020 --> 00:00:09.900
+POST means:
+
+00:00:09.900 --> 00:00:11.109
+here's something for you.
+
+00:00:11.339 --> 00:00:12.468
+Then the address.
+
+00:00:12.468 --> 00:00:15.046
+It says which part of the program should do the work.
+
+00:00:16.576 --> 00:00:18.579
+The headers are short notes, like:
+
+00:00:18.579 --> 00:00:20.300
+my load is written in JSON.
+
+00:00:20.530 --> 00:00:22.342
+And sometimes there's a body.
+
+00:00:22.342 --> 00:00:23.375
+That's the load:
+
+00:00:23.375 --> 00:00:25.551
+who gets the message, and what it says.
+
+00:00:27.181 --> 00:00:29.578
+Method, address, headers, body.
+
+00:00:29.578 --> 00:00:32.081
+If one of them is wrong, you get an error back.

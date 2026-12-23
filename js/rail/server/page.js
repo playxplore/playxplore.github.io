@@ -4,7 +4,7 @@ import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
-import { pic, at, note, arrow, station, words, sheet, opening, chips, tapcode, listing, table, code } from '../kit.js';
+import { pic, at, note, arrow, station, words, sheet, opening, chips, tapcode, listing, table, code, cinema } from '../kit.js';
 import { mast } from '../aitool/page.js';
 import { valley } from '../scene.js';
 import { CODE, SAID, MADE_WITH } from './recorded.js';
@@ -21,6 +21,7 @@ const lines = (l) => CODE[l].trimEnd().split('\n').map((t) => [t, MEAN[l].find((
 export async function build(root) {
   const show = h('div', { class: 'rw-swap' }), pick = (i) => show.replaceChildren(tapcode(lines(LANG[i]), FILES[i], i ? 8 : 9)); pick(0);
   root.append(top(), sheet(
+    cinema('server', 'Build your own server', 37),
     words('sdk', 'mcp server', 'stdio'),
     block('The whole server', 'It has one tool. You write what the tool does, and a kit called an [[sdk|SDK]] does the rest: lists, messages, checks. Tap a line to see what it’s for.', chips('Language', NAMES, 0, pick), show, P('Both files do the same. Take the language you know. If you know none, Python is easier to read.')),
     h('div', { class: 'block' }, own()),

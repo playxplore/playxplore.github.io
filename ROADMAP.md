@@ -182,7 +182,7 @@ Flowers are drawn from their real measurements. You win seeds instead of beads. 
 
 # Course 5: how APIs and MCP work
 
-Status: planned on 23 December 2026. Look: a mountain railway, like on an old travel poster. All 13 levels and the final boss are built (24 December), without films so far. The course is hidden
+Status: planned on 23 December 2026. Look: a mountain railway, like on an old travel poster. All 13 levels, 12 films (levels 1 to 12) and the final boss are built (24 December). The course is hidden
 from the start page (`hidden` in `js/courses.js`), and its address is `#apis`. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
 (Course 4, "Python & TypeScript basics", is Raunak's.) The server in level 11 was really run: `tools/run_rail_servers.py` does it again.
 

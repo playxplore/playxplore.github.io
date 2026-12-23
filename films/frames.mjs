@@ -1,4 +1,4 @@
-// Takes the pictures of a film from a web page, with several browsers at once, and hands them to ffmpeg. Used by films/space and films/forest.
+// Takes the pictures of a film from a web page, with several browsers at once, and hands them to ffmpeg. Used by films/space and films/render.mjs.
 // The page must have frame(film, second), which draws one moment of a film.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';

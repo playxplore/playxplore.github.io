@@ -4,7 +4,7 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { mcpServer, mcpClient } from '../mcp.js';
-import { pic, at, note, phone, picks, words, sheet, opening, code, chips } from '../kit.js';
+import { pic, at, note, phone, picks, words, sheet, opening, code, chips, cinema } from '../kit.js';
 import { mast } from '../aitool/page.js';
 import { vista, field, rails, engine, runner, house, tower } from '../scene.js';
 import { gate } from './gate.js';
@@ -21,6 +21,7 @@ const CALLS = [
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('consent', 'Who says yes?', 38),
     words('human in the loop', 'prompt injection', 'tool poisoning', 'permission'),
     block('When should the app ask?', 'Experts call it a [[human in the loop]]: a person sees the call and can say no. But if the app asks all the time, people click yes without reading. So it should ask when it matters.', h('div', { class: 'rw-three' }, picks([
       ['It only reads: let it run', 'Look up a train, read a public timetable. If it goes wrong, you just get a wrong answer.', pic('An open barrier', at(100, 104, bar(true)))], ['It changes something: ask', 'Send, buy, delete, publish. You should see exactly what goes out, before it does.', pic('A closed barrier', at(80, 96, bar(false)))], ['Far too dangerous: don’t offer it', 'A chat app doesn’t need to switch signals. What the AI doesn’t have, nobody can trick it into using.', pic('A sign with a line through it', note(160, 84, 'switch_signal', 136, 'mono') + '<path stroke="#b03a2b" stroke-width="7" d="M84 116L236 52"/>')],

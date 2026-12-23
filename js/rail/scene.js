@@ -17,7 +17,7 @@ export function house(g, x, y, k, big) {
 }
 
 // the time of day: the colours of the sky, and what the land in front is multiplied with
-const SKY = {
+export const SKY = {
   morning: [['#8fb9c4', '#c3d3c6', '#f4deb4', '#f8c892', '#f3b184']], day: [['#6fa9c4', '#a9cfd2', '#dfe3c8', '#f3e2b8', '#ecd0a0']],
   storm: [['#8c9fa8', '#a3b1b0', '#bfc2b2', '#cfc3a3', '#bfa284'], '#a9b4c2'], dusk: [['#4d5a8a', '#8a7896', '#d1938c', '#f0b48c', '#e8956f'], '#c6a9bd'], night: [['#141c3a', '#232e55', '#3d4675', '#6a5f86', '#8a6d84'], '#6f77ab'],
 };

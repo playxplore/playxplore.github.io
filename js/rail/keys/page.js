@@ -4,7 +4,7 @@ import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { railway, CODES } from '../railway.js';
-import { pic, at, note, station, picks, words, sheet, opening, chips, http, listing, code } from '../kit.js';
+import { pic, at, note, station, picks, words, sheet, opening, chips, http, listing, code, cinema } from '../kit.js';
 import { vista, field, rails } from '../scene.js';
 import { office } from './office.js';
 
@@ -18,6 +18,7 @@ export const key = (c = '#f5c431', teeth = 2) => `<circle r="17" fill="none" str
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('keys', 'Keys and permissions', 37),
     words('api key', 'permission', 'header'),
     block('Where the key travels', 'An [[api key|API key]] is a long secret text. It travels in a header, with every single request. The word Bearer means: whoever carries this key may come in. The program can’t see if it’s really you, so nobody else may get your key.', h('div', { class: 'rw-narrow' }, http({ method: 'GET', path: '/trains/2140', headers: { Authorization: 'Bearer rail-app-7f3a' } }, { on: 2 }))),
     block('Two different ways to say no', null, picks([

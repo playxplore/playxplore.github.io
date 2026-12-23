@@ -4,7 +4,7 @@ import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { mcpServer, mcpClient } from '../mcp.js';
-import { pic, at, text, note, arrow, station, picks, words, sheet, opening, table, wait } from '../kit.js';
+import { pic, at, text, note, arrow, station, picks, words, sheet, opening, table, wait, cinema } from '../kit.js';
 import { mast } from '../aitool/page.js';
 import { map, mapScene } from './map.js';
 import { setup } from './setup.js';
@@ -21,6 +21,7 @@ const SAYS = {
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('roles', 'Host, client, server', 39),
     words('host', 'client', 'mcp server', 'stdio', 'streamable http'),
     block('Who is who?', null, h('div', { class: 'rw-three' }, picks([
       ['The host: your app', 'A chat app or a code editor with an AI in it. It’s in charge: it connects servers, asks you, and gives the AI what it needs.', pic('A signal tower with a sign: host', at(160, 100, mast, 1.05) + note(160, 30, 'Host', 74))],
