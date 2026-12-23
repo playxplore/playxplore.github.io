@@ -166,7 +166,7 @@ Every machine in this course is small enough to learn live in the visitor's brow
 | 13 | The final boss | A whole glasshouse of problems. | Choose and train the right machine for each of six rooms |
 
 **Its own look:** a glasshouse full of rainforest: big layered leaves with fine veins, teal mist and sunlight from the top right. The course page goes from the treetops down to the dark
-forest floor. Every level is a leaf on one long liana, with a real iris for each level you've finished. The drawing is in `js/learn/jungle.js`.
+forest floor. The levels are round buttons on one winding vine, and a real iris opens in each level you've finished. The drawing is in `js/learn/jungle.js`.
 Flowers are drawn from their real measurements. You win seeds instead of beads. Styles are in `css/learn.css`, code is in `js/learn/`.
 
 **Order of work**
