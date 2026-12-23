@@ -1,5 +1,6 @@
 // Parts that the levels of this course share: small poster drawings, the page under the opening, and the frame of a game with parts.
 import { h, P, btn, term, calm } from '../lib/ui.js';
+import { film } from '../lib/film.js';
 
 export const wait = (ms) => new Promise((ok) => setTimeout(ok, calm() ? 0 : ms));
 export const code = (text, cls = '') => h('code', { class: `rw-code ${cls}`, text });
@@ -25,6 +26,7 @@ export const sheet = (...kids) => h('div', { class: 'rw-sheet' }, kids);
 export const menu = (list, title = 'What the program understands') => h('div', { class: 'rw-menu' }, h('b', { text: title }), h('ul', {}, list.map(([req, says]) => h('li', {}, code(req), h('span', { text: says })))));
 
 // the top of a level: title and first sentence, a card to try something, and the scene below them
+export const cinema = (id, name, seconds) => film(`rail-${id}`, name, seconds);      // the film of a level (films/rail)
 export const opening = ({ title, lede, desk, scene, cls = '' }) => h('section', { class: `rw-open ${cls}` }, scene.back, h('div', { class: 'rw-intro' }, h('h1', { text: title }), P(lede, 'lede')), desk && h('div', { class: 'rw-desk' }, desk), scene.place);
 export const chips = (label, names, first, pick, cls = '') => { const all = names.map((n, i) => h('button', { type: 'button', class: 'rw-piece', 'aria-pressed': String(i === first), text: n, onclick: () => { all.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); pick(i); } })); return Object.assign(h('div', { class: `rw-chips ${cls}`, role: 'group', 'aria-label': label }, all), { all }); };
 

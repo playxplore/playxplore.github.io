@@ -4,7 +4,7 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { mcpServer, mcpClient, show, VERSION } from '../mcp.js';
-import { pic, at, note, arrow, station, words, sheet, opening, chips, tapcode, table, code } from '../kit.js';
+import { pic, at, note, arrow, station, words, sheet, opening, chips, tapcode, table, code, cinema } from '../kit.js';
 import { mast } from '../aitool/page.js';
 import { valley } from '../scene.js';
 import { serve } from './serve.js';
@@ -15,6 +15,7 @@ const MEAN = [['"jsonrpc"', 'The name of the form. It always says 2.0.'], ['"id"
 export async function build(root) {
   const { m } = mcpClient(mcpServer()).ask('tools/call', { name: 'get_train', arguments: { number: 2140 } }), lines = show(m).map((t) => [t, MEAN.find(([k]) => t.includes(k))?.[1]]);
   root.append(top(), sheet(
+    cinema('wire', 'What they say to each other', 36),
     words('json-rpc', 'stateless', 'tool call'),
     block('One message, line by line', 'Every message has the same form, called [[json-rpc|JSON-RPC]]. Tap a line to see what it’s for.', tapcode(lines, 'Please run this tool', 3)),
     h('div', { class: 'block' }, serve()),

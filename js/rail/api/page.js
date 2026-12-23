@@ -4,12 +4,13 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { ask, inWords, raw, MENU } from '../railway.js';
-import { pic, at, text, note, arrow, phone, station, board, flow, picks, words, sheet, menu, code, wait } from '../kit.js';
+import { pic, at, text, note, arrow, phone, station, board, flow, picks, words, sheet, menu, code, wait, cinema } from '../kit.js';
 import { valley } from '../scene.js';
 import { program } from './program.js';
 
 export async function build(root) {
   root.append(opening(), sheet(
+    cinema('api', 'What is an API?', 43),
     words('api', 'request', 'response'),
     block('What just happened?', 'Your app is a program, and so is the thing it asked. They can’t chat like people do. So the railway wrote down which requests its program understands, and what comes back for each one. This agreement is called an [[api|API]].',
       flow('One program asks another, in three pictures', [

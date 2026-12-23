@@ -4,7 +4,7 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { railway } from '../railway.js';
-import { pic, at, text, note, arrow, phone, station, flow, words, sheet, opening, chips, listing, line } from '../kit.js';
+import { pic, at, text, note, arrow, phone, station, flow, words, sheet, opening, chips, listing, line, cinema } from '../kit.js';
 import { stops } from '../scene.js';
 import { signs } from './signs.js';
 
@@ -13,6 +13,7 @@ const CALL = '{ "tool": "get_train", "number": 2140 }';
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('aitool', 'How an AI uses a tool', 39),
     words('tool', 'tool call', 'api'),
     block('The AI writes, and your app does the work', 'An AI can’t open a web page or press a button. It takes in text and writes text. So we agree on something: if it writes a [[tool call]], the app around it runs that tool and puts the result back into the conversation.', flow('What happens', [
       ['1. You ask something', pic('A question goes to the AI', at(62, 92, phone()) + arrow(108, 92, 70) + at(244, 94, mast) + note(144, 44, 'Is it late?', 106))], ['2. The AI writes a tool call', pic('The AI hands out a slip', at(72, 94, mast) + arrow(114, 112, 54) + note(226, 78, 'get_train 2140', 142, 'mono'))],

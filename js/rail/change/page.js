@@ -4,7 +4,7 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { railway } from '../railway.js';
-import { pic, at, text, note, arrow, phone, words, sheet, opening, chips, http, table, code, wait } from '../kit.js';
+import { pic, at, text, note, arrow, phone, words, sheet, opening, chips, http, table, code, wait, cinema } from '../kit.js';
 import { valley } from '../scene.js';
 import { drops } from './drops.js';
 
@@ -17,6 +17,7 @@ const bubble = (x, y, s) => at(x, y, `<path fill="#fffaf0" stroke="#1d2b3f" stro
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('change', 'Read or change?', 38),
     words('method', 'idempotent', 'order number'),
     block('Would twice do any harm?', 'Lines drop, computers restart, answers get lost. Then a program has to decide: send it again, or not? The [[method]] tells you what to expect.', table('What happens if you send it twice', ['Method', 'What it does', 'Sent twice'], [
       [code('GET'), 'Reads something', 'No harm. Nothing changes.'], [code('PUT'), 'Sets something to a value', 'No harm. The second time sets the same value.'], [code('DELETE'), 'Removes something', 'No harm. It’s already gone, so you may get a 404.'], [code('POST'), 'Adds something new', 'Careful! You may get two of them.'],

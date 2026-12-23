@@ -4,7 +4,7 @@ import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { mcpServer, mcpClient } from '../mcp.js';
-import { pic, at, note, phone, picks, words, sheet, opening, table, code } from '../kit.js';
+import { pic, at, note, phone, picks, words, sheet, opening, table, code, cinema } from '../kit.js';
 import { mast } from '../aitool/page.js';
 import { stops } from '../scene.js';
 import { decide } from './decide.js';
@@ -17,6 +17,7 @@ const DO = [
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('offers', 'Tools, resources, prompts', 40),
     words('tool', 'mcp resource', 'mcp prompt'),
     block('Three offers, three who decide', null, h('div', { class: 'rw-three' }, picks([
       ['Tools: the AI decides', 'Something it can do: look up a train, send a message. The AI picks it, and the app may ask you first.', pic('A signal tower', at(160, 100, mast, 1.05) + note(160, 30, 'get_train', 112, 'mono'))], ['Resources: the app decides', 'Something to read: a file, a timetable. The app chooses what the AI gets to see, often after your click.', pic('A leaflet and a phone', at(110, 88, leaflet) + at(222, 88, phone()))], ['Prompts: you decide', 'A ready-made text for a job that comes up often. You pick it from a menu.', pic('A person and a menu', at(100, 104, person) + note(222, 80, '/plan_trip', 118, 'mono'))],

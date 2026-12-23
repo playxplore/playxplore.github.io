@@ -8,7 +8,8 @@ import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 HERE = Path(__file__).parent; OUT = HERE / "assets" / "voice"; OUT.mkdir(parents=True, exist_ok=True)
-SAY = {"2017": "twenty seventeen", "GPT-2": "G P T two", "RAG": "rag"}
+SAY = {"2017": "twenty seventeen", "GPT-2": "G P T two", "RAG": "rag", "21:40": "twenty-one forty", "2140": "twenty-one forty", "200": "two hundred", "404": "four oh four", "503": "five oh three",
+       "JSON": "Jason", "GET": "get", "POST": "post", "get_train": "get train", "server/discover": "server discover", "tools/list": "tools list", "tools/call": "tools call", "id": "I D"}
 k = Kokoro(str(Path(sys.argv[1]) / "kokoro-v1.0.onnx"), str(Path(sys.argv[1]) / "voices-v1.0.bin"))
 scripts = json.loads((HERE / "scripts.json").read_text(encoding="utf-8"))
 times = json.loads((OUT / "times.json").read_text(encoding="utf-8")) if (OUT / "times.json").exists() else {}

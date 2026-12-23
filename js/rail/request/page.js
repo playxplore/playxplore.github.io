@@ -4,7 +4,7 @@ import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
 import { play } from '../../lib/sound.js';
 import { railway, CODES } from '../railway.js';
-import { pic, at, note, arrow, phone, flow, words, sheet, opening, chips, http, answer, anatomy, listing, PARTS } from '../kit.js';
+import { pic, at, note, arrow, phone, flow, words, sheet, opening, chips, http, answer, anatomy, listing, PARTS, cinema } from '../kit.js';
 import { vista, field, rails, engine } from '../scene.js';
 import { load } from './load.js';
 
@@ -17,6 +17,7 @@ const SAYS = [
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('request', 'A request, piece by piece', 38),
     words('method', 'address', 'header', 'body'),
     block('It’s only text', 'A request looks technical, but it’s a few lines of text in a fixed order. First what you want and where, then the notes, then the load.', flow('The three parts of a request', [
       ['First line: method and address', pic('A slip with the first line of a request', at(160, 84, slip(0)))], ['Then the headers, one on each line', pic('A slip with its headers marked', at(160, 84, slip(1)))], ['An empty line, then the body', pic('A slip with its body marked', at(160, 84, slip(2)))],

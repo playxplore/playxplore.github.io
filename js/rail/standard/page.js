@@ -2,7 +2,7 @@
 import '../words.js';
 import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
-import { pic, at, text, note, arrow, station, picks, flow, words, sheet, opening, chips } from '../kit.js';
+import { pic, at, text, note, arrow, station, picks, flow, words, sheet, opening, chips, cinema } from '../kit.js';
 import { vista, field } from '../scene.js';
 import { mast } from '../aitool/page.js';
 import { yard, all, APPS, TOOLS } from './yard.js';
@@ -13,6 +13,7 @@ const web = (n, m, hub) => { const y = (i, k) => 22 + 126 * (k === 1 ? 0.5 : i /
 
 export async function build(root) {
   root.append(top(), sheet(
+    cinema('standard', 'Why MCP?', 32),
     words('mcp', 'standard', 'tool'),
     block('One plug for everything', 'Every company builds its [[tool|tools]] a little differently. So every AI app has to learn every tool one by one. [[mcp|MCP]] is an agreement on how an AI app asks for tools, and how it uses them. Whoever keeps to it fits together with all the others.', h('div', { class: 'rw-three' }, picks([
       ['A new app', 'It learns MCP once. Then it can use every tool that speaks MCP, also those made next year.', pic('One app, and all tools', web(1, 4, true))], ['A new tool', 'Somebody builds it once. Then it works in every app that speaks MCP.', pic('One tool, and all apps', web(4, 1, true))], ['A tool changes', 'Its maker changes it in one place. The apps ask again what it can do, and carry on.', pic('One place in the middle', web(3, 3, true))],
