@@ -1,0 +1,144 @@
+/* "How machines learn": a glasshouse full of rainforest. Everything here starts with gh- (glasshouse). */
+[data-course=learning] {
+  --cloth: #fff; --ink: #12302d; --soft: #47625c; --line: #bccdc3; --gold: #ffc53d; --red: #b8264f; --blue: #1f6fb5; --plum: #8b3fae;
+  --night: #dfeee6; --panel: #f3f9f4; --on: #12302d; --dim: #47625c; --rule: #12302d1f; --vine: #2f8f63; --old: #a3c5b2;
+  --k0: #d99a00; --k1: #2473c8; --k2: #c8328a; --cut: #12302d; --bad: #ff4b2b;
+}
+html[data-course=learning] { background: #051a18; } [data-course=learning] body { background: #17544d; color: var(--on); }
+[data-course=learning] :is(main, .top) { max-width: 1120px; } [data-course=learning] .num { background: var(--ink); color: #fff; }
+[data-course=learning] :is(.crumbs a, .crumbs li + li::before) { color: var(--dim); }
+[data-course=learning] .top :is(.tools, .tools *) { color: var(--ink); }
+[data-course=learning] .foot .tools { color: var(--ink); }
+[data-course=learning] :is(.btn, .note, .qcard, .game, .pop) { color: var(--ink); } [data-course=learning] :is(.pop, .btn[aria-pressed="true"]) { color: #fff; }
+[data-course=learning] :is(.game, .qcard, .flow li) { box-shadow: 0 0 0 1px var(--line); }
+[data-course=learning] .btn.go { background: var(--ink); color: #fff; } [data-course=learning] :is(.gh-open, .gh-head, .next) .btn.go { background: var(--gold); color: #2b1d00; border-color: var(--gold); } [data-course=learning] :is(.gh-open, .gh-head, .next) .btn.go:hover { background: #ffd876; }
+[data-course=learning] .next .btn:not(.go) { background: none; border-color: var(--dim); } [data-course=learning] .next .btn:not(.go):hover { background: #fff; }
+
+/* flowers, wherever they stand */
+.gh-flower, .k0 { --k: var(--k0); } .k1 { --k: var(--k1); } .k2 { --k: var(--k2); } .gh-flower.k0 { --k: var(--k0); }
+.gh-sepal { fill: var(--k); } .gh-petal { fill: color-mix(in srgb, var(--k), #fff 48%); } .gh-eye { fill: #14272e; }
+.gh-vein { fill: none; stroke: color-mix(in srgb, var(--k), #14143a 48%); stroke-width: 1; stroke-linecap: round; } .gh-signal { fill: var(--gold); }
+.gh-calyx { fill: var(--vine); } .gh-fold { fill: none; stroke: #0003; stroke-width: 2; } .gh-peek { fill: var(--k2); }
+
+/* the opening of a level: something to try, right away */
+.gh-open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 44px; align-items: start; }
+.gh-open h1 { font-size: clamp(38px, 5vw, 58px); margin: 10px 0 14px; } .gh-open .lede { font-size: 19px; }
+.gh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; } .gh-chip { min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--dim); background: none; color: var(--on); font-weight: 600; font-size: 16px; } .gh-chip:hover { background: #fff; } .gh-chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.gh-rule { font-size: 21px; font-weight: 600; margin: 0; } .gh-rule b { font-variant-numeric: tabular-nums; }
+.gh-open input[type="range"] { width: 100%; accent-color: var(--gold); }
+.gh-score { font-size: 19px; margin: 0 0 12px; font-variant-numeric: tabular-nums; } .gh-score b { font-size: 34px; font-weight: 800; line-height: 1; }
+.gh-note { min-height: 3.1em; margin: 14px 0 0; font-size: 19px; color: var(--on); }
+.gh-plot { background: var(--panel); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); } .gh-plot svg { display: block; width: 100%; height: auto; }
+.gh-plot text { font-family: Barlow, sans-serif; fill: var(--dim); font-size: 15px; } .gh-plot .gh-kind { font-weight: 800; font-size: 19px; fill: var(--k); } .gh-tick { font-variant-numeric: tabular-nums; } .gh-plot .gh-name { font-weight: 600; fill: var(--on); }
+.gh-axis, .gh-grid { stroke: var(--rule); fill: none; } .gh-axis { stroke: none; }
+.gh-side rect { opacity: .13; } .s1 { fill: var(--k1); } .s2 { fill: var(--k2); }
+.gh-cut { fill: none; stroke: var(--cut); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .gh-ghost { stroke-dasharray: 9 9; opacity: .75; } .gh-old { fill: none; stroke: var(--cut); stroke-width: 3; stroke-dasharray: 5 8; opacity: .5; }
+.gh-spot { transition: opacity .15s; } .gh-spot.dim { opacity: .25; }
+.gh-spot.off .gh-eye { fill: var(--bad); stroke: #fff; stroke-width: .7px; paint-order: stroke; transform: scale(2.7); }
+
+/* the reading part lies on a light table */
+.gh-sheet { background: var(--cloth); color: var(--ink); border-radius: 26px; padding: 26px clamp(18px, 4vw, 52px) 44px; margin-top: 40px; }
+.gh-sheet > .words { margin-top: 0; } .gh-sheet .block:first-of-type { margin-top: 36px; } .gh-sheet .term:hover { background: #fff; }
+.gh-sheet :is(.flow .art, .qcard .pic, .gh-ways .art) { background: var(--panel); box-shadow: 0 0 0 1px var(--rule); } .gh-sheet .art svg { display: block; width: 100%; }
+.gh-tag { fill: #fff; stroke: var(--dim); } .gh-tagged { font: 600 16px Barlow, sans-serif; fill: #14272e; } .gh-dial { fill: none; stroke: var(--dim); stroke-width: 3; }
+.gh-ways { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 22px; } .gh-ways .art { border-radius: 14px; overflow: hidden; } .gh-ways h3 { font-weight: 800; font-size: 22px; margin: 14px 0 4px; } .gh-ways p { margin: 0 0 6px; } .gh-ways small { font-size: 16px; color: var(--soft); }
+.gh-group { fill: none; stroke: var(--on); stroke-width: 2.5; stroke-dasharray: 5 7; } .gh-plain .gh-flower { --k: #86a89b; } .gh-way { fill: none; stroke: var(--dim); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; } .gh-bee { fill: var(--gold); } .gh-stripe { stroke: #14272e; stroke-width: 4; } .gh-wing { fill: #fff; stroke: #14272e; } .gh-cover { fill: var(--ink); } .gh-ask { font: 800 24px Barlow, sans-serif; fill: #fff; }
+
+/* the bed of flowers in a game */
+.gh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .gh-top p { margin: 0; } .game .say { min-height: 3.1em; margin: 6px 0 12px; }
+.gh-field { opacity: .13; fill: var(--k); } .gh-hand { cursor: grab; outline: none; touch-action: none; } .gh-hand circle { fill: var(--gold); stroke: #14272e; stroke-width: 3; } .gh-hand .gh-reach { fill: transparent; stroke: none; } .gh-hand.held { cursor: grabbing; } .gh-hand:focus-visible circle:last-child { stroke: var(--blue); stroke-width: 6; }
+
+/* ---------- the course page: from the treetops to the forest floor (js/learn/stem.js, js/learn/jungle.js) ---------- */
+[data-course=learning] body:has(.gh-wild) { position: relative; isolation: isolate; overflow-x: clip; background: #051a18; color: var(--on); --on: #f7f1d8; --dim: #cfe0c4; --ink: #0b2a24; }
+[data-course=learning] body:has(.gh-hang) { --log: #f7f1d8; } [data-course=learning] .top a, body:has(.gh-wild) :is( .crumbs a, .crumbs li + li::before) { color: #f7f1d8; }
+.gh-wild { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(#58a497, #2f7f78 420px, #17544d 800px, #0d3a35 1500px, #08292699 60%, #04161500), #051a18; } .gh-wild svg { position: absolute; left: 0; top: 0; display: block; } .gh-wild .lf-box { position: absolute; }
+.m1 { fill: #418c82; } .m1s { stop-color: #6db59c; } .m2 { fill: #2f7b72; } .m2s { stop-color: #4a9b80; } .m3 { fill: #1c5b53; } .m3s { stop-color: #327e62; } .m4 { fill: #123f3b; } .shafts path { fill: #fdf3b4; opacity: .13; } .gh-wild .far { mask: linear-gradient(#000 70%, transparent); }
+.t1 { --u: #b5d94c; --d: #86b93a; --v: #4e8426; --r: #eff6b4; --s: #d3ea74; } .t2 { --u: #6fae3e; --d: #4a8a35; --v: #2d6428; --r: #d5e79a; --s: #93c750; } .t3 { --u: #37813f; --d: #256238; --v: #174a2c; --r: #a5ca7f; --s: #4d9748; }
+.t4 { --u: #1f5d40; --d: #174b36; --v: #0e3829; --r: #6c9d68; --s: #2a6e47; } .t5 { --u: #124438; --d: #0f3a31; --v: #0a2b25; --r: #2c6a50; --s: #17503f; } .t6 { --u: #0b2f29; --d: #092823; --v: #061d1a; --r: #1a4a3b; --s: #0e372e; }
+.lf-u { fill: var(--u); } .lf-d { fill: var(--d); } .lf-s { fill: var(--s); opacity: .55; } .lf-v { fill: none; stroke: var(--v); stroke-width: 1.3; opacity: .7; } .lf-r { fill: var(--r); } .lf-stalk { fill: none; stroke: var(--r); stroke-width: 4; }
+.j-dark { fill: #020d0c; opacity: .55; } .j-body, .j-back { fill: #0c1517; } .j-back { fill: #081012; } .j-ear { fill: #2a2527; } .j-lit { fill: none; stroke: #3d6365; stroke-width: 4; stroke-linecap: round; } .j-snout { fill: #172326; } .j-spot { fill: none; stroke: #22363a; stroke-width: 4; stroke-linecap: round; } .j-nose { fill: #8d5a55; } .j-line, .j-hair { fill: none; stroke: #3c5357; stroke-width: 2.5; stroke-linecap: round; } .j-hair { stroke: #b9c9bd; stroke-width: 1.4; opacity: .7; }
+.j-lid { fill: #040a0b; } .j-iris { fill: #f2c53a; } .j-pupil { fill: #0a0f10; } .j-glint { fill: #fffbe6; }
+
+.gh-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; } .gh-head h1 { font-size: clamp(42px, 6.2vw, 76px); margin: 0 0 18px; } .gh-head .lede { max-width: 27em; } .gh-log { margin: 18px 0 0; color: var(--dim); }
+.gh-head figure { margin: 0; } .gh-plate { position: relative; z-index: 1; display: block; } .gh-plate svg { display: block; width: 100%; overflow: visible; } .gh-head figcaption { position: relative; z-index: 1; max-width: 23em; margin: 6px 0 0 auto; color: var(--on); } .gh-heart { fill: none; }
+.gh-measure { stroke: var(--on); stroke-width: 2; } .gh-size { font: 600 18px Barlow, sans-serif; fill: var(--on); } .gh-size .what { font-weight: 400; font-size: 16px; }
+.gh-side-shade { fill: #1a0b3a; opacity: .2; }
+.gh-hang { position: relative; margin-top: 56px; padding-bottom: 520px; } .gh-hang::before { content: ''; position: absolute; inset: 40px 0 400px; background: radial-gradient(closest-side, #072a27d9 35%, #072a2700); }
+.gh-vine { position: absolute; inset: 0; pointer-events: none; } .gh-vine svg { display: block; overflow: visible; }
+.liana { fill: none; stroke: #27553a; stroke-width: 13; stroke-linecap: round; } .liana.edge { stroke: #04161599; stroke-width: 19; } .liana.live { stroke: #5c9a35; } .liana.sun { stroke: #b9da62; stroke-width: 3; }
+.gh-hang section { position: relative; } .gh-hang h2 { position: relative; left: calc(50% + var(--x)); transform: translateX(-50%); width: max-content; max-width: 100%; margin: 0 0 14px; background: #f6eecb; color: #0b2a24; border-radius: 5px; padding: 10px 22px 12px; font-size: 25px; text-align: center; box-shadow: 0 6px 0 #0415148c; }
+.gh-hang ol { list-style: none; margin: 0; padding: 0; } .gh-hang li { position: relative; height: 162px; } .gh-hang li:last-child { height: 178px; }
+.gh-stop { position: absolute; top: 8px; left: calc(50% + var(--x) - 66px); display: flex; align-items: center; gap: 22px; text-decoration: none; border-radius: 70px; } .flip .gh-stop { left: auto; right: calc(50% - var(--x) - 66px); flex-direction: row-reverse; text-align: right; }
+.gh-disc { box-sizing: border-box; flex: none; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; background: var(--disc); border: 6px solid var(--ring); box-shadow: 0 9px 0 var(--foot); } .gh-disc svg { display: block; width: 100%; height: 100%; }
+.done { --disc: #f6eecb; --ring: #8cc046; --foot: #477a2b; } .now { --disc: #fffdf2; --ring: #ffc53d; --foot: #b57f10; } .todo { --disc: #124438; --ring: #2a6e50; --foot: #0a2b25; } .todo .gh-calyx { fill: #4d8a55; } .now .gh-calyx { fill: #4f9a3d; }
+.gh-text { width: 330px; color: #f7f1d8; } .gh-text b { display: block; font-weight: 800; font-size: 23px; line-height: 1.15; } .gh-text i { font-style: normal; font-weight: 600; margin-right: 9px; font-variant-numeric: tabular-nums; } .gh-teach { display: block; font-size: 17px; line-height: 1.35; margin-top: 4px; text-wrap: balance; } .gh-text em { display: inline-block; font-style: normal; font-weight: 700; font-size: 16px; margin-top: 7px; color: #ffe27a; } .now .gh-text em { background: var(--gold); color: #2b1d00; border-radius: 5px; padding: 2px 10px 4px; }
+.gh-stop:hover .gh-text b { text-decoration: underline; text-underline-offset: 4px; } .gh-stop:focus-visible { outline: 3px solid #ffe27a; outline-offset: 6px; } .gh-stop:active .gh-disc { transform: translateY(6px); box-shadow: 0 3px 0 var(--foot); }
+@media (prefers-reduced-motion: no-preference) { .gh-disc { transition: transform .15s, box-shadow .15s; } .gh-stop:hover .gh-disc { transform: translateY(-3px); box-shadow: 0 12px 0 var(--foot); } .gh-stop:active .gh-disc { transform: translateY(6px); box-shadow: 0 3px 0 var(--foot); } .j-eye { animation: blink 7s infinite; transform-origin: 0 0; } @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.06); } } }
+@media (max-width: 900px) { .gh-plate { max-width: 460px; margin: 0 auto; } .gh-head figcaption { margin: 10px 0 0 calc(50% + 12px); } .gh-hang::before { inset: 0 -20px 330px; background: linear-gradient(#072a2700, #072a27d0 90px calc(100% - 160px), #072a2700); } }
+@media (max-width: 760px) {      /* phones: the path stays at the left, and the words are always on its right */
+  .gh-hang { margin-top: 40px; padding-bottom: 400px; } .gh-hang h2 { left: 0; transform: none; } .gh-hang :is(li, li:last-child) { height: auto; min-height: 118px; padding-bottom: 20px; } .gh-stop, .flip .gh-stop { position: relative; top: 0; left: 0; right: 0; flex-direction: row; text-align: left; gap: 16px; margin-left: calc(20px + var(--m)); } .gh-disc { width: 92px; height: 92px; border-width: 5px; box-shadow: 0 7px 0 var(--foot); } .gh-text { width: auto; flex: 1; min-width: 0; } .gh-text b { font-size: 21px; } .gh-head figcaption { margin: 10px 0 0 104px; }
+}
+
+@media (max-width: 900px) { .gh-open, .gh-head { grid-template-columns: minmax(0, 1fr); } .gh-note { min-height: 0; } }
+@media (max-width: 700px) {
+  .gh-sheet { margin-left: -20px; margin-right: -20px; border-radius: 20px; }
+}
+
+/* ---------- level 2: measuring ---------- */
+.gh-dials { display: grid; gap: 4px; margin: 18px 0; } .gh-dialrow { display: grid; grid-template-columns: 1fr auto; font-weight: 600; } .gh-dialrow b { font-variant-numeric: tabular-nums; } .gh-dialrow input { grid-column: 1 / -1; height: 36px; }
+.gh-axis-line { fill: none; stroke: var(--dim); stroke-width: 2; } .gh-stopper { fill: #fff; stroke: var(--cut); stroke-width: 4; } .gh-dice { fill: #fff; stroke: var(--cut); stroke-width: 4; } .gh-pip { fill: var(--cut); }
+.gh-table { overflow-x: auto; } .gh-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } .gh-table :is(th, td) { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; } .gh-table svg { display: block; }
+.gh-ruler { max-width: 640px; margin: 0 auto; } .gh-rule-line, .gh-marks path { fill: none; stroke: var(--cut); stroke-width: 3; stroke-linecap: round; } .gh-reads rect { fill: var(--ink); } .gh-plot .gh-reads text { fill: #fff; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; } .gh-reads { pointer-events: none; }
+.gh-key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; } .gh-key i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--k); margin-right: 8px; }
+.gh-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; } .gh-card { text-align: left; background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px 10px; color: var(--ink); } .gh-card:hover:not(:disabled) { border-color: var(--ink); } .gh-card:disabled { cursor: default; } .gh-card.mine { border-color: var(--ink); } .gh-card.best { background: #fff3d2; }
+.gh-strip svg { display: block; width: 100%; } .gh-dot { fill: var(--k); fill-opacity: .72; } .gh-got { display: block; min-height: 1.55em; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .gh-table :is(th, td) { padding: 6px 8px 6px 0; font-size: 15px; white-space: normal; line-height: 1.2; } .gh-table svg { width: 32px; height: 32px; } }
+
+/* ---------- shared by levels 3 to 11 ---------- */
+.gh-thread { fill: none; stroke: var(--cut); stroke-width: 1.6; } .gh-gap { fill: none; stroke: var(--red); stroke-width: 1.4; opacity: .55; }
+.gh-hand .gh-q, .gh-new .gh-q { fill: #14272e; font-weight: 800; font-size: 20px; pointer-events: none; } .gh-new circle { fill: var(--gold); stroke: #14272e; stroke-width: 3; } .gh-you { fill: var(--gold); stroke: #14272e; stroke-width: 2.5; }
+.gh-open .gh-key { margin: 14px 0 0; } .gh-open .gh-note + .gh-key { margin-top: 4px; }
+.gh-bar { display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden; } .gh-bar i { background: var(--k); }
+.gh-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 18px; } .gh-sides > div { background: var(--panel); border-radius: 12px; padding: 10px 14px; display: grid; gap: 6px; box-shadow: 0 0 0 1px var(--rule); }
+.gh-split { max-width: 640px; } .game .gh-dials { max-width: 640px; } .game input[type="range"] { width: 100%; accent-color: var(--ink); }
+.gh-tree { overflow-x: auto; padding: 18px 12px; } .gh-tree ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-start; } .gh-tree ul ul { padding-top: 22px; position: relative; } .gh-tree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 11px; border-left: 2px solid var(--dim); }
+.gh-tree li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 5px; } .gh-tree ul ul > li { padding-top: 12px; } .gh-tree ul ul > li::before { content: ''; position: absolute; top: -11px; left: 0; right: 0; border-top: 2px solid var(--dim); } .gh-tree ul ul > li:first-child::before { left: 50%; } .gh-tree ul ul > li:last-child::before { right: 50%; } .gh-tree ul ul > li::after { content: ''; position: absolute; top: -11px; left: 50%; height: 23px; border-left: 2px solid var(--dim); margin-left: -1px; }
+.gh-tree em { position: relative; z-index: 1; font-style: normal; font-size: 15px; font-weight: 600; background: var(--panel); padding: 0 6px; margin-bottom: 4px; } .gh-node { background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 12px 10px; min-width: 104px; max-width: 170px; text-align: center; line-height: 1.25; font-size: 16px; display: grid; gap: 6px; } .gh-node.end { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--dim); } .gh-node small { font-size: 15px; font-variant-numeric: tabular-nums; } .gh-node .gh-bar { box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 700px) { .gh-node { min-width: 84px; padding: 7px 8px 8px; font-size: 15px; } .gh-tree { padding: 14px 6px; } .gh-tree li { padding: 0 3px; } }
+.gh-top .hud { white-space: nowrap; } .gh-top .gh-score { text-align: right; } .game .gh-key { margin: 12px 0 16px; }
+
+/* ---------- levels 6 and 7: by heart, and the fair test ---------- */
+.gh-area { fill: var(--k); opacity: .2; } .gh-seen, .gh-fresh { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .gh-seen { stroke: var(--dim); stroke-dasharray: 3 8; } .gh-fresh { stroke: var(--ink); } .gh-seen-dot { fill: #fff; stroke: var(--dim); stroke-width: 3; } .gh-fresh-dot { fill: var(--ink); } .gh-pick { stroke: var(--gold); stroke-width: 18; stroke-linecap: round; opacity: .55; }
+.gh-pair { display: grid; gap: 10px; margin: 16px 0; } .gh-pair > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-weight: 600; } .gh-pair b { font-variant-numeric: tabular-nums; } .gh-meter { grid-column: 1 / -1; height: 12px; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .gh-meter i { display: block; height: 100%; background: var(--ink); } .gh-meter i.pale { background: var(--old); }
+.gh-hist { fill: var(--ink); fill-opacity: .5; } .gh-hist.last { fill: var(--gold); fill-opacity: 1; stroke: #14272e; stroke-width: 2.5; }
+.gh-claims { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; } .gh-claims article { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; display: grid; gap: 10px; align-content: start; } .gh-claims article.best { background: #fff3d2; } .gh-claims article.mine { border-color: var(--ink); } .gh-claims h3 { margin: 0; font-size: 21px; font-weight: 800; } .gh-claims p { margin: 0; } .gh-claims .asked { min-height: 4.6em; border-top: 1px solid var(--line); padding-top: 8px; }
+.gh-old-bar { fill: var(--old); } .gh-you-ask { font: 800 44px Barlow, sans-serif; fill: var(--ink); } .gh-key i.old { background: none; box-shadow: inset 0 0 0 3px var(--dim); } .gh-key i.new { background: var(--ink); } .gh-crowd { margin-bottom: 18px; }
+
+/* ---------- levels 8 and 9: groups and shadows ---------- */
+.gh-pole { stroke: #14272e; stroke-width: 3; stroke-linecap: round; } .gh-flag { fill: var(--gold); stroke: #14272e; stroke-width: 2; stroke-linejoin: round; } .gh-flagged, .gh-plot .gh-flagged { font: 800 15px Barlow, sans-serif; fill: #14272e; } .gh-foot { fill: #14272e; } .gh-hand .gh-foot { fill: #14272e; stroke: none; } .gh-thread.thin { stroke-width: 1; opacity: .38; }
+.gh-open .gh-key[hidden] { display: none; } .gh-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; padding: 18px 16px 12px; max-width: 640px; margin-bottom: 18px; } .gh-steps div { display: grid; justify-items: center; gap: 4px; font-size: 16px; text-align: center; } .gh-steps i { width: min(56px, 100%); background: var(--vine); border-radius: 4px 4px 0 0; } .gh-steps b { font-variant-numeric: tabular-nums; }
+.gh-cloud svg { cursor: grab; touch-action: none; } .gh-cloud svg:active { cursor: grabbing; } .gh-cloud svg:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 16px; } .gh-ball { fill: var(--k); stroke: #fff; stroke-width: 1.2; } .gh-shade { fill: var(--ink); fill-opacity: .55; } .gh-mug { fill: var(--ink); stroke: var(--ink); stroke-width: 3; }
+
+/* ---------- levels 10 and 11: the bee, and the hidden part ---------- */
+.gh-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; } .game :is(.gh-plot, .gh-table, .gh-side-by) + .opts { margin-top: 16px; } .game .gh-plot + .gh-dials { margin-top: 12px; }
+.gh-cell { fill: #f3f9f4; } .gh-cell.odd { fill: #e6f1ea; } .gh-web { fill: none; stroke: #7b8d92; stroke-width: 2; } .gh-pot { fill: #b5613c; } .gh-pot.rim { fill: #8f4526; } .gh-leaf { fill: var(--vine); } .gh-drop { fill: #ffb300; stroke: #8a5b00; stroke-width: 2.5; } .gh-flight { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 2 10; stroke-linecap: round; stroke-linejoin: round; } .gh-sign { fill: var(--vine); } .gh-fog { fill: #a9bdb4; stroke: #dfeee6; stroke-width: 2; } .gh-wing { stroke-width: 1.5; }
+.gh-side-by { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: center; } .gh-pad { display: grid; grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 60px); gap: 6px; justify-content: center; } .gh-pad .btn { padding: 0; font-size: 26px; border-radius: 14px; display: grid; place-items: center; } .gh-pad .d0 { grid-area: 1 / 2; } .gh-pad .d1 { grid-area: 2 / 3; } .gh-pad .d2 { grid-area: 3 / 2; } .gh-pad .d3 { grid-area: 2 / 1; }
+.gh-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; } .gh-boxes div { background: #fff; border: 1px solid var(--dim); border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 15px; line-height: 1.2; display: grid; align-content: space-between; gap: 4px; color: var(--ink); } .gh-boxes b { font-size: 24px; font-variant-numeric: tabular-nums; } .gh-boxes .hid { background: var(--ink); color: #fff; } .gh-boxes .was { background: #fff3d2; }
+.k3 { --k: #6f978a; } .gh-text-line { font-size: 26px; font-weight: 600; line-height: 1.4; margin: 6px 0 20px; } .gh-hole { display: inline-block; min-width: 3em; text-align: center; background: var(--ink); color: #fff; border-radius: 6px; padding: 0 10px; }
+@media (max-width: 700px) { .gh-side-by { grid-template-columns: minmax(0, 1fr); gap: 14px; } .gh-pad { grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); } .gh-boxes { gap: 5px; } .gh-text-line { font-size: 22px; } }
+
+/* ---------- the interview and the boss ---------- */
+.gh-intro h1 { font-size: clamp(40px, 6vw, 64px); margin: 10px 0 14px; } .gh-facts { list-style: none; padding: 0; margin: 14px 0 18px; max-width: 460px; } .gh-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 2px; border-bottom: 1px solid var(--line); } .gh-facts b { font-variant-numeric: tabular-nums; }
+.gh-tool { display: grid; gap: 4px; align-content: start; font-size: 17px; line-height: 1.35; } .gh-tool b { font-size: 20px; } .gh-tool:disabled { opacity: .5; } .game .gh-chips { margin-top: 4px; }
+[data-course=learning] .boss-gate { background: #12302d; } [data-course=learning] .boss-gate .btn { background: var(--gold); border-color: var(--gold); color: #2b1d00; } [data-course=learning] .boss-gate .btn:hover { background: #ffd876; } [data-course=learning] .boss-gate img { filter: brightness(.6) saturate(.45); } [data-course=learning] .boss-gate.open img { filter: none; }
+@media (max-width: 760px) { [data-course=learning] .boss-gate > div { background: linear-gradient(#12302d00, #12302df5 40%); } [data-course=learning] .boss-gate img { object-position: 6% 0; } }
+[data-course=learning] .result .btn { margin: 0 12px 10px 0; } [data-course=learning] .gh-board { max-width: 600px; }
+@media (min-width: 761px) { [data-course=learning] .boss-gate > div { left: 54%; } }
+
+/* ---------- a level in the rainforest: dark around, light where you read and play ---------- */
+:is(.gh-sheet, .gh-plot, .gh-open .gh-table, .gh-open .gh-tree, .gh-open .gh-boxes, .gh-open .gh-meter) { --on: #0b2a24; --dim: #47625c; --rule: #12302d1f; --cloth: #fffdf2; --panel: #f0f6e8; }
+.gh-open :is(.gh-table, .gh-tree) { background: var(--panel); color: var(--on); border-radius: 16px; } .gh-open .gh-table { padding: 10px 16px; }
+body:has(.gh-level) { color: #f7f1d8; } body:has(.gh-level) :is(h1, .lede, .gh-note, .gh-rule, .gh-score) { color: #f7f1d8; } body:has(.gh-level) .gh-sheet { color: #0b2a24; } body:has(.gh-level) .gh-sheet :is(h1, .lede, .gh-note, .gh-rule, .gh-score) { color: inherit; }
+.gh-open .gh-chip { border-color: #cfe0c4; color: #f7f1d8; background: #0b2a2466; } .gh-open .gh-chip:hover { background: #0b2a24; } .gh-open .gh-chip[aria-pressed="true"] { background: #f6eecb; color: #0b2a24; border-color: #f6eecb; }
+.gh-open .btn:not(.go) { background: #f6eecb; border-color: #f6eecb; color: #0b2a24; } .gh-open .btn:not(.go)[aria-pressed="true"] { background: #0b2a24; color: #f7f1d8; }
+body:has(.gh-level) .next .btn:not(.go) { color: #f7f1d8; border-color: #cfe0c4; } body:has(.gh-level) .next .btn:not(.go):hover { background: #f6eecb; color: #0b2a24; } body:has(.gh-level) .num { background: #f6eecb; color: #0b2a24; }

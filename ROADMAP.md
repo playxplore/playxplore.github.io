@@ -119,3 +119,61 @@ final boss, at dusk. New things for this course should use `css/rag.css`, `js/ra
 | 11 | When it goes wrong | Wrong page, old page, or a right page and a wrong answer: how to find the broken step. | Repair five broken RAG systems; the control room: tune the whole machine |
 | 12 | The interview | A practice job interview about everything above. | New questions every time |
 | 13 | The final boss | Locked until all eight interview answers are right in one go. | Build the answering machine for a whole island in one night |
+
+# Course 3: how machines learn
+
+Status: started on 23 December 2026. All 12 levels and the final boss are built. The films are still to come. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
+The course is on the start page since December 2026. Its films are still to come.
+
+**Goal:** someone who knows nothing about AI can name the four ways a machine learns, say which one fits a problem, and explain how you
+check that it really learned something. It's the easiest of the three courses, so it's the best place for a beginner to start.
+
+**The story:** a glasshouse with 150 iris flowers of three kinds. Two of the kinds look almost the same. The question that travels
+through the course: "Which kind of iris is this?" You learn to answer it with the answers given, without any answers, and with the
+answer hidden. A bee, which has to find its own way through the glasshouse, shows how learning from rewards works.
+
+**The four ways of learning**
+
+| Way | What the machine gets | In the glasshouse |
+|---|---|---|
+| Supervised | Examples with the right answers | Flowers with name tags |
+| Unsupervised | Examples without answers | The same flowers, tags removed |
+| Reinforcement | Rewards for what it does | The bee gets nectar, or gets lost |
+| Self-supervised | Examples with a part hidden, so the data gives the answer | One measurement is covered, and the machine guesses it |
+
+**Where the numbers come from:** the 150 flowers are real. The botanist Edgar Anderson measured them, and R. A. Fisher published them in 1936.
+Every machine in this course is small enough to learn live in the visitor's browser, so nothing is recorded. We checked the main results first:
+
+- The best rule with one measurement gets 94 of the 100 difficult flowers right. The best straight line through two petal measurements gets 97.
+- Without any name tags, a grouping machine (k-means) that sees both petal measurements puts 142 to 144 of the 150 flowers with their own kind, depending on where it starts. With all four measurements it's 134.
+- A machine that learns the sepals by heart gets 96% on flowers it has seen, and only 72% on new ones. One that looks at 15 neighbours gets 81% and 78%.
+- Hide the petal length, and the other three measurements give it back to within 0.25 cm on average. Always guessing the average misses by 1.57 cm.
+
+| # | Level | What it teaches | Games |
+|---|---|---|---|
+| 1 | Rules or examples? | Some things you know but can't write down as a rule. A machine can find the rule itself, from examples. | Draw the line between two kinds of iris, then race a machine that learns |
+| 2 | Flowers become numbers | A machine only sees measurements. Which ones you take decides what it can learn. | Measure flowers, and choose the measurement that tells most |
+| 3 | Which kind is it? | Supervised learning, part 1: classification. The machine picks one of a few answers. | Name new flowers by asking their nearest neighbours |
+| 4 | How big will it be? | Supervised learning, part 2: regression. The machine answers with a number. | Fit a line by hand, and make its mistakes as small as you can |
+| 5 | Twenty questions | A decision tree learns which question to ask first. | Build a tree that sorts every flower with as few questions as possible |
+| 6 | Learning by heart | Overfitting: perfect on old examples, poor on new ones. | Turn the dial between “by heart” and “too simple” |
+| 7 | A fair test | Test on flowers the machine has never seen. One number can hide a problem. | Catch the cheater: which of these machines is really good? |
+| 8 | No name tags | Unsupervised learning, part 1: clustering. The machine finds groups by itself. | Place three flags, and compare your groups with the machine's |
+| 9 | Four numbers become two | Unsupervised learning, part 2: make data simpler and keep what matters. | Turn a cloud of flowers in 3D until its shadow tells the most |
+| 10 | Nectar | Reinforcement learning: try, get a reward, do better. Rewards can go wrong too. | Place the rewards, and watch the bee learn its way, or learn to cheat |
+| 11 | The hidden part | Self-supervised learning: cover a part and guess it. GPT-2 learned like this, with words. | Cover a measurement, then a word; then choose the right way of learning for six problems |
+| 12 | The interview | Everything above, tested. | New questions every time |
+| 13 | The final boss | A whole glasshouse of problems. | Choose and train the right machine for each of six rooms |
+
+**Its own look:** a glasshouse full of rainforest: big layered leaves with fine veins, teal mist and sunlight from the top right. The course page goes from the treetops down to the dark
+forest floor. The levels are round buttons on one winding vine, and a real iris opens in each level you've finished. The drawing is in `js/learn/jungle.js`.
+Flowers are drawn from their real measurements. You win seeds instead of beads. Styles are in `css/learn.css`, code is in `js/learn/`.
+
+**Order of work**
+
+1. Level 1 and the course page. Stop, look at it together, fix the style.
+2. Levels 2 to 5.
+3. Levels 6 and 7. Now supervised learning is complete, and the course can go on the start page.
+4. Levels 8 to 11.
+5. The interview and the final boss.
+6. Films for levels 1 to 11, then the full test: every game with wrong answers too, computer and phone, touch, reduced motion.

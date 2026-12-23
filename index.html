@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/home.css">
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
-  <script>if (/^#?(home)?$/.test(location.hash)) { document.documentElement.dataset.course = ''; for (const f of ['js/home/stage.js', 'js/home/ink.js', 'js/home/transformer.js', 'js/home/rag.js', 'vendor/three/three.module.js', 'vendor/three/three.core.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); }      // the course selection page: its look from the first moment, and its 3D files</script>
+  <script>if (/^#?(home)?$/.test(location.hash)) { document.documentElement.dataset.course = ''; for (const f of ['js/home/stage.js', 'js/home/ink.js', 'js/home/transformer.js', 'js/home/rag.js', 'js/home/learning.js', 'vendor/three/three.module.js', 'vendor/three/three.core.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); }      // the course selection page: its look from the first moment, and its 3D files</script>
   <!-- made by tools/loads.py -->
   <link rel="modulepreload" href="js/main.js">
   <link rel="modulepreload" href="js/courses.js">
@@ -26,6 +26,7 @@
   <link rel="modulepreload" href="js/home.js">
   <link rel="modulepreload" href="js/stations.js">
   <link rel="modulepreload" href="js/rag/stations.js">
+  <link rel="modulepreload" href="js/learn/stations.js">
   <link rel="modulepreload" href="js/lib/ui.js">
   <link rel="modulepreload" href="js/lib/voice.js">
   <link rel="modulepreload" href="js/marks.js">

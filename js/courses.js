@@ -2,6 +2,7 @@
 // Shared file: tell the other person in Slack before you change it.
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';
+import { STATIONS as LEARN } from './learn/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
@@ -31,5 +32,17 @@ export const COURSES = [
     sections: [['An open book', 4], ['Finding the right page', 4], ['A good answer', 4]],
     stations: RAG,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the answering machine for the whole island in one night.', key: 'rag-boss', won: 'exam-boss' },
+  },
+  {
+    id: 'learning', css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
+    name: 'How machines learn',
+    line: 'Four ways to learn from examples.',
+    question: 'How does a machine learn?',
+    ask: 'Which kind of iris is this?',      // this question travels through the course
+    intro: 'Nobody can write down every rule. So we show machines examples, and they find the rules themselves. Here you’ll do it with 150 real flowers: with name tags, without them, with rewards, and with a part hidden.',
+    folder: 'learn',
+    sections: [['First steps', 2], ['Learning with answers', 5], ['Learning without answers', 5]],
+    stations: LEARN,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the glasshouse.', key: 'learn-boss', won: 'viva-boss' },
   },
 ];
