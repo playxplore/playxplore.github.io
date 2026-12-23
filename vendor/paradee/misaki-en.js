@@ -1,4 +1,4 @@
-// Changed for Edulater: phonemize() is now pieces(), and the fallback at the end was taken out (js/lib/speaker.js has its own). See NOTICE.txt.
+// Changed for Edulater: phonemize() is now pieces(), and the fallback at the end was taken out (js/lib/speaker.js has its own). One pattern was rewritten for older iPhones. See NOTICE.txt.
 // English phonemes the way misaki makes them (hexgrad/misaki, Kokoro's own G2P,
 // Apache-2.0), in the browser and without eSpeak. Kokoro and Paradee both learned
 // English from misaki's phonemes.
@@ -429,7 +429,7 @@ function splitChunk(chunk, next) {
     if (chunk.endsWith('.') && len(chunk) > 1 && !/^(?:[A-Za-z]\.)+$/.test(chunk)) { post.unshift('.'); chunk = chunk.slice(0, -1); continue; }
     break;
   }
-  const mid = chunk ? chunk.split(/(—|…|\.\.\.|(?<!\p{Nd})–|–(?!\p{Nd}))/u).filter(Boolean) : [];
+  const mid = chunk ? chunk.replace(/–/g, (d, i) => (/\p{Nd}/u.test(chunk[i - 1] || '') && /\p{Nd}/u.test(chunk[i + 1] || '') ? '\u0001' : d)).split(/(—|…|\.\.\.|–)/u).filter(Boolean).map((x) => x.replaceAll('\u0001', '–')) : [];
   return [...pre, ...mid, ...post];
 }
 

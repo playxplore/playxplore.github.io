@@ -22,7 +22,7 @@ export const spoken = (word) => {
   const [, a, w, z] = word.match(/^([“”‘"'([]*)(.*?)([”’"')\].,:;!?…]*)$/su), end = (z.match(/[.,:;!?]/) || [z.includes('…') || a.includes('(') ? ',' : ''])[0]; let m;
   if ((m = word.match(/^\[(\d+)\][.,]?$/))) return `source ${m[1]}`; if (Object.hasOwn(SAY, w)) return SAY[w] && SAY[w] + end;
   if ((m = w.match(/^(\d{1,2}):(\d\d)$/))) return (+m[2] ? `${+m[1]} ${+m[2] < 10 ? 'oh ' : ''}${+m[2]}` : +m[1] <= 12 ? `${+m[1]} o'clock` : `${+m[1]} hundred`) + end;
-  return w.replace(/^[−-](?=\d)/, 'minus ').replace(/(?<=\d)[–-](?=\d)/g, ' to ').replace(/(?<=\d)px$/, ' pixels').replace(/(?<=\d)°$/, ' degrees').replace(/[’‘]/g, "'").replace(/…/g, ', ').replace(/[*_|]/g, ' ').replace(/(?<=\p{L})\/(?=\p{L})/gu, ' or ') + end;
+  return w.replace(/^[−-](?=\d)/, 'minus ').replace(/(\d)[–-](?=\d)/g, '$1 to ').replace(/(\d)px$/, '$1 pixels').replace(/(\d)°$/, '$1 degrees').replace(/[’‘]/g, "'").replace(/…/g, ', ').replace(/[*_|]/g, ' ').replace(/(\p{L})\/(?=\p{L})/gu, '$1 or ') + end;
 };
 
 /* ---------- from words to sounds ---------- */
