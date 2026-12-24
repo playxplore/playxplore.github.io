@@ -5,6 +5,8 @@ import { STATIONS as RAG } from './rag/stations.js';
 import { STATIONS as LEARN } from './learn/stations.js';
 import { STATIONS as KITCHEN } from './kitchen/stations.js';
 import { STATIONS as HOTEL } from './hotel/stations.js';
+import { STATIONS as RAIL } from './rail/stations.js';
+import { STATIONS as ICE } from './agents/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
@@ -70,5 +72,29 @@ export const COURSES = [
     sections: [['Ask one book', 4], ['Count and sort', 3], ['Connect the books', 4], ['Think in steps', 2], ['Work with care', 4]],
     stations: HOTEL,
     boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the books, and only your own questions.', key: 'hotel-boss', won: 'frontdesk-boss' },
+  },
+  {
+    id: 'apis', css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
+    name: 'How APIs and MCP work',
+    line: 'Give an AI tools it can use.',
+    question: 'How do APIs and MCP work?',
+    ask: 'Is the 21:40 train on time? If not, tell Mira.',      // this question travels through the course
+    intro: 'An AI can’t do that alone. It has to ask one program and tell another one. Here you’ll build the line that connects them.',
+    folder: 'rail',
+    sections: [['APIs', 5], ['MCP', 5], ['Build it, keep it safe', 3]],
+    stations: RAIL,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Connect the servers, hand out the keys, and stop the wrong calls.', owner: 'Ghanshyam', games: ['An AI wants to answer the train question, and you build everything it needs'], key: 'rail-boss', won: 'talk-boss' },
+  },
+  {
+    id: 'agents', css: 'css/agents.css', ice: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js
+    name: 'How AI agents work',
+    line: 'An AI that decides its own next step.',
+    question: 'How do AI agents work?',
+    ask: 'Station 4 has been silent since Tuesday. Find out why, and get it talking again.',      // this order travels through the course
+    intro: 'Nobody can write down every step of this trip beforehand. So you send an agent: an AI that decides its next step by itself, takes it, and looks at what happened. Here you’ll build one.',
+    folder: 'agents',
+    sections: [['Out on the ice', 4], ['Keeping its head', 4], ['On its own', 5]],
+    stations: ICE,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole agent, and send it to Station 4 for one night.', owner: 'Ghanshyam', games: ['Station 4 is silent, and you set up the agent that goes there'], key: 'ice-boss', won: 'station-boss' },
   },
 ];

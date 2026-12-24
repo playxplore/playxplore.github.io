@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:01.030 --> 00:00:02.431
+Is my train late?
+
+00:00:02.431 --> 00:00:03.975
+An AI can't know that.
+
+00:00:03.975 --> 00:00:05.630
+All it can do is write text.
+
+00:00:05.860 --> 00:00:07.940
+So the app shows it a list of tools.
+
+00:00:07.940 --> 00:00:10.098
+Each one has a name and a description.
+
+00:00:10.328 --> 00:00:13.359
+The AI picks one, and writes down what it needs:
+
+00:00:13.359 --> 00:00:15.997
+get_train, with the number 2140.
+
+00:00:16.227 --> 00:00:18.181
+It doesn't run anything itself.
+
+00:00:18.181 --> 00:00:20.388
+The app does that, and gets the result.
+
+00:00:24.218 --> 00:00:26.789
+The result goes back to the AI as text.
+
+00:00:26.789 --> 00:00:28.028
+Now it can answer:
+
+00:00:28.028 --> 00:00:29.321
+twelve minutes late.
+
+00:00:29.551 --> 00:00:31.711
+So the description matters a lot.
+
+00:00:31.711 --> 00:00:33.744
+It's all the AI knows about a tool.

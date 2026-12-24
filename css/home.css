@@ -31,6 +31,20 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 @media (orientation: portrait) and (min-width: 700px) { .hm-list.hm-many { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 88vw; gap: 48px 44px; } .hm-many > li, .hm-many > li:nth-last-child(2):nth-child(3n + 1), .hm-many > li:last-child:nth-child(3n + 2), .hm-many > li:last-child:nth-child(3n + 1) { grid-column: span 2; } .hm-many > li:last-child:nth-child(odd) { grid-column: 2 / span 2 !important; } }
 @media (orientation: portrait) and (max-width: 699px), (max-width: 560px) { .hm-list.hm-many { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } .hm-many > li:nth-child(n):nth-child(n) { grid-column: auto !important; } }
 @media (max-width: 560px) { .hm-list, .hm-list.hm-many { max-width: none; gap: 46px; margin-top: 26px; padding: 0 6px; } }
+/* on a computer: all posters in one line that moves sideways (js/home/row.js). Everything is measured in parts of the window, so it looks the same at every size and
+   zoom: the line is in the middle, and the arrows are in the middle below it. --high: how high a poster is. --side is set by row.js, so that whole posters stand in the middle */
+.hm-arrows { display: none; }
+@media (min-width: 1000px) and (orientation: landscape), (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  [data-course=""] { overflow: hidden; }      /* everything is in the window, so there is nothing to scroll down to */
+  [data-course=""] main, [data-course=""] body :is(.top, .foot) { max-width: 92vw; } [data-course=""] .logo { font-size: clamp(20px, 2.6vh, 60px); }
+  .hm { --high: min(57vh, 100vh - 216px, 78vw / .807); --lift: 0vh; } .hm h1 { font-size: clamp(24px, 5vh, 9vw); }
+  .hm-list.hm-many { display: flex; justify-content: flex-start; gap: calc(var(--high) * .085); position: fixed; left: 0; top: calc(50vh - var(--high) / 2 - 40px + var(--lift)); width: 100vw; max-width: none; margin: 0; padding: 40px var(--side, 28px); box-sizing: border-box; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .hm-many::-webkit-scrollbar { display: none; }
+  .hm-list.hm-many > li:nth-child(n) { flex: none; width: calc(var(--high) * .807); }
+  .hm-arrows { --b: clamp(40px, 6vh, 110px); display: flex; gap: calc(var(--b) * .3); position: fixed; left: 50%; translate: -50% 0; top: calc(75vh + var(--high) / 4 + var(--lift) / 2 - var(--b) / 2); } .hm-arrows[hidden] { display: none; }
+  .hm-drag, .hm-drag a { cursor: grabbing !important; user-select: none; }
+}
+.hm-arrow { width: calc(var(--b) * 1.08); height: var(--b); display: grid; place-items: center; padding: 0; color: #14121c; background: #fff; border: 4px solid #14121c; border-radius: 14px; box-shadow: 4px 5px 0 #14121c; cursor: pointer; transition: translate .1s, box-shadow .1s, opacity .2s; } .hm-arrow svg { width: 50%; height: auto; } .hm-arrow:hover:not(:disabled) { background: #ffc83a; } .hm-arrow:active:not(:disabled) { translate: 4px 5px; box-shadow: 0 0 0 #14121c; } .hm-arrow:disabled { color: #a9bdba; border-color: #7fa5a1; background: #e2f3ee; box-shadow: 4px 5px 0 #7fa5a1; cursor: default; } .hm-arrow:focus-visible { outline: 4px solid #14121c; outline-offset: 4px; }
+.hm-leaving .hm-arrows { opacity: 0; transition: opacity .18s; }
 @media (prefers-reduced-motion: reduce) { .hm-3d, .hm-screen { transition: none; } }
 
 /* ---------- a course ---------- */

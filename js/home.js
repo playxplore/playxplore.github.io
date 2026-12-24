@@ -4,6 +4,7 @@ import { MARKS } from './marks.js';
 import { progress } from './lib/progress.js';
 import { streak } from './lib/streak.js';
 import { wall } from './home/wall.js';
+import { row } from './home/row.js';
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -21,7 +22,7 @@ const opened = (list) => list.filter(seen).length;
 const beadsOf = (id) => Object.entries(progress.get().beads).filter(([g]) => g === id || (g.startsWith(`${id}-`) && !g.endsWith('-boss'))).reduce((a, [, n]) => a + n, 0);
 const beadsIn = (c) => c.stations.reduce((a, s) => a + beadsOf(s.id), 0) + bossOf(c).won;
 // the final boss: locked until the interview went perfectly, then open (now), then beaten
-const bossOf = (c) => { const p = progress.get(), won = p.beads[c.boss.won] || 0, open = !!(p.open?.[c.boss.key] || won); return { ...c.boss, won, open, state: won ? 'done' : open ? 'now' : 'todo', says: open ? c.boss.teaches : 'Get all eight interview questions right in one go to unlock it.' }; };
+const bossOf = (c) => { const p = progress.get(), won = p.beads[c.boss.won] || 0, open = !!(progress.bossOpen(c.boss.key) || won); return { ...c.boss, won, open, state: won ? 'done' : open ? 'now' : 'todo', says: open ? c.boss.teaches : 'Get all eight interview questions right in one go to unlock it.' }; };
 const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : c.stations.some((s) => s.soon) ? [`#${c.id}/${built(c).at(-1).id}`, `Visit ${built(c).at(-1).name} again`] : bossOf(c).state === 'now' ? [`#${c.id}/boss`, 'Face the final boss'] : [`#${c.id}/${c.stations.at(-1).id}`, 'Take the interview again']; };
 
 const coin = (c, s) => { const el = h('span', { class: `f-coin ${s === nextOf(c) ? 'f-now' : seen(s) ? 'f-done' : 'f-todo'}`, 'aria-hidden': 'true' }); el.innerHTML = MARKS[s.id] || ''; return el; };      // our own drawings
@@ -44,11 +45,11 @@ let art = null;
 export async function lively() {
   const root = document.querySelector('.hm'); if (!root) return;
   if (getComputedStyle(root).position !== 'relative') return;      // css/home.css didn't arrive: the plain page with pictures and links still works, but the drawings need their places
-  const { lay } = wall(root);
+  row(root); const { lay } = wall(root);
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
   try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
   // the course pages wait in the background, so that they are there at once
-  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js']) import(f).catch(() => {}); });
+  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js', './rail/line.js', './agents/route.js']) import(f).catch(() => {}); });
 }
 // Called before the page changes. From a course back to the selection, the drawing takes over, and says when the page may change. In a station it is put away
 export function passage(from, to, deep) {
@@ -67,6 +68,8 @@ export async function course(c, crumbs) {
   if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
   if (c.street) return (await import('./kitchen/street.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), bowls: (n) => many(n, ...c.prize), days, goOn });
   if (c.rack) return (await import('./hotel/lobby.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
+  if (c.ice) return (await import('./agents/route.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), prizes: (n) => many(n, ...c.prize), days, goOn });
+  if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), tickets: (n) => many(n, ...c.prize), days, goOn });
   if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), seeds: (n) => many(n, ...c.prize), days, goOn });
   let at = 0; const boss = bossOf(c);
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });

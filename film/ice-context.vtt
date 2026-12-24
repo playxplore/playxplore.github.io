@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:01.030 --> 00:00:03.902
+An AI can only work with what's in front of it.
+
+00:00:03.902 --> 00:00:05.550
+That's its context window.
+
+00:00:05.780 --> 00:00:09.913
+The order goes in, then every step, and everything the tools send back.
+
+00:00:10.143 --> 00:00:12.360
+After a long day, the window is full.
+
+00:00:12.360 --> 00:00:13.530
+Something has to go.
+
+00:00:13.760 --> 00:00:17.850
+If the order goes first, the agent no longer knows what it's doing here.
+
+00:00:18.780 --> 00:00:23.050
+So keep the order, sum up the old steps, and drop what nobody needs.
+
+00:00:23.680 --> 00:00:26.886
+The window should hold what matters now, and not much more.

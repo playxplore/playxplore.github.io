@@ -178,3 +178,96 @@ Flowers are drawn from their real measurements. You win seeds instead of beads. 
 4. Levels 8 to 11.
 5. The interview and the final boss.
 6. Films for levels 1 to 11, then the full test: every game with wrong answers too, computer and phone, touch, reduced motion.
+
+
+# Course 5: how APIs and MCP work
+
+Status: planned on 23 December 2026. Look: a mountain railway, like on an old travel poster. All 13 levels, 12 films (levels 1 to 12) and the final boss are built (24 December). Its address
+is `#apis`, and its poster on the start page is `js/home/apis.js`. Ghanshyam builds this course; Raunak tests and reviews it, and can take levels.
+(Course 4, "Python & TypeScript basics", is Raunak's.) The server in level 11 was really run: `tools/run_rail_servers.py` does it again.
+
+**Goal:** someone who has never written a program can say what happens when one program asks another for something, read a real request and its
+answer, and explain how an AI gets tools through MCP. At the end they can read a small MCP server line by line, and know when a person should say no.
+
+**The question that travels through the course:** "Is the 21:40 train on time? If not, tell Mira." A chatbot can't know that, and it can't send a
+message. To answer, it needs one tool that looks something up and one that does something. Those are the two kinds of tools the whole course is about.
+
+**How it fits with the others:** course 4 ends with the tool loop: an AI asks for a tool, your code runs it. Level 6 repeats that in a minute, for
+people who start here. How to wait, retry and check data stays in course 4.
+
+**Which MCP we teach:** the version of 28 July 2026 (`2026-07-28`), from the official pages at modelcontextprotocol.io. Many guides still show the
+older one. What changed, and matters here:
+
+- There is no opening handshake (`initialize`) any more. Every request carries the version and what the client can do.
+- A client can ask `server/discover` first, to see what a server offers. It doesn't have to.
+- Roots, sampling and logging are on their way out, so we don't teach them.
+
+| # | Level | What it teaches | Games |
+|---|---|---|---|
+| 1 | What is an API? | A program can ask another program for something, if it asks in the agreed way. | Be the program: get the answer with free text, then with the fixed form |
+| 2 | A request, piece by piece | Address, method, headers and body: what each part is for. | Put a request together so that it arrives |
+| 3 | Reading the answer | A status code says how it went, and JSON holds the data. | Find the value in the answer; then sort the codes: your mistake or theirs? |
+| 4 | Keys and permissions | A key says who is asking. It never goes into public code, and it should open as little as possible. | Find the keys that leaked, and hand out the smallest key that works |
+| 5 | Read or change? | Reading twice does no harm. Ordering twice gives you two of them. | The line drops: which requests may you send again? |
+| 6 | How an AI uses a tool | An AI only writes text. It picks a tool by its name and description, and a program runs it. | Describe the tools so that nobody can mix them up |
+| 7 | Why MCP? | Three apps and four tools need 12 connections. With one shared standard it's 7 parts. | Connect everything by hand, then with the standard |
+| 8 | Host, client, server | Who is who: the app, its connection, and the program with the tools. One client for each server. | Build the setup for the train question, on this computer and far away |
+| 9 | What they say to each other | The real messages: `server/discover`, `tools/list`, `tools/call`. | Be the server, and answer each message |
+| 10 | Tools, resources, prompts | Three things a server can offer. The model picks tools, the app picks resources, the person picks prompts. | Sort what a server offers by who decides |
+| 11 | Build your own server | A small MCP server in Python and TypeScript, line by line. | Put the lines in order, then call your own tool |
+| 12 | Who says yes? | A tool can do real things, and a text can hide orders for the AI. A person decides what matters. | Let calls through or stop them, and find the hidden order |
+| 13 | The interview | Everything above, tested. | New questions every time |
+| 14 | The final boss | A night when everything has to be connected. | Connect the servers, hand out the keys, and stop the wrong calls |
+
+**Where the facts come from:** the official MCP pages and the HTTP standard (RFC 9110). The messages in level 9 are real ones: we run a small server
+and record what it says. The AI's choices in level 6 are a fixed script unless we record a real model, and the page says which of the two it is.
+
+**Order of work**
+
+1. Choose the look together. Level 1 and the course page. Stop, look at it.
+2. Levels 2 to 5. Now the API part is complete.
+3. Levels 6 to 10.
+4. Levels 11 and 12, with code that was really run.
+5. The interview and the final boss.
+6. Films, then the full test: every game with wrong answers too, computer and phone, touch, reduced motion.
+
+# Course: how AI agents work
+
+Status: built in the night of 24 December 2026: all 13 levels, 12 films (levels 1 to 12) and the final boss. Its address is
+`#agents`, and its poster on the start page is `js/home/agents.js`. Look: a polar expedition, from a bright day over dusk into a night with northern lights. The look and the
+content were decided without Ghanshyam, who hasn't seen them yet. Files: `js/agents/`, `css/agents.css`, `art/agents/`, `films/ice/`, `film/ice-*`.
+
+**Goal:** someone who has never written a program can say what an agent is, give it a goal it can check, set its limits, decide what it may do alone, read the
+record of a trip that went wrong, and tell a fair test from an unfair one.
+
+**The question that travels through the course:** "Station 4 has been silent since Tuesday. Find out why, and get it talking again." In the final boss the
+visitor sets up the agent for that trip and sends it out for one night.
+
+**How it fits with the others:** course 4 ends with the tool loop in code, and the course on APIs and MCP explains tools, keys and consent. This course starts
+where they stop: what happens when an AI uses tools again and again on its own.
+
+| # | Level | What it teaches | Games |
+|---|---|---|---|
+| 1 | What is an agent? | A chatbot answers. An agent decides on the next step, takes it, and looks at what came back. | Who decides the next step? |
+| 2 | Look, think, act | The circle that every agent runs in. | Be the agent, and bring the rover over the ice |
+| 3 | A goal it can check | "Take care of it" is a wish. A goal says how you can tell that it's done. | Mend the orders |
+| 4 | When to stop | Done, stuck, or out of budget. | Set the limits for ten rovers |
+| 5 | What it can keep in mind | The context window, and what happens when it's full. | Pack the window |
+| 6 | Memory | Notes that are still there tomorrow. | Three notes for the second trip |
+| 7 | Making a plan | Order, dependencies, and changing the plan on the way. | One long day |
+| 8 | Is it really done? | "Done!" is a sentence. Proof comes from outside. | Show me! |
+| 9 | More than one agent | Wide work is faster with a team, deep work isn't. | Three rovers, one crane |
+| 10 | How much freedom? | What can't be undone needs a yes. | Do it, ask, or never |
+| 11 | When agents go wrong | Small mistakes add up, and the record shows where it began. | Find the first mistake |
+| 12 | How good is it? | Many trips, the same for both, counted from outside. | A fair test |
+| 13 | The interview | Everything above, tested. | New questions every time |
+| 14 | The final boss | One night for Station 4. | Six lamps, from the order to the last radio call |
+
+**What is real in it:** the agent on the pages has no language model. It follows a few rules (`js/agents/brain.js`), and level 1 and 2 say so. Everything else is
+worked out while you watch: the trips on the ice, the cheapest way to fulfil an order (`goal/orders.js`), the hours of a plan, the teams, the hundred rovers, and
+the tests in level 12, on the page and in its film. Outside facts have their source on the page (Anthropic's articles on agents, context and multi-agent systems, and τ-bench).
+
+**Tested on 24 December in Chrome and in Safari's engine (WebKit on a Mac):** every game with right and with wrong answers, and all pages at 1280 and 375 px, without errors and without anything sticking out.
+Not tested: Firefox, a real phone, and the voice.
+
+**Still open:** Ghanshyam's opinion on the look, and someone who watches and listens to all the films.
