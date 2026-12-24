@@ -1,4 +1,4 @@
-// The courses on Edulater. A course is a list of stations, visited in order.
+// The courses on PlayXplore. A course is a list of stations, visited in order.
 // Shared file: tell the other person in Slack before you change it.
 import { STATIONS } from './stations.js';
 import { STATIONS as RAG } from './rag/stations.js';

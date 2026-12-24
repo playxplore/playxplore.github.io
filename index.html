@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edulater: learn how things work by playing</title>
+  <title>PlayXplore: learn how things work by playing</title>
   <meta name="description" content="Learn how things work with games, 3D models and short films. The first course: how a Transformer, the AI behind chatbots, guesses the next word.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42f4a' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%230f3b36'/%3E%3C/svg%3E">
   <script>function again() { try { if (Date.now() - Number(sessionStorage.getItem('edulater-again')) < 20000) return; sessionStorage.setItem('edulater-again', Date.now()); setTimeout(() => location.reload(), 900); } catch { /* private window */ } }      // a file didn't come through: try once more</script>
@@ -14,6 +14,16 @@
   <link rel="stylesheet" href="css/home.css" onerror="again()">
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+  <script>
+    // Somebody comes over from the old address, raunakpatil.com/edulater (tools/old-address/), and brings their progress along: #moved=…&to=page. It stays in the browser, no server sees it.
+    // Anybody could write such a link, so only the few known things with valid values come in, and nothing that is already here gets lost
+    { const m = /^#moved=([\w-]*)&to=([\w/-]*)$/.exec(location.hash); if (m) { try {
+      const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))), P = 'edulater-transformer-v1', S = 'edulater-streak', read = (t) => { try { return JSON.parse(t) || {}; } catch { return {}; } };
+      for (const [k, ok] of [['edulater-voice', /^[01]$/], ['edulater-sound', /^[01]$/], ['edulater-kitchen-language', /^(py|ts)$/]]) if (ok.test(d[k]) && localStorage.getItem(k) === null) localStorage.setItem(k, d[k]);
+      const old = read(d[P]), here = read(localStorage.getItem(P)), all = {}; for (const part of ['seen', 'beads', 'qa', 'open']) { all[part] = {}; for (const [id, v] of Object.entries(old[part] || {})) if (/^[\w-]{1,60}$/.test(id) && id !== '__proto__' && Number.isInteger(v) && v >= 0 && v < 100) all[part][id] = v; for (const [id, v] of Object.entries(here[part] || {})) all[part][id] = part === 'beads' ? Math.max(v, all[part][id] || 0) : v; } localStorage.setItem(P, JSON.stringify({ ...here, ...all }));
+      const days = read(d[S]); if (localStorage.getItem(S) === null && /^\d{4}-\d\d-\d\d$/.test(days.last) && Number.isInteger(days.days) && days.days > 0 && days.days < 5000) localStorage.setItem(S, JSON.stringify({ last: days.last, days: days.days }));
+    } catch { /* private window, or a broken link: start without it */ } history.replaceState(null, '', location.pathname + location.search + (m[2] ? '#' + m[2] : '')); } }
+  </script>
   <script>if (/^#?(home)?$/.test(location.hash)) { document.documentElement.dataset.course = ''; for (const f of ['js/home/stage.js', 'js/home/ink.js', 'js/home/transformer.js', 'js/home/rag.js', 'js/home/learning.js', 'vendor/three/three.module.js', 'vendor/three/three.core.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); }      // the course selection page: its look from the first moment, and its 3D files</script>
   <!-- made by tools/loads.py -->
   <link rel="modulepreload" href="js/main.js">
@@ -44,7 +54,7 @@
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
-  <header class="top"><a class="logo" href="#home">Edulater</a></header>
+  <header class="top"><a class="logo" href="#home">PlayXplore</a></header>
   <main id="app" tabindex="-1"><noscript>This site needs JavaScript.</noscript></main>
   <footer class="foot"><span class="tools"></span></footer>
   <div id="pop" class="pop" role="status" hidden></div>
