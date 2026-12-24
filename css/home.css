@@ -30,7 +30,9 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 @media (orientation: portrait), (max-width: 560px) { .hm-list { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } }
 @media (orientation: portrait) and (min-width: 700px) { .hm-list.hm-many { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 88vw; gap: 48px 44px; } .hm-many > li, .hm-many > li:nth-last-child(2):nth-child(3n + 1), .hm-many > li:last-child:nth-child(3n + 2), .hm-many > li:last-child:nth-child(3n + 1) { grid-column: span 2; } .hm-many > li:last-child:nth-child(odd) { grid-column: 2 / span 2 !important; } }
 @media (orientation: portrait) and (max-width: 699px), (max-width: 560px) { .hm-list.hm-many { grid-template-columns: minmax(0, 1fr); max-width: 74vw; gap: 56px; margin-top: 34px; } .hm-many > li:nth-child(n):nth-child(n) { grid-column: auto !important; } }
-@media (max-width: 560px) { .hm-list, .hm-list.hm-many { max-width: none; gap: 46px; margin-top: 26px; padding: 0 6px; } }
+@media (max-width: 560px) { .hm-list, .hm-list.hm-many { max-width: none; gap: 46px; margin-top: 36px; padding: 0 6px; } }
+/* on a phone, the switches for voice and sound stand at the top, beside the name. At the bottom of the window they would cover the names of the courses */
+@media (max-width: 560px), (max-height: 560px) and (max-width: 999px) { [data-course=""] body { position: relative; } [data-course=""] main { padding-bottom: 40px; } [data-course=""] .foot { position: absolute; top: 14px; right: 0; bottom: auto; margin: 0; padding: 0 14px; } }
 /* on a computer: all posters in one line that moves sideways (js/home/row.js). Everything is measured in parts of the window, so it looks the same at every size and
    zoom: the line is in the middle, and the arrows are in the middle below it. --high: how high a poster is. --side is set by row.js, so that whole posters stand in the middle */
 .hm-arrows { display: none; }
