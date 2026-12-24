@@ -8,7 +8,7 @@
 }
 [data-course=transformer] body {font-family:Orbit,sans-serif; background:var(--sky); background-size:820px 730px,100% 1100px,100% 1350px,auto}
 [data-course=transformer] .top {color:white; padding-block:8px; font-size:15px}
-[data-course=transformer] .logo {font:var(--display); font-size:23px}
+[data-course=transformer] .logo {--logo:47px} [data-course=transformer] .logo img {translate:0 -5px}      /* the bar with the chapters comes right below */
 [data-course=transformer] .sound {color:#dee6ff}
 [data-course=transformer] :is(h1,h2,h3,.result h3) {font-family:OrbitTitle,sans-serif; font-weight:400; letter-spacing:0}
 .tf-defs {position:absolute}

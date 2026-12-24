@@ -12,7 +12,7 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 /* ---------- home: two posters on a wall (js/home/) ---------- */
 [data-course=""] { background: #c4f0df; min-height: 100%; overflow-x: clip; } [data-course=""] body { --ink: #14121c; --soft: #57505f; background: none; overflow-x: clip; }
 [data-course=""] main { max-width: max(1240px, min(90vw, 1700px)); padding-top: 0; padding-bottom: 8px; } [data-course=""] body :is(.top, .foot) { max-width: max(1240px, min(90vw, 1700px)); }
-.hm { position: relative; } .hm h1 { font-size: clamp(32px, 3.4vw, 46px); margin: 0; max-width: none; transition: opacity .18s; } .hm h1, [data-course=""] .logo { -webkit-text-stroke: 9px #fff; paint-order: stroke fill; stroke-linejoin: round; } [data-course=""] .logo { -webkit-text-stroke-width: 6px; }
+[data-course=""] .logo { --row: 50px; --logo: 70px; } .hm { position: relative; } .hm h1 { font-size: clamp(32px, 3.4vw, 46px); margin: 0; max-width: none; transition: opacity .18s; } .hm h1 { -webkit-text-stroke: 9px #fff; paint-order: stroke fill; stroke-linejoin: round; }
 .hm-wall { position: absolute; z-index: -2; display: block; pointer-events: none; max-width: none; } .hm-3d { position: absolute; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity .35s; } .hm-live .hm-3d, .hm-over { opacity: 1; }
 /* on the way in, the drawing lies over the page. Voice and sound stay on top */
 .hm-over { position: fixed; z-index: 19; inset: 0 auto auto 0; transition: none; pointer-events: auto; }
@@ -38,8 +38,8 @@ a:hover > .f-coin { filter: brightness(1.12); } a.f-stop:hover > .f-todo { filte
 .hm-arrows { display: none; }
 @media (min-width: 1000px) and (orientation: landscape), (min-width: 600px) and (hover: hover) and (pointer: fine) {
   [data-course=""] { overflow: hidden; }      /* everything is in the window, so there is nothing to scroll down to */
-  [data-course=""] main, [data-course=""] body :is(.top, .foot) { max-width: 92vw; } [data-course=""] .logo { font-size: clamp(20px, 2.6vh, 60px); }
-  .hm { --high: min(57vh, 100vh - 216px, 78vw / .807); --lift: 0vh; } .hm h1 { font-size: clamp(24px, 5vh, 9vw); }
+  [data-course=""] main, [data-course=""] body :is(.top, .foot) { max-width: 92vw; } [data-course=""] .logo { --row: clamp(32px, 6vh, 140px); --logo: min(var(--row) * 1.3 + 14px, var(--row) + 40px); }
+  .hm { --high: min(57vh, 100vh - 216px, 78vw / .807); --lift: 0vh; } .hm h1 { font-size: clamp(24px, 5vh, 9vw); margin-top: max(0px, 2.8vh - 10px); }
   .hm-list.hm-many { display: flex; justify-content: flex-start; gap: calc(var(--high) * .085); position: fixed; left: 0; top: calc(50vh - var(--high) / 2 - 40px + var(--lift)); width: 100vw; max-width: none; margin: 0; padding: 40px var(--side, 28px); box-sizing: border-box; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .hm-many::-webkit-scrollbar { display: none; }
   .hm-list.hm-many > li:nth-child(n) { flex: none; width: calc(var(--high) * .807); }
   .hm-arrows { --b: clamp(40px, 6vh, 110px); display: flex; gap: calc(var(--b) * .3); position: fixed; left: 50%; translate: -50% 0; top: calc(75vh + var(--high) / 4 + var(--lift) / 2 - var(--b) / 2); } .hm-arrows[hidden] { display: none; }
