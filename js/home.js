@@ -1,4 +1,4 @@
-// The front of LookInside: the home page, and each course as a path of stations. Styles: css/home.css.
+// The front of PlayXplore: the home page, and each course as a path of stations. Styles: css/home.css.
 import { COURSES } from './courses.js';
 import { MARKS } from './marks.js';
 import { progress } from './lib/progress.js';

@@ -35,7 +35,7 @@ function ahead(c, s) {
   document.head.append(...list.map((f) => h('link', f.endsWith('.js') ? { rel: 'modulepreload', href: f } : f.endsWith('.css') ? { rel: 'preload', as: 'style', href: f } : { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: f })));
 }
 
-// LookInside was updated while this page was open: its old code can't load the new station. Reload once, never in a loop.
+// PlayXplore was updated while this page was open: its old code can't load the new station. Reload once, never in a loop.
 function startAgain() {
   const KEY = 'edulater-reloaded';
   try {
@@ -93,7 +93,7 @@ async function show(moved) {
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   document.documentElement.dataset.course = c?.id || ''; if (c && i >= 0) document.documentElement.dataset.deep = 1; else delete document.documentElement.dataset.deep; app.replaceChildren(...page);
   if (!c) front.lively().catch((e) => console.warn('3D home page', e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));
-  document.title = !c ? 'LookInside: learn how things work by playing' : `${i < 0 ? '' : `${stops(c)[i].name} · `}${c.name} · LookInside`;
+  document.title = !c ? 'PlayXplore: learn how things work by playing' : `${i < 0 ? '' : `${stops(c)[i].name} · `}${c.name} · PlayXplore`;
   if (moved) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 // a page that takes a moment says so, instead of leaving the old one standing there

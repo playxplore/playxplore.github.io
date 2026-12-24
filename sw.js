@@ -1,4 +1,4 @@
-// Keeps LookInside's files in step with each other.
+// Keeps PlayXplore's files in step with each other.
 // GitHub lets browsers keep every file for 10 minutes. After an update a visitor could get some old and some new files,
 // and pages broke. This worker makes the browser ask "has it changed?" each time. If it hasn't, nothing is downloaded.
 // It stores nothing, only covers this folder, and leaves films, pictures, sounds and fonts alone.
