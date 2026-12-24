@@ -36,7 +36,7 @@ export function home() {
   const list = shown();
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
     h('ul', { class: `hm-list ${list.length > 4 ? 'hm-many' : ''}`, style: `--n:${list.length > 4 ? 3 : list.length}` }, list.map((c) => h('li', {}, h('a', { class: 'hm-course', href: `#${c.id}` },
-      h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high' }),
+      h('span', { class: 'hm-screen' }, h('img', { src: `js/home/still-${c.id}.webp`, alt: '', fetchpriority: 'high', width: 230, height: 285 }),
         h('span', { class: 'hm-text' }, h('b', {}, c.name), h('span', { class: 'hm-line' }, c.line))))))))];
 }
 // The posters are drawn by js/home/stage.js, the names too. If that needs longer than a moment, or if a device has no 3D graphics, stills of the same
