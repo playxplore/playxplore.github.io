@@ -77,6 +77,7 @@ if part != 'over':
 # lanterns, the start and the finish stand in front of the cars, so they are drawn twice
 K.layer('over'); n = len(line)
 for i in range(40, n - 20, 46 if WIDE else 40): s = K.sides(line, i, False); q = line[i] - s * 1.35 * (1 if s.y > 0 else -1); (WIDE or all(abs(q.x - a) > 2.3 or not -3.6 < q.y - b < 2.6 for a, b in stops)) and K.lantern(q.x, q.y, 1.15, 0 if part == 'dusk' else 55)
+cx, cy = stops[-1]; K.cup(cx, cy + (.5 if WIDE else .2), 0, 3.4 if WIDE else 2.4)      # cars pass behind it
 i = 48 if WIDE else min(range(n), key=lambda j: abs(line[j].y - .3)); p = K.on(line, i * .12); K.gate(p[0], p[1], p[3]); i = n - (90 if WIDE else 46); p = K.on(line, i * .12); K.gate(p[0], p[1], p[3], lamps=('go',) * 5)
 if part == 'night' or part == 'over': [K.point((x + dx, y + (1.2 if WIDE else .4), 2.4), 130, (1, .68, .36), .3) for x, y in stops for dx in (-1.3, 1.3)]
 (K.dusk if part == 'dusk' else K.night)(); K.flat(0, (TOP + FOOT) / 2, W); K.shoot(f'{out}/{kind}-{part}.png'); print('size', size)

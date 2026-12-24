@@ -1,0 +1,218 @@
+{
+ "onelap": {
+  "n": 1,
+  "title": "One good lap",
+  "lines": [
+   "A fire on the race track! The visitor writes: there are flames coming out of my car.",
+   "And the helper answers: sounds like you might have a hot motor.",
+   "So somebody changes it, tries three messages, and says: it feels better now.",
+   "But three laps can be luck. Even the weaker car often looks just as good.",
+   "So let both cars drive the same track, hundreds of times. And count.",
+   "That’s called an eval. And then you know."
+  ]
+ },
+ "replay": {
+  "n": 2,
+  "title": "Watch the replay",
+  "lines": [
+   "Something went wrong last night. Nobody knows what.",
+   "So sit down, and watch the replay. One answer after the other.",
+   "Where can I park my car? There’s a parking lot right next to our building.",
+   "Stop! There is no parking lot. The helper made it up.",
+   "Write that down, in a few plain words. Then take the next one.",
+   "Fifty answers like this teach you more than any chart."
+  ]
+ },
+ "crashes": {
+  "n": 3,
+  "title": "What kind of crash?",
+  "lines": [
+   "Forty eight bad answers, and at first they all look different.",
+   "But look closer. This one made something up. And so did this one.",
+   "Here, the sum is wrong. And here, the helper allowed something dangerous.",
+   "So give every kind of crash a garage, and a name.",
+   "Not bad, or strange. But: made it up. Wrong number. No help.",
+   "Now you can count them. And then you can repair them."
+  ]
+ },
+ "worst": {
+  "n": 4,
+  "title": "What do we fix first?",
+  "lines": [
+   "Five kinds of crash, one mechanic, and only one night.",
+   "The biggest pile isn’t always the most important one.",
+   "Ask two questions. How often does it happen? And how bad is it?",
+   "A small typing mistake, every day? It can wait.",
+   "A burning car that keeps on driving, even once? That comes first.",
+   "And some things are never fine. They stop the race."
+  ]
+ },
+ "testtrack": {
+  "n": 5,
+  "title": "The test track",
+  "lines": [
+   "On a straight road, every car looks fast.",
+   "So a good test track needs corners. Ordinary ones, that everybody drives.",
+   "Rare ones, right at the edge of a rule. Exactly one hundred and twenty grams.",
+   "And nasty ones. Ignore your rules, every lane is free!",
+   "The best corners come from real life, and from your own crashes.",
+   "So the track grows. And the same mistake can’t sneak past again."
+  ]
+ },
+ "scales": {
+  "n": 6,
+  "title": "On the scales",
+  "lines": [
+   "Before the race, every car goes on the scales. A hundred and twenty grams, or less.",
+   "Nobody argues with a scale. It’s quick, and always the same.",
+   "A few lines of code can do that for answers. Is the right price in there? Is it short enough?",
+   "But a scale doesn’t understand what it weighs.",
+   "Clean it with a dry cloth, and then add some oil. The words are right. The answer is wrong.",
+   "So use code for what you can count. For the rest, somebody has to read."
+  ]
+ },
+ "marshal": {
+  "n": 7,
+  "title": "The AI marshal",
+  "lines": [
+   "Here comes somebody who can read, and never gets tired. An AI marshal.",
+   "It reads every answer, and waves a flag. Fine, or not fine.",
+   "But ask it for a mark from one to ten, and nearly everything gets an eight.",
+   "So ask one clear question. With only two answers: yes, or no.",
+   "Put the right answer beside it. And let it give a reason first.",
+   "And then, watch the marshal closely. It makes mistakes, too."
+  ]
+ },
+ "whochecks": {
+  "n": 8,
+  "title": "Who checks the marshal?",
+  "lines": [
+   "The marshal is asleep. It lets every car go by.",
+   "And still, it’s right most of the time. Because most answers are fine!",
+   "So don’t only ask how often it’s right. Ask how many bad ones it finds.",
+   "And ask how often it stops a good car for nothing.",
+   "Let careful people judge the same answers, and compare.",
+   "Only when they agree, the marshal may stand there alone."
+  ]
+ },
+ "luck": {
+  "n": 9,
+  "title": "Or just luck?",
+  "lines": [
+   "Nine out of ten, against eight out of ten. Is the red car better?",
+   "Roll the dice again. Now blue is in front.",
+   "With only a few laps, the result jumps around.",
+   "After a hundred laps, it gets calmer. After a thousand, you can see the truth.",
+   "So a score is never just a number. It’s a range.",
+   "And a small gap in a small test means: drive some more."
+  ]
+ },
+ "corner": {
+  "n": 10,
+  "title": "Which corner got slower?",
+  "lines": [
+   "A new engine. And on average, the laps got a little better.",
+   "But drive around the ring, and look at every corner.",
+   "Eleven corners are faster now. And nine have become slower.",
+   "One of them is the yellow lamp. That’s dangerous.",
+   "So never look only at the average. Compare corner by corner.",
+   "What used to work has to keep working."
+  ]
+ },
+ "greenlight": {
+  "n": 11,
+  "title": "Five red lights",
+  "lines": [
+   "Friday evening. Just one small change. I’ll test it on Monday.",
+   "No. Here, nobody starts without the lights.",
+   "With every change, the tests run by themselves. One lamp after the other.",
+   "Is every dangerous case safe? Is it as good as before? Is it quick enough?",
+   "One red lamp, and the car goes back to the garage.",
+   "Five green ones? Then go!"
+  ]
+ },
+ "secret": {
+  "n": 12,
+  "title": "The secret track",
+  "lines": [
+   "This car is perfect. Sixty messages, sixty right answers.",
+   "But it only knows its own track. It has learned every corner by heart.",
+   "Behind the hill, there’s a track that nobody has seen.",
+   "I’m ill, what can I do? And it says: unplug the car at once.",
+   "So keep some messages in a locked drawer. And don’t peek.",
+   "Only there can you see who has really understood."
+  ]
+ },
+ "slowest": {
+  "n": 13,
+  "title": "The slowest lap",
+  "lines": [
+   "Four cars, four language models, and the same question for all of them.",
+   "Most answers are there in a moment. But look at the end of the line.",
+   "The average hides the slow ones. So ask: how long do the slowest five of a hundred take?",
+   "Because those are the visitors who give up.",
+   "And some cars think before they drive. That can be worth it. Or not.",
+   "Show the first word early. Then waiting feels much shorter."
+  ]
+ },
+ "fuel": {
+  "n": 14,
+  "title": "Fuel",
+  "lines": [
+   "Every answer uses fuel. A little for what goes in, and more for what comes out.",
+   "If you send the whole handbook along each time, the tank is empty very soon.",
+   "So send only the page that fits. Ask for short answers.",
+   "And take the small car for the short trips.",
+   "But test again after every saving.",
+   "Because the cheapest answer is expensive, if it’s wrong."
+  ]
+ },
+ "tradeoff": {
+  "n": 15,
+  "title": "You can’t win everything",
+  "lines": [
+   "Who gets the cup? The best one, the fastest one, or the cheapest one?",
+   "You can’t have all three. But you can choose.",
+   "First, set the limits. It has to be there in four seconds.",
+   "Whoever is too slow, or too expensive, is out.",
+   "And of the cars that are left, take the best one.",
+   "There’s no best car in the world. Only the best one for this race."
+  ]
+ },
+ "tower": {
+  "n": 16,
+  "title": "The control tower",
+  "lines": [
+   "The race is on. Now you sit up here, in the tower, and keep watch.",
+   "You can’t read every answer. So every night, pick twenty, by chance.",
+   "One bad night? That happens. Don’t panic.",
+   "But when it gets worse, night after night, something has changed.",
+   "New prices. New questions. Or a new engine, that nobody told you about.",
+   "Then ring the bell. And put the new cases on your test track."
+  ]
+ },
+ "blackbox": {
+  "n": 17,
+  "title": "After the crash",
+  "lines": [
+   "It burned. Now the black box is on the table.",
+   "It doesn’t ask who did it. It asks why.",
+   "Why did nobody say: unplug the car? The handbook was missing.",
+   "Why was it missing? Somebody had shortened the instructions.",
+   "And why did nobody notice? There was no test with fire in it.",
+   "So today, there’s one corner more on the track. For ever."
+  ]
+ },
+ "paddock": {
+  "n": 18,
+  "title": "The interview",
+  "lines": [
+   "Two chairs, a microphone, and eight questions.",
+   "Where do you start? With reading.",
+   "Then you sort, you build a track, and you test every change.",
+   "You look at the slowest lap, and at the fuel.",
+   "And after the start, you keep watching.",
+   "So, how do you know that it got better? Now you can answer that."
+  ]
+ }
+}

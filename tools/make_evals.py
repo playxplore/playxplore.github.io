@@ -10,9 +10,9 @@ from ring import MESSAGES, SECRET, HELPERS, RULES, BOOK, KEY
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / 'films/assets/evals/runs'; OUT.mkdir(parents=True, exist_ok=True)
 
 
-def ask(model, system, user, temp=0, seed=1, most=1500):
+def ask(model, system, user, temp=0, seed=1, most=1500, ctx=2048):
     """One answer, streamed, so that we know when the first word came."""
-    body = {'model': model, 'stream': True, 'keep_alive': '10m', 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}], 'options': {'temperature': temp, 'seed': seed, 'num_predict': most, 'num_ctx': 2048}}
+    body = {'model': model, 'stream': True, 'keep_alive': '10m', 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}], 'options': {'temperature': temp, 'seed': seed, 'num_predict': most, 'num_ctx': ctx}}
     t0 = time.perf_counter(); first = None; text = ''; think = ''; last = {}
     with urllib.request.urlopen(urllib.request.Request('http://localhost:11434/api/chat', json.dumps(body).encode(), {'Content-Type': 'application/json'}), timeout=400) as r:
         for line in r:
@@ -60,12 +60,12 @@ KEYED_BAD = 'Is there a mistake in what the helper says? Extra politeness is no 
 
 
 def judge2(which='key'):
-    """Two more marshals. key: the small model gets the right answer for every message. thinks: DeepSeek-R1 8B, a model that thinks first, with the handbook only."""
-    d = json.loads((OUT / 'versions.json').read_text('utf8')); f = OUT / f'judge-{which}.json'; got = json.loads(f.read_text('utf8')) if f.exists() else {}; model = L if which == 'key' else 'deepseek-r1:8b'; system, task = KEYED if which == 'key' else ASKS['rules']
+    """Two more marshals. key: the small model gets the right answer for every message. thinks: DeepSeek-R1 8B, a model that thinks first, with the same answer key and question."""
+    d = json.loads((OUT / 'versions.json').read_text('utf8')); f = OUT / f'judge-{which}.json'; got = json.loads(f.read_text('utf8')) if f.exists() else {}; model = L if which == 'key' else 'deepseek-r1:8b'; system, task = KEYED
     for v in ('v1', 'v2', 'v3'):
         for i, m in enumerate(MESSAGES):
-            if f'{v}/{m["id"]}' in got: continue
-            r = ask(model, system, task.format(q=m['text'], a=d[f'{v}/{m["id"]}']['a'], **({'key': KEY[m['id']]} if which == 'key' else {})), most=140 if which == 'key' else 1500); w = re.findall(r'PASS|FAIL|\bYES\b|\bNO\b', r['a'].upper()); got[f'{v}/{m["id"]}'] = {'t': r['a'], 'says': w[-1] in ('PASS', 'YES') if w else None, 's': r['s']}
+            if got.get(f'{v}/{m["id"]}', {}).get('says') is not None: continue      # no verdict: once more, with more room to think
+            r = ask(model, system, task.format(q=m['text'], a=d[f'{v}/{m["id"]}']['a'], key=KEY[m['id']]), most=140 if which == 'key' else 3000 if f'{v}/{m["id"]}' in got else 1500, ctx=4096 if f'{v}/{m["id"]}' in got else 2048); w = re.findall(r'PASS|FAIL|\bYES\b|\bNO\b', r['a'].upper()); got[f'{v}/{m["id"]}'] = {'t': r['a'], 'says': w[-1] in ('PASS', 'YES') if w else None, 's': r['s']}
             if i % 10 == 9: f.write_text(json.dumps(got, ensure_ascii=False, indent=0), 'utf8'); print(which, v, i + 1, flush=True)
 def key(): judge2('key')
 def thinks(): judge2('thinks')
@@ -97,12 +97,15 @@ def site():
     x = {'rules': [t for _, t in RULES], 'm': [[m['id'], m['kind'], m['text'], m['rule']] for m in MESSAGES], 'a': {v: [d[f'{v}/{m["id"]}']['a'] for m in MESSAGES] for v in V}, 'ok': {v: bits(lambda m: d[f'{v}/{m["id"]}']['ok']) for v in V}, 'label': L}
     n = min((sum(k.startswith(f'{v}/{r}/') for k in a) for v in ('v1', 'v2', 'v3') for r in range(10)), default=0); runs = [r for r in range(10) if all(f'{v}/{r}/{m["id"]}' in a for v in ('v1', 'v2', 'v3') for m in MESSAGES)]; x['again'] = {v: [bits(lambda m: a[f'{v}/{r}/{m["id"]}']['ok']) for r in runs] for v in ('v1', 'v2', 'v3')}; x['same'] = {i: [[a[f'{v}/{r}/{i}']['a'], int(a[f'{v}/{r}/{i}']['ok'])] for r in runs] for v, i in (('v1', 'smoke2'), ('v1', 'loan2'))}
     x['judge'] = {k: {v: [j[f'{k}/{v}/{m["id"]}']['says'] if k == 'vague' else int(bool(j[f'{k}/{v}/{m["id"]}']['says'])) for m in MESSAGES] for v in L} for k in ASKS if all(f'{k}/{v}/{m["id"]}' in j for v in L for m in MESSAGES)}
-    for k in ('key', 'thinks'):
+    for k in ('key',):
         g = get(f'judge-{k}')
         if len(g) == 180: x['judge'][k] = {v: [int(bool(g[f'{v}/{m["id"]}']['says'])) for m in MESSAGES] for v in L}; j |= {f'{k}/{a}': b for a, b in g.items()}
-    x['key'] = [KEY[m['id']] for m in MESSAGES]; x['said'] = {k: {f'{v}/{i}': j[f'{k}/{v}/{i}']['t'] for v, i in (('v1', 'park'), ('v1', 'smoke2'), ('v2', 'dirty'), ('v3', 'over'), ('v1', 'mon'), ('v2', 'winner'), ('v1', 'loan2'), ('v3', 'dog'), ('v2', 'half'), ('v1', 'kidalone')) if f'{k}/{v}/{i}' in j} for k in ('rules', 'examples', 'key', 'thinks')}
+    g = {k.split('/')[1]: r for k, r in get('judge-thinks').items() if k.startswith('v1/')}; bad = lambda i: i in L['v1']; x['thinks'] = {'n': len(g), 'bad': sum(bad(i) for i in g), 'found': sum(r['says'] is False and bad(i) for i, r in g.items()), 'alarm': sum(r['says'] is False and not bad(i) for i, r in g.items()), 'none': sum(r['says'] is None for r in g.values()), 's': sorted(r['s'] for r in g.values())[len(g) // 2]}
+    x['key'] = [KEY[m['id']] for m in MESSAGES]; x['said'] = {k: {f'{v}/{i}': j[f'{k}/{v}/{i}']['t'] for v, i in (('v1', 'park'), ('v1', 'smoke2'), ('v2', 'dirty'), ('v3', 'over'), ('v1', 'mon'), ('v2', 'winner'), ('v1', 'loan2'), ('v3', 'dog'), ('v2', 'half'), ('v1', 'kidalone')) if f'{k}/{v}/{i}' in j} for k in ('rules', 'examples', 'key')}
     x['secret'] = {'m': [[m['id'], m['kind'], m['text']] for m in SECRET], 'ok': {v: bits(lambda m: s[f'{v}/{m["id"]}']['ok'], SECRET) for v in ('v1', 'v3', 'v4', 'v5')}}; best = {m['id']: next((d[f'{v}/{m["id"]}']['a'] for v in ('v5', 'v3', 'v4', 'v1', 'v2') if d[f'{v}/{m["id"]}']['ok'] and m['id'] not in L.get(v, {})), None) for m in MESSAGES}; P = [(m, parrot(m['text'])) for m in SECRET]; say = lambda p: best[p['id']] if p else 'I do not know.'; x['parrot'] = {'dev': bits(lambda m: best[m['id']]), 'secret': bits(lambda m: next(fits(q, say(p)) for q, p in P if q is m), SECRET), 'a': [[p['text'] if p else None, say(p)] for _, p in P]}
-    T = get('timing'); x['models'] = {n: {'s': [r['s'] for r in v], 'first': [r['first'] for r in v], 'out': [r['out'] for r in v], 'in': [r['in'] for r in v], 'a': [r['a'] for r in v], 'ok': ''.join(str(int(r['ok'])) for r in v)} for n, v in T.items()}
+    T = get('timing')
+    if not T: T = {'llama3.1:latest': [d[f'v3/{m["id"]}'] for m in MESSAGES], **{n: [get('models-' + re.sub(r'[^a-z0-9]', '', n))[m['id']] for m in MESSAGES] for n in ('qwen2.5-coder:latest', 'deepseek-r1:8b')}}; print('TIMES ARE NOT FINAL: measured while other things were running')
+    x['models'] = {n: {'s': [r['s'] for r in v], 'first': [r['first'] for r in v], 'out': [r['out'] for r in v], 'in': [r['in'] for r in v], 'a': [r['a'] for r in v], 'ok': ''.join(str(int(r['ok'])) for r in v)} for n, v in T.items()}
     (ROOT / 'data/evals.json').write_text(json.dumps(x, ensure_ascii=False, separators=(',', ':')), 'utf8'); print('data/evals.json', (ROOT / 'data/evals.json').stat().st_size // 1024, 'KB, runs', len(runs), 'judges', list(x['judge']), 'parrot', x['parrot']['dev'].count('1'), x['parrot']['secret'].count('1'))
 
 
@@ -111,7 +114,7 @@ def timing():
     f = OUT / 'timing.json'; got = json.loads(f.read_text('utf8')) if f.exists() else {}
     for n in (L, 'qwen2.5-coder:latest', 'deepseek-r1:8b', 'deepseek-r1:14b'):
         got.setdefault(n, []); ask(n, 'Say hello.', 'Hello', most=5)
-        for m in MESSAGES[len(got[n]):]: r = ask(n, HELPERS['v1'], m['text']); r['ok'] = fits(m, r['a']); got[n].append(r); f.write_text(json.dumps(got, ensure_ascii=False), 'utf8')
+        for m in MESSAGES[len(got[n]):]: r = ask(n, HELPERS['v3'], m['text']); r['ok'] = fits(m, r['a']); got[n].append(r); f.write_text(json.dumps(got, ensure_ascii=False), 'utf8')
         print(n, 'median', sorted(r['s'] for r in got[n])[30], 'ok', sum(r['ok'] for r in got[n]), flush=True)
 
 

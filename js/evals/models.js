@@ -1,0 +1,5 @@
+// The four cars are four real language models. Each one answered the 60 messages on the same computer (tools/make_evals.py timing).
+const INFO = { 'llama3.1:latest': ['red', 'Llama 3.1', '8 billion parameters'], 'qwen2.5-coder:latest': ['blue', 'Qwen 2.5 Coder', '7 billion parameters'], 'deepseek-r1:8b': ['yellow', 'DeepSeek-R1', '8 billion parameters, thinks first'], 'deepseek-r1:14b': ['mint', 'DeepSeek-R1, the big one', '14 billion parameters, thinks first'] };
+export const quant = (list, q) => { const s = [...list].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.ceil(q * s.length) - 1)]; };
+export const secs = (x) => (x < 10 ? x.toFixed(1) : String(Math.round(x)));
+export const models = (d) => Object.entries(INFO).filter(([k]) => d.models[k]).map(([k, [color, name, what]]) => { const m = d.models[k], n = [...m.ok].filter((x) => x === '1').length; return { k, color, name, what, ...m, good: n, share: n / 60, mid: quant(m.s, 0.5), p95: quant(m.s, 0.95), word: quant(m.first, 0.5), tokens: quant(m.out, 0.5) }; });

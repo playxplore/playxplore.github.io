@@ -1,6 +1,6 @@
 // The levels of the course "Evals & error analysis". Each one's page is js/evals/<id>/page.js.
 // Ids must not be used by another course: progress is saved by id. soon: not built yet.
-const BUILT = ['onelap', 'replay', 'crashes', 'worst', 'testtrack', 'scales'];
+const BUILT = ['onelap', 'replay', 'crashes', 'worst', 'testtrack', 'scales', 'marshal', 'whochecks', 'luck', 'corner', 'greenlight', 'secret'];
 const s = (id, name, teaches, ...games) => ({ id, name, owner: 'Raunak', teaches, games });
 export const STATIONS = [
   s('onelap', 'One good lap', 'Why trying it three times proves nothing.', 'Bet on a car after three laps, then see a hundred'),
