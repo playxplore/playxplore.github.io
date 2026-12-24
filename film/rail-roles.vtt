@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:01.030 --> 00:00:02.940
+Host, client, server.
+
+00:00:02.940 --> 00:00:04.786
+Three words that are easy to mix up.
+
+00:00:05.016 --> 00:00:07.232
+The host is the app that you open.
+
+00:00:07.232 --> 00:00:10.118
+It talks to the AI, and it asks for your yes.
+
+00:00:10.348 --> 00:00:13.002
+The server is a program that offers tools.
+
+00:00:13.002 --> 00:00:16.422
+This one knows the trains, and that one sends messages.
+
+00:00:16.652 --> 00:00:18.549
+Between them sits a client.
+
+00:00:18.549 --> 00:00:21.647
+It's a part of the app, and it talks to one server only.
+
+00:00:24.177 --> 00:00:26.543
+So three servers need three clients.
+
+00:00:26.543 --> 00:00:28.574
+No server hears what the others say.
+
+00:00:28.804 --> 00:00:32.107
+A server can run on your own computer, or far away.
+
+00:00:32.107 --> 00:00:33.653
+The messages are the same.
