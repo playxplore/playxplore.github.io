@@ -14,7 +14,7 @@ function chart() { const view = h('canvas', { class: 'ev-watchmap', role: 'img',
 export async function build(root) {
   root.append(top1(), sheet(
     newWords('spot check', 'drift', 'incident'),
-    movie('tower', 'The control tower', 28),
+    movie('tower', 'The control tower', 26),
     block('Your test doesn’t change. The world does', ['On the day of the start, everything was green. Three weeks later the club raises its prices, a school class writes in French, and somebody updates the model behind the scenes. Your test still says 95%, because it asks the old questions. This slow change is called [[drift]].'], flow('What changes', [
       ['The facts: new prices, new rules', pic('A new price', plate(110, 88, '6 €', { s: 34, w: 104, h: 62 }) + cross(110, 88, 26) + arrow(172, 88, 196, 88) + plate(248, 88, '7 €', { s: 34, w: 84, h: 62, c: C.YELLOW }))],
       ['The people: other questions, other languages', pic('New visitors', [0, 1, 2, 3].map((i) => at(60 + i * 40, 148, peg(0, 0, ['red', 'blue', 'yellow', 'mint'][i], 1.05))).join('') + say(222, 54, 'Bonjour !', { s: 18 }))],

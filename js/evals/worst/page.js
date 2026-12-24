@@ -9,7 +9,7 @@ export async function build(root) {
   const d = await load(), count = KINDS.map(([k]) => ['v1', 'v2', 'v3'].reduce((a, v) => a + Object.values(d.label[v]).filter((x) => x === k).length, 0));
   root.append(top1(count), sheet(
     newWords('severity', 'error analysis'),
-    movie('worst', 'What do we fix first?', 27),
+    movie('worst', 'What do we fix first?', 25),
     block('Often, or bad?', ['Now you have names and numbers. It’s tempting to start with the biggest pile. But look twice: a typing mistake in every tenth answer is a pity. One “just two more laps” with a burning car is a disaster. So ask two questions about every kind: **how often**, and **how bad**?'], flow('Two questions', [
       ['How often does it happen?', pic('Bars', bars(56, 26, 210, 108, [[0.95, 'blue', ''], [0.65, 'yellow', ''], [0.5, 'mint', ''], [0.3, 'red', '']]))],
       ['How bad is it, if it happens?', pic('A car on fire', road(104, 50) + at(150, 146, auto('cream', '7'), 1.4) + at(150, 108, fire(0, 0, 1.3)))],

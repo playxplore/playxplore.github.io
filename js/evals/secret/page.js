@@ -11,7 +11,7 @@ export async function build(root) {
   const d = await load(), S = d.secret, i = (id) => S.m.findIndex((m) => m[0] === id), funny = ['s-2h', 's-rec', 's-yel', 's-both'];
   root.append(top1(d), sheet(
     newWords('learned by heart', 'holdout set', 'test suite'),
-    movie('secret', 'The secret track', 28),
+    movie('secret', 'The secret track', 25),
     block('The perfect parrot', ['Our parrot is a real little program. It knows the 60 test messages and a good answer to each one. For a new message it looks for the most similar one it knows, and repeats that answer. On the practice track it’s unbeatable: 60 of 60. And here’s what it says to messages that it has never seen:'], h('div', { class: 'ev-pair' }, funny.map((id) => talk(S.m[i(id)][2], d.parrot.a[i(id)][1], { me: 'Parrot', c: 'red' }))), P(`Of 30 new messages, it got ${READ.length} right. It has [[learned by heart|learned the answers]], and understood nothing.`)),
     game({ id: 'secret-catch', title: 'Catch the parrot', how: 'Find out which car only knows its practice track. Then guard the drawer with the secret messages.', start: (api) => guard(api, d) }),
     block('You don’t need a parrot for that', ['It also happens to careful people, slowly. You see that message 17 fails, and add a sentence about it. Message 32 fails, another sentence. After three weeks, all 60 pass. Is the helper good now, or does it only know these 60?', 'Nobody cheated. But every time you look at a case and repair it, the test loses a little of its worth. So put some cases into a drawer: a [[holdout set]]. You don’t look at them, and you don’t repair anything because of them. You only take them out before a big decision.'], flow('Two boxes', [

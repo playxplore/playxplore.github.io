@@ -7,7 +7,7 @@ export async function build(root) {
   const d = await load(), n = count(d);
   root.append(top1(d), sheet(
     newWords('assertion', 'test case', 'false alarm', 'miss'),
-    movie('scales', 'On the scales', 27),
+    movie('scales', 'On the scales', 30),
     block('Quick, cheap, and always the same', ['Before a car may race, it goes on the scales. 120 grams or less: go. More: stop. Nobody argues with a scale. In a test, that’s a few lines of code. They run in a moment, cost nothing, and give the same result every time. A single check like that is called an [[assertion]].'], code('def check(answer):\n    text = answer.lower()\n    assert "29" in text                      # the right sum\n    assert "23" not in text                  # the mistake we know\n    assert len(text.split()) <= 40           # short enough')),
     block('What code can weigh', null, flow('Four kinds of checks', [
       ['Something must be in it, or must not', pic('A word that must be there', paper(130, 88, 5, { w: 104, h: 112 }) + plate(218, 74, 'unplug', { s: 19, c: C.GO }) + tick(280, 104, 10))],

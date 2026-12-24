@@ -8,7 +8,7 @@ export async function build(root) {
   const d = await load();
   root.append(top1(d), sheet(
     newWords('test case', 'test suite', 'edge case'),
-    movie('testtrack', 'The test track', 28),
+    movie('testtrack', 'The test track', 27),
     block('A good track has hard corners', ['On a straight road, every car is fast. You only learn something in the corners. It’s the same with your [[test suite]]: if it only holds easy questions, every version looks great.'], flow('Three kinds of messages', [
       ['**Ordinary**: what most people ask, every day'.replaceAll('**', ''), pic('An ordinary question', say(160, 70, 'When do you open on Sunday?', { s: 17 }) + at(76, 150, peg(0, 0, 'blue', 1.2)))],
       ['Rare: right at the border of a rule', pic('Exactly 120 grams', plate(160, 84, '120 g', { s: 34, w: 140, h: 62 }) + at(74, 146, cone(0, 0, 1.4)) + at(250, 146, cone(0, 0, 1.4)))],

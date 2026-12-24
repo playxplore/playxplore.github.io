@@ -2,11 +2,11 @@
 import sys, os, math, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as K, bpy
 from mathutils import Vector
-out, samples, width, *only = sys.argv[sys.argv.index('--') + 1:]; os.makedirs(out, exist_ok=True); H = math.pi / 2; R = random.Random(4)
+H = math.pi / 2; R = random.Random(4)
 
 def dice(x, y, z, c, a, s=.7, top=5):
     P = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (-1, 1), (1, -1), (1, 1)], 5: [(-1, -1), (-1, 1), (1, -1), (1, 1), (0, 0)], 6: [(-1, -1), (-1, 0), (-1, 1), (1, -1), (1, 0), (1, 1)]}
-    with K.within(K.group(x, y, z, a, s)): K.box(0, 0, .5, 1, 1, 1, c, .11); [K.ball(p * .27, -.503, .5 + q * .27, .09, 'white', (1, .25, 1)) for p, q in P[(top % 6) + 1]]; [K.ball(p * .27, q * .27, 1.003, .09, 'white', (1, 1, .25)) for p, q in P[top]]; [K.ball(k * .503, p * .27, .5 + q * .27, .09, 'white', (.25, 1, 1)) for p, q in P[7 - top] for k in (-1, 1)]
+    with K.within(K.group(x, y, z, a, s)): K.box(0, 0, .5, 1, 1, 1, c, .11); [K.ball(p * .27, -.503, .5 + q * .27, .09, 'white', (1, .25, 1)) for p, q in P[(top % 6) + 1]]; [K.ball(p * .27, q * .27, 1.003, .09, 'white', (1, 1, .25)) for p, q in P[top]]; [K.ball(k * .503, p * .27, .5 + q * .27, .09, 'white', (.25, 1, 1)) for p, q in P[7 - top] for k in (-1, 1)]; [K.ball(p * .27, .503, .5 + q * .27, .09, 'white', (1, .25, 1)) for p, q in P[6 - top % 6]]; [K.ball(p * .27, q * .27, -.003, .09, 'white', (1, 1, .25)) for p, q in P[7 - top]]
 def cone(x, y, s=1): K.box(x, y, .02, .3 * s, .3 * s, .04, 'black', .01); K.cyl(x, y, .22 * s, .12 * s, .38 * s, 'orange', top=.03 * s); K.cyl(x, y, .23 * s, .085 * s, .08 * s, 'white', top=.065 * s)
 def coins(x, y, n): [K.cyl(x + R.uniform(-.015, .015), y, .03 + i * .055, .17, .05, 'brass') for i in range(n)]
 def smoke(x, y, z, n=6, s=1): [K.ball(x + math.sin(i * 1.7) * .1 * i * .5, y, z + i * .26 * s, round((.15 + i * .05) * s, 3), 'soot') for i in range(n)]
@@ -49,7 +49,7 @@ def paddock(): K.box(1.9, 2.3, 1.9, 7, .1, 3.6, 'plum', .03); [K.cup(-1.1 + i * 
 def boss(): L = bend([(-14, -1.8), (-4, -2.0), (2, -1.6), (7, -2.1), (14, -1.6)]); K.gate(2.6, -1.65, 0, 2.7, ('go',) * 5); [go(L, d, c, o, n=n) for d, c, o, n in ((19.8, 'red', .2, 1), (17.9, 'blue', -.3, 2), (14.0, 'yellow', .3, 3), (12.0, 'mint', -.2, 4))]; K.stand(2, 2.6, 0, 22, 6, R, .95); K.cup(5.6, .6, 0, 2.6); [K.flag(-3 + i * 2.1, 1.4, 0, c, s=3, lean=0) for i, c in enumerate(('red', 'yellow', 'blue', 'mint', 'white'))]
 WHEN = dict(onelap=0, replay=.12, crashes=.2, worst=.25, testtrack=.3, scales=.36, marshal=.42, whochecks=.48, luck=.55, corner=.6, greenlight=.66, secret=.72, slowest=.78, fuel=.84, tradeoff=.88, tower=.94, blackbox=.97, paddock=1, boss=1)
 VIEW = dict(tower=(30, 2.0), replay=(33, 1.75), scales=(34, 1.5), slowest=(33, 1.6), secret=(34, 1.3), corner=(33, 1.1), testtrack=(34, 1.4), fuel=(35, 1.3), whochecks=(34, 1.35))      # lens, and how high the camera looks
-def shot(name):
+def shot(name, out, samples, width):
     t = WHEN[name]; w = int(width); S = K.fresh(samples=int(samples), size=(w, round(w * .53))); K.box(0, 20, -.2, 90, 90, .3, 'grass', 0); globals()[name]()
     for i in range(46):      # the wood behind everything
         x, y = R.uniform(-17, 19), R.uniform(5.8, 15); K.pine(x, y, R.uniform(1, 2.1)) if name not in ('replay',) or y > 6 else None
@@ -57,4 +57,6 @@ def shot(name):
     [K.lantern(-9 + i * 2.6, 3.5 + .3 * math.sin(i * 2), 1.7, 0 if t < .3 else 60 * t) for i in range(8)]
     k = 1 - t; K.area((-8, -5, 7), (1, 0, .5), 3.2, 1650 * (.55 + .45 * k), (1, .62 + .08 * t, .34 + .16 * t)); K.area((9, 7, 7), (1, 0, 0), 5, 520, (.45, .56, 1)); K.area((3, -9, 5), (2, 0, .8), 3, 190 + 90 * t, (1, .84, .68)); K.sky((.30 * k + .03 * t, .22 * k + .055 * t, .30 * k + .16 * t), .75)
     lens, up = VIEW.get(name, (36, 1.25)); c = K.cam((.8, -11.4, 4.3), (2.1, .3, up), lens, focus=(1.9, -.4, .8), f=.6); c.data.shift_x = -.125; c.data.shift_y = -.05; K.shoot(f'{out}/{name}.png'); print('shot', name)
-for name in only or WHEN: shot(name)
+if __name__ == '__main__':
+    out, samples, width, *only = sys.argv[sys.argv.index('--') + 1:]; os.makedirs(out, exist_ok=True)
+    for name in only or WHEN: shot(name, out, samples, width)

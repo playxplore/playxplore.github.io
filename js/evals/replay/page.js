@@ -15,7 +15,7 @@ export async function build(root) {
   const d = await load();
   root.append(top1(d), sheet(
     newWords('run record', 'error analysis', 'hallucination'),
-    movie('replay', 'Watch the replay', 27),
+    movie('replay', 'Watch the replay', 25),
     block('Read before you count', ['It’s tempting to begin with numbers, tools and charts. Begin with reading instead. Take 50 to 100 real [[run record|records]], open them one by one, and write down in plain words what went wrong. Experts call this [[error analysis]], and many of them say that nothing else teaches you more about your AI.'], flow('How to read a record', [
       ['Read the message first, and decide for yourself what’s right', pic('A message and a thought', say(118, 62, 'Is it free for her?', { s: 16 }) + at(250, 146, peg(0, 0, 'blue', 1.35, 1)))],
       ['Go through the answer until the first mistake', pic('An answer with a mark', paper(160, 88, 6, { w: 130, h: 120, bad: 2 }) + arrow(56, 72, 88, 72, C.STOP))],

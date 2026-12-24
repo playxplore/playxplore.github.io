@@ -33,6 +33,10 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/hotel/` | The fifth course, "SQL basics", in a grand hotel in 1928. `stations.js` is its plan, `lobby.js` the course page (the key rack), `parts.js` what every level is made of, `desk.js` the front desk: answers as tables, questions made of tiles, and a place to type SQL. `wall.js` shows all 72 rooms, `ribbons.js` two tables with ribbons between matching rows, `draw.js` has the small drawings |
 | `js/hotel/db.js`, `db-worker.js` | The hotel's books: a real SQLite database (`vendor/sqljs/`) that runs in the visitor's browser. `main` is read only, `sand` is a copy that may be changed. The data is `data/hotel.sql`, made by `tools/make_hotel.py`. Everybody in it is made up |
 | `js/hotel/boss/` | The final boss of course 5: the case of suite 312. `case.js` has the ten steps, `night.js` runs them, `serenade.js` plays the ending. To try it on your own computer: `?boss=1#sql/boss`, or `?boss=5` for the fifth step |
+| `js/evals/` | The course "Evals & error analysis", at a club for miniature race cars. `stations.js` is its plan, `track.js` the course page (one long track, and the cars drive on it), `ring.js` the cars, `heat.js` a race with one lane for each car, `parts.js` what every level is made of, `draw.js` the small drawings, `stats.js` the arithmetic of chance. `marshals.js` and `models.js` read the real results |
+| `js/evals/boss/` | Its final boss: race night. `night.js` has the eight stations, `drive.js` the ride through the night. To try it on your own computer: `?boss=1#evals/boss`, or `?boss=5` for the fifth station |
+| `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
+| `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
 | `js/lib/fresh.js` | Tells visitors when Edulater was updated while their page was open. It works by itself after every publish |
 | `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
@@ -143,6 +147,14 @@ The films of course 5 (`hotel-…`) play in the painted hotel: `films/hotel.json
 SET=hotel node films/paradee.mjs keyrack
 bash films/hotel-render.sh keyrack
 node films/hotel-web.mjs keyrack
+```
+
+The films of "Evals & error analysis" (`evals-…`) are filmed in Blender: `films/evals.json` has the words, `films/evals.py` plans them and plays the music of an old racing film, and
+`tools/blender/film.py` has the shots. With the site running on port 8770, and Blender 5.2 in its usual place:
+
+```bash
+SET=evals node films/paradee.mjs onelap
+bash films/evals-render.sh onelap
 ```
 
 ## Work together

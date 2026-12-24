@@ -9,7 +9,7 @@ export async function build(root) {
   const d = await load();
   root.append(await top1(d), sheet(
     newWords('error analysis', 'run record', 'hallucination'),
-    movie('crashes', 'What kind of crash?', 28),
+    movie('crashes', 'What kind of crash?', 25),
     block('From notes to names', ['After an evening of reading you have a heap of notes. Now put notes that belong together on one pile, and give every pile a name. Don’t start with names from a book. Let the piles grow out of what you’ve really seen.'], flow('Three steps', [
       ['Lay out all your notes', pic('Notes everywhere', [[70, 56], [160, 42], [250, 62], [92, 112], [188, 104], [268, 122]].map(([x, y], i) => at(0, 0, paper(x, y, 3, { w: 58, h: 44, bad: i % 3 }))).join(''))],
       ['Push together what’s alike', pic('Two piles', paper(86, 76, 3, { w: 66, h: 50, bad: 1 }) + paper(98, 92, 3, { w: 66, h: 50, bad: 1 }) + paper(110, 108, 3, { w: 66, h: 50, bad: 1 }) + paper(222, 84, 3, { w: 66, h: 50, bad: 0 }) + paper(234, 100, 3, { w: 66, h: 50, bad: 0 }))],

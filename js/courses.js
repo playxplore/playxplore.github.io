@@ -99,7 +99,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole agent, and send it to Station 4 for one night.', owner: 'Ghanshyam', games: ['Station 4 is silent, and you set up the agent that goes there'], key: 'ice-boss', won: 'station-boss' },
   },
   {
-    id: 'evals', css: 'css/evals.css', ring: true, prize: ['cup', 'cups'], hidden: true,      // ring: its course page is js/evals/track.js. hidden: not finished yet
+    id: 'evals', css: 'css/evals.css', ring: true, prize: ['cup', 'cups'],      // ring: its course page is js/evals/track.js
     name: 'Evals & error analysis',
     line: 'Find out if your AI got better.',
     question: 'How do you know it got better?',

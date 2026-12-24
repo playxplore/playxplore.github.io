@@ -8,7 +8,7 @@ export async function build(root) {
   const d = await load(), M = models(d), L = M[0], T = M.reduce((a, m) => (m.tokens > a.tokens ? m : a)), inn = L.in[0];
   root.append(top1(L, T), sheet(
     newWords('billing token', 'prompt caching', 'latency'),
-    movie('fuel', 'Fuel', 27),
+    movie('fuel', 'Fuel', 25),
     block('What are you paying for?', [`AI services count in tokens: small pieces of text, about three quarters of an English word. You pay for everything that goes in, and for everything that comes out. A piece that comes out often costs four or five times as much. When our helper answers “${d.m[3][2]}”, about ${inn} tokens go in, because the whole handbook goes along. Only about ${Math.round(L.tokens)} come out.`], flow('Where the fuel goes', [
       ['Into it: instructions, handbook, and the question', pic('A lot goes in', paper(86, 80, 7, { w: 88, h: 118 }) + arrow(142, 88, 184, 88) + at(238, 144, robot(0, 0, 1.4)))],
       ['Out of it: the answer', pic('An answer comes out', at(76, 144, robot(0, 0, 1.4)) + arrow(118, 88, 154, 88) + say(234, 84, '12 euros.', { s: 18 }))],

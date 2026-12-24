@@ -9,7 +9,7 @@ export async function build(root) {
   const d = await load();
   root.append(top1(d), sheet(
     newWords('ci', 'threshold', 'baseline', 'broken by a change'),
-    movie('greenlight', 'Five red lights', 27),
+    movie('greenlight', 'Five red lights', 25),
     block('Nobody forgets a gate', ['On Friday evening, somebody changes one little word in the instructions. “I’ll test it on Monday.” That’s how most accidents begin. So don’t rely on good memory. Let the tests start by themselves with every change. If a lamp stays red, the change doesn’t go out. Programmers call this [[ci|CI]].'], flow('What happens after a change', [
       ['Somebody changes the instructions', pic('A change', paper(140, 88, 5, { w: 96, h: 108, bad: 2 }) + arrow(270, 60, 206, 78, C.YELLOW))],
       ['All tests start by themselves', pic('The lamps', lampRow(88, [C.GO, C.GO, C.YELLOW, '', '']))],

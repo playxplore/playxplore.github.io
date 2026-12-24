@@ -8,7 +8,7 @@ export async function build(root) {
   const d = await load(), rules = tally(d, 'rules'), sleeps = tally(d, 'sleeps'), key = tally(d, 'key');
   root.append(top1(d), sheet(
     newWords('human label', 'false alarm', 'miss'),
-    movie('whochecks', 'Who checks the marshal?', 28),
+    movie('whochecks', 'Who checks the marshal?', 25),
     block('The marshal who’s asleep', [`Imagine a marshal who sleeps all day and lets everything pass. It agrees with careful reading in ${sleeps.agree} of 100 cases, simply because most answers are fine! Our marshal with the whole rule book reaches ${rules.agree}. That sounds good, but it’s hardly better than being asleep.`, 'So never ask only “How often is it right?” Ask two questions instead: how many of the **bad** ones does it find? And how often does it wave the red flag for **nothing**?'], h('div', { class: 'ev-pair' }, h('figure', { class: 'ev-fig' }, h('figcaption', { text: `Asleep: ${sleeps.agree}% agreement` }), four(sleeps)), h('figure', { class: 'ev-fig' }, h('figcaption', { text: `With the rule book: ${rules.agree}% agreement` }), four(rules)))),
     game({ id: 'whochecks-trust', title: 'Which marshal can you trust?', how: 'Sort verdicts into four boxes. Then choose the right marshal for each job.', start: (api) => trust(api, d) }),
     block('How to test your tester', null, flow('Four steps', [

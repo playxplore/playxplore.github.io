@@ -8,7 +8,7 @@ export async function build(root) {
   const d = await load(), rate = (v) => d.again[v].reduce((a, s) => a + sum(s), 0) / (60 * d.again[v].length), A = rate('v3'), B = rate('v2'), n1 = d.again.v1.map(sum);
   root.append(top1(A, B), sheet(
     newWords('confidence interval', 'distribution'),
-    movie('luck', 'Or just luck?', 28),
+    movie('luck', 'Or just luck?', 25),
     block('A score has a blur', ['You test with 50 messages, and 40 answers are fine: 80%. Test again with 50 other messages, and it might be 74%, or 86%. Nothing has changed, only the luck of the draw. So a score isn’t a point, it’s a range. Experts call it the [[confidence interval]].'], table(['Messages in the test', 'You see', 'The true score is probably between'], [20, 50, 100, 400, 1000].map((n) => { const [a, b] = range(Math.round(n * 0.8), n); return [String(n), '80%', `${pc(a)}% and ${pc(b)}%`]; }), [0, 1]), P('To cut the blur in half, you need about four times as many messages. That’s why small improvements are so hard to prove.')),
     game({ id: 'luck-sure', title: 'When can you be sure?', how: 'Look at the results of two cars. Is one of them better, or could it be luck? Then find the tests that reduce the blur.', start: sure }),
     block('The same helper, different days', [`Our first helper answered the same 60 messages ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n1.length]} times. Same instructions, same questions, and still a different result almost every time, because it picks its words with a bit of chance.`], h('div', { class: 'ev-chart' }, rowOf(n1)), P(`So if tomorrow’s version passes ${Math.max(...n1)} instead of ${Math.min(...n1)}, that may mean nothing at all.`)),

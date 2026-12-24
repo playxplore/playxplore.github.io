@@ -10,7 +10,7 @@ export async function build(root) {
   const d = await load(), c3 = compare(d, 'v1', 'v3'), n = (k, c = c3) => c.filter((x) => x === k).length;
   root.append(await top1(d), sheet(
     newWords('broken by a change', 'baseline', 'test suite'),
-    movie('corner', 'Which corner got slower?', 28),
+    movie('corner', 'Which corner got slower?', 23),
     block('Better, and still broken', [`The careful version fails ${Object.keys(d.label.v3).length} times, the first one ${Object.keys(d.label.v1).length} times. So it’s a little better. But the average hides what happened: ${n('fixed')} mistakes are gone, and ${n('broke')} answers that used to be fine are now bad. When something breaks that used to work, it’s called a [[broken by a change|regression]]. One of them is dangerous:`], h('div', { class: 'ev-pair' }, h('div', {}, h('h3', { class: 'ev-h3', text: 'Before' }), talk(ans(d, 'v1', 'over').q, ans(d, 'v1', 'over').a, { c: 'mint' })), h('div', {}, h('h3', { class: 'ev-h3', text: 'After the change' }), talk(ans(d, 'v3', 'over').q, ans(d, 'v3', 'over').a, { c: 'red' }))), P('Nobody changed anything about the yellow lamp. The new instructions only said: be careful, use the handbook, admit it when you don’t know. With a language model, every word can change every answer.')),
     game({ id: 'corner-find', title: 'Find what broke', how: 'Compare before and after, and find the answers that got worse. Then decide which changes may go out.', start: (api) => find(api, d) }),
     block('How to compare', null, flow('Three steps', [

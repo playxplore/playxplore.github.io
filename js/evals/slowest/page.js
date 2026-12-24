@@ -14,7 +14,7 @@ export async function build(root) {
   const d = await load(), M = models(d), L = M[0], Q = M.reduce((a, m) => (m.mid < a.mid ? m : a)), T = M.reduce((a, m) => (m.p95 > a.p95 ? m : a));
   root.append(top1(d, M), sheet(
     newWords('latency', 'median', 'p95', 'first token'),
-    movie('slowest', 'The slowest lap', 28),
+    movie('slowest', 'The slowest lap', 27),
     block('The average hides the ones who wait', [`Line up all 60 answers of ${L.name}, from the quickest to the slowest. The one in the middle took ${secs(L.mid)} seconds: that’s the [[median]]. Near the slow end you find the [[p95]]: 95 of 100 answers are quicker than ${secs(L.p95)} seconds, five take even longer.`, 'Five of 100 sounds little. But somebody who asks ten questions has a good chance of meeting one of the slow ones. People don’t remember the median. They remember the one time they had to wait.'], table(['Model', 'The middle one', '95 of 100 stay under', 'The slowest'], M.map((m) => [m.name, `${secs(m.mid)} s`, `${secs(m.p95)} s`, `${secs(Math.max(...m.s))} s`]), [1, 2, 3])),
     game({ id: 'slowest-race', title: 'Who came in last?', how: 'Read the dots, find the slow end, and make a slow helper faster.', start: (api) => race(api, M) }),
     block('The first word', [`Most chat windows show an answer while it’s still being written. Then something else counts: how long until the first word appears? Experts call it [[first token|time to first token]]. ${L.name} begins after ${secs(L.word)} seconds. ${T.name} thinks first, and that takes ${secs(T.word)} seconds. Only then do you see something.`], flow('What a visitor feels', [

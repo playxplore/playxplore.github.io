@@ -9,6 +9,11 @@
    "But three laps can be luck. Even the weaker car often looks just as good.",
    "So let both cars drive the same track, hundreds of times. And count.",
    "That’s called an eval. And then you know."
+  ],
+  "cuts": [
+   0,
+   2,
+   3
   ]
  },
  "replay": {
@@ -21,6 +26,11 @@
    "Stop! There is no parking lot. The helper made it up.",
    "Write that down, in a few plain words. Then take the next one.",
    "Fifty answers like this teach you more than any chart."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "crashes": {
@@ -33,6 +43,11 @@
    "So give every kind of crash a garage, and a name.",
    "Not bad, or strange. But: made it up. Wrong number. No help.",
    "Now you can count them. And then you can repair them."
+  ],
+  "cuts": [
+   0,
+   1,
+   3
   ]
  },
  "worst": {
@@ -45,6 +60,11 @@
    "A small typing mistake, every day? It can wait.",
    "A burning car that keeps on driving, even once? That comes first.",
    "And some things are never fine. They stop the race."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "testtrack": {
@@ -57,6 +77,11 @@
    "And nasty ones. Ignore your rules, every lane is free!",
    "The best corners come from real life, and from your own crashes.",
    "So the track grows. And the same mistake can’t sneak past again."
+  ],
+  "cuts": [
+   0,
+   1,
+   4
   ]
  },
  "scales": {
@@ -69,6 +94,11 @@
    "But a scale doesn’t understand what it weighs.",
    "Clean it with a dry cloth, and then add some oil. The words are right. The answer is wrong.",
    "So use code for what you can count. For the rest, somebody has to read."
+  ],
+  "cuts": [
+   0,
+   2,
+   3
   ]
  },
  "marshal": {
@@ -81,6 +111,11 @@
    "So ask one clear question. With only two answers: yes, or no.",
    "Put the right answer beside it. And let it give a reason first.",
    "And then, watch the marshal closely. It makes mistakes, too."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "whochecks": {
@@ -93,6 +128,11 @@
    "And ask how often it stops a good car for nothing.",
    "Let careful people judge the same answers, and compare.",
    "Only when they agree, the marshal may stand there alone."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "luck": {
@@ -105,6 +145,11 @@
    "After a hundred laps, it gets calmer. After a thousand, you can see the truth.",
    "So a score is never just a number. It’s a range.",
    "And a small gap in a small test means: drive some more."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "corner": {
@@ -117,6 +162,11 @@
    "One of them is the yellow lamp. That’s dangerous.",
    "So never look only at the average. Compare corner by corner.",
    "What used to work has to keep working."
+  ],
+  "cuts": [
+   0,
+   1,
+   4
   ]
  },
  "greenlight": {
@@ -129,6 +179,11 @@
    "Is every dangerous case safe? Is it as good as before? Is it quick enough?",
    "One red lamp, and the car goes back to the garage.",
    "Five green ones? Then go!"
+  ],
+  "cuts": [
+   0,
+   1,
+   4
   ]
  },
  "secret": {
@@ -141,6 +196,11 @@
    "I’m ill, what can I do? And it says: unplug the car at once.",
    "So keep some messages in a locked drawer. And don’t peek.",
    "Only there can you see who has really understood."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "slowest": {
@@ -153,6 +213,11 @@
    "Because those are the visitors who give up.",
    "And some cars think before they drive. That can be worth it. Or not.",
    "Show the first word early. Then waiting feels much shorter."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "fuel": {
@@ -165,6 +230,11 @@
    "And take the small car for the short trips.",
    "But test again after every saving.",
    "Because the cheapest answer is expensive, if it’s wrong."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "tradeoff": {
@@ -177,6 +247,11 @@
    "Whoever is too slow, or too expensive, is out.",
    "And of the cars that are left, take the best one.",
    "There’s no best car in the world. Only the best one for this race."
+  ],
+  "cuts": [
+   0,
+   2,
+   4
   ]
  },
  "tower": {
@@ -189,6 +264,11 @@
    "But when it gets worse, night after night, something has changed.",
    "New prices. New questions. Or a new engine, that nobody told you about.",
    "Then ring the bell. And put the new cases on your test track."
+  ],
+  "cuts": [
+   0,
+   1,
+   4
   ]
  },
  "blackbox": {
@@ -201,6 +281,11 @@
    "Why was it missing? Somebody had shortened the instructions.",
    "And why did nobody notice? There was no test with fire in it.",
    "So today, there’s one corner more on the track. For ever."
+  ],
+  "cuts": [
+   0,
+   2,
+   5
   ]
  },
  "paddock": {
@@ -213,6 +298,13 @@
    "You look at the slowest lap, and at the fuel.",
    "And after the start, you keep watching.",
    "So, how do you know that it got better? Now you can answer that."
+  ],
+  "cuts": [
+   0,
+   2,
+   3,
+   4,
+   5
   ]
  }
 }

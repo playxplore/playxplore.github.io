@@ -10,7 +10,7 @@ export async function build(root) {
   const d = await load(), M = models(d), pts = M.map((m) => ({ ...m, x: m.p95, y: m.good })), best = edge(pts), beaten = pts.filter((p) => !best.includes(p));
   root.append(top1(M), sheet(
     newWords('pareto', 'p95', 'latency'),
-    movie('tradeoff', 'You can’t win everything', 28),
+    movie('tradeoff', 'You can’t win everything', 23),
     block('Good, fast, cheap', ['A racing car isn’t a family car, and a family car isn’t a lorry. It’s the same with models. There’s no “best” one, only the best one **for a job**. But there are cars that nobody needs: if another one is better **and** faster, cross it out. What’s left is called the [[pareto|Pareto front]].'], table(['Our four cars', 'Good answers', '95 of 100 stay under', ''], pts.map((p) => [p.name, `${p.good} of 60`, `${secs(p.p95)} s`, best.includes(p) ? 'on the front' : `beaten by ${pts.find((q) => q !== p && q.x <= p.x && q.y >= p.y && (q.x < p.x || q.y > p.y)).name}`]), [1, 2]), P(beaten.length ? `For our little handbook, thinking for a long time wasn’t worth it: ${beaten.map((b) => b.name).join(' and ')} ${beaten.length > 1 ? 'are' : 'is'} slower without being better. For a difficult puzzle, it can be the other way round. Your own test tells you.` : 'Here, each one has its place: whoever is slower is also a bit better.')),
     game({ id: 'tradeoff-five', title: 'Five races, five cars', how: 'Choose the right car for each job. First set the limits, then take the best of what’s left.', start: five }),
     block('First the limits, then the best', null, flow('Three steps', [
