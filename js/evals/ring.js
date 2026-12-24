@@ -4,12 +4,13 @@ const SIN = 0.74314, FW = 144, FH = 120, UNIT = 75, FRAMES = 48, SHEETS = {};   
 export const COLORS = ['red', 'blue', 'yellow', 'mint', 'cream'];
 const sheet = (name) => (SHEETS[name] ||= (() => { const i = new Image(); i.src = `art/evals/car-${name}.webp`; return i; })());
 export const cars = (names = COLORS, times = ['dusk', 'night']) => Promise.all(names.flatMap((n) => times.map((t) => sheet(`${n}-${t}`).decode().catch(() => {}))));
+export const soon = (name, night) => { sheet(`${name}-dusk`); if (night) sheet(`${name}-night`); };      // a car that comes into view in a moment
 const ok = (i) => i.complete && i.naturalWidth;
 
 // draws a car at the pixel (x, y). a: its direction in the world, u: pixels per unit, dark: 0 evening to 1 night
 export function car(g, color, x, y, a, u, { dark = 0, alpha = 1, tilt = 0 } = {}) {
   const f = ((Math.round((a / (Math.PI * 2)) * FRAMES) % FRAMES) + FRAMES) % FRAMES, k = u / UNIT, w = FW * k, h = FH * k, sx = (f % 8) * FW, sy = Math.floor(f / 8) * FH; g.save(); g.translate(x, y - 0.034 * u); if (tilt) g.rotate(tilt);
-  const lay = (t, al) => { const i = sheet(`${color}-${t}`); if (al > 0.01 && ok(i)) { g.globalAlpha = al * alpha; g.drawImage(i, sx, sy, FW, FH, -w / 2, -h / 2, w, h); } }; if (dark < 0.99) lay('dusk', 1); lay('night', dark); g.restore();
+  const lay = (t, al) => { const i = al > 0.01 && sheet(`${color}-${t}`); if (i && ok(i)) { g.globalAlpha = al * alpha; g.drawImage(i, sx, sy, FW, FH, -w / 2, -h / 2, w, h); } }; if (dark < 0.99) lay('dusk', 1); lay('night', dark); g.restore();
 }
 // the light in front of a car, for the night
 export function beam(g, x, y, a, u, power = 1) {
