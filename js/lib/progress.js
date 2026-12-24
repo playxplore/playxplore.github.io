@@ -1,5 +1,5 @@
 // What the visitor has finished. Lives only in their own browser.
-const KEY = 'edulater-transformer-v1';
+const KEY = 'edulater-transformer-v1';      // the first name of this site. If this changes, everybody loses their progress
 const BOSSES_OPEN = true;      // for now every final boss is open, so that Raunak can try them. false: a perfect interview opens it
 const EMPTY = () => ({ seen: {}, beads: {}, qa: {}, open: {} });
 let mem = EMPTY();

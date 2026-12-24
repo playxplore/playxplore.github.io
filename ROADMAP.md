@@ -1,6 +1,6 @@
-# Edulater, course 1: how a Transformer works
+# LookInside, course 1: how a Transformer works
 
-Edulater is a learning platform made of courses. This is the plan for its first one.
+LookInside (until December 2026: Edulater) is a learning platform made of courses. This is the plan for its first one.
 
 Status: finished. All 12 stations are built, and every one but the interview has its film.
 

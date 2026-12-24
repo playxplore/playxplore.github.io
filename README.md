@@ -1,17 +1,17 @@
-# Edulater
+# LookInside
 
 A learning platform: understand how things work by playing with them, with games, 3D models, simulations and short films.
 Each subject is a course. The first course is **How a Transformer works**, about the kind of AI behind chatbots.
 
-**Live: [raunakpatil.github.io/edulater](https://raunakpatil.github.io/edulater/)** · **Plan: [ROADMAP.md](ROADMAP.md)**
+**Live: [lookinside.github.io](https://lookinside.github.io/)** (until December 2026: Edulater, raunakpatil.com/edulater) · **Plan: [ROADMAP.md](ROADMAP.md)**
 
 **Ready to play in course 1:** all 12 stations. Every station but the interview has a film.
 
 ## Run it
 
 ```
-git clone https://github.com/raunakpatil/edulater.git
-cd edulater
+git clone https://github.com/lookinside/lookinside.github.io.git
+cd lookinside.github.io
 python -m http.server 8770
 ```
 
@@ -38,7 +38,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
-| `js/lib/fresh.js` | Tells visitors when Edulater was updated while their page was open. It works by itself after every publish |
+| `js/lib/fresh.js` | Tells visitors when LookInside was updated while their page was open. It works by itself after every publish |
 | `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
 | `js/loads.js` | Which files each station needs, so they load side by side. Made by `tools/loads.py`: run it after adding or renaming a file in `js/` |
 | `sw.js` | Makes browsers check for new files on every visit, so nobody gets half an update (shared) |

@@ -22,7 +22,7 @@ export const QUESTIONS = [
   { q: 'Why does GPT-2 use pieces of words, not only whole words?', a: 1,
     pic: svg('A made-up word built from three pieces: Ed, ul, ater', thread('M40,85H280'), row(85, [['Ed', 54], ['ul', 48], ['ater', 66]], 12)),
     o: ['Pieces are faster to type', 'So it can handle any word, even new or made-up ones', 'Because it doesn’t know any whole words'],
-    why: 'No list can hold every word ever written. With pieces, even a brand-new name like “Edulater” can be built: Ed, ul, ater.' },
+    why: 'No list can hold every word ever written. With pieces, even a made-up name like “Edulater” can be built: Ed, ul, ater.' },
   { q: 'What does a token’s number tell GPT-2?', a: 1,
     pic: svg('The word street with the number 4675 under it', bead(160, 52, 'street', { f: C.cyan, w: 92 }), arrow(160, 78, 160, 102), text(160, 138, '4675', { s: 26 })),
     o: ['What the word means', 'Which piece it is, like a locker number', 'How many letters it has'],

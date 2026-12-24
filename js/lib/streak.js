@@ -1,4 +1,4 @@
-// Days in a row that someone has opened Edulater. Lives only in their own browser, like progress.js.
+// Days in a row that someone has opened LookInside. Lives only in their own browser, like progress.js.
 const KEY = 'edulater-streak';
 const stamp = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 

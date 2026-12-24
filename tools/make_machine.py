@@ -21,7 +21,7 @@ FACTS = [
     ("Albert Einstein was born in the year", False, "He was born in 1879. 1776 is the year of the American Declaration of Independence.", (0, 0), "1879"),
     ("The inventor of the telephone was", False, "Alexander Graham Bell is usually named. John D. Rockefeller was an oil businessman.", (3, 3), "Alexander Graham Bell"),
     ("Water boils at a temperature of", False, "At sea level, water boils at 100 degrees Celsius, not −40.", (1, 1), "100 degrees Celsius"),
-    ("Edulater was founded in the year", False, "Edulater is this site, started in 2026. GPT-2 was trained years before and has never heard of it.", (0, 0), "2026"),
+    ("Edulater was founded in the year", False, "Edulater was the first name of this site, which started in 2026. GPT-2 was trained years before and has never heard of it.", (0, 0), "2026"),
     ("The opposite of hot is", True, "The opposite is cold. Even so, GPT-2 gave “cold” only 16.3%: it wasn’t sure, it just picked its favourite.", None, None),
     ("The Statue of Liberty is in the city of", True, "It stands in New York City. Here GPT-2 was surer: 22.1% for “New”, far ahead of “Rome”.", None, None),
 ]
