@@ -7,6 +7,7 @@ import { STATIONS as KITCHEN } from './kitchen/stations.js';
 import { STATIONS as HOTEL } from './hotel/stations.js';
 import { STATIONS as RAIL } from './rail/stations.js';
 import { STATIONS as ICE } from './agents/stations.js';
+import { STATIONS as RING } from './evals/stations.js';
 
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
@@ -96,5 +97,17 @@ export const COURSES = [
     sections: [['Out on the ice', 4], ['Keeping its head', 4], ['On its own', 5]],
     stations: ICE,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole agent, and send it to Station 4 for one night.', owner: 'Ghanshyam', games: ['Station 4 is silent, and you set up the agent that goes there'], key: 'ice-boss', won: 'station-boss' },
+  },
+  {
+    id: 'evals', css: 'css/evals.css', ring: true, prize: ['cup', 'cups'], hidden: true,      // ring: its course page is js/evals/track.js. hidden: not finished yet
+    name: 'Evals & error analysis',
+    line: 'Find out if your AI got better.',
+    question: 'How do you know it got better?',
+    ask: 'A visitor of the race track writes, and an AI answers. Is the new version better than the old one?',
+    intro: 'The club is made up, but a language model really wrote this answer. Everybody fixes something and says “It feels better now.” Here you’ll find out if it is.',
+    folder: 'evals',
+    sections: [['Watch the race', 4], ['Build the test track', 4], ['Every change, a new race', 4], ['Fast, cheap, good', 3], ['After the start', 3]],
+    stations: RING,
+    boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
   },
 ];

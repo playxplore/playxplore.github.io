@@ -4,14 +4,14 @@ import kit as K, bpy
 out, kind, part = sys.argv[sys.argv.index('--') + 1:][:3]; k = float((sys.argv[sys.argv.index('--') + 1:] + [1])[3]); H = math.pi / 2; R = random.Random(8); os.makedirs(out, exist_ok=True)
 WIDE = kind == 'wide'; ROWS = [4, 4, 4, 3, 3]; GAP = 11.2; W = 24 if WIDE else 9
 if WIDE:
-    TOP, FOOT = 11.5, -5 * GAP - 9; pts = [(-16, -.2)]; stops = []
+    TOP, FOOT = 17.5, -5 * GAP - 8; pts = [(-16, -.2)]; stops = []
     for r, n in enumerate(ROWS):
         y = -r * GAP; right = r % 2 == 0; xs = [-7.9, -2.65, 2.65, 7.9] if n == 4 else [-6.9, 0, 6.9]; xs = xs if right else xs[::-1]
         pts += [(x, y + (.55 if i % 2 else -.45)) for i, x in enumerate(xs)]; e = 1 if right else -1; stops += [(x, y) for x in xs]
         if r < 4: pts += [(e * 10.55, y - 1.3), (e * 11.0, y - 3.6), (e * 10.2, y - 5.5), (e * 10.5, y - 7.7), (e * 10.9, y - 9.6)]
     y = -5 * GAP; pts += [(10.3, y + 9.6), (10.9, y + 6.8), (8.6, y + 4.4), (3.5, y + 2.6), (-3, y + 2.5), (-7.2, y + .2), (-3.4, y - 2.3), (4, y - 2.1), (16, y - 2.6)]; stops.append((0, y))
 else:
-    STEP = 8.4; TOP, FOOT = 13.4, -18 * STEP - 9.5; pts = [(-7, 3.6), (-4.2, 3.7)]; stops = []
+    STEP = 8.4; TOP, FOOT = 21.5, -18 * STEP - 8; pts = [(-7, 3.6), (-4.2, 3.7)]; stops = []
     for i in range(18): s = 1 if i % 2 else -1; pts += [(s * 2.85, -i * STEP + 1.5), (s * 3.0, -i * STEP - .6), (s * 2.75, -i * STEP - 2.7)]; stops.append((-s * 1.75, -i * STEP))
     y = -18 * STEP; pts += [(-2.9, y + 1.5), (-3.0, y - 1.6), (-.6, y - 3.6), (2.6, y - 3), (8, y - 3.4)]; stops.append((.9, y))
 line = K.spline(pts, closed=False); sinT, cosT = math.sin(K.TILT), math.cos(K.TILT); HI = (TOP - FOOT) * sinT; px = round((1920 if WIDE else 960) * k); size = (px, round(px * HI / W))
@@ -60,7 +60,7 @@ if part != 'over':
     x, y = stops[-1]
     if WIDE:
         K.stand(-7.2, y + 5.3, 0, 9, 3, R); K.stand(6.2, y + 7.2, 0, 8, 3, R); K.cup(0, y + .5, 0, 3.4); K.cyl(0, y + .5, .05, 1.3, .16, 'cream'); [K.peg(1.9 + i * .7, y + .3 + .2 * (i % 2), 0, c, 0, 1.1, h, arm=True) for i, (c, h) in enumerate((('red', 'helmet'), ('blue', 'helmet'), ('yellow', 'cap')))]
-        K.stand(5.6, 6.6, 0, 13, 4, R); K.tower(-.9 + 11, 3.2, 0, 2.6); [K.garage(-.2 + i * -2, 6.6, c, n=i + 1) for i, c in enumerate(('red', 'blue'))]
+        K.stand(5.4, 9.2, 0, 15, 5, R); K.tower(10.4, 5, 0, 2.8); [K.garage(-.4 + i * 1.9 - 0, 14.2, c, n=i + 1) for i, c in enumerate(('red', 'blue', 'yellow'))]; [K.flag(1.4 + i * 1.6, 12.6, 0, c, s=2.2, lean=0) for i, c in enumerate(('red', 'white', 'blue', 'white', 'yellow', 'mint'))]
     else: K.cup(.9, y + .2, 0, 2.4); K.cyl(.9, y + .2, .05, 1, .16, 'cream'); K.stand(1.5, 5.4, 0, 9, 3, R); K.garage(-3, 6, 'red', n=1)
     # woods on the free ground, thicker at the edges
     spots = 0
@@ -69,8 +69,8 @@ if part != 'over':
         if R.random() > (.12 + edge ** 5 if WIDE else .02 + edge ** 9): continue
         if not free(x, y, 1.75 if WIDE else 1.6): continue
         if any(abs(x - a) < (2.75 if WIDE else 2.4) and (-5.7 if WIDE else -4.6) < y - b < (4.3 if WIDE else 2.6) for a, b in stops): continue      # room for the thing and its sign
-        if y > (-1 if WIDE else -2) + 0 and (x < 4 if WIDE else True) and y > 1.8 and not (WIDE and abs(x) > 10.8) and not (y > TOP - 1.5): continue      # the title
-        if (WIDE and 1 < x < 12 and 2 < y < 9.6): continue
+        if (x < 4 if WIDE else True) and y > 1.8 and not (WIDE and abs(x) > 10.8) and not (y > TOP - 1.5): continue      # the title
+        if WIDE and (1 < x < 12 and 2 < y < 13.4 or -2 < x < 5 and 12 < y < 16.6): continue
         if any((x - a) ** 2 + (y - b) ** 2 < 1.1 for a, b in PLACED) if (PLACED := globals().setdefault('PLACED', [])) else False: continue
         PLACED.append((x, y)); s = R.uniform(.55, 1.25); (K.pine if R.random() < .74 else K.bush)(x, y, s); spots += 1
     print('trees', spots)
