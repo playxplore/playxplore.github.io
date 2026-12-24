@@ -230,3 +230,44 @@ and record what it says. The AI's choices in level 6 are a fixed script unless w
 4. Levels 11 and 12, with code that was really run.
 5. The interview and the final boss.
 6. Films, then the full test: every game with wrong answers too, computer and phone, touch, reduced motion.
+
+# Course: how AI agents work
+
+Status: built in the night of 24 December 2026: all 13 levels, 12 films (levels 1 to 12) and the final boss. Its address is
+`#agents`, and its poster on the start page is `js/home/agents.js`. Look: a polar expedition, from a bright day over dusk into a night with northern lights. The look and the
+content were decided without Ghanshyam, who hasn't seen them yet. Files: `js/agents/`, `css/agents.css`, `art/agents/`, `films/ice/`, `film/ice-*`.
+
+**Goal:** someone who has never written a program can say what an agent is, give it a goal it can check, set its limits, decide what it may do alone, read the
+record of a trip that went wrong, and tell a fair test from an unfair one.
+
+**The question that travels through the course:** "Station 4 has been silent since Tuesday. Find out why, and get it talking again." In the final boss the
+visitor sets up the agent for that trip and sends it out for one night.
+
+**How it fits with the others:** course 4 ends with the tool loop in code, and the course on APIs and MCP explains tools, keys and consent. This course starts
+where they stop: what happens when an AI uses tools again and again on its own.
+
+| # | Level | What it teaches | Games |
+|---|---|---|---|
+| 1 | What is an agent? | A chatbot answers. An agent decides on the next step, takes it, and looks at what came back. | Who decides the next step? |
+| 2 | Look, think, act | The circle that every agent runs in. | Be the agent, and bring the rover over the ice |
+| 3 | A goal it can check | "Take care of it" is a wish. A goal says how you can tell that it's done. | Mend the orders |
+| 4 | When to stop | Done, stuck, or out of budget. | Set the limits for ten rovers |
+| 5 | What it can keep in mind | The context window, and what happens when it's full. | Pack the window |
+| 6 | Memory | Notes that are still there tomorrow. | Three notes for the second trip |
+| 7 | Making a plan | Order, dependencies, and changing the plan on the way. | One long day |
+| 8 | Is it really done? | "Done!" is a sentence. Proof comes from outside. | Show me! |
+| 9 | More than one agent | Wide work is faster with a team, deep work isn't. | Three rovers, one crane |
+| 10 | How much freedom? | What can't be undone needs a yes. | Do it, ask, or never |
+| 11 | When agents go wrong | Small mistakes add up, and the record shows where it began. | Find the first mistake |
+| 12 | How good is it? | Many trips, the same for both, counted from outside. | A fair test |
+| 13 | The interview | Everything above, tested. | New questions every time |
+| 14 | The final boss | One night for Station 4. | Six lamps, from the order to the last radio call |
+
+**What is real in it:** the agent on the pages has no language model. It follows a few rules (`js/agents/brain.js`), and level 1 and 2 say so. Everything else is
+worked out while you watch: the trips on the ice, the cheapest way to fulfil an order (`goal/orders.js`), the hours of a plan, the teams, the hundred rovers, and
+the tests in level 12, on the page and in its film. Outside facts have their source on the page (Anthropic's articles on agents, context and multi-agent systems, and τ-bench).
+
+**Tested on 24 December in Chrome and in Safari's engine (WebKit on a Mac):** every game with right and with wrong answers, and all pages at 1280 and 375 px, without errors and without anything sticking out.
+Not tested: Firefox, a real phone, and the voice.
+
+**Still open:** Ghanshyam's opinion on the look, and someone who watches and listens to all the films.

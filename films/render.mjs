@@ -1,10 +1,10 @@
-// Render the films that a page draws: pictures, voice, small sounds, captions and the picture on the player. The first word is the folder: forest or rail.
+// Render the films that a page draws: pictures, voice, small sounds, captions and the picture on the player. The first word is the folder: forest, rail or ice.
 // The site must be running (python3 -m http.server 8771), and the voice must have been made: python films/voice.py <Kokoro folder> rail-api …      Python needs numpy (PYTHON=… chooses another one).
 // node films/render.mjs rail api request …      (MANY=2 opens fewer browsers, for a computer with little memory)      or, for single pictures: node films/render.mjs rail --stills out.jpg api 3 9 15
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { open, ffmpeg, record, stills, close, COLOURS } from './frames.mjs';
-const [SET, ...args] = process.argv.slice(2), PRE = { forest: 'learn', rail: 'rail' }[SET]; if (!PRE) throw new Error('first the folder: forest or rail');
+const [SET, ...args] = process.argv.slice(2), PRE = { forest: 'learn', rail: 'rail', ice: 'ice' }[SET]; if (!PRE) throw new Error('first the folder: forest, rail or ice');
 const PAGE = `films/${SET}/index.html`, MANY = +(process.env.MANY || 4), WORK = `films/assets/${SET}`, stamp = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(3).padStart(6, '0')}`;
 try {
   if (args[0] === '--stills') await stills(await open(PAGE), args[1], args[2], args.slice(3));
