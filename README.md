@@ -35,6 +35,10 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/hotel/boss/` | The final boss of course 5: the case of suite 312. `case.js` has the ten steps, `night.js` runs them, `serenade.js` plays the ending. To try it on your own computer: `?boss=1#sql/boss`, or `?boss=5` for the fifth step |
 | `js/evals/` | The course "Evals & error analysis", at a club for miniature race cars. `stations.js` is its plan, `track.js` the course page (one long track, and the cars drive on it), `ring.js` the cars, `heat.js` a race with one lane for each car, `parts.js` what every level is made of, `draw.js` the small drawings, `stats.js` the arithmetic of chance. `marshals.js` and `models.js` read the real results |
 | `js/evals/boss/` | Its final boss: race night. `night.js` has the eight stations, `drive.js` the ride through the night. To try it on your own computer: `?boss=1#evals/boss`, or `?boss=5` for the fifth station |
+| `js/news/` | The course "LangChain & LangGraph", in a newspaper glued from paper scraps. `stations.js` is its plan, `house.js` the course page (the house, cut open), `parts.js` and `bits.js` what every level is made of. `stop.js` gives everything its rhythm, twelve pictures a second, and `glue.js` puts pictures together out of scraps |
+| `js/news/board.js`, `vendor/langgraph/` | The board with rooms and tubes, and the real LangGraph that runs it, as one file for the browser. What the language models say was recorded before, with local models: `tools/make_news_talk.py` writes `data/news*.json` |
+| `js/news/boss/` | Its final boss: one night, from 23:10 to five. `night.js` has the eight rooms, and in the end LangGraph runs what the visitor has built |
+| `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
@@ -155,6 +159,15 @@ The films of "Evals & error analysis" (`evals-…`) are filmed in Blender: `film
 ```bash
 SET=evals node films/paradee.mjs onelap
 bash films/evals-render.sh onelap
+```
+
+The films of "LangChain & LangGraph" (`paper-…`) are a paper theatre in stop motion: `films/paper.json` has the words, `films/paper.js` cuts, glues and moves the paper,
+`films/scenes/paper.js` says what happens in each film, and `films/paper.py` plays the music, with scissors and a typewriter as the drums. The rooms are in `films/assets/news/` (`python tools/make_news.py film`). With the site running on port 8770:
+
+```bash
+SET=paper node films/paradee.mjs tubes
+bash films/paper-render.sh tubes
+node films/paper-web.mjs tubes
 ```
 
 ## Work together

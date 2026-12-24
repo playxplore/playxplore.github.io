@@ -78,6 +78,7 @@ async function path(c, crumbs) {
   if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
   if (c.street) return (await import('./kitchen/street.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), bowls: (n) => many(n, ...c.prize), days, goOn });
   if (c.ring) return (await import('./evals/track.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
+  if (c.press) return (await import('./news/house.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
   if (c.rack) return (await import('./hotel/lobby.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
   if (c.ice) return (await import('./agents/route.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), prizes: (n) => many(n, ...c.prize), days, goOn });
   if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), tickets: (n) => many(n, ...c.prize), days, goOn });
