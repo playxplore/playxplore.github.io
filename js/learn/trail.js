@@ -23,7 +23,7 @@ export function canopy() {
 // The link to the next level becomes a leaf like on the course page
 function ahead(main, draw) {
   const go = main.querySelector('.next .go'), c = COURSES.find((x) => x.id === 'learning'), all = [...c.stations, c.boss], i = all.findIndex((s) => go?.getAttribute('href') === `#learning/${s.id}`); if (i < 0) return {};
-  const s = all[i], end = s === c.boss, p = progress.get(), open = end ? !!p.beads[c.boss.won] : !!p.seen[s.id], shut = end && !open && !p.open?.[c.boss.key], state = open ? 'done' : shut ? 'todo' : 'now', art = h('span', { class: 'gh-leafed', 'aria-hidden': 'true' });
+  const s = all[i], end = s === c.boss, p = progress.get(), open = end ? !!p.beads[c.boss.won] : !!p.seen[s.id], shut = end && !open && !progress.bossOpen(c.boss.key), state = open ? 'done' : shut ? 'todo' : 'now', art = h('span', { class: 'gh-leafed', 'aria-hidden': 'true' });
   const link = h('a', { class: `gh-stop ${state}`, href: go.getAttribute('href') }, art, h('span', { class: 'gh-text' }, h('b', {}, h('i', {}, String(i + 1)), s.name), h('span', { class: 'gh-teach' }, shut ? 'It opens when all eight answers in one interview were right.' : whole(s.teaches)), h('em', {}, shut ? 'Locked' : 'Next level')));
   go.replaceWith(link); link.parentNode.classList.add('gh-next'); const one = { link, art, state, open, i };
   if (open) load('iris').then(({ flowers }) => { one.f = flowers[[3, 62, 120, 14, 77, 108, 33, 86, 131, 18, 95, 143, 117][i]]; draw(); }); return one;

@@ -11,9 +11,8 @@ export function make(u, max) {
   const root = new THREE.Group(), NAVY = '#1c0a1e', D = (to, geo, mat, o) => draw(to, u, geo, mat, { stroke: NAVY, ...o }), put = (to, geo, color, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, flatInk(u, color)); m.position.set(x, y, z); to.add(m); return m; }, disc = (r, n = 26, f = 1) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * 6.283) * r * f, Math.sin(i / n * 6.283) * r]);
   const jade = ink(u, ['#5a0f2c', '#b52b4f', '#ff8fa3'], { a: 0.47, b: 0.86 }), deep = ink(u, ['#0a3b30', '#14846a', '#6fd9b8'], { a: 0.47, b: 0.86 }), brass = ink(u, ['#a8621a', '#f7b733', '#fff0a8'], { a: 0.42, b: 0.82 }), cream = ink(u, ['#d8b98e', '#fff3dc', '#ffffff'], { a: 0.34, b: 0.95 }), wine = ink(u, ['#04211a', '#0a3b30', '#17705a'], { a: 0.5, b: 0.9 }), white = ink(u, ['#b9c4e8', '#ffffff', '#ffffff'], { a: 0.42, b: 0.95 });
 
-  /* the night: a fan of rays, as on the hotel's walls, and a moon */
+  /* the night: a fan of rays, as on the hotel's walls */
   const sky = new THREE.Group(); sky.position.set(0.35, -1.5, -1.5); root.add(sky); for (let i = 0; i < 15; i++) { const a = (i / 14) * Math.PI, k = 0.052, r = 6.4; put(sky, flat([[Math.cos(a - k) * 0.4, Math.sin(a - k) * 0.4], [Math.cos(a - k) * r, Math.sin(a - k) * r], [Math.cos(a + k) * r, Math.sin(a + k) * r], [Math.cos(a + k) * 0.4, Math.sin(a + k) * 0.4]]), '#16836a'); }
-  const moon = new THREE.Group(); moon.position.set(-1.32, 1.92, -1.25); root.add(moon); D(moon, plate(disc(0.52), 0.1, 0.02), ink(u, ['#ffd98a', '#fff0c2', '#ffffff'], { a: 0.75, b: 1.2, dots: 1.1 }), { fat: 1.1 });
 
   /* the hotel, in three steps, with brass ribs */
   const house = new THREE.Group(); house.position.set(0.62, -1.62, -0.25); root.add(house); const box = (w, h, d, y, mat) => D(house, plate(cut(w / 2, h / 2, 0.02), d, 0.02), mat, { y: y + h / 2, fat: 1.2 });
