@@ -1,6 +1,6 @@
 # Plan: a course about evals and error analysis
 
-Status: being built, 24 December 2026. Raunak's order: "Automated test suites, regression checks, latency/cost trade-offs, and systematic failure reviews." Raunak chose look B, the race track.
+Status: built on 24 December 2026: all 18 levels with games, 18 films, the practice interview, the final boss "Race night" and the poster. Not published yet. Raunak's order: "Automated test suites, regression checks, latency/cost trade-offs, and systematic failure reviews." Raunak chose look B, the race track.
 
 ## Goal
 

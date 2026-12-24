@@ -76,7 +76,8 @@ def cinema(at, T, cards):
 def yard(at, T, sorted_at=0, names=('made up', 'wrong number', 'no help')):
     """Wrecks everywhere, and then every one drives into its garage."""
     col = ('blue', 'yellow', 'mint'); [K.garage(-4 + i * 4, 3, c, w=3, d=2.4) for i, c in enumerate(col)]; N = [Card(n, -4 + i * 4, 1.3, 2.75, .42, 'white', tilt=0) for i, n in enumerate(names)]; R = random.Random(6); W = []
-    for i in range(18): c = R.randrange(3); W.append((car(col[c], None, 1.0), R.uniform(-6, 6.4), R.uniform(-3.4, .4), R.uniform(0, 6.28), c, i))
+    mix_ = [0] * 8 + [1] * 6 + [2] * 4; R.shuffle(mix_)      # as in our 180 answers: 16 made up, 11 wrong numbers, 9 without help
+    for i in range(18): c = mix_[i]; W.append((car(col[c], None, 1.0), R.uniform(-6, 6.4), R.uniform(-3.4, .4), R.uniform(0, 6.28), c, i))
     def tick(t):
         [n.show(t - sorted_at - .2 - i * .25) for i, n in enumerate(N)]; seen = [0, 0, 0]
         for e, x, y, a, c, i in W: k = ease((t - sorted_at - .9 - i * .13) / 1.5) if sorted_at < 90 else 0; q = seen[c]; seen[c] += 1; tx, ty = -4 + c * 4 + (q % 2 - .5) * 1.45, 1.1 - (q // 2) * 1.0; e.location = (mix(x, tx, k), mix(y, ty, k), .04); d = math.atan2(ty - y, tx - x); w = a + ((d - a + math.pi) % (2 * math.pi) - math.pi); e.rotation_euler.z = a if k <= 0 else mix(mix(a, w, ease(k * 4)), w + ((H - w + math.pi) % (2 * math.pi) - math.pi), ease((k - .75) * 4)); e.scale = (mix(1, .95, k),) * 3

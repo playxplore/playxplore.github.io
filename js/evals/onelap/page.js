@@ -5,7 +5,7 @@ import { heat } from '../heat.js';
 
 const pick = (n) => Math.floor(Math.random() * n), sum = (s) => [...s].reduce((a, c) => a + +c, 0);
 export async function build(root) {
-  const d = await load(), all = { v1: d.again.v1.map(sum), v2: d.again.v2.map(sum) }, mean = (v) => all[v].reduce((a, b) => a + b, 0) / all[v].length;
+  const d = await load(), all = { v1: d.again.v1.map(sum), v2: d.again.v2.map(sum), v3: d.again.v3.map(sum) }, mean = (v) => all[v].reduce((a, b) => a + b, 0) / all[v].length;
   root.append(top1(d, mean), sheet(
     newWords('evals', 'ai prompt', 'temperature'),
     movie('onelap', 'One good lap', 28),
