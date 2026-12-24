@@ -61,8 +61,18 @@ export function passage(from, to, deep) {
 // the course's sentence as beads on a string, with its last word missing
 const gapped = (text) => h('ul', { class: 'string', 'aria-label': `${text}, blank` }, text.split(' ').map((w) => h('li', {}, h('span', {}, w))), h('li', { class: 'gap' }, h('span', {}, '?')));
 
+// how much time to bring along, right below the course's description. It takes over the style of that text, so it fits into every course
+const CLOCK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.8 2.4"/></svg>';
+const hours = (m) => { const n = Math.max(1, Math.round(m / 30)), full = Math.floor(n / 2); return n === 1 ? 'half an hour' : `${full}${n % 2 ? '½' : ''} ${n === 2 ? 'hour' : 'hours'}`; };
+function howLong(c, page) {
+  const about = c.time && page.filter((x) => x.querySelectorAll).flatMap((x) => [x, ...x.querySelectorAll('p')]).find((p) => p.matches('p') && !p.closest('dialog') && p.textContent.startsWith(c.intro.slice(0, 50))); if (!about) return page;
+  const each = Math.max(5, Math.round(c.time / (c.stations.length + 1) / 5) * 5), what = c.stop || 'level', el = h('p', { class: `${about.className} how-long no-voice` }), clock = h('i'); clock.innerHTML = CLOCK;      // our own drawing
+  el.append(clock, h('span', {}, h('b', {}, `Takes about ${hours(c.time)}.`), h('span', { class: 'each' }, ` ${c.stations.length} ${what}s of around ${each} minutes, and a final boss.`), h('span', { class: 'more' }, ' You can stop at any time.'))); about.after(el); return page;
+}
+
 const BEND = [0, 36, 56, 28];
-export async function course(c, crumbs) {
+export const course = async (c, crumbs) => howLong(c, await path(c, crumbs));
+async function path(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
   if (c.id === 'transformer') return (await import('./transformer/map.js')).chart({ c, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days });
   if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
