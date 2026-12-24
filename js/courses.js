@@ -8,6 +8,7 @@ import { STATIONS as HOTEL } from './hotel/stations.js';
 import { STATIONS as RAIL } from './rail/stations.js';
 import { STATIONS as ICE } from './agents/stations.js';
 import { STATIONS as RING } from './evals/stations.js';
+import { STATIONS as NEWS } from './news/stations.js';
 
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
@@ -110,5 +111,18 @@ export const COURSES = [
     sections: [['Watch the race', 4], ['Build the test track', 4], ['Every change, a new race', 4], ['Fast, cheap, good', 3], ['After the start', 3]],
     stations: RING,
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
+  },
+  {
+    id: 'langgraph', css: 'css/news.css', press: true, prize: ['stamp', 'stamps'],      // press: its course page is js/news/house.js
+    name: 'LangChain & LangGraph',
+    line: 'Build AI apps that don’t lose their way.',
+    time: 240,
+    question: 'Who cut out the sun?',
+    ask: 'There’s a hole in the sky, and the sun is gone!',      // this phone call travels through the course
+    intro: 'It’s 23:10, and a reader calls the smallest newspaper in town. Is it true? Who was it? The paper must be printed by five. An AI helps in the newsroom, and you build it, room by room, with LangChain and LangGraph.',
+    folder: 'news',
+    sections: [['The new helper', 6], ['The house with the tubes', 6], ['Don’t lose the night', 5], ['The front page', 5]],
+    stations: NEWS,
+    boss: { id: 'boss', name: 'Printed by five', teaches: 'Set up eight rooms in one night, then the whole newsroom runs by itself.', owner: 'Raunak', games: ['Every room, every tube, and a paper that has to be out by five'], key: 'news-boss', won: 'presscard-boss' },
   },
 ];

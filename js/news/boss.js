@@ -1,0 +1,8 @@
+// LangChain & LangGraph: the final boss, on its own page. Shut until the interview went perfectly (js/boss/gate.js). The game is in the boss/ folder.
+import './words.js';
+import { gate } from '../boss/gate.js';
+
+export const ready = true;
+export const opening = true;      // this page has its own title
+const boss = () => import('../news/boss/night.js');      // written this way so that tools/loads.py doesn't load the game early
+export const build = async (root) => { const { top, sheet, source } = await import('./parts.js'); root.append(top('boss', { name: 'Printed by five', title: ['Printed', 'by five'], lede: 'There’s a hole in the sky, and the smallest newspaper in town has one night. Set up eight rooms, then the whole newsroom runs by itself.', who: ['bold', 'Mrs. Bold'], quote: 'At five, the paper lies on every doorstep. With or without a sun.', inside: gate({ course: 'langgraph', interview: 'presscard', id: 'presscard-boss', key: 'news-boss', img: 'art/news/boss.webp', text: 'Eight rooms, six hours, and a real LangGraph that runs everything you build.', boss }) }), sheet(source('LangGraph runs in your browser here. The headline drafts are real answers of Llama 3.1 8B.'))); };

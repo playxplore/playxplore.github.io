@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:02.180 --> 00:00:04.530
+Otto’s machine can’t read sentences.
+
+00:00:04.530 --> 00:00:06.961
+It needs a time, a place and a number.
+
+00:00:07.201 --> 00:00:09.374
+So you give the model a form with boxes.
+
+00:00:09.584 --> 00:00:11.584
+Plain code checks every box.
+
+00:00:11.584 --> 00:00:13.865
+If one doesn’t fit, it goes back.
+
+00:00:14.055 --> 00:00:17.535
+And always allow an empty box, or the model makes something up.
+
+00:00:17.725 --> 00:00:18.645
+But remember:
+
+00:00:18.645 --> 00:00:20.775
+it can fit the frame, and still be wrong.
