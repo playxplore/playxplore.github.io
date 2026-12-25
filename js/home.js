@@ -13,14 +13,11 @@ function h(tag, attrs = {}, ...kids) {
   return el;
 }
 const load = (c, s) => import(`./${c.folder}/${s.id}.js`);
-const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 
 // what the visitor has done, from progress.js
 const seen = (s) => !!progress.get().seen[s.id];
 const nextOf = (c) => c.stations.find((s) => !seen(s) && !s.soon), built = (c) => c.stations.filter((s) => !s.soon);      // soon: not built yet
 const opened = (list) => list.filter(seen).length;
-const beadsOf = (id) => Object.entries(progress.get().beads).filter(([g]) => g === id || (g.startsWith(`${id}-`) && !g.endsWith('-boss'))).reduce((a, [, n]) => a + n, 0);
-const beadsIn = (c) => c.stations.reduce((a, s) => a + beadsOf(s.id), 0) + bossOf(c).won;
 // the final boss: locked until the interview went perfectly, then open (now), then beaten
 const bossOf = (c) => { const p = progress.get(), won = p.beads[c.boss.won] || 0, open = !!(progress.bossOpen(c.boss.key) || won); return { ...c.boss, won, open, state: won ? 'done' : open ? 'now' : 'todo', says: open ? c.boss.teaches : 'Get all eight interview questions right in one go to unlock it.' }; };
 const goOn = (c) => { const n = nextOf(c); return !opened(c.stations) ? [`#${c.id}`, 'Start learning'] : n ? [`#${c.id}/${n.id}`, `Continue with ${n.name}`] : c.stations.some((s) => s.soon) ? [`#${c.id}/${built(c).at(-1).id}`, `Visit ${built(c).at(-1).name} again`] : bossOf(c).state === 'now' ? [`#${c.id}/boss`, 'Face the final boss'] : [`#${c.id}/${c.stations.at(-1).id}`, 'Take the interview again']; };
@@ -74,21 +71,21 @@ const BEND = [0, 36, 56, 28];
 export const course = async (c, crumbs) => howLong(c, await path(c, crumbs));
 async function path(c, crumbs) {
   const next = nextOf(c), n = opened(c.stations), days = streak();
-  if (c.id === 'transformer') return (await import('./transformer/map.js')).chart({ c, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days });
-  if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), shells: (n) => many(n, ...c.prize), days, goOn });      // a course can have its own kind of path
-  if (c.street) return (await import('./kitchen/street.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), bowls: (n) => many(n, ...c.prize), days, goOn });
-  if (c.ring) return (await import('./evals/track.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
-  if (c.press) return (await import('./news/house.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
-  if (c.rack) return (await import('./hotel/lobby.js')).chart({ c, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), days, goOn });
-  if (c.ice) return (await import('./agents/route.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), prizes: (n) => many(n, ...c.prize), days, goOn });
-  if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), tickets: (n) => many(n, ...c.prize), days, goOn });
-  if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, beadsOf, total: beadsIn(c), boss: bossOf(c), seeds: (n) => many(n, ...c.prize), days, goOn });
+  if (c.id === 'transformer') return (await import('./transformer/map.js')).chart({ c, seen, next, opened, boss: bossOf(c), days });
+  if (c.chart) return (await import('./rag/chart.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });      // a course can have its own kind of path
+  if (c.street) return (await import('./kitchen/street.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.ring) return (await import('./evals/track.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.press) return (await import('./news/house.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.rack) return (await import('./hotel/lobby.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.ice) return (await import('./agents/route.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   let at = 0; const boss = bossOf(c);
   const parts = (c.sections || [[c.name, c.stations.length]]).map(([name, count]) => { const first = at; at += count; return { name, first, list: c.stations.slice(first, at) }; });
-  const stop = (s, i, j) => { const b = beadsOf(s.id), now = s === next; return h('li', { style: `--x:${BEND[j % 4]}px` }, h('a', { class: 'f-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, coin(c, s),
-    h('span', {}, h('b', {}, s.name), h('span', { class: 'f-teach' }, s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, many(b, 'bead', 'beads')) : null))); };
+  const stop = (s, i, j) => { const now = s === next; return h('li', { style: `--x:${BEND[j % 4]}px` }, h('a', { class: 'f-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, coin(c, s),
+    h('span', {}, h('b', {}, s.name), h('span', { class: 'f-teach' }, s.teaches), now ? h('em', {}, n ? 'You’re here' : 'Start here') : seen(s) ? h('em', {}, 'Visited') : null))); };
   const last = h('li', { style: `--x:${BEND[parts.at(-1).list.length % 4]}px` }, h('a', { class: 'f-stop', id: 'node-boss', href: `#${c.id}/boss`, 'aria-current': boss.state === 'now' && !next ? 'step' : null }, bossCoin(boss),
-    h('span', {}, h('b', {}, boss.name), h('span', { class: 'f-teach' }, boss.says), h('em', {}, !boss.open ? 'Locked' : boss.won ? many(boss.won, 'bead', 'beads') : 'Open'))));
+    h('span', {}, h('b', {}, boss.name), h('span', { class: 'f-teach' }, boss.says), h('em', {}, !boss.open ? 'Locked' : boss.won ? 'Won' : 'Open'))));
   return [
     crumbs,
     h('header', { class: 'f-head' }, h('h1', {}, c.question), c.ask ? h('p', { class: 'f-ask' }, c.ask) : gapped(c.sentence), h('p', { class: 'lede' }, c.intro)),
@@ -96,7 +93,7 @@ async function path(c, crumbs) {
       h('div', {}, parts.map((p, k) => h('section', { class: 'f-part' }, h('h2', {}, h('small', {}, `Section ${k + 1}`), p.name), h('ol', { class: 'f-path' }, p.list.map((s, j) => stop(s, p.first + j, j)), k === parts.length - 1 && last)))),
       h('aside', { class: 'f-side' }, press(goOn(c).map((x, i) => (!n && !i ? `#${c.id}/${c.stations[0].id}` : x))),
         parts.map((p) => { const d = opened(p.list), t = p.list.length; return h('div', { class: 'f-tally' }, h('span', {}, p.name), h('b', {}, `${d} of ${t}`), h('i', { role: 'progressbar', 'aria-label': p.name, 'aria-valuemin': 0, 'aria-valuemax': t, 'aria-valuenow': d }, d ? h('u', { style: `width:${(d / t) * 100}%` }) : null)); }),
-        h('p', {}, `${many(beadsIn(c), 'bead', 'beads')} won. ${days > 1 ? `${days} days in a row.` : 'Each game gives up to three.'}`))),
+        days > 1 && h('p', {}, `${days} days in a row.`))),
   ];
 }
 // mark stations that aren't built yet

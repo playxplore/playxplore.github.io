@@ -8,18 +8,18 @@ const PROPS = {
   context: [['sledge', -20, 6, 1.35], ['drums', 110, 22, 1]], logbook: [['tent', 20, 0, 1.25], ['mast', -100, 14, 1]], plan: [['birds', -20, 10, 7]], proof: [['drums', -50, 0, 1.1], ['sledge', 66, 20, 1.1]],
   team: [['rover', -70, -40, 0.72], ['rover', 90, 6, 0.86]], freedom: [['signpost', -10, 10, 1.2], ['tent', 110, 24, 1]], wrong: [['mast', -10, 10, 1.15], ['sledge', 90, 26, 1]], rate: [['tent', -60, 0, 1.1], ['tent', 40, 24, 1.2]], hired: [['tent', 10, 6, 1.4], ['drums', 110, 22, 1]],
 };
-export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, boss, prizes, days, goOn }) {
+export async function chart({ c, h, crumbs, seen, next, opened, boss, days, goOn }) {
   const done = opened(c.stations), more = next || !c.stations.some((s) => s.soon), [to, text] = goOn(c), levels = [];
   const here = next || (boss.open ? boss : c.stations.findLast(seen));      // where the rover stands
   const stop = (s, i) => {
-    const end = s === boss, now = s === here, been = end ? boss.won : seen(s), state = now ? 'now' : been ? 'done' : 'todo', won = end ? boss.won : beadsOf(s.id), side = i % 2 ? 'left' : 'right';
-    const a = h('a', { class: 'ag-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('b', {}, h('span', { class: 'ag-hide' }, `Level ${i + 1}: `), s.name), h('span', { class: 'ag-teach' }, whole(end ? boss.says : s.teaches)), now ? h('em', { class: 'here' }, done ? 'You’re here' : 'Start here') : null, been && !now ? h('em', {}, 'Opened') : null, won ? h('em', {}, prizes(won)) : null), li = h('li', { class: `${state} ${side}${end ? ' end' : ''}` }, a);
+    const end = s === boss, now = s === here, been = end ? boss.won : seen(s), state = now ? 'now' : been ? 'done' : 'todo', side = i % 2 ? 'left' : 'right';
+    const a = h('a', { class: 'ag-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('b', {}, h('span', { class: 'ag-hide' }, `Level ${i + 1}: `), s.name), h('span', { class: 'ag-teach' }, whole(end ? boss.says : s.teaches)), now ? h('em', { class: 'here' }, done ? 'You’re here' : 'Start here') : null, been && !now ? h('em', {}, 'Opened') : null), li = h('li', { class: `${state} ${side}${end ? ' end' : ''}` }, a);
     levels.push({ li, a, now, state, id: s.id, end, right: side === 'right' }); return li;
   };
   let from = 0;
   const parts = c.sections.map(([name, count], q) => { const first = from; from += count; const list = c.stations.slice(first, from); if (q === c.sections.length - 1) list.push(boss); return h('section', {}, h('h2', {}, h('small', {}, `Part ${q + 1}`), name), h('ol', { start: first + 1 }, list.map((s, j) => stop(s, first + j)))); });
   const head = h('header', { class: 'ag-head' }, h('h1', {}, c.name), h('p', { class: 'ag-ask' }, `“${c.ask}”`), h('p', { class: 'lede' }, c.intro), h('a', { class: 'btn go', href: done ? to : `#${c.id}/${c.stations[0].id}` }, done && more ? text : 'Start with level 1'),
-    done || total ? h('p', { class: 'ag-log' }, `${done} of ${c.stations.length} levels opened, ${prizes(total)} collected.${days > 1 ? ` ${days} days in a row.` : ''}`) : null);
+    done ? h('p', { class: 'ag-log' }, `${done} of ${c.stations.length} levels opened.${days > 1 ? ` ${days} days in a row.` : ''}`) : null);
   const last = h('div', { class: 'ag-end', 'aria-hidden': 'true' }), trail = h('div', { class: 'ag-trail no-voice' }, parts, last), back = h('div', { class: 'ag-land', 'aria-hidden': 'true' }); let old = '', off = null;
   const draw = () => {
     if (!trail.isConnected) { off?.(); return watch.disconnect(); } const W = document.documentElement.clientWidth, H = document.body.scrollHeight, size = [W, trail.offsetHeight, Math.round(trail.getBoundingClientRect().top + scrollY)].join(); if (!trail.offsetWidth || size === old) return; old = size; off?.();

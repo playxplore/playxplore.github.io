@@ -3,7 +3,7 @@
 import { h } from './ui.js';
 import { voice, speak, stop, unlock, read } from './voice.js';
 
-const TEXT = 'h3, h4, p, li, .say, .after, .goal, .bench-goal, .rag-sheet, .opt:not(:disabled), [role="status"]', NOT = '.hud, .bench, .rag-lamps, .small-print, .no-voice, .beads, svg, .film';
+const TEXT = 'h3, h4, p, li, .say, .after, .goal, .bench-goal, .rag-sheet, .opt:not(:disabled), [role="status"]', NOT = '.hud, .bench, .rag-lamps, .small-print, .no-voice, svg, .film';
 export function guide(root, body, how) {
   const last = new WeakMap(), told = new Set(); let live = false, wait = 0, touched = 0, queue = null, mine = 0;
   // what is new since the last time, in the order of the page. The innermost elements only, so nothing is said twice

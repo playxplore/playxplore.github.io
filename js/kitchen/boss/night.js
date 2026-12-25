@@ -7,7 +7,6 @@ import { sound, toggle } from '../../lib/sound.js';
 import { voiceToggle } from '../../lib/reader.js';
 import { voice, speak, stop, unlock } from '../../lib/voice.js';
 import { sfx } from '../../lib/sfx.js';
-import { beads } from '../../lib/game.js';
 import { code, language, tabs } from '../code.js';
 import { stage } from './stage.js';
 import { HOURS } from './hours.js';
@@ -56,7 +55,7 @@ export async function fight({ from = null } = {}) {
   const won = async () => {
     saved = null; const n = st.bad + st.hints, k = n <= 5 ? 3 : n <= 14 ? 2 : 1, sec = Math.round(st.time); progress.bead(ID, k); how.replaceChildren(); tell('**You did it.** Look who’s here!', 'good'); for (let i = 0; i < 9; i++) { if (gone) return; S.burst(S.W * (0.1 + Math.random() * 0.8), S.H * (0.2 + Math.random() * 0.3), 'party', 24, 1.3); await wait(quiet ? 250 : 420); } if (gone) return;
     let t0 = 4; S.idle = { draw() { finale(S, t0 += 0.016); } }; S.game = null; const run = () => data.runs[`night.${language()}`], whole = h('div', { class: 'kb-code no-voice' }), draw = () => whole.replaceChildren(code(run().code, language(), /(#|\/\/) \d\d:\d\d/), h('pre', { class: 'kn-out' }, run().out.map((x, i) => h('span', { text: `${i ? '\n' : ''}${x[1]}` })))); draw(); const t = tabs(); t.addEventListener('click', () => queueMicrotask(draw)); aloud(() => panel.querySelector('p'));
-    card(h('h2', { text: 'The kitchen survived the night!' }), P('Everything that could go wrong did go wrong, and your program knew what to do each time. You beat the final boss.'), beads(k), h('p', { class: 'kb-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes, ${many(st.bad, 'mistake')}, ${many(st.hints, 'hint')}` }),
+    card(h('h2', { text: 'The kitchen survived the night!' }), P('Everything that could go wrong did go wrong, and your program knew what to do each time. You beat the final boss.'), h('p', { class: 'kb-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes, ${many(st.bad, 'mistake')}, ${many(st.hints, 'hint')}` }),
       h('details', { open: true }, h('summary', { text: 'Your program, with all seven parts' }), t, whole, P(`We ran this program for real, with Python ${data.with.python} and Node ${data.with.node}. The AI and the kitchen in it are stand-ins that make trouble on purpose: Ben’s order comes as a word first, Chen finds the kitchen busy, Dana’s pot never boils, and Emil’s order never gets better. Four guests eat, two get an honest answer, and no tap stays open.`, 'kb-small')),
       h('details', {}, h('summary', { text: 'What each hour taught you' }), h('ol', {}, HOURS.map((r) => h('li', {}, h('b', { text: `${r.time} ${r.part}. ` }), ...P(r.learned).childNodes)))), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn go', text: 'Finish', onclick: () => box.close() }), h('button', { type: 'button', class: 'btn', text: 'Play the night again', onclick: () => { box.close(); fight(); } })), P('The pictures were painted with an AI, Nano Banana 3.', 'kb-small'));
   };

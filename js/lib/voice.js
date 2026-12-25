@@ -7,7 +7,7 @@ try { on = localStorage.getItem(KEY) !== '0'; } catch { /* private window */ }
 export const voice = { get on() { return on; }, set(v) { if (v === on) return; on = v; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* fine */ } if (!v) stop(); heard.forEach((f) => f(v)); }, onChange: (f) => { heard.add(f); return () => heard.delete(f); }, get talking() { return !!now; }, get works() { return !broken; } };
 
 /* ---------- text: what is said, and where it stands on the page ---------- */
-const SKIP = '.speak, svg, canvas, [hidden], script, style, .beads, .game-start, button:not(.term):not(.rag-cite):not(.opt)', BLOCK = /^(P|DIV|LI|H[1-6]|UL|OL|TD|TH|TR|SMALL|BLOCKQUOTE|SECTION|DD|DT|BUTTON)$/;
+const SKIP = '.speak, svg, canvas, [hidden], script, style, .game-start, button:not(.term):not(.rag-cite):not(.opt)', BLOCK = /^(P|DIV|LI|H[1-6]|UL|OL|TD|TH|TR|SMALL|BLOCKQUOTE|SECTION|DD|DT|BUTTON)$/;
 // all characters of an element, each with its place, so that a word can be lit up again later
 export function read(el) {
   const text = [], at = []; const put = (c, node, i) => { if (c === '\u2060') return; /* keeps GPT-2 on one line, but the voice would stumble over it */ if (/\s/.test(c)) { if (c !== '\n' || node) c = ' '; if (!text.length || /\s/.test(text.at(-1))) { if (c === '\n' && text.length) text[text.length - 1] = '\n'; return; } } text.push(c); at.push([node, i]); };

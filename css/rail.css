@@ -12,7 +12,6 @@ html[data-course=apis] { background: #fbf1dc; overflow-x: clip; } html[data-cour
 [data-course=apis] .num { background: var(--black); color: var(--board); } [data-course=apis] .tools { background: var(--ink); color: #fdf1d8; } [data-course=apis] :is(.pop, .busy, .fresh) { background: var(--ink); color: #fdf1d8; border-radius: 6px; } [data-course=apis] .pop i { color: #f5d77a; }
 [data-course=apis] .term { border-color: var(--red); } [data-course=apis] .term:hover { background: none; color: var(--red); }
 [data-course=apis] .opt { background: var(--paper); border: 2px solid #c9b48a; border-radius: 4px; } [data-course=apis] .opt:hover:not(:disabled) { background: #fff; border-color: var(--ink); } [data-course=apis] .opt.right { background: #cfe3c4; border-color: var(--green); } [data-course=apis] .opt.wrong { background: #f3cdbf; border-color: var(--red); }
-[data-course=apis] .beads i { width: 46px; height: 28px; border-radius: 3px; background: none; border: 2px dashed #b39c6c; } [data-course=apis] .beads .won { background: var(--board); border: 2px solid var(--black); }
 
 /* ---------- the course page (js/rail/line.js draws the line past the boards, js/rail/land.js the landscape) ---------- */
 .rw-land { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: linear-gradient(#8fb9c4, #f4deb4 420px, #4c7a60 760px, #86a266 60%, #3c4463); } .rw-land canvas { position: absolute; left: 0; width: 100%; }

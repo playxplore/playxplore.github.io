@@ -18,7 +18,6 @@ html[data-course=learning] { background: #051a18; } [data-course=learning] body 
 [data-course=learning] .pop { background: var(--sign); color: var(--bark); border-radius: 5px; box-shadow: 0 6px 0 #0415148c; } [data-course=learning] .pop i { color: #3f5a1c; }
 [data-course=learning] .note { background: var(--panel); }
 [data-course=learning] .opt { background: var(--raise); border: 2px solid var(--line); border-radius: 4px 18px; color: var(--on); } [data-course=learning] .opt:hover:not(:disabled) { background: #1a5749; border-color: var(--lime); } [data-course=learning] .opt.right { background: #3c7a2b; border-color: var(--lime); } [data-course=learning] .opt.wrong { background: #6d2433; border-color: #ff9aa5; }
-[data-course=learning] .beads i { background: none; border-color: #5f9380; } [data-course=learning] .beads .won { background: var(--gold); border-color: var(--gold); } [data-course=learning] .beads i:not(:last-child)::after { background: var(--vine); }
 [data-course=learning] .chip { background: var(--raise); color: var(--on); } [data-course=learning] button.chip:hover:not(:disabled) { background: var(--sign); color: var(--bark); } [data-course=learning] ol.line li { background: var(--raise); color: var(--on); } [data-course=learning] .ask input { background: var(--sign); border-color: var(--sign); color: var(--bark); }
 
 /* flowers, wherever they stand */

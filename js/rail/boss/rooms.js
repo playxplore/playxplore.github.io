@@ -26,7 +26,7 @@ const CALLS = [
 const PLANS = [['Wait, and don’t send it again', () => null], ['Send it again, just like that', () => ({})], ['Give it the number job-1, and send it again as job-2', () => ({ 'Idempotency-Key': 'job-2' })], ['Give it the number job-1, and send it again as job-1', () => ({ 'Idempotency-Key': 'job-1' })]];
 
 export const fight = (place) => place.replaceChildren(game({
-  id: 'talk-boss', title: 'Six signals', how: 'Each signal turns green when your part really works. You have as many tries as you like, but mistakes cost points.',
+  id: 'talk-boss', title: 'Six signals', how: 'Each signal turns green when your part really works. You have as many tries as you like.',
   start(g) {
     const f = frame(g, 6), lamps = NAMES.map((n) => h('li', {}, h('i'), h('span', { text: n }))), says = () => h('div', { class: 'rw-said', role: 'status' }); g.body.prepend(h('ol', { class: 'rw-lamps', 'aria-label': 'The six signals' }, lamps)); let bad = 0, here = 0, room = 0;
     const part = (n, text) => { room = n; here = 0; f.part(n, text); lamps.forEach((l, i) => { l.className = i < n - 1 ? 'go' : i === n - 1 ? 'on' : ''; }); count(); }, count = () => f.tell(bad ? `${bad} ${bad === 1 ? 'mistake' : 'mistakes'}` : 'No mistakes yet');

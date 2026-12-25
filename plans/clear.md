@@ -33,4 +33,4 @@ Raunak, 25 December 2026: the theme of a course must never cloud what a concept 
 - A label in a picture or on a machine is the real term
 - Test: could somebody answer an interviewer with exactly these words?
 
-**Films:** they say the real term and what it does, calmly (about 0.9 seconds between two sentences), and the term stands in the picture while it's spoken (`films/signs.py`). Voice and quiet effects only, no music (Raunak, 25 December). The Transformer films lost their music on 25 December, on his wish.
+**Films:** they say the real term and what it does, calmly (about 0.9 seconds between two sentences), and the term stands in the picture while it's spoken (`films/signs.py`). Voice and quiet effects only, no music (Raunak, 25 December). The Transformer films lost their music on 25 December, on Raunak's wish.

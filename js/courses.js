@@ -12,11 +12,10 @@ import { STATIONS as NEWS } from './news/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
-// prize: what a game gives, one to three of them (['shell', 'shells']). false: this course has no points
-// boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
+// boss: stop 13, after the interview. key opens it (lib/progress.js), won is where it's saved that you've beaten it. Its page is boss.js in the course's folder.
 export const COURSES = [
   {
-    id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css', prize: false,                       // its address: #transformer, and #transformer/<station> for a station
+    id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
     cover: { src: 'film/attention.jpg', alt: 'A big lamp in a cave shines on words. A thick golden thread runs from “it” to “animal”.' },
@@ -30,7 +29,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
   },
   {
-    id: 'rag', clear: true, time: 160, css: 'css/rag.css', chart: true, prize: ['shell', 'shells'], stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
+    id: 'rag', clear: true, time: 160, css: 'css/rag.css', chart: true, stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
     name: 'How RAG works',
     line: 'Teach AI to look things up first.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },
@@ -43,7 +42,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the answering machine for the whole island in one night.', key: 'rag-boss', won: 'exam-boss' },
   },
   {
-    id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
+    id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
     name: 'How supervised and unsupervised learning work',
     line: 'And learning from rewards.',
     question: 'How do supervised and unsupervised learning work?',
@@ -55,7 +54,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
   {
-    id: 'kitchen', clear: true, time: 230, css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
+    id: 'kitchen', clear: true, time: 230, css: 'css/kitchen.css', street: true,      // street: its course page is js/kitchen/street.js
     name: 'Python & TypeScript basics',
     line: 'Code that doesn’t get stuck.',
     question: 'Why does my code get stuck?',
@@ -67,7 +66,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
   {
-    id: 'sql', clear: true, time: 195, css: 'css/hotel.css', rack: true, prize: ['key', 'keys'],      // rack: its course page is js/hotel/lobby.js
+    id: 'sql', clear: true, time: 195, css: 'css/hotel.css', rack: true,      // rack: its course page is js/hotel/lobby.js
     name: 'SQL basics',
     line: 'Ask a database anything.',
     question: 'How does SQL work?',
@@ -79,7 +78,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the tables, and only your own queries.', key: 'hotel-boss', won: 'frontdesk-boss' },
   },
   {
-    id: 'apis', clear: true, time: 145, css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
+    id: 'apis', clear: true, time: 145, css: 'css/rail.css', rail: true,      // rail: its course page is js/rail/line.js
     name: 'How APIs and MCP work',
     line: 'Give an AI tools it can use.',
     question: 'How do APIs and MCP work?',
@@ -91,7 +90,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Connect the servers, hand out the keys, and stop the wrong calls.', owner: 'Ghanshyam', games: ['An AI wants to answer the train question, and you build everything it needs'], key: 'rail-boss', won: 'talk-boss' },
   },
   {
-    id: 'agents', clear: true, time: 195, css: 'css/agents.css', ice: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js
+    id: 'agents', clear: true, time: 195, css: 'css/agents.css', ice: true,      // ice: its course page is js/agents/route.js
     name: 'How AI agents work',
     line: 'An AI that decides its own next step.',
     question: 'How do AI agents work?',
@@ -103,7 +102,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole agent, and send it to Station 4 for one night.', owner: 'Ghanshyam', games: ['Station 4 is silent, and you set up the agent that goes there'], key: 'ice-boss', won: 'station-boss' },
   },
   {
-    id: 'evals', clear: true, time: 205, css: 'css/evals.css', ring: true, prize: ['cup', 'cups'],      // ring: its course page is js/evals/track.js
+    id: 'evals', clear: true, time: 205, css: 'css/evals.css', ring: true,      // ring: its course page is js/evals/track.js
     name: 'Evals & error analysis',
     line: 'Find out if your AI got better.',
     question: 'How do you know it got better?',
@@ -115,7 +114,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
   },
   {
-    id: 'langgraph', css: 'css/news.css', press: true, prize: ['stamp', 'stamps'],      // press: its course page is js/news/house.js
+    id: 'langgraph', css: 'css/news.css', press: true,      // press: its course page is js/news/house.js
     name: 'LangChain & LangGraph',
     line: 'Build AI apps that don’t lose their way.',
     time: 305,
