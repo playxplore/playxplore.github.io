@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:02.160 --> 00:00:05.480
+00:00:02.460 --> 00:00:05.910
 The night train is here, and with it a mountain of luggage.
 
-00:00:05.480 --> 00:00:07.303
+00:00:05.910 --> 00:00:07.836
 How much of it goes to each floor?
 
-00:00:07.533 --> 00:00:09.333
+00:00:08.666 --> 00:00:10.546
 One total doesn’t help here.
 
-00:00:09.333 --> 00:00:11.002
+00:00:10.546 --> 00:00:12.265
 We need one for every floor.
 
-00:00:11.212 --> 00:00:12.332
-Group by floor.
+00:00:13.055 --> 00:00:14.755
+That’s what group by is for.
 
-00:00:12.332 --> 00:00:14.834
-And every suitcase rolls onto its own pile.
+00:00:14.755 --> 00:00:18.013
+Every suitcase for the same floor goes into the same group.
 
-00:00:15.064 --> 00:00:17.144
-Now count works once for each pile.
+00:00:18.853 --> 00:00:20.923
+Now count works once for each group.
 
-00:00:17.144 --> 00:00:19.052
+00:00:20.923 --> 00:00:22.895
 Six floors, six answers.
 
-00:00:19.242 --> 00:00:21.862
-But don’t ask a pile for the name of its owner.
+00:00:23.685 --> 00:00:26.285
+But don’t ask a group for the name of its owner.
 
-00:00:21.862 --> 00:00:23.133
-A pile has many.
+00:00:26.285 --> 00:00:27.476
+A group has many.
 
-00:00:23.343 --> 00:00:26.664
-In the answer, there’s only room for what the whole pile shares.
+00:00:28.256 --> 00:00:30.756
+The answer has one row for each group.
+
+00:00:30.756 --> 00:00:33.177
+So it can only show what the whole group shares.

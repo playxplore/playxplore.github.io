@@ -42,6 +42,6 @@ export const signs = () => game({
       const go = btn('Run it', () => { const r = run(pick[0], JSON.parse(VALUES[pick[1]])), ok = pick[0] === tool && pick[1] === vals; said.replaceChildren(answer(r, CODES), P(ok ? 'The call fits, and the AI can answer now.' : r.status < 300 ? 'That worked, but it doesn’t answer the question.' : 'The program sends the error back. The AI reads it and tries again. So do you.')); if (ok) { done = true; go.disabled = true; f.win('That’s the call.'); f.next(i + 1 < CALLS.length ? 'Next question' : 'See your result', () => (i + 1 < CALLS.length ? three(i + 1) : end())); } else f.lose('Not quite. Read the answer.'); }, 'go'); go.disabled = true;
       f.show(h('p', { class: 'rw-wish' }, h('small', { text: 'Somebody asks' }), h('b', { text: q })), h('div', { class: 'rw-two' }, h('div', {}, rows, h('div', { class: 'row' }, go)), said));
     }
-    const end = () => f.end(10, 'Clear signs, clear calls', 'The signs are up', 'An AI picks a tool by its description. Say what it does, when to use it, and nothing it doesn’t do.');
+    const end = () => f.end(10, 'Clear signs, clear calls', 'The signs are up', 'This is tool calling: the AI picks a tool by its description, and your app runs it. Say what it does, when to use it, and nothing it doesn’t do.');
   },
 });

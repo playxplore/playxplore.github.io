@@ -9,10 +9,10 @@ import { number, schema, slip, stamp, switches } from './form.js';
 const ROUNDS = [
   { max: 2, good: [0, 1], bad: [6, 3], text: 'Two of these four are nonsense. You may use two rules.', won: 'Two rules, and the kitchen is safe. The dish has to be there, and bowls has to be a number.' },
   { max: 4, good: [0, 2], bad: [4, 5, 8, 7], text: 'Now it gets busy, and you only have four rules. Hint: one rule can do the work of another one, too.', won: 'Very good. “Only dishes from the menu” already means that it’s a text, so you didn’t need that rule any more.' },
-  { max: 3, good: [11, 0, 9], bad: [7, 4], text: 'Three rules. Watch out: some guests send extra parts, a note or a discount. That’s allowed here. Extra parts are simply dropped.', won: 'Exactly. Too strict is wrong, too. A door should keep out nonsense, but not friendly guests.' },
+  { max: 3, good: [11, 0, 9], bad: [7, 4], text: 'Three rules. Watch out: some guests send extra parts, a note or a discount. That’s allowed here. Extra parts are simply dropped.', won: 'Exactly. Too strict is wrong, too. A schema should keep out nonsense, but not good data.' },
 ];
 export const rules = (door) => game({
-  id: 'door-rules', title: 'You are the doorman', how: 'Write the rules for the kitchen door. Good deliveries must come in, nonsense must stay outside, and you never have enough rules to waste one.',
+  id: 'door-rules', title: 'You are the doorman', how: 'Write a schema for the orders that come in. Good data must get through, nonsense must stay outside, and you never have enough rules to waste one.',
   start(api) {
     const r = rounds(api, 5);
     const round = (n) => {
@@ -35,7 +35,7 @@ export const rules = (door) => game({
       const put = () => {
         const l = language(), row = door[l][15], ids = shuffle([3, 4, 5, 6]), ask = shuffle(ids).slice(0, 3); let n = 0, bad = 0; r.part(5, 'Error messages are letters to you. Read this one, and tap the box it belongs to.');
         const message = h('p', { class: 'kn-shown no-voice' }), all = ids.map((i) => { const b = slip(door.boxes[i], 'button', { type: 'button', onclick: () => { if (n >= ask.length) return; if (i !== ask[n]) { bad++; r.wrong(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return r.say('Not this one. The first word tells you which part it is, and the rest tells you what was expected.'); } r.right(); stamp(b, 'out', 'Found', ''); b.disabled = true; n++; next(); } }); return b; });
-        const next = () => { if (n < ask.length) { message.replaceChildren(h('small', { text: `Message ${n + 1} of ${ask.length}, from ${l === 'py' ? 'Pydantic' : 'Zod'}` }), door.words[row[ask[n]]]); return; } all.forEach((b) => { b.disabled = true; }); r.add(bad === 0 ? 2 : bad < 3 ? 1 : 0); r.say('You can read them all. Where it is, what was expected, what came instead: that’s everything you need for a repair. In the next level, someone else gets these letters.'); r.next('See the result', () => r.end(9, 'The best doorman in town', 'The kitchen is safe', 'Whatever comes from outside gets checked once, at the door. Say exactly what you need, but don’t be stricter than necessary. Behind the door, everybody can rely on the data.')); };
+        const next = () => { if (n < ask.length) { message.replaceChildren(h('small', { text: `Message ${n + 1} of ${ask.length}, from ${l === 'py' ? 'Pydantic' : 'Zod'}` }), door.words[row[ask[n]]]); return; } all.forEach((b) => { b.disabled = true; }); r.add(bad === 0 ? 2 : bad < 3 ? 1 : 0); r.say('You can read them all. Where it is, what was expected, what came instead: that’s everything you need for a repair. In the next level, someone else gets these letters.'); r.next('See the result', () => r.end(9, 'The best doorman in town', 'The kitchen is safe', 'Data from outside gets validated once, right where it comes in. Say exactly what you need, but don’t be stricter than necessary. After that, everybody can rely on it.')); };
         r.show(h('div', { class: 'kn-bar-top' }, tabs()), message, h('div', { class: 'kn-rack four no-voice' }, all)); next(); onLanguage(r.stage.firstChild, put);
       }; put();
     };

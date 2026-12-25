@@ -17,7 +17,7 @@ export async function build(root) {
   pick.append(...d.asks.map((a, i) => h('button', { type: 'button', class: 'btn', text: nice(a.q), onclick: () => show(i) }))); show(0);
   root.append(...top({
     title: 'Where texts live on a map of meaning', lede: 'A computer can’t see that “puppy” and “dog” belong together. So a small model turns every piece of text into a long list of numbers, an [[text embedding|embedding]]. Similar meaning, similar numbers.',
-    skip: ['What if the finder could only compare letters?', '“puppy” ≠ “dog”', '“puppy” ≈ “dog”', 'Visitors never use exactly the words of the handbook. Numbers for meaning make the match anyway.'], movie: ['rag-vectors', 'Meaning as numbers', 27],
+    skip: ['What if the retriever could only compare letters?', '“puppy” ≠ “dog”', '“puppy” ≈ “dog”', 'Visitors never use exactly the words of the handbook. Numbers for meaning make the match anyway.'], movie: ['rag-vectors', 'Embeddings', 35],
     flow: [
       ['Every piece of text goes into a small model', svg('A page goes into a model', thread('M20,85H300', 4, C.red), bead(75, 85, 'page', { f: C.white, i: C.ink }), slab(210, 85, 120, 'small model', C.blue))],
       ['Out comes a list of 384 numbers', svg('A list of numbers', slab(62, 85, 74, '0.03', C.ink), slab(145, 85, 74, '−0.07', C.red), slab(228, 85, 74, '0.05', C.ink), text(292, 90, '…'))],

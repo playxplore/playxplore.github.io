@@ -40,7 +40,7 @@ const LINES = {
 const ice = {
   time: '19:00', part: 'Await', name: 'The kitchen freezes', pics: ['ice', 'inside', 'cook-ice', 'cook-joy', 'cook-shock'],
   story: 'Somebody changed the program in the afternoon. Now everything is frozen, and the cook most of all.', how: '**Break the lines that block the cook: three taps each.** Leave the others alone. They wait politely, or they’re done in no time.',
-  learned: 'There’s only one cook. A line that waits without **await** keeps it from everybody else. So every line of this program that waits has an await in front.',
+  learned: 'There’s only one thread. A line that waits without **await** blocks it for everybody else. So every line of this program that waits has an await in front.',
   start(S, api) {
     const L = LINES[language()], bad = mixUp(L.bad), good = mixUp(L.good), WAVES = [1, 2, 2]; let wave = -1, rows = [], cold = 1, thaw = 0, shown = 0, over = 0, face = 0;
     const next = () => { wave++; const b = bad.splice(0, WAVES[wave]).map(([s, why]) => ({ s, why, hp: 3 })), n = 4 - b.length; while (good.length < n) good.push(...mixUp(L.good)); rows = mixUp([...b, ...good.splice(0, n).map((s) => ({ s, ok: true, hp: 3 }))]).map((r, i) => ({ ...r, in: -i * 0.1, hit: 9 })); cold = 1; api.sound('whoosh'); }; next();
@@ -107,7 +107,7 @@ const DISH = ['ramen', 'udon', 'soba'], slipOf = (bad = []) => { const v = { dis
 const door = {
   time: '21:00', part: 'The doorman', name: 'The AI talks nonsense', pics: ['alley', 'dog-calm', 'dog-stop', 'dog-happy', 'parrot-talk', 'parrot-listen', 'parrot-proud'],
   story: 'The parrot takes the orders now. It’s fast and friendly, and not every order makes sense.', how: '**Tap the line that breaks a rule**, and the parrot repairs exactly that. If everything is right, tap **Let it in**.',
-  learned: 'Whatever comes from outside gets checked at the door, with **Pydantic** or **Zod**. And if something is wrong, you send back exactly what it was. “Try again” alone doesn’t help anybody.',
+  learned: 'Whatever comes from outside gets validated, with **Pydantic** or **Zod**. And if something is wrong, you send back exactly what it was. “Try again” alone doesn’t help anybody.',
   start(S, api) {
     const PLAN = [[], ['bowls'], ['dish'], ['chat'], [], ['table'], ['bowls', 'table'], ['chat', 'bowls']], GOAL = 8; let list = [...PLAN], ok = 0, slip = null, face = 'dog-calm', bird = 'parrot-talk', until = 0, again = 0, still = 1;
     const take = () => { slip = slipOf(list.shift() || []); bird = 'parrot-talk'; api.sound('whoosh'); still = 1; }; take();

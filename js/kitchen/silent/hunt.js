@@ -17,7 +17,7 @@ const REPAIR = {
   ts: [['let count: number | null;\ntry {\n  count = await warehouse.count(dish);\n} catch (error) {\n  log.error(`no stock for ${dish}`, error);\n  count = null;      // unknown\n}', 1], ['let count: number;\ntry {\n  count = await warehouse.count(dish);\n} catch {\n  count = 0;\n}', 0, 'It says nothing, and it claims that the dish is sold out.'], ['let count: number;\ntry {\n  count = await warehouse.count(dish);\n} catch {\n  log.error("oops");\n  count = 0;\n}', 0, 'Now there’s a line in the log. But it doesn’t say what happened, and the 0 is still wrong.']],
 };
 export const hunt = (data) => game({
-  id: 'silent-hunt', title: 'Follow the smoke', how: 'Somewhere in here, errors disappear without a sound. Find the lines that hide them, and learn to read the smoke.',
+  id: 'silent-hunt', title: 'Follow the smoke', how: 'Somewhere in here, errors disappear without a sound. Find the lines that hide them, and learn to read a traceback.',
   start(api) {
     const r = rounds(api, 4);
     const one = (n = 0) => {

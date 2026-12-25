@@ -1,40 +1,43 @@
 WEBVTT
 
-00:00:02.200 --> 00:00:04.360
-Find every entry for room three twelve.
+00:00:02.530 --> 00:00:04.630
+Find every row for room three twelve.
 
-00:00:04.360 --> 00:00:05.537
+00:00:04.630 --> 00:00:05.877
 And quick, please!
 
-00:00:05.737 --> 00:00:11.143
-Piet starts on page one, and reads all one thousand eight hundred and seventy seven lines.
+00:00:06.667 --> 00:00:11.997
+Piet reads the whole table, all one thousand eight hundred and seventy seven rows.
 
-00:00:11.373 --> 00:00:13.273
+00:00:11.997 --> 00:00:13.678
+That’s a full table scan.
+
+00:00:14.518 --> 00:00:16.468
 Mister Heron opens a drawer.
 
-00:00:13.273 --> 00:00:15.152
+00:00:16.468 --> 00:00:18.495
 The cards in it are sorted by room.
 
-00:00:15.522 --> 00:00:16.042
+00:00:19.465 --> 00:00:19.985
 Too high?
 
-00:00:16.042 --> 00:00:17.192
+00:00:19.985 --> 00:00:21.215
 Half of them are out.
 
-00:00:17.192 --> 00:00:17.792
+00:00:21.215 --> 00:00:21.835
 Too low?
 
-00:00:17.792 --> 00:00:18.860
+00:00:21.835 --> 00:00:22.925
 Half of the rest.
 
-00:00:19.290 --> 00:00:20.810
+00:00:23.955 --> 00:00:25.875
 Eleven looks, and he’s there.
 
-00:00:20.810 --> 00:00:21.861
-That’s an index.
+00:00:25.875 --> 00:00:28.397
+A sorted list like this is called an index.
 
-00:00:22.081 --> 00:00:24.581
-For a billion lines, he’d need about thirty.
+00:00:29.227 --> 00:00:31.807
+For a billion rows, he’d need about thirty.
 
-00:00:24.581 --> 00:00:25.803
+00:00:31.807 --> 00:00:33.050
 Piet is still reading.

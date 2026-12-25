@@ -27,7 +27,9 @@ export function term(key, shown) {
   if (!GLOSSARY[key]) throw new Error(`no glossary entry: ${key}`);
   return h('button', { type: 'button', class: 'term', 'data-term': key, 'aria-label': `${shown || GLOSSARY[key][0]}: what does it mean?`, text: shown || GLOSSARY[key][0] });
 }
-export const P = (text, cls) => h('p', { class: cls }, rich(text));
+export const P = (text, cls) => ticks(h('p', { class: cls }, rich(text)));
+// turns `this` into code, everywhere inside el
+export const ticks = (el, cls = '') => { for (const t of [...el.childNodes]) { if (t.nodeType !== 3) { ticks(t, cls); continue; } if (!t.data.includes('`')) continue; const f = document.createDocumentFragment(); t.data.split(/`([^`]+)`/).forEach((x, i) => { if (x) f.append(i % 2 ? h('code', { class: cls, text: x }) : x); }); t.replaceWith(f); } return el; };
 export const btn = (text, onclick, cls = '') => h('button', { type: 'button', class: `btn ${cls}`, text, onclick });
 export const block = (title, lead, ...kids) => h('section', { class: 'block' }, h('h2', { text: title }), lead && P(lead), ...kids);
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

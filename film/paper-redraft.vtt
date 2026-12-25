@@ -1,25 +1,34 @@
 WEBVTT
 
-00:00:02.150 --> 00:00:04.320
-Thirty characters, and not one more.
+00:00:02.780 --> 00:00:05.280
+A model writes a headline, but it’s too long.
 
-00:00:04.320 --> 00:00:05.944
-This headline is too long.
+00:00:05.280 --> 00:00:06.019
+What now?
 
-00:00:06.194 --> 00:00:08.972
-So it goes back to the desk, with the criticism.
+00:00:06.929 --> 00:00:09.929
+An edge can also lead back to an earlier node.
 
-00:00:09.172 --> 00:00:10.192
-The second try.
+00:00:09.929 --> 00:00:11.460
+So the model tries again.
 
-00:00:10.192 --> 00:00:11.042
-The third.
+00:00:12.390 --> 00:00:15.090
+One node writes, and another one checks.
 
-00:00:11.042 --> 00:00:12.541
-Every try costs money.
+00:00:15.090 --> 00:00:18.091
+If it’s not good, it goes back, with the criticism.
 
-00:00:12.731 --> 00:00:14.695
-And some headlines never get good.
+00:00:18.981 --> 00:00:22.733
+Without the criticism, the next try is often just as bad.
 
-00:00:14.935 --> 00:00:17.689
-So count the tries, and then give it to a person.
+00:00:23.613 --> 00:00:27.415
+But some results never get good, and every try costs money.
+
+00:00:28.355 --> 00:00:30.205
+So count the tries in the state.
+
+00:00:30.205 --> 00:00:32.723
+After three, ask a person, or stop.
+
+00:00:33.693 --> 00:00:35.773
+Never build a loop without a way out.

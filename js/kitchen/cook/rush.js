@@ -33,7 +33,7 @@ function shiftOf(names, hold, { say, count, over }) {
 }
 
 export const rush = () => game({
-  id: 'cook-rush', title: 'You are the cook', how: 'Put noodles in, and serve them when they’re ready. In the first round you have to hold the pot until it’s done. In the second round, your hands are free.',
+  id: 'cook-rush', title: 'You are the cook', how: 'Put noodles in, and serve them when they’re ready. The first round is blocking code: you have to hold the pot until it’s done. The second round is async: your hands are free.',
   start({ body, right, wrong, finish }) {
     const hud = h('p', { class: 'hud' }), time = h('p', { class: 'kn-score no-voice' }), say = P('', 'say'), stage = h('div'), row = h('div', { class: 'row' }); body.append(h('div', { class: 'kn-top' }, hud, time), say, stage, row); let points = 0, slow = 0, fast = 0, tries = 0;
     const tell = (s) => { say.textContent = s; }, count = (t) => { time.replaceChildren(h('b', { text: t.toFixed(1) }), ' seconds'); };

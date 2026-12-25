@@ -1,22 +1,31 @@
 WEBVTT
 
-00:00:02.170 --> 00:00:04.150
-From the front, the page looks fine.
+00:00:02.760 --> 00:00:06.030
+The result is wrong, but there’s no error message.
 
-00:00:04.150 --> 00:00:05.064
-But it’s wrong.
+00:00:06.030 --> 00:00:07.032
+Where do you look?
 
-00:00:05.274 --> 00:00:08.104
-Hold it up to the light, and every step shines through.
+00:00:07.942 --> 00:00:10.222
+A trace shows every step of a run.
 
-00:00:08.314 --> 00:00:08.964
-What went in?
+00:00:10.222 --> 00:00:12.142
+What went in, and what came out.
 
-00:00:08.964 --> 00:00:09.919
-What came out?
+00:00:13.072 --> 00:00:14.646
+You go through it from the start.
 
-00:00:10.159 --> 00:00:12.811
-Look for the first room that turned right into wrong.
+00:00:15.526 --> 00:00:19.723
+And you look for the first step that got something right, and returned something wrong.
 
-00:00:13.021 --> 00:00:14.961
-Then test this room, all alone.
+00:00:20.643 --> 00:00:21.563
+There it is.
+
+00:00:21.563 --> 00:00:24.194
+All the other mistakes only follow from this one.
+
+00:00:25.154 --> 00:00:27.649
+Now you run this step alone, and repair it.
+
+00:00:28.529 --> 00:00:32.097
+And you write a test for it, so that the mistake never comes back.

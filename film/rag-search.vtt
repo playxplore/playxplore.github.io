@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:03.291
-The question gets its place on the map, too.
+00:00:01.160 --> 00:00:03.510
+The question gets an embedding, too.
 
-00:00:03.291 --> 00:00:04.835
+00:00:03.510 --> 00:00:05.077
 Now cast a net around it.
 
-00:00:05.035 --> 00:00:07.447
-The pieces inside go to the writer.
+00:00:05.737 --> 00:00:08.367
+The chunks inside go to the language model.
 
-00:00:07.447 --> 00:00:09.686
-The size of the net is called top k.
+00:00:08.367 --> 00:00:10.413
+How many you take is called top k.
 
-00:00:09.886 --> 00:00:12.497
-Too small, and the answer may still be outside.
+00:00:11.093 --> 00:00:14.190
+Take too few, and the answer may still be outside.
 
-00:00:12.697 --> 00:00:16.309
-Too big, and it's in there, but it gets lost among everything else.
+00:00:14.870 --> 00:00:19.076
+Take too many, and it’s in there, but it gets lost among everything else.
 
-00:00:16.509 --> 00:00:18.097
+00:00:19.756 --> 00:00:21.486
 That really happened to us:
 
-00:00:18.097 --> 00:00:20.434
-right with two pieces, wrong with five.
+00:00:21.486 --> 00:00:23.986
+right with two chunks, wrong with five.
 
-00:00:20.434 --> 00:00:21.854
-More isn't always better.
+00:00:23.986 --> 00:00:25.558
+More isn’t always better.

@@ -31,7 +31,7 @@ export const heart = (flowers) => game({
     };
     const three = () => {
       f.part(3, 'A friend shows you a new machine and says: “It gets 100% of my examples right!” What do you ask?');
-      f.ask([['“Can I buy it?”', 0], ['“How does it do on examples it has never seen?”', 1], ['“How many neighbours does it have?”', 0]], (ok) => { f.say(`${ok ? 'The perfect question' : 'Ask about new examples'}. 100% on old examples can simply mean that it learned them by heart. How to test this in a fair way is the next level.`); f.next('See the result', () => f.end(3, 'You found the right balance', 'Now you know the trap', 'A machine that learns by heart looks perfect, until something new comes. Good learning means finding the general shape, and leaving out the accidents.')); });
+      f.ask([['“Can I buy it?”', 0], ['“How does it do on examples it has never seen?”', 1], ['“How many neighbours does it have?”', 0]], (ok) => { f.say(`${ok ? 'The perfect question' : 'Ask about new examples'}. 100% on old examples can simply mean that it learned them by heart. How to test this in a fair way is the next level.`); f.next('See the result', () => f.end(3, 'You found the right balance', 'Now you know the trap', 'Learning by heart is called overfitting: great on the training data, bad on new data. Too simple is called underfitting. A good model generalises: it finds the general shape and leaves out the accidents.')); });
     };
     one();
   },

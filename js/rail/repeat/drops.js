@@ -34,6 +34,6 @@ export const drops = () => game({
         if (ok) { done = true; go.disabled = true; f.win('Each message once. Perfect.'); f.add(1); f.next('See your result', end); } else f.lose('Look at Mira’s phone. Something isn’t right.'); }, 'go'); go.disabled = true;
       f.show(h('div', { class: 'rw-two' }, h('div', {}, h('ol', { class: 'rw-jobs' }, rows.map(line)), h('div', { class: 'row' }, go)), said));
     }
-    const end = () => f.end(12, 'No storm can confuse you', 'Mira got the most important ones', 'Reading, setting and removing can be repeated. Adding can’t, unless the job has a number. Before you send again, ask: what if the first one did arrive?');
+    const end = () => f.end(12, 'No storm can confuse you', 'Mira got the most important ones', 'GET, PUT and DELETE are meant to be idempotent, so you can send them again. POST isn’t, unless it carries an idempotency key. Before you send again, ask: what if the first one did arrive?');
   },
 });

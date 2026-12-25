@@ -51,12 +51,12 @@ function desk() {
 }
 /* the game: find the first wrong step, then say what it was */
 function traceGame() {
-  return game({ id: 'first-mistake', title: 'The first mistake', how: 'Four trips went wrong. Read each record, and tap the first step that’s wrong. Then say what happened there. One try each.', start(api) {
+  return game({ id: 'first-mistake', title: 'The first mistake', how: 'Four trips went wrong. Read each record, the trace, and tap the first step that’s wrong. Then say what happened there. One try each.', start(api) {
     const f = frame(api, RECORDS.length * 2); let n = 0;
     const find = () => { const T = RECORDS[n]; f.part(n * 2 + 1, 'Tap the first step that’s wrong.'); let done = false;
       const rows = T.steps.map(([think, act, see], i) => h('button', { type: 'button', class: 'ag-step', onclick: () => { if (done) return; done = true; const ok = i === T.first; rows.forEach((b, j) => { b.disabled = true; if (j === T.first) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); }); if (ok) { f.good(); f.add(1); } else f.bad(); f.say(`${ok ? 'That’s the one.' : i > T.first ? 'It was already wrong before that.' : 'This step is still fine.'} ${T.says}`); f.next('What happened there?', why); } }, h('i', { text: String(i + 1) }), h('span', {}, h('span', { class: 't', text: think }), code(act), h('span', { class: 's', text: see }))));
       f.show(h('div', { class: 'ag-case' }, h('b', { text: 'The order' }), P(T.order), h('b', { text: 'What came of it' }), P(T.end)), h('div', { class: 'ag-steps' }, rows)); };
-    const why = () => { const T = RECORDS[n], [think, act, see] = T.steps[T.first]; f.part(n * 2 + 2, 'What went wrong in this step?'); f.show(h('div', { class: 'ag-case' }, P(`“${think}”`), code(act), P(see)), f.ask(CAUSES.map((c, i) => [c, i === T.why]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${CAUSES[T.why]}.`); if (++n < RECORDS.length) f.next('Next record', find); else f.next('See how you did', () => f.end(RECORDS.length * 2, 'A sharp eye!', 'You can read a record', 'Read from the top, and look for the first step that doesn’t fit the order or the answer just before. Everything after it is only the result.')); })); };
+    const why = () => { const T = RECORDS[n], [think, act, see] = T.steps[T.first]; f.part(n * 2 + 2, 'What went wrong in this step?'); f.show(h('div', { class: 'ag-case' }, P(`“${think}”`), code(act), P(see)), f.ask(CAUSES.map((c, i) => [c, i === T.why]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${CAUSES[T.why]}.`); if (++n < RECORDS.length) f.next('Next record', find); else f.next('See how you did', () => f.end(RECORDS.length * 2, 'A sharp eye!', 'You can read a record', 'Read the trace from the top, and look for the first step that doesn’t fit the order or the answer just before. Everything after it is only the result.')); })); };
     find();
   } });
 }

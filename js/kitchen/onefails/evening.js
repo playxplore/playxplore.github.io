@@ -17,7 +17,7 @@ const TREAT = {
   ts: [['const good = results.filter((r) => r.status === "fulfilled");\nconst bad = results.filter((r) => r.status === "rejected");\nserve(good.map((r) => r.value));\nfor (const r of bad) report(r.reason);', 1], ['const good = results.filter((r) => r.status === "fulfilled");\nserve(good.map((r) => r.value));', 0, 'The good ones get served, but the errors vanish without a word. You know that from level 11.'], ['for (const r of results) serve(r);', 0, 'allSettled gives you a note about each result, not the bowl itself. And the errors are in the list, too.']],
 };
 export const evening = (data) => game({
-  id: 'onefails-evening', title: 'Save the evening', how: 'One dish burns. Find out what you can still serve, and decide when it’s better to stop everything.',
+  id: 'onefails-evening', title: 'Save the evening', how: 'One of several tasks fails: a dish burns. Find out which results you can still use, and decide when it’s better to stop everything.',
   start(api) {
     const r = rounds(api, 4);
     r.part(1, ''); several(r, [

@@ -1,37 +1,34 @@
 WEBVTT
 
-00:00:02.190 --> 00:00:03.970
-Welcome to the grand hotel.
+00:00:02.480 --> 00:00:05.930
+A database stores facts, so that you can find them again.
 
-00:00:03.970 --> 00:00:07.252
-Tonight, seventy two keys hang behind the front desk.
+00:00:05.930 --> 00:00:08.013
+Tonight, it’s seventy two keys.
 
-00:00:07.462 --> 00:00:08.992
-Every hook has a number.
+00:00:08.823 --> 00:00:10.443
+Every key has a number.
 
-00:00:08.992 --> 00:00:11.188
+00:00:10.443 --> 00:00:12.702
 And every number is there only once.
 
-00:00:11.408 --> 00:00:13.678
-A database keeps things in the same way:
+00:00:13.512 --> 00:00:15.885
+A database keeps its data in tables.
 
-00:00:13.678 --> 00:00:14.603
-in tables.
+00:00:16.715 --> 00:00:19.365
+One row is one thing, here one room.
 
-00:00:14.823 --> 00:00:16.473
-One row is one room.
+00:00:19.365 --> 00:00:22.583
+One column is one fact about it, such as the price.
 
-00:00:16.473 --> 00:00:19.498
-One column says one thing about it, such as the price.
+00:00:23.363 --> 00:00:27.056
+And the column that tells all the rows apart is called the primary key.
 
-00:00:19.688 --> 00:00:23.000
-And the column that tells them all apart is the primary key.
-
-00:00:23.190 --> 00:00:23.870
+00:00:27.846 --> 00:00:28.546
 But look.
 
-00:00:23.870 --> 00:00:25.220
+00:00:28.546 --> 00:00:29.916
 One hook is empty.
 
-00:00:25.220 --> 00:00:26.947
+00:00:29.916 --> 00:00:31.709
 Who has the key to three twelve?

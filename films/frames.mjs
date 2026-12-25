@@ -22,7 +22,7 @@ export async function open(path) {
   const send = (method, params = {}) => new Promise((ok) => { wait.set(++id, ok); c.send(JSON.stringify({ id, method, params })); });
   const ask = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text); return r.result.result.value; };
   await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false }); await send('Page.navigate', { url: `${SITE}/${path}` });
-  for (let i = 0; !(await ask('!!window.films').catch(() => false)); i++) { if (i > 100) throw new Error('the film page did not start'); await new Promise((ok) => setTimeout(ok, 100)); }
+  for (let i = 0; !(await ask('!!window.films').catch(() => false)); i++) { if (i > 400) throw new Error("the film page did not start"); await new Promise((ok) => setTimeout(ok, 100)); }
   return { ask, shoot: async (film, at) => { await ask(`frame('${film}', ${at})`); return Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 95 })).result.data, 'base64'); } };
 }
 export const ffmpeg = (args) => { const p = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] }); return [p, new Promise((ok, no) => p.on('close', (n) => (n ? no(new Error(`ffmpeg ${n}`)) : ok())))]; };

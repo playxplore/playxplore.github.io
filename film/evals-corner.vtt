@@ -1,25 +1,28 @@
 WEBVTT
 
-00:00.870 --> 00:04.569
-A new engine. And on average, the laps got a little better.
+00:00.980 --> 00:05.710
+A new version of the AI. Before, forty-six of sixty answers were good.
 
-00:04.869 --> 00:07.714
-But drive around the ring, and look at every corner.
+00:05.750 --> 00:07.202
+Now, it’s forty-eight.
 
-00:08.044 --> 00:11.799
-Eleven corners are faster now. And nine have become slower.
+00:07.952 --> 00:11.412
+Better on average. But look at every single question.
 
-00:12.139 --> 00:13.719
-One of them is the yellow lamp.
+00:11.452 --> 00:13.298
+Each piece of this ring is one.
 
-00:13.759 --> 00:14.947
-That’s dangerous.
+00:14.028 --> 00:17.665
+Eleven are fixed now. And nine that used to work are broken.
 
-00:15.317 --> 00:17.277
+00:18.375 --> 00:22.083
+That’s called a regression. And one of these answers is dangerous.
+
+00:22.843 --> 00:24.783
 So never look only at the average.
 
-00:17.317 --> 00:18.970
-Compare corner by corner.
+00:24.823 --> 00:26.379
+Compare case by case.
 
-00:19.290 --> 00:21.352
+00:27.099 --> 00:29.156
 What used to work has to keep working.

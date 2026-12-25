@@ -8,21 +8,21 @@ export async function build(root) {
   const d = await load(), rate = (v) => d.again[v].reduce((a, s) => a + sum(s), 0) / (60 * d.again[v].length), A = rate('v3'), B = rate('v2'), n1 = d.again.v1.map(sum);
   root.append(top1(A, B), sheet(
     newWords('confidence interval', 'distribution'),
-    movie('luck', 'Or just luck?', 25),
+    movie('luck', 'Is it just luck?', 32),
     block('A score has a blur', ['You test with 50 messages, and 40 answers are fine: 80%. Test again with 50 other messages, and it might be 74%, or 86%. Nothing has changed, only the luck of the draw. So a score isn’t a point, it’s a range. Experts call it the [[confidence interval]].'], table(['Messages in the test', 'You see', 'The true score is probably between'], [20, 50, 100, 400, 1000].map((n) => { const [a, b] = range(Math.round(n * 0.8), n); return [String(n), '80%', `${pc(a)}% and ${pc(b)}%`]; }), [0, 1]), P('To cut the blur in half, you need about four times as many messages. That’s why small improvements are so hard to prove.')),
-    game({ id: 'luck-sure', title: 'When can you be sure?', how: 'Look at the results of two cars. Is one of them better, or could it be luck? Then find the tests that reduce the blur.', start: sure }),
+    game({ id: 'luck-sure', title: 'When can you be sure?', how: 'Look at the test results of two versions, a red car and a blue one. Is one of them better, or could it be luck? Then find the tests that tell you more.', start: sure }),
     block('The same helper, different days', [`Our first helper answered the same 60 messages ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n1.length]} times. Same instructions, same questions, and still a different result almost every time, because it picks its words with a bit of chance.`], h('div', { class: 'ev-chart' }, rowOf(n1)), P(`So if tomorrow’s version passes ${Math.max(...n1)} instead of ${Math.min(...n1)}, that may mean nothing at all.`)),
     block('Three ways to a sharper picture', null, flow('Three ways', [
       ['More messages', pic('Many cards', [0, 1, 2, 3, 4, 5].map((i) => paper(70 + i * 36, 88 + (i % 2) * 10, 4, { w: 56, h: 74 })).join(''))],
       ['The same messages for both versions', pic('Two cars, one track', road(66, 88) + at(110, 98, auto('red', '1')) + at(170, 146, auto('blue', '2')))],
       ['Ask each message several times', pic('Dice', die(100, 88, 3, C.RED, 1.2, -8) + die(160, 88, 5, C.BLUE, 1.2, 5) + die(220, 88, 2, C.YELLOW, 1.2, -4))],
-    ]), P('The second one costs nothing and helps a lot. If both versions drive the same track, an especially hard message hurts both, and you only look at where they differ. The next level does exactly that.')),
+    ]), P('The second one costs nothing and helps a lot. If both versions answer the same messages, an especially hard one hurts both, and you only look at where they differ. The next level does exactly that.')),
     block('Three quick questions', null, questions('luck', [
       { q: 'Version A passes 9 of 10, version B 8 of 10. Which is better?', a: 2, pic: pic('Two bars', bars(80, 30, 160, 104, [[0.9, 'red', '9'], [0.8, 'blue', '8']])), o: ['A, of course', 'B', 'You can’t tell yet'], why: 'One single message makes the difference. That happens by chance all the time.' },
       { q: 'You want half as much blur. How many messages do you need?', a: 1, pic: pic('Four times', plate(160, 88, '× 4', { s: 46, w: 150, h: 84 })), o: ['Twice as many', 'About four times as many', 'Ten more'], why: 'The blur shrinks with the square root. 100 messages give half the blur of 25.' },
       { q: 'You test 20 versions, and one of them is much better. What should you do?', a: 0, pic: pic('One lucky car', road(92, 56) + [0, 1, 2, 3].map((i) => at(52 + i * 72, 138, auto(i === 2 ? 'yellow' : 'cream'), 0.72)).join('')), o: ['Test this one again with new messages', 'Release it at once', 'Test 20 more'], why: 'Among 20 tries, one is nearly always lucky. Only a second test shows if it’s really good.' },
     ])),
-    source('The ranges are calculated with Wilson’s formula, for 95 of 100 cases. The page rolls the laps with the true rates of our real versions.')));
+    source('The ranges are calculated with Wilson’s formula, for 95 of 100 cases. The page simulates the tests with the true rates of our real versions.')));
 }
 function rowOf(n1) { const el = h('div'), lo = 38, hi = 60, W = 640, x = (v) => 40 + ((v - lo) / (hi - lo)) * (W - 80), at0 = {}; el.innerHTML = `<svg viewBox="0 0 ${W} 150" role="img" aria-label="Passed messages in ${n1.length} runs: ${n1.join(', ')}"><path d="M30 104H${W - 30}" stroke="#1a1611" stroke-width="3"/>${[40, 45, 50, 55, 60].map((v) => `<path d="M${x(v)} 98V110" stroke="#1a1611" stroke-width="2.5"/><text x="${x(v)}" y="132" text-anchor="middle" font-size="17" font-weight="600" fill="#5f5546">${v}</text>`).join('')}${n1.map((v) => { at0[v] = (at0[v] || 0) + 1; return `<circle cx="${x(v)}" cy="${104 - at0[v] * 19}" r="8.5" fill="#d3281f" stroke="#1a1611" stroke-width="2.5"/>`; }).join('')}<text x="${W - 30}" y="24" text-anchor="end" font-size="16" fill="#5f5546">of 60 messages passed</text></svg>`; return el; }      // our own drawing
 
@@ -45,6 +45,6 @@ function sure(api) {
   const three = () => { r.part(3, ''); several(r, [
     [table(['Version', 'Passed', 'Range'], [['Old', '41 of 50', '69% to 90%'], ['New', '44 of 50', '76% to 94%']]), 'Your boss wants to say “Our helper is 6 points better!” What do you say?', [['Go ahead!', false], ['The ranges overlap a lot. We need more messages first', true], ['Say 7, it sounds better', false]], 'It may be better. This test doesn’t show it yet.'],
     [table(['Test', 'Messages', 'Red', 'Blue'], [['Monday', '100', '78%', '71%'], ['Tuesday', '100', '80%', '73%'], ['Wednesday', '100', '77%', '70%']], [1, 2, 3]), 'Three tests, always with new messages. And now?', [['Red is better, that’s no coincidence any more', true], ['Still just luck', false], ['Blue is catching up', false]], 'Each day alone wouldn’t prove it. But three times the same gap, with 300 messages together, is a clear sign.'],
-  ], 'Finish', () => r.end(13, 'You can tell luck from skill!', 'The dice are put away', 'A score is a range, not a point. More messages, and the same ones for both, make it narrower. A small gap in a small test means nothing yet.')); };
+  ], 'Finish', () => r.end(13, 'You can tell luck from skill!', 'The dice are put away', 'A score is a range, the confidence interval. More messages, and the same ones for both, make it narrower. A small gap in a small test means nothing yet.')); };
   r.part(1, ''); one();
 }

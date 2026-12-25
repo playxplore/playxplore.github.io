@@ -1,31 +1,34 @@
 WEBVTT
 
-00:00:02.210 --> 00:00:04.260
-Nothing is printed without the boss.
+00:00:02.830 --> 00:00:04.630
+Some things can’t be undone.
 
-00:00:04.260 --> 00:00:05.342
-But she’s at dinner.
+00:00:04.630 --> 00:00:07.168
+An email, a payment, a printed page.
 
-00:00:05.582 --> 00:00:06.732
-So the app stops.
+00:00:08.098 --> 00:00:10.298
+So a person should say yes first.
 
-00:00:06.732 --> 00:00:08.009
-It can wait for hours.
+00:00:10.298 --> 00:00:12.081
+This is called human in the loop.
 
-00:00:08.249 --> 00:00:09.399
-Then comes the stamp:
+00:00:13.011 --> 00:00:15.081
+In LangGraph, you call interrupt.
 
-00:00:09.399 --> 00:00:10.044
-yes.
+00:00:15.081 --> 00:00:17.133
+The app saves its state, and stops.
 
-00:00:10.234 --> 00:00:11.084
+00:00:18.013 --> 00:00:20.632
+It can wait for two minutes, or for two days.
+
+00:00:21.562 --> 00:00:24.440
+Then you resume it with the answer, and it goes on.
+
+00:00:25.330 --> 00:00:26.250
 But careful.
 
-00:00:11.084 --> 00:00:13.008
-The room starts again from the top.
+00:00:26.250 --> 00:00:28.543
+The node starts again from its first line.
 
-00:00:13.198 --> 00:00:16.468
-If the letter stood before the question, Paula gets it twice.
-
-00:00:16.718 --> 00:00:18.817
-So first the signature, then the letter.
+00:00:29.503 --> 00:00:32.887
+So send the email after the interrupt, never before it.

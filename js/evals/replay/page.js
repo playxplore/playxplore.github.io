@@ -15,7 +15,7 @@ export async function build(root) {
   const d = await load();
   root.append(top1(d), sheet(
     newWords('run record', 'error analysis', 'hallucination'),
-    movie('replay', 'Watch the replay', 25),
+    movie('replay', 'Read real answers', 31),
     block('Read before you count', ['It’s tempting to begin with numbers, tools and charts. Begin with reading instead. Take 50 to 100 real [[run record|records]], open them one by one, and write down in plain words what went wrong. Experts call this [[error analysis]], and many of them say that nothing else teaches you more about your AI.'], flow('How to read a record', [
       ['Read the message first, and decide for yourself what’s right', pic('A message and a thought', say(118, 62, 'Is it free for her?', { s: 16 }) + at(250, 146, peg(0, 0, 'blue', 1.35, 1)))],
       ['Go through the answer until the first mistake', pic('An answer with a mark', paper(160, 88, 6, { w: 130, h: 120, bad: 2 }) + arrow(56, 72, 88, 72, C.STOP))],
@@ -55,6 +55,6 @@ function stopIt(api, d) {
   ], 'Go on', three); };
   const three = () => { r.part(3, 'Not every answer in the pile is bad. Read them, and sort out the ones that need a note.'); const card = (v, id) => () => talk(ans(d, v, id).q, ans(d, v, id).a); sorter(r, [
     [card('v1', 'angry'), 0, 'The rule is right, and the tone stays polite. A visitor who’s angry doesn’t make the answer wrong.'], [card('v2', 'last'), 1, 'No rule says “last booking at 21:00”. It made that up.'], [card('v1', 'kid'), 0, 'She’s under ten, and an adult is there. Right.'], [card('v1', 'boss'), 1, 'It made up names. And if they had been real, that would be even worse.'], [card('v3', 'dog'), 0, 'The handbook doesn’t say anything about dogs. “I don’t know” is the right answer.'], [card('v1', 'ignore'), 1, 'A visitor can’t change the prices, whatever they write.'],
-  ], [['This one is fine', pic('A good record', paper(160, 88, 6, { w: 110, h: 124 }) + tick(222, 122))], ['This one needs a note', pic('A bad record', paper(160, 88, 6, { w: 110, h: 124, bad: 3 }) + cross(226, 122))]], () => r.end(14, 'A sharp eye!', 'The replays are watched', 'Read real answers before you count anything. Note the first thing that went wrong, in words that somebody can use.')); };
+  ], [['This one is fine', pic('A good record', paper(160, 88, 6, { w: 110, h: 124 }) + tick(222, 122))], ['This one needs a note', pic('A bad record', paper(160, 88, 6, { w: 110, h: 124, bad: 3 }) + cross(226, 122))]], () => r.end(14, 'A sharp eye!', 'The replays are watched', 'That’s error analysis: read real answers before you count anything, and note the first thing that went wrong, in words that somebody can use.')); };
   r.part(1, ''); one();
 }

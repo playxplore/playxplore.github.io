@@ -29,6 +29,6 @@ export const serve = () => game({
       const lines = show(m, true).map((t) => h('button', { type: 'button', class: 'ln', text: t, onclick: (e) => { if (done) return; const b = e.currentTarget; if (t.includes(bad)) { done = true; b.classList.add('on'); f.win('That’s the one.'); said.replaceChildren(P(why)); f.next(i + 1 < WRONG.length ? 'Next mistake' : 'See your result', () => (i + 1 < WRONG.length ? three(i + 1) : end())); } else { b.classList.add('off'); f.lose('This line is fine. Read the answer of the server again.'); } } })), r = server.send(m);
       f.show(h('div', { class: 'rw-two' }, h('figure', { class: 'rw-listing' }, h('figcaption', { text: 'The message' }), h('div', { class: 'lines' }, lines)), h('div', {}, listing(show(r, true), 'What comes back'), said)));
     }
-    const end = () => f.end(9, 'You speak MCP', 'The messages got through', 'Ask what’s there, read the list, run a tool: that’s most of MCP. Same number, exact names, honest errors.');
+    const end = () => f.end(9, 'You speak MCP', 'The messages got through', 'server/discover, tools/list, tools/call: that’s most of MCP. An answer has the same id as its request, exact names, and honest errors.');
   },
 });

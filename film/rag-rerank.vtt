@@ -1,25 +1,28 @@
 WEBVTT
 
-00:00:00.730 --> 00:00:03.743
+00:00:01.160 --> 00:00:04.530
 The first search is fast, but it never really reads.
 
-00:00:03.743 --> 00:00:05.336
+00:00:04.530 --> 00:00:06.246
 It only compares numbers.
 
-00:00:05.536 --> 00:00:09.121
-Ask for a lost hat, and the best piece comes back in fourth place.
+00:00:06.966 --> 00:00:11.041
+Ask for a lost hat, and the best chunk comes back in fourth place.
 
-00:00:09.321 --> 00:00:13.744
-So a second, careful reader looks at the best few again, together with the question.
+00:00:11.751 --> 00:00:16.131
+So a second model looks at the best few again, together with the question.
 
-00:00:13.944 --> 00:00:15.944
-And moves the right one to the top.
+00:00:16.131 --> 00:00:17.535
+It’s called a reranker.
 
-00:00:16.144 --> 00:00:18.148
-It's too slow for a whole library.
+00:00:18.205 --> 00:00:20.262
+And it moves the right one to the top.
 
-00:00:18.148 --> 00:00:20.067
-But for eight pieces, it's perfect:
+00:00:20.922 --> 00:00:23.142
+It’s too slow for a whole library.
 
-00:00:20.067 --> 00:00:21.614
+00:00:23.142 --> 00:00:25.292
+But for eight chunks, it’s perfect:
+
+00:00:25.292 --> 00:00:27.205
 first fast, then careful.

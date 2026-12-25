@@ -37,7 +37,7 @@ export const neighbours = (flowers) => game({
     };
     const three = () => {
       f.part(3, 'A fourth kind of iris arrives at the lab. None of our 150 flowers belongs to it. What does the machine say when it sees one?');
-      f.ask([['“I don’t know this one”', 0], ['One of the three names it knows', 1], ['It makes up a new name', 0]], (ok) => { f.say(`${ok ? 'Exactly' : 'No'}. ${ok ? 'It' : 'It says one of the three names. It'} can only give answers that were in its examples. A machine like this never says “I don’t know”, unless somebody builds that in.`); f.next('See the result', () => f.end(3, `Well done: ${me} of 5 by eye`, 'Now you know how it decides', 'Supervised learning means learning from examples with answers. This machine gives a new flower the name that most of its neighbours have.')); });
+      f.ask([['“I don’t know this one”', 0], ['One of the three names it knows', 1], ['It makes up a new name', 0]], (ok) => { f.say(`${ok ? 'Exactly' : 'No'}. ${ok ? 'It' : 'It says one of the three names. It'} can only give answers that were in its examples. A machine like this never says “I don’t know”, unless somebody builds that in.`); f.next('See the result', () => f.end(3, `Well done: ${me} of 5 by eye`, 'Now you know how it decides', 'Supervised learning means learning from examples with answers. Giving something new the right name is called classification. This method is k-nearest neighbours: the new flower gets the name that most of its neighbours have.')); });
     };
     one(0);
   },

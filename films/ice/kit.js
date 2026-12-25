@@ -5,6 +5,7 @@ import { clamp, mix, ease, go, pop, rnd, seq, at, fade, between, along, clock, t
 import { random, hex, smooth, fade as shade, glow, snow, halo, aurora, stars, cast, rover, outpost, tread, crack, grain, mountains } from '../../js/agents/ice.js';
 import { TIME, DRAW } from '../../js/agents/scene.js';
 import { STATIONS } from '../../js/agents/stations.js';
+import { TERMS, shown } from '../terms.js';
 import { roverPic, stationPic, lampPic, crackPic, aiPic, flagPic } from '../../js/agents/kit.js';
 export { clamp, mix, ease, go, pop, rnd, seq, at, fade, between, along, text, lines, wrap, width, rect, roverPic, stationPic, lampPic, crackPic, aiPic, flagPic };
 export { cable } from '../rail/kit.js';
@@ -56,7 +57,7 @@ export function film(id, make, script, times) {
   const made0 = make(clock(times)), T = clock(times, made0.rests), made = make(T), no = STATIONS.findIndex((s) => s.id === id) + 1, [when, ox] = made.end, e = { at: when, n: no, name: STATIONS[no - 1].name, teaches: STATIONS[no - 1].teaches }, length = Math.max(T.E(script.length - 1) + 1.6, when + 3.8);
   const cues = script.flatMap((l, i) => { const parts = l.match(/.+?(?:[.?!:](?=\s|$)|$)/g).map((s) => s.trim()).filter(Boolean); let k = 0; return parts.map((p) => { const w = times[i].w, a = T.L(i) + w[k][1]; k += p.split(/\s+/).length; return [a, k < w.length ? T.L(i) + w[k][1] : T.E(i) + 0.25, p]; }); });
   const ride = made.rovers.flatMap((r) => r.way.slice(1).filter(() => !r.quiet).map(([a, , long]) => ['motor', a, 0.5, long]));
-  return { ...made, id, length, cues, ox, e, voice: script.map((_, i) => T.L(i)), sounds: [...ride, ['breeze', 0, made.sky === 'storm' ? 0.8 : 0.4, length], ...made.sounds, ['bell', when + 0.35, 0.4]].filter(([, a]) => a < length - 0.3) };
+  return { ...made, id, length, cues, ox, e, words: (t) => shown(TERMS.ice[id], T, t, pop).map(([s, x, y, k]) => sign(x, y, s, { size: 38, look: 'dark', k })).join(''), voice: script.map((_, i) => T.L(i)), sounds: [...ride, ['breeze', 0, made.sky === 'storm' ? 0.8 : 0.4, length], ...made.sounds, ['bell', when + 0.35, 0.4]].filter(([, a]) => a < length - 0.3) };
 }
 let set = null; const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); c.style.cssText = `position:absolute;left:0;top:0;width:${c.width}px;height:${c.height}px;will-change:transform`; return [c, c.getContext('2d')]; };
 export const low = (d) => HZ + (0.12 + 0.76 * d) * (H - HZ);
@@ -81,7 +82,7 @@ export function stage(box, one) {
     const there = (r) => !r.on || (t >= r.on[0] && t < r.on[1]), over = (inside) => `<g transform="translate(${(-cx).toFixed(2)} 0)">${inside}</g>`, [back, fore = ''] = [one.art(t)].flat(); let snowUp = '';
     one.rovers.forEach((r, i) => { const { c, a, y, k } = trails[i], x = along(r.way, t), show = there(r); let l = r.way[0], h = l; for (let q = r.on ? r.on[0] : 0; q <= t; q += 0.1) { const p = along(r.way, q); l = Math.min(l, p); h = Math.max(h, p); } l = Math.min(l, x) - 74 * k; h = Math.max(h, x) + 60 * k; c.style.display = show ? '' : 'none'; put(c, a - cx, y); c.style.clipPath = `inset(0 ${Math.max(0, c.width - (h - a)).toFixed(1)}px 0 ${Math.max(0, l - a).toFixed(1)}px)`;
       const car = cars[i].c, d = heading(r.way, t), v = Math.abs(along(r.way, t + 0.05) - x) / 0.05, bob = (0.5 * Math.sin(t * 23) + 0.35 * Math.sin(t * 41)) * clamp(v / 160); car.style.display = show ? '' : 'none'; car.style.transform = `translate3d(${(x - cx - 90 * k).toFixed(2)}px,${((r.y || TRACK) - 84 * k + bob).toFixed(2)}px,0) scaleX(${d})`; if (show) snowUp += spray(r, t, k, r.y || TRACK); });
-    const fall = flakes(t, cx, time === 'storm'), wind = one.storm ? clamp(one.storm(t)) : 0; behind((wind ? `<rect width="${W}" height="${H}" fill="#b4c6d4" opacity="${(0.6 * wind).toFixed(3)}"/>${fade(wind, flakes(t, cx, true))}` : '') + fall + over(back + (Math.abs(cx - one.ox) < W + 100 ? last(t, one.ox, one.e) : ''))); front(over(snowUp + fore) + (time === 'storm' ? `<svg y="470" width="${W}" height="250" viewBox="0 470 ${W} 250">${fall}</svg>` : wind ? fade(wind * 0.8, `<svg y="470" width="${W}" height="250" viewBox="0 470 ${W} 250">${flakes(t, cx, true)}</svg>`) : '')); lid.style.opacity = Math.max(1 - go(t, 0, 0.45), go(t, one.length - 0.5, 0.5)).toFixed(3);
+    const fall = flakes(t, cx, time === 'storm'), wind = one.storm ? clamp(one.storm(t)) : 0; behind((wind ? `<rect width="${W}" height="${H}" fill="#b4c6d4" opacity="${(0.6 * wind).toFixed(3)}"/>${fade(wind, flakes(t, cx, true))}` : '') + fall + over(back + (Math.abs(cx - one.ox) < W + 100 ? last(t, one.ox, one.e) : ''))); front(over(snowUp + fore) + (time === 'storm' ? `<svg y="470" width="${W}" height="250" viewBox="0 470 ${W} 250">${fall}</svg>` : wind ? fade(wind * 0.8, `<svg y="470" width="${W}" height="250" viewBox="0 470 ${W} 250">${flakes(t, cx, true)}</svg>`) : '') + one.words(t)); lid.style.opacity = Math.max(1 - go(t, 0, 0.45), go(t, one.length - 0.5, 0.5)).toFixed(3);
   };
 }
 export const draw = (t) => set(t);

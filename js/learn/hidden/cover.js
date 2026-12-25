@@ -29,7 +29,7 @@ export const cover = (flowers, gpt) => game({
     };
     const three = (n) => {
       const [text, way, why] = cases[n]; if (!n) f.part(3, ''); f.say(`Problem ${n + 1} of 6. Which way of learning fits?`); f.tell(hits, 'right so far'); f.show(h('p', { class: 'gh-text-line', text }));
-      f.ask(WAYS.map((w, i) => [w, i === way]), (ok) => { if (ok) { hits++; f.add(-1); } f.tell(hits, 'right so far'); f.say(`${ok ? 'Yes' : `It’s ${WAYS[way].toLowerCase()}`}. ${why}`); f.next(n < 5 ? 'Next problem' : 'See the result', () => { if (n < 5) return three(n + 1); f.add(hits >= 5 ? 1 : hits >= 3 ? 0.5 : 0); return f.end(3, `${hits} of 6 problems right`, 'Now you know all four ways', 'With answers, without answers, with rewards, or with a part covered: these are the four ways a machine learns. The first question is always: what do we have to learn from?'); }); });
+      f.ask(WAYS.map((w, i) => [w, i === way]), (ok) => { if (ok) { hits++; f.add(-1); } f.tell(hits, 'right so far'); f.say(`${ok ? 'Yes' : `It’s ${WAYS[way].toLowerCase()}`}. ${why}`); f.next(n < 5 ? 'Next problem' : 'See the result', () => { if (n < 5) return three(n + 1); f.add(hits >= 5 ? 1 : hits >= 3 ? 0.5 : 0); return f.end(3, `${hits} of 6 problems right`, 'Now you know all four ways', 'With answers it’s supervised learning, without answers unsupervised, with rewards reinforcement learning, and with a part covered self-supervised. The first question is always: what do we have to learn from?'); }); });
     };
     one(0);
   },

@@ -1,31 +1,37 @@
 WEBVTT
 
-00:00:02.140 --> 00:00:05.074
-The old porter wrote everything into one single book.
+00:00:02.450 --> 00:00:05.583
+The old porter wrote everything into one single table.
 
-00:00:05.274 --> 00:00:07.074
+00:00:06.403 --> 00:00:08.253
 Then Ada moved to Oslo.
 
-00:00:07.074 --> 00:00:09.709
-He changed one line, and forgot the others.
+00:00:08.253 --> 00:00:10.871
+He changed one row, and forgot the others.
 
-00:00:09.949 --> 00:00:12.499
-Now the book says Paris, and it says Oslo.
+00:00:11.711 --> 00:00:14.581
+Now the table says Paris, and it says Oslo.
 
-00:00:12.499 --> 00:00:13.605
+00:00:14.581 --> 00:00:15.706
 Which one is true?
 
-00:00:13.845 --> 00:00:14.975
+00:00:16.546 --> 00:00:17.846
 So take it apart.
 
-00:00:14.975 --> 00:00:18.294
-One book for guests, one for rooms, and one for stays.
+00:00:17.846 --> 00:00:21.726
+One table for guests, one for rooms, and one for stays.
 
-00:00:18.504 --> 00:00:20.604
-Every fact is written down once.
+00:00:21.726 --> 00:00:23.225
+That’s called normalising.
 
-00:00:20.604 --> 00:00:22.879
-And numbers lead from one book to the next.
+00:00:24.035 --> 00:00:26.015
+Every fact is stored once.
 
-00:00:23.069 --> 00:00:26.831
-If Ada moves again, you change one line, and it’s right everywhere.
+00:00:26.015 --> 00:00:28.685
+And numbers lead from one table to the next.
+
+00:00:28.685 --> 00:00:30.197
+They’re called foreign keys.
+
+00:00:30.977 --> 00:00:34.924
+If Ada moves again, you change one row, and it’s right everywhere.

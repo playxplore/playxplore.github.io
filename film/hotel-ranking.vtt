@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:02.200 --> 00:00:05.704
+00:00:02.520 --> 00:00:06.076
 Ladies and gentlemen, the prize for the most popular room!
 
-00:00:05.914 --> 00:00:08.134
-Group by would only send us the winner.
+00:00:06.876 --> 00:00:09.496
+Group by would give us one row for each group.
 
-00:00:08.134 --> 00:00:09.875
+00:00:09.496 --> 00:00:11.320
 All the others would have to leave.
 
-00:00:10.085 --> 00:00:14.817
-A window function keeps everybody on stage, and writes a place beside each name.
+00:00:12.130 --> 00:00:15.969
+A window function keeps every row, and writes a place beside it.
 
-00:00:15.027 --> 00:00:16.647
+00:00:16.769 --> 00:00:18.499
 Over says who competes with whom.
 
-00:00:16.647 --> 00:00:18.147
+00:00:18.499 --> 00:00:20.099
 Partition by floor:
 
-00:00:18.147 --> 00:00:19.702
+00:00:20.099 --> 00:00:21.656
 six small contests.
 
-00:00:19.892 --> 00:00:24.190
+00:00:22.446 --> 00:00:26.853
 If two are equal, rank gives both the same place, and leaves out the next.
 
-00:00:24.390 --> 00:00:27.872
+00:00:27.673 --> 00:00:31.343
 Then keep place one, and you have the best room on every floor.

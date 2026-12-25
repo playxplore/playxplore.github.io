@@ -1,16 +1,27 @@
-"""Plans the films of "Evals & error analysis": when each line begins, the captions, and the music, an old racing film: twangy guitar, walking bass, brushes.
+"""Plans the films of "Evals & error analysis": when each line begins, the captions, and the sound: the voice and a few quiet effects, no music.
 
-    SET=evals node films/paradee.mjs onelap      (the voice, needs the site on localhost:8770)
-    python films/evals.py onelap                 (out/evals-onelap.json, .vtt and .wav)"""
-import json, re, sys, wave
+    SET=evals SPEED=0.95 node films/paradee.mjs onelap      (the voice, needs the site on localhost:8770)
+    python films/evals.py onelap                            (out/evals-onelap.json, .vtt and .wav)
+    python films/evals.py --cut onelap                      (after Blender: pictures, sound and signs become film/evals-onelap.mp4, .jpg and .vtt)
+
+"terms" in films/evals.json are the signs with the real words (films/signs.py). "poster" is the picture before the film starts: [line, second of the line]."""
+import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import uniform_filter1d
-from scipy.signal import lfilter, butter, sosfilt, fftconvolve
-HERE = Path(__file__).parent; OUT = HERE / 'out'; OUT.mkdir(exist_ok=True); R = 44100; hz = lambda n: 440 * 2 ** ((n - 69) / 12)
-FILMS = json.loads((HERE / 'evals.json').read_text('utf8')); LEAD, GAP, TAIL = .8, .5, 1.9
-# how lively each line is, from 0 (only a bass) to 3 (the whole band), the key and the speed
-MOOD = dict(onelap=(52, 138, [1, 1, 2, 1, 3, 3]), replay=(50, 118, [0, 1, 1, 0, 1, 2]), crashes=(48, 124, [1, 1, 1, 2, 2, 3]), worst=(52, 120, [1, 1, 1, 1, 0, 2]), testtrack=(50, 140, [2, 2, 1, 2, 2, 3]), scales=(53, 116, [1, 2, 1, 0, 1, 2]), marshal=(48, 122, [1, 2, 1, 2, 1, 1]), whochecks=(50, 108, [0, 1, 1, 1, 2, 2]), luck=(52, 132, [1, 2, 2, 3, 1, 2]), corner=(50, 142, [2, 2, 2, 0, 2, 3]), greenlight=(52, 126, [1, 0, 2, 2, 0, 3]), secret=(47, 118, [2, 1, 0, 1, 1, 2]), slowest=(52, 136, [2, 3, 1, 0, 1, 2]), fuel=(50, 124, [2, 1, 2, 2, 1, 1]), tradeoff=(53, 130, [2, 1, 1, 1, 2, 3]), tower=(47, 112, [1, 1, 1, 0, 1, 2]), blackbox=(45, 104, [0, 0, 1, 1, 1, 2]), paddock=(52, 134, [1, 2, 2, 2, 2, 3]))
+from signs import signs
+HERE = Path(__file__).parent; OUT = HERE / 'out'; OUT.mkdir(exist_ok=True); R = 44100
+FILMS = json.loads((HERE / 'evals.json').read_text('utf8')); SFX = json.loads((HERE / 'assets/sfx/lengths.json').read_text('utf8')); LEAD, GAP, TAIL = .9, .9, 2.2
+LOUD = {'chime': -23.9, 'click': -25.8, 'error': -27.5, 'impact-bass-1': -4.0, 'notification': -15.6, 'ping': -23.6, 'pop': -21.2, 'typing': -28.3, 'whoosh': -15.2}      # how loud each effect is by itself (LUFS)
+# what can be heard, at the moments of tools/blender/film.py. s2+1.4: 1.4 seconds after the picture of line 2 begins, a3+.2: .2 seconds after line 3 begins
+SOUND = dict(
+    onelap='s0+1.7 pop, a1+.8 pop, s2+1 ping, s2+1.75 ping, s2+2.5 ping, s2+3.2 pop, s3+.2 whoosh, a4+.2 pop, a4+2.6 pop, a4+3.3 pop', replay='a1+.4 pop, s2+.3 pop, s2+2 pop, a3+0 error, s4+.5 pop, a5+.2 pop',
+    crashes='s1+1.2 pop, s1+3.1 pop, a2+.5 pop, s3+.8 pop, s3+1.05 pop, s3+1.3 pop, s3+1.7 whoosh', worst='s0+2.4 click, s0+3.5 pop, s0+4.6 pop, s2+.4 click, s2+1.5 pop, s2+2.6 pop, a5+1.4 impact-bass-1',
+    testtrack='s0+.2 whoosh, s1+1.6 pop, a2+1.6 pop, a3+.8 pop, s4+.4 pop, s4+1.5 pop, a5+.2 pop, a5+.8 pop', scales='s0+1.1 click, s0+1.9 pop, s0+2.1 ping, s2+1.4 pop, s2+2.6 pop, s2+3.9 pop, s2+4.8 ping, a4+0 pop, a4+1.7 pop, a5+.4 pop',
+    marshal='a1+1.2 whoosh, a1+2.6 whoosh, s2+1.2 pop, s2+2 pop, s2+2.7 pop, s2+3.3 pop, a3+2.4 pop, a3+3 pop, s4+.4 pop, s4+2.6 ping, a5+.3 ping, a5+1.6 error', whochecks='s2+1.4 whoosh, s2+1.6 pop, a3+1.4 whoosh, a3+1.6 pop, s4+1 ping, s4+1.5 click, s4+2.2 ping, s4+2.8 click, a5+0 ping, a5+.4 ping',
+    luck='s0+.6 click, s0+1.5 pop, a1+.3 click, a1+1.2 pop, s2+.4 typing, a3+0 typing, a3+2.4 typing, s4+.1 typing, a5+0 typing', corner='s0+.2 whoosh, s0+.4 pop, s0+1.9 pop, a2-.2 typing, a3+.2 pop, s4+.2 whoosh',
+    greenlight='s0+1 ping, s0+1.75 ping, s0+2.5 ping, s0+3.2 pop, s1+.2 error, a2+.7 ping, a2+1.5 ping, a2+2.3 ping, a2+3.1 ping, a3+.2 pop, a3+1.8 pop, a3+3.3 pop, s4+.3 error, a5-.2 ping, a5+0 ping, a5+.9 whoosh', secret='s0+.2 whoosh, s0+2.5 whoosh, a3+0 pop, a3+2.2 pop, s4+.3 click, a5+.3 pop',
+    slowest='s0+.3 whoosh, s2+3.2 pop, s4+.5 pop, a5+.4 pop', fuel='s0+.3 whoosh, s2+1 pop, s2+2.4 pop, a3+.4 whoosh, s4+.8 pop, a5+.6 pop', tradeoff='s0+.9 pop, s0+1.9 pop, s0+2.9 pop, s2+1 pop, a3+.3 error, a3+1.3 error, s4+.6 chime',
+    tower='s1+1.2 click, a2+.2 error, a2+1.2 click, a3+.5 click, a3+1.1 click, a3+1.7 click, a3+2.3 click, a3+2.9 click, s4+.4 pop, s4+1.4 pop, s4+2.8 pop, a5+.2 notification', blackbox='a1+1.9 pop, s2+.4 pop, s2+2.4 pop, a3+1 pop, a4+1.4 pop, s5+1.6 pop', paddock='s0+1.6 pop, a1+1.4 pop, s2+.3 pop, s2+1.3 pop, s2+2.2 pop, s3+.2 whoosh, s5+1.2 chime')
 
 
 def read(f): w = wave.open(str(f)); return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768, w.getframerate()
@@ -31,52 +42,27 @@ def plan(name):
     (OUT / f'evals-{name}.vtt').write_text('WEBVTT\n\n' + '\n\n'.join(f'{s(a)} --> {s(b)}\n{t}' for a, b, t in cues) + '\n', 'utf8'); return P
 
 
-def music(P):
-    root, bpm, lively = MOOD[P['name']]; total = P['total']; N = int((total + 2) * R); dry, wet = np.zeros((N, 2)), np.zeros((N, 2)); rng = np.random.default_rng(sum(map(ord, P['name']))); beat = 60 / bpm; tt = lambda d: np.arange(int(d * R)) / R
-    level = lambda t: [v for l, v in zip(P['lines'], lively) if t >= l['at'] - .6][-1] if t >= P['lines'][0]['at'] - .6 else lively[0]
-    def put(x, t, v, pan=0., room=.3):
-        i = int(t * R)
-        if 0 <= i < N: x = x[:N - i] * v; s = np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 + pan) / 2)], 1) * 1.41; dry[i:i + len(x)] += s * (1 - room); wet[i:i + len(x)] += s * room
-    strings = {}
-    def pluck(n, d, bright=.5, g=.996):      # a string: a short noise that runs round and round. One round at a time, so that it's quick
-        k = (n, round(d, 2), bright)
-        if k not in strings:
-            p = int(R / hz(n)); N0 = int(d * R); b = lfilter([1 - bright], [1, -bright], rng.uniform(-1, 1, p)); b -= b.mean(); y = [b]; last = 0.
-            while len(y) * p < N0: q = y[-1]; y.append(g / 2 * (q + np.concatenate([[last], q[:-1]]))); last = q[-1]
-            y = np.concatenate(y)[:N0]; strings[k] = y / (np.abs(y).max() + 1e-9) * np.minimum(1, (N0 - np.arange(N0)) / R * 30)
-        return strings[k]
-        p = int(R / hz(n)); x = np.zeros(int(d * R)); b = rng.uniform(-1, 1, p); b = lfilter([1 - bright], [1, -bright], b); x[:p] = b - b.mean(); a = np.zeros(p + 2); a[0] = 1; a[p] = a[p + 1] = -g / 2; y = lfilter([1], a, x); return y / (np.abs(y).max() + 1e-9) * np.minimum(1, np.maximum(0, d - tt(d))[:len(y)] * 30)
-    def twang(n, d): y = pluck(n, d, .25, .997); t = tt(d); return np.tanh(y * 2.2) * .5 * (1 + .55 * np.sin(2 * np.pi * 7.2 * t))
-    def bass(n, d): return pluck(n, d, .9, .992) * .9 + np.sin(2 * np.pi * hz(n) * tt(d)) * np.exp(-tt(d) * 4) * .5
-    def hat(d=.05, v=1.): x = rng.normal(size=int(d * R)); return sosfilt(butter(2, 7000, 'high', fs=R, output='sos'), x) * np.exp(-tt(d) * 70) * v
-    def snare(): t = tt(.16); return sosfilt(butter(2, [900, 7000], 'band', fs=R, output='sos'), rng.normal(size=len(t))) * np.exp(-t * 26) + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * .4
-    def kick(): t = tt(.22); return np.sin(2 * np.pi * (48 * t + 9 * (1 - np.exp(-t * 34)))) * np.exp(-t * 15)
-    def whoosh(d=1.1): t = tt(d); x = rng.normal(size=len(t)); a = sosfilt(butter(2, [300, 1600], 'band', fs=R, output='sos'), x); return a * np.sin(np.pi * t / d) ** 3
-    CH = [0, 0, 5, 5, 0, 0, 7, 5] if P['name'] not in ('replay', 'secret', 'tower', 'blackbox') else [0, 0, -2, -2, -4, -4, -5, -5]; WALK = [0, 3, 5, 7]; RIFF = [[(0, 0), (.5, 0), (1, 3), (1.5, 5), (2, 7), (3, 5), (3.5, 3)], [(0, 10), (.5, 7), (1, 5), (2, 3), (2.5, 5), (3, 0)], [(0, 12), (.75, 10), (1.5, 7), (2, 5), (2.5, 3), (3, 0)], [(0, 7), (1, 7), (1.5, 8), (2, 7), (3, 3)]]
-    bar = 0; t = 0.
-    while t < total - .4:
-        v = level(t); c = root - 12 + CH[bar % 8]; end = t > total - 4 * beat - 1.2
-        if end: put(twang(root + 12, 2.6), t, .34, -.2, .5); put(twang(root + 7, 2.6), t + .03, .26, .2, .5); put(bass(root - 12, 2.4), t, .5); put(kick(), t, .5); break
-        for b in range(4):
-            tb = t + b * beat; put(bass(c - 12 + WALK[(b + bar) % 4] * (v > 0), beat * .95), tb, .44)
-            if v >= 1: put(hat(), tb + beat / 2, .09, .3); put(hat(.05, .6), tb, .07, .3)
-            if v >= 2 and b % 2: put(snare(), tb, .13, .1)
-            if v >= 2 and b % 2 == 0: put(kick(), tb, .32)
-        if v >= 1 or bar % 2 == 0:
-            for at, n in RIFF[(bar * 3 + len(P['name'])) % 4 if v < 3 else bar % 3]: put(twang(c + 12 + n, beat * (1.6 if v < 2 else .9)), t + at * beat, .15 + .05 * v, -.35, .42)
-        if v == 3:
-            for k in (0, 1.5, 3): [put(pluck(c + 12 + n, beat * .5, .3), t + k * beat, .08, .45) for n in (0, 3, 7)]
-        t += 4 * beat; bar += 1
-    for i in P['cuts'][1:]: put(whoosh(), P['lines'][i]['at'] - .75, .22, rng.uniform(-.5, .5), .2)
-    ir = rng.normal(size=(int(1.5 * R), 2)) * np.exp(-np.arange(int(1.5 * R)) / R * 4.2)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); room = np.stack([fftconvolve(wet[:, k], ir[:, k])[:N] for k in (0, 1)], 1); return dry + room * .75
+def sound(name):
+    P = plan(name); L = P['lines']; N = int(P['total'] * R); v, e = np.zeros(N), np.zeros((N, 2)); f = OUT / f'evals-{name}.wav'
+    for i, l in enumerate(L): x, r = read(HERE / f'assets/voice/evals-{name}-{i}.wav'); x = np.interp(np.arange(int(len(x) * R / r)) * r / R, np.arange(len(x)), x); a = int(l['at'] * R); v[a:a + len(x)] += x[:N - a]
+    v *= 10 ** (-19 / 20) / np.sqrt((v[np.abs(v) > .01] ** 2).mean())
+    for kind, i, x, n in re.findall(r'([sa])(\d)([+-][\d.]+) ([\w-]+)', SOUND[name]):
+        t = (L[int(i)]['at'] if kind == 'a' else L[int(i)]['at'] - .35 if int(i) else 0) + float(x) - SFX[n]['hit']; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(HERE / f'assets/sfx/{n}.mp3'), '-f', 'f32le', '-ac', '2', '-ar', str(R), '-'], capture_output=True, check=True).stdout
+        y = np.frombuffer(raw, np.float32).reshape(-1, 2) * 10 ** ((-36 - LOUD[n]) / 20); a = int(t * R); y = y[max(0, -a):]; a = max(0, a); y = y[:N - a]; e[a:a + len(y)] += y
+    y = v[:, None] + e; y *= (np.minimum(1, np.arange(N) / (.1 * R)) * np.minimum(1, (N - np.arange(N)) / (.5 * R)))[:, None]
+    def write(y): w = wave.open(str(f), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((y.clip(-1, 1) * 32000).astype(np.int16).tobytes()); w.close()
+    write(y); loud = float(re.findall(r'I:\s+(-[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(f), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf8').stderr)[-1]); y *= 10 ** ((-16 - loud) / 20); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .2 * np.tanh((np.abs(y) - .7) / .2)), y); write(y)      # one steady gain for the whole film, and round tops instead of clipped ones
+    print(name, P['total'], 's')
 
 
-def mix(name):
-    P = plan(name); m = music(P); N = len(m); v = np.zeros(N)
-    for i, l in enumerate(P['lines']): x, r = read(HERE / f'assets/voice/evals-{name}-{i}.wav'); x = np.interp(np.arange(int(len(x) * R / r)) * r / R, np.arange(len(x)), x); a = int(l['at'] * R); v[a:a + len(x)] += x[:N - a]
-    env = uniform_filter1d((np.abs(v) > .012).astype(float), int(.35 * R)); env = np.minimum(1, env * 2.2); m /= np.sqrt((m ** 2).mean()) + 1e-9; v /= np.sqrt((v[np.abs(v) > .01] ** 2).mean()) + 1e-9; y = v[:, None] * .15 + m * (.052 * (1 - .56 * env))[:, None]; n = int(P['total'] * R); y = y[:n]; f = np.minimum(1, np.arange(n) / (.25 * R)) * np.minimum(1, (n - np.arange(n)) / (.9 * R)); y *= f[:, None]; y = np.tanh(y * 1.1)
-    w = wave.open(str(OUT / f'evals-{name}.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((y.clip(-1, 1) * 32000).astype(np.int16).tobytes()); w.close(); print(name, P['total'], 's')
+def cut(name):
+    P = json.loads((OUT / f'evals-{name}.json').read_text('utf8')); film = FILMS[name]; at = [l['at'] for l in P['lines']]; out = HERE.parent / 'film' / f'evals-{name}.mp4'; chain = "[0:v]hqdn3d=2:2:5:5,format=gbrp,split[a][b];[b]curves=all='0/0 .74/0 1/1',gblur=sigma=15[c];[a][c]blend=all_mode=screen:all_opacity=.5,unsharp=5:5:.3,format=yuv420p[v0]"
+    more, over, last = signs(f'evals-{name}', 'evals', film.get('terms', []), [(l['at'], l['at'] + l['d']) for l in P['lines']], P['total'])
+    run = lambda *a: subprocess.run(['ffmpeg', '-y', '-v', 'error', *map(str, a)], check=True)
+    run('-framerate', 24, '-i', OUT / f'evals-shots/{name}/%05d.jpg', '-i', OUT / f'evals-{name}.wav', *more, '-filter_complex', chain + over, '-map', f'[{last}]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', 27, '-g', 48, '-af', 'aresample=48000', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', out)
+    line, sec = film['poster']; run('-ss', round(at[line] + sec, 2), '-i', out, '-frames:v', 1, '-q:v', 4, out.with_suffix('.jpg')); out.with_suffix('.vtt').write_bytes((OUT / f'evals-{name}.vtt').read_bytes()); print(name, P['total'], 's', round(out.stat().st_size / 1e6, 1), 'MB', flush=True)
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or FILMS: mix(n)
+    sys.stdout.reconfigure(encoding='utf8'); do, names = (cut, sys.argv[2:]) if '--cut' in sys.argv[1:2] else (sound, sys.argv[1:])
+    for n in names or FILMS: do(n)

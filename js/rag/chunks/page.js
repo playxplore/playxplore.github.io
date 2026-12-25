@@ -11,8 +11,8 @@ import { cut } from './cut.js';
 export async function build(root) {
   const [book, d] = await Promise.all([load('rag'), load('rag-chunks')]), lost = d[1], who = lost.asks[0].runs, days = lost.asks[1].runs;
   root.append(...top({
-    title: 'Cut it into pieces', lede: 'Real documents can have hundreds of pages. Nobody hands a whole book to the writer for one small question. So before anything else, every document is cut into pieces, called [[chunk|chunks]].',
-    skip: ['What if you don’t cut?', 'the whole book, for one question', 'one piece that fits', 'A long text costs time and money each time, and the one important line drowns in it.'], movie: ['rag-chunks', 'Chunks', 22],
+    title: 'Cut it into pieces', lede: 'Real documents can have hundreds of pages. Nobody gives a whole book to the model for one small question. So before anything else, every document is cut into pieces, called [[chunk|chunks]].',
+    skip: ['What if you don’t cut?', 'the whole book, for one question', 'one piece that fits', 'A long text costs time and money each time, and the one important line drowns in it.'], movie: ['rag-chunks', 'Chunks', 29],
     flow: [
       ['Too big: the answer drowns', svg('One huge piece', slab(160, 85, 280, 'everything about the island', C.ink))],
       ['Too small: it says nothing by itself', svg('Tiny pieces', ['at', '15:30,', 'because', 'the'].map((t, i) => slab(50 + i * 74, 85, 66, t, C.red)))],
@@ -28,5 +28,5 @@ export async function build(root) {
     { q: 'What does overlap do?', a: 2, pic: svg('Two pieces that share a line', slab(120, 65, 180, 'lines 1 to 4', C.blue), slab(200, 105, 180, 'lines 4 to 7', C.gold)), o: ['It makes the search twice as fast', 'It deletes doubled lines', 'It repeats a bit of the piece before'], why: 'So a thought that crosses a cut is still complete in at least one piece. The price: a little more text to store.' },
     { q: 'Where would you cut a cookbook?', a: 1, pic: svg('A cookbook', slab(100, 85, 110, 'soup', C.red), slab(220, 85, 110, 'cake', C.gold)), o: ['After every 100 letters', 'Between the recipes', 'Not at all'], why: 'Cut where the text itself has a border: headings, paragraphs, recipes. A fixed length is simpler, but it cuts through the middle of things.' },
   ])),
-  P(`For every way to cut, the finder’s numbers come from ${book.small} and the answers from ${book.model}. We checked by hand which answers are right.`, 'source'));
+  P(`For every way to cut, the retriever’s numbers come from ${book.small} and the answers from ${book.model}. We checked by hand which answers are right.`, 'source'));
 }

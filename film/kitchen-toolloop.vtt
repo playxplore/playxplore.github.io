@@ -1,43 +1,46 @@
 WEBVTT
 
-00:00:01.980 --> 00:00:03.400
-This parrot is clever.
+00:00:01.980 --> 00:00:03.730
+An AI is like this parrot.
 
-00:00:03.400 --> 00:00:06.569
-But it can’t open a drawer, and it can’t look into the pot.
+00:00:03.730 --> 00:00:07.859
+It’s clever, but it can’t open a drawer, and it can’t look into the pot.
 
-00:00:06.879 --> 00:00:09.809
+00:00:08.559 --> 00:00:11.489
 It can only ask: what did Ben order, please?
 
-00:00:10.039 --> 00:00:11.739
+00:00:11.489 --> 00:00:12.950
+That’s called a tool call.
+
+00:00:13.580 --> 00:00:15.300
 Your code does the walking.
 
-00:00:11.739 --> 00:00:14.119
-It looks it up, and brings the answer back.
+00:00:15.300 --> 00:00:17.829
+It looks it up, and brings the result back.
 
-00:00:14.349 --> 00:00:16.419
-Then the parrot asks for the next thing.
+00:00:18.469 --> 00:00:20.689
+Then the AI asks for the next thing.
 
-00:00:16.419 --> 00:00:17.599
+00:00:20.689 --> 00:00:21.889
 Round and round.
 
-00:00:17.599 --> 00:00:18.802
+00:00:21.889 --> 00:00:23.098
 That’s the tool loop.
 
-00:00:19.212 --> 00:00:20.662
+00:00:23.898 --> 00:00:25.328
 But what if it never stops?
 
-00:00:20.662 --> 00:00:22.065
-Or if a drawer is stuck?
+00:00:25.328 --> 00:00:26.820
+Or if a tool gets stuck?
 
-00:00:22.305 --> 00:00:23.865
-Then you need three nets.
+00:00:27.460 --> 00:00:29.540
+Then you need three safety nets.
 
-00:00:23.865 --> 00:00:28.583
-A limit for the steps, a limit for the time, and errors that go back to the parrot.
+00:00:29.540 --> 00:00:34.494
+A limit for the steps, a limit for the time, and errors that go back to the AI.
 
-00:00:29.043 --> 00:00:30.743
+00:00:35.344 --> 00:00:37.044
 And in the end, there’s an answer.
 
-00:00:30.743 --> 00:00:33.406
+00:00:37.044 --> 00:00:39.789
 Or an honest: sorry, that didn’t work.

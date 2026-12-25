@@ -1,31 +1,28 @@
 WEBVTT
 
-00:00.840 --> 00:03.630
-Before the race, every car goes on the scales.
+00:00.960 --> 00:05.476
+The simplest check for an AI’s answer is a few lines of ordinary code.
 
-00:03.670 --> 00:06.064
-A hundred and twenty grams, or less.
+00:06.186 --> 00:10.838
+It’s called an assertion. And like a scale, it’s quick, cheap, and always the same.
 
-00:06.414 --> 00:10.176
-Nobody argues with a scale. It’s quick, and always the same.
+00:11.548 --> 00:13.258
+Is the right price in the answer?
 
-00:10.506 --> 00:13.166
-A few lines of code can do that for answers.
+00:13.298 --> 00:16.066
+Is it short enough? Code can see that at once.
 
-00:13.206 --> 00:15.965
-Is the right price in there? Is it short enough?
+00:16.776 --> 00:19.143
+But code doesn’t understand what it checks.
 
-00:16.255 --> 00:18.700
-But a scale doesn’t understand what it weighs.
-
-00:19.030 --> 00:21.790
+00:19.873 --> 00:22.763
 Clean it with a dry cloth, and then add some oil.
 
-00:21.830 --> 00:24.315
-The words are right. The answer is wrong.
+00:22.803 --> 00:25.712
+The right words are there. But the answer is wrong.
 
-00:24.665 --> 00:26.505
-So use code for what you can count.
+00:26.472 --> 00:28.762
+So use code for everything you can count.
 
-00:26.545 --> 00:28.768
+00:28.802 --> 00:31.096
 For the rest, somebody has to read.

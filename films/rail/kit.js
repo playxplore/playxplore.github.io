@@ -5,9 +5,10 @@ import { clamp, mix, ease, go, pop, rnd, seq } from '../space/kit.js';
 import { random, noise, layers, blend, fade as shade, viaduct, wallOf, train, trainLength, pine, oak, house as cottage, grain, clouds, mountains } from '../../js/rail/paint.js';
 import { SKY, house, tower, field, rails } from '../../js/rail/scene.js';
 import { STATIONS } from '../../js/rail/stations.js';
+import { TERMS, shown } from '../terms.js';
 export { clamp, mix, ease, go, pop, rnd, seq };
 
-export const W = 1280, H = 720, DECK = 566, BLACK = '#16130d', INK = '#1d2b3f', GOLD = '#f5c431', PAPER = '#fffaf0', CREAM = '#fff3da', RED = '#b03a2b', GREEN = '#2f7a55', TEAL = '#1f4d5c', DIM = '#8a7a5c', LAMP = ['#4fae6d', '#f5c431', '#d6432f'], MONO = 'Menlo, monospace';
+export const W = 1280, H = 720, DECK = 566, BLACK = '#16130d', INK = '#1d2b3f', GOLD = '#f5c431', PAPER = '#fffaf0', CREAM = '#fff3da', RED = '#b03a2b', GREEN = '#2f7a55', TEAL = '#1f4d5c', DIM = '#8a7a5c', LAMP = ['#4fae6d', '#f5c431', '#d6432f'], MONO = 'Menlo, Cascadia Mono, Consolas, monospace';
 const K = 1.62, n1 = (v) => v.toFixed(1), n = noise(53);
 export const at = (x, y, s, k = 1, turn = 0) => (k <= 0 ? '' : `<g transform="translate(${n1(x)} ${n1(y)})${turn ? ` rotate(${turn.toFixed(2)})` : ''}${k === 1 ? '' : ` scale(${k.toFixed(3)})`}">${s}</g>`);
 export const fade = (o, s) => (o <= 0.003 ? '' : o >= 0.997 ? s : `<g opacity="${o.toFixed(3)}">${s}</g>`);
@@ -88,11 +89,11 @@ function last(t, ox, e) {
 /* ---------- a film ---------- */
 // made: { rests, sky, cam (a way), trains: [{ way, dir, load: [[when, words, look], …] }], land: [[what, x, …], …], art(t), sounds, poster, end: [when, x] }
 export function film(id, make, script, times) {
-  const probe = clock(times), made0 = make(probe), T = clock(times, made0.rests), made = make(T), no = STATIONS.findIndex((s) => s.id === id) + 1, [when, ox] = made.end, e = { at: when, n: no, name: STATIONS[no - 1].name, teaches: STATIONS[no - 1].teaches }, length = Math.max(T.E(script.length - 1) + 1.6, when + 3.8);
+  const probe = clock(times), made0 = make(probe), T = clock(times, made0.rests), made = make(T), no = STATIONS.findIndex((s) => s.id === (id === 'change' ? 'repeat' : id)) + 1, [when, ox] = made.end, e = { at: when, n: no, name: STATIONS[no - 1].name, teaches: STATIONS[no - 1].teaches }, length = Math.max(T.E(script.length - 1) + 1.6, when + 3.8);
   const cues = script.flatMap((l, i) => { const parts = l.match(/.+?(?:[.?!:](?=\s|$)|$)/g).map((s) => s.trim()).filter(Boolean); let k = 0; return parts.map((p) => { const w = times[i].w, a = T.L(i) + w[k][1]; k += p.split(/\s+/).length; return [a, k < w.length ? T.L(i) + w[k][1] : T.E(i) + 0.25, p]; }); });
   for (const tr of made.trains) { tr.dir ||= 1; tr.long = trainLength({ ...tr, k: K }); }
   const ride = made.trains.flatMap((tr) => tr.way.slice(1).filter(() => !tr.quiet).map(([a, to, long]) => ['chuff', a, 0.5, long]));
-  return { ...made, id, length, cues, ox, e, voice: script.map((_, i) => T.L(i)), sounds: [...ride, ...made.sounds, ['bell', when + 0.35, 0.5]].filter(([, a]) => a < length - 0.3) };
+  return { ...made, id, length, cues, ox, e, words: (t) => shown(TERMS.rail[id], T, t, pop).map(([s, x, y, k]) => sign(x, y, s, { size: 38, look: 'gold', k })).join(''), voice: script.map((_, i) => T.L(i)), sounds: [...ride, ...made.sounds, ['bell', when + 0.35, 0.5]].filter(([, a]) => a < length - 0.3) };
 }
 const FAR = [0.05, 0.16, 0.34]; let set = null;
 const canvas = (w) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = H; c.style.cssText = `position:absolute;left:0;top:0;width:${c.width}px;height:${H}px;will-change:transform`; return [c, c.getContext('2d')]; };
@@ -124,7 +125,7 @@ export function stage(box, one) {
     front(over(one.trains.map((tr, i) => {
       const [since, until] = tr.on || [-1, 1e9], c = cars[i]; c.style.display = t < since || t > until ? 'none' : ''; if (t < since || t > until) return ''; const x = along(tr.way, t), bob = 0.7 * Math.sin(t * 17) * clamp(Math.abs(along(tr.way, t + 0.05) - x) / 8); c.style.transform = `translate3d(${(tr.dir > 0 ? x - cx + 14 - c.width : x - cx - 14).toFixed(2)}px,${bob.toFixed(2)}px,0)`;
       let w = ''; if (tr.load) { let k = 0; tr.load.forEach(([from], j) => { if (t >= from) k = j; }); const [from, s, look = {}] = tr.load[k], long = Math.max(...tr.load.map(([, q, l = {}]) => wagonLength(q, l.size))), flip = k ? pop(t, from, 0.4) : 1; w = at(0, bob, wagon(x - tr.dir * (tr.long + 14), tr.dir, s, { ...look, k: s ? flip : 0 }, long)); } return w + steam(t, tr);
-    }).join('') + fore)); lid.style.opacity = Math.max(1 - go(t, 0, 0.45), go(t, one.length - 0.5, 0.5)).toFixed(3);
+    }).join('') + fore) + one.words(t)); lid.style.opacity = Math.max(1 - go(t, 0, 0.45), go(t, one.length - 0.5, 0.5)).toFixed(3);
   };
 }
 export const draw = (t) => set(t);

@@ -3,29 +3,29 @@ WEBVTT
 00:00:01.940 --> 00:00:05.170
 It’s a busy evening, and everything is running smoothly.
 
-00:00:05.400 --> 00:00:09.627
+00:00:05.780 --> 00:00:10.007
 Then somebody writes one harmless little line: sleep for five seconds.
 
-00:00:10.157 --> 00:00:11.257
+00:00:10.917 --> 00:00:12.017
 Without an await.
 
-00:00:11.257 --> 00:00:12.932
+00:00:12.017 --> 00:00:13.692
 And the whole kitchen freezes!
 
-00:00:14.262 --> 00:00:17.532
+00:00:15.402 --> 00:00:18.672
 The pots, the clock, even the answer to a simple hello.
 
-00:00:17.532 --> 00:00:18.962
+00:00:18.672 --> 00:00:20.102
 Nothing moves any more.
 
-00:00:19.172 --> 00:00:22.665
+00:00:20.692 --> 00:00:24.185
 Because there’s only one cook, and this line doesn’t let go.
 
-00:00:23.135 --> 00:00:27.273
+00:00:25.035 --> 00:00:29.173
 So take a sleep that can wait, put an await in front of it, and the ice breaks!
 
-00:00:28.433 --> 00:00:30.383
+00:00:30.713 --> 00:00:32.663
 One line can stop everything.
 
-00:00:30.383 --> 00:00:31.955
+00:00:32.663 --> 00:00:34.235
 And one line can save it.

@@ -1,19 +1,34 @@
 WEBVTT
 
-00:00:02.180 --> 00:00:03.860
-How many tips will come tonight?
+00:00:02.790 --> 00:00:04.890
+How many messages will come in today?
 
-00:00:03.860 --> 00:00:04.954
+00:00:04.890 --> 00:00:06.090
+Three, or thirty?
+
+00:00:06.090 --> 00:00:07.235
 Nobody knows.
 
-00:00:05.204 --> 00:00:07.193
-So you can’t lay the tubes beforehand.
+00:00:08.185 --> 00:00:10.886
+So you can’t draw an edge for each of them beforehand.
 
-00:00:07.423 --> 00:00:11.144
-Instead, send out one runner for each tip, with a small bag.
+00:00:11.816 --> 00:00:13.436
+Instead, you use Send.
 
-00:00:11.364 --> 00:00:13.416
-A runner only knows what’s in the bag.
+00:00:13.436 --> 00:00:16.180
+It starts a node once more, with its own data.
 
-00:00:13.596 --> 00:00:16.734
-And when all of them are back, their finds lie in one list.
+00:00:17.110 --> 00:00:19.040
+One Send for every message.
+
+00:00:19.040 --> 00:00:20.717
+They all run at the same time.
+
+00:00:21.617 --> 00:00:25.389
+Each worker only sees the data that you give it, not the whole state.
+
+00:00:26.279 --> 00:00:29.905
+At the end, a reducer collects all results in one list.
+
+00:00:30.825 --> 00:00:32.973
+This pattern is called map reduce.

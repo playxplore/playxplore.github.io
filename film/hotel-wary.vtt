@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:02.170 --> 00:00:04.400
-A new automaton sits at the desk.
+00:00:02.480 --> 00:00:05.260
+Today, an AI can write SQL for you.
 
-00:00:04.400 --> 00:00:06.606
-It writes SQL faster than anybody.
+00:00:05.260 --> 00:00:07.157
+And it writes faster than anybody.
 
-00:00:06.786 --> 00:00:08.166
+00:00:07.937 --> 00:00:09.387
 It never hesitates.
 
-00:00:08.166 --> 00:00:09.672
-But it doesn’t know your books.
+00:00:09.387 --> 00:00:10.986
+But it doesn’t know your data.
 
-00:00:09.892 --> 00:00:11.742
+00:00:11.796 --> 00:00:13.726
 How many guests aren’t from Vienna?
 
-00:00:11.742 --> 00:00:13.816
+00:00:13.726 --> 00:00:15.907
 A hundred and ninety one, it says.
 
-00:00:14.006 --> 00:00:17.237
-It forgot the twenty seven who never told us their city.
+00:00:16.687 --> 00:00:19.600
+It forgot the twenty seven guests whose city is null.
 
-00:00:17.487 --> 00:00:19.817
+00:00:20.460 --> 00:00:22.880
 So check every answer in a second way.
 
-00:00:19.817 --> 00:00:21.812
+00:00:22.880 --> 00:00:25.013
 And let it read, but never write.
 
-00:00:22.002 --> 00:00:24.952
-Whatever a guest types goes into a sealed envelope.
+00:00:25.793 --> 00:00:30.093
+And what a guest types goes in as a parameter, like a sealed envelope.
 
-00:00:24.952 --> 00:00:26.908
+00:00:30.093 --> 00:00:32.243
 It’s a value, never a command.
+
+00:00:32.243 --> 00:00:34.132
+That stops SQL injection.

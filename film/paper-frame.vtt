@@ -1,25 +1,34 @@
 WEBVTT
 
-00:00:02.180 --> 00:00:04.530
-Otto’s machine can’t read sentences.
+00:00:02.780 --> 00:00:05.380
+A model likes to answer in sentences.
 
-00:00:04.530 --> 00:00:06.961
-It needs a time, a place and a number.
+00:00:05.380 --> 00:00:07.260
+A program can’t do much with them.
 
-00:00:07.201 --> 00:00:09.374
-So you give the model a form with boxes.
+00:00:08.170 --> 00:00:09.850
+A program needs fields.
 
-00:00:09.584 --> 00:00:11.584
-Plain code checks every box.
+00:00:09.850 --> 00:00:12.413
+For example a time, a place, and a number.
 
-00:00:11.584 --> 00:00:13.865
-If one doesn’t fit, it goes back.
+00:00:13.353 --> 00:00:15.183
+So you give the model a schema.
 
-00:00:14.055 --> 00:00:17.535
-And always allow an empty box, or the model makes something up.
+00:00:15.183 --> 00:00:17.788
+It says which fields there are, and what’s allowed.
 
-00:00:17.725 --> 00:00:18.645
-But remember:
+00:00:18.688 --> 00:00:21.575
+The model fills in the fields, and code checks them.
 
-00:00:18.645 --> 00:00:20.775
-it can fit the frame, and still be wrong.
+00:00:22.455 --> 00:00:26.214
+If something is wrong, the model gets the error, and tries again.
+
+00:00:27.144 --> 00:00:29.042
+This is called structured output.
+
+00:00:29.932 --> 00:00:30.832
+But careful.
+
+00:00:30.832 --> 00:00:34.700
+It makes sure that the format is right, not that the content is true.

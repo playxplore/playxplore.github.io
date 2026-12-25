@@ -1,31 +1,40 @@
 WEBVTT
 
-00:00:02.160 --> 00:00:04.230
-The page is finished, and it’s wrong.
+00:00:02.760 --> 00:00:04.160
+The result is wrong.
 
-00:00:04.230 --> 00:00:05.370
-Where did it go wrong?
+00:00:04.160 --> 00:00:05.876
+But at which step did it go wrong?
 
-00:00:05.590 --> 00:00:07.210
-Every step left a copy.
+00:00:06.816 --> 00:00:09.786
+LangGraph has saved the state after every step.
 
-00:00:07.210 --> 00:00:08.476
-You can look at each one.
+00:00:09.786 --> 00:00:11.289
+So you can look at each one.
 
-00:00:08.696 --> 00:00:09.116
-Here.
+00:00:12.219 --> 00:00:14.149
+Here, everything is still right.
 
-00:00:09.116 --> 00:00:10.646
-Copy three says harbour.
+00:00:14.149 --> 00:00:15.941
+And here, the place is wrong.
 
-00:00:10.646 --> 00:00:12.033
-But it was Fold Street.
+00:00:16.901 --> 00:00:19.977
+Now you go back to this checkpoint, and change the value.
 
-00:00:12.263 --> 00:00:14.374
-Change the slip, and go on from there.
+00:00:20.877 --> 00:00:22.597
+The graph runs on from there.
 
-00:00:14.584 --> 00:00:16.214
-A second story begins.
+00:00:22.597 --> 00:00:24.672
+The steps before it don’t run again.
 
-00:00:16.214 --> 00:00:17.636
-And the old one stays.
+00:00:25.602 --> 00:00:27.072
+This is called a fork.
+
+00:00:27.072 --> 00:00:28.995
+The old run stays as it was.
+
+00:00:29.875 --> 00:00:32.555
+And the whole idea is called time travel.
+
+00:00:32.555 --> 00:00:34.455
+It’s great for finding mistakes.

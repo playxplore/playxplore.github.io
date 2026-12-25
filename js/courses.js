@@ -10,16 +10,17 @@ import { STATIONS as ICE } from './agents/stations.js';
 import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
 
+// clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
   {
-    id: 'transformer', time: 185, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
+    id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
     cover: { src: 'film/attention.jpg', alt: 'A big lamp in a cave shines on words. A thick golden thread runs from “it” to “animal”.' },
     question: 'How does a machine guess the next word?',
-    intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, and play your way to understanding it.',
+    intro: 'You probably filled that gap without thinking. Chatbots do it too, with an invention from 2017 called the Transformer. Here you’ll follow this one sentence through every step, until you can explain tokens, embeddings, attention and training yourself.',
     sentence: 'The animal didn’t cross the street because it was too',
     folder: 'stations',                      // where its station files are, inside js/
     // the course page shows the stations as a path in sections: [name, how many stations]
@@ -28,20 +29,20 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
   },
   {
-    id: 'rag', time: 140, css: 'css/rag.css', chart: true, prize: ['shell', 'shells'], stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
+    id: 'rag', clear: true, time: 160, css: 'css/rag.css', chart: true, prize: ['shell', 'shells'], stop: 'station',      // stop: what its texts call a stop. Without it, it's a level
     name: 'How RAG works',
     line: 'Teach AI to look things up first.',
     cover: { src: 'film/rag.jpg', alt: 'A page glows on a desk, and threads of light carry it to a machine that reads.' },
     question: 'How can an AI know what it never read?',
     ask: 'It’s a Sunday in July. When does the last boat leave Tindle Island?',      // this question travels through the course
-    intro: 'A chatbot can’t know that. We made up the island and its handbook, so no AI has read about it. RAG is how it can answer anyway: it looks up the right page first. Here you’ll follow this one question from the pier to the answer.',
+    intro: 'A chatbot can’t know that: we made up the island. With RAG, short for retrieval-augmented generation, it can answer anyway. The app looks up the right page first, and the AI writes its answer from it. That’s how companies let an AI use their own documents.',
     folder: 'rag',
     sections: [['An open book', 4], ['Finding the right page', 4], ['A good answer', 4]],
     stations: RAG,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the answering machine for the whole island in one night.', key: 'rag-boss', won: 'exam-boss' },
   },
   {
-    id: 'learning', time: 120, css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
+    id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true, prize: ['seed', 'seeds'],      // stem: its course page is js/learn/stem.js
     name: 'How supervised and unsupervised learning work',
     line: 'And learning from rewards.',
     question: 'How do supervised and unsupervised learning work?',
@@ -53,62 +54,62 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
   {
-    id: 'kitchen', time: 195, css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
+    id: 'kitchen', clear: true, time: 230, css: 'css/kitchen.css', street: true, prize: ['bowl', 'bowls'],      // street: its course page is js/kitchen/street.js
     name: 'Python & TypeScript basics',
     line: 'Code that doesn’t get stuck.',
     question: 'Why does my code get stuck?',
     ask: 'One cook, many orders. How does nobody have to wait?',
-    intro: 'An app that talks to an AI mostly waits, and things go wrong all the time. Here you learn to use the waiting, to clean up, to check what comes in, and to never lose an error. All of it in a small ramen kitchen, in Python and TypeScript.',
+    intro: 'An app that talks to an AI mostly waits, and things go wrong all the time. Here you learn what to do about it, in Python and TypeScript: async code, streaming, types, validation, errors, timeouts and retries. A small ramen kitchen shows how each part works.',
     folder: 'kitchen',
     sections: [['Don’t block', 6], ['Clean up and check', 4], ['Fail loudly', 4], ['The big night', 2]],
     stations: KITCHEN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build a tool loop that survives a full Saturday night.', key: 'kitchen-boss', won: 'hiring-boss' },
   },
   {
-    id: 'sql', time: 165, css: 'css/hotel.css', rack: true, prize: ['key', 'keys'],      // rack: its course page is js/hotel/lobby.js
+    id: 'sql', clear: true, time: 195, css: 'css/hotel.css', rack: true, prize: ['key', 'keys'],      // rack: its course page is js/hotel/lobby.js
     name: 'SQL basics',
     line: 'Ask a database anything.',
-    question: 'Who has the key to 312?',
-    ask: 'The night of 17 November 1928',      // this case travels through the course
-    intro: 'Suite 312 is empty tonight. Still, somebody took its key at 23:40, and it never came back. You’re new at the front desk. The hotel writes everything down, so the answer is in its books. You only have to learn how to ask them. The language for that is called SQL.',
+    question: 'How does SQL work?',
+    ask: 'Who has the key to suite 312?',      // this case travels through the course
+    intro: 'Almost every company keeps its data in a database: customers, orders, bills. SQL is the language for asking it questions. You’ll learn it at the front desk of an old hotel. Somebody took the key to suite 312 and never brought it back, and the answer is somewhere in the tables.',
     folder: 'hotel',
-    sections: [['Ask one book', 4], ['Count and sort', 3], ['Connect the books', 4], ['Think in steps', 2], ['Work with care', 4]],
+    sections: [['Ask one table', 4], ['Count and group', 3], ['Connect tables', 4], ['Bigger queries', 2], ['Change data, fast and safe', 4]],
     stations: HOTEL,
-    boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the books, and only your own questions.', key: 'hotel-boss', won: 'frontdesk-boss' },
+    boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the tables, and only your own queries.', key: 'hotel-boss', won: 'frontdesk-boss' },
   },
   {
-    id: 'apis', time: 125, css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
+    id: 'apis', clear: true, time: 145, css: 'css/rail.css', rail: true, prize: ['ticket', 'tickets'],      // rail: its course page is js/rail/line.js
     name: 'How APIs and MCP work',
     line: 'Give an AI tools it can use.',
     question: 'How do APIs and MCP work?',
     ask: 'Is the 21:40 train on time? If not, tell Mira.',      // this question travels through the course
-    intro: 'An AI can’t do that alone. It has to ask one program and tell another one. Here you’ll build the line that connects them.',
+    intro: 'An AI can’t do that alone. It has to ask one program and tell another one. An API is how programs talk to each other, and MCP is a standard that lets an AI use them as tools. Here you’ll build the line that connects them.',
     folder: 'rail',
     sections: [['APIs', 5], ['MCP', 5], ['Build it, keep it safe', 3]],
     stations: RAIL,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Connect the servers, hand out the keys, and stop the wrong calls.', owner: 'Ghanshyam', games: ['An AI wants to answer the train question, and you build everything it needs'], key: 'rail-boss', won: 'talk-boss' },
   },
   {
-    id: 'agents', time: 175, css: 'css/agents.css', ice: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js
+    id: 'agents', clear: true, time: 195, css: 'css/agents.css', ice: true, prize: ['flag', 'flags'],      // ice: its course page is js/agents/route.js
     name: 'How AI agents work',
     line: 'An AI that decides its own next step.',
     question: 'How do AI agents work?',
     ask: 'Station 4 has been silent since Tuesday. Find out why, and get it talking again.',      // this order travels through the course
-    intro: 'Nobody can write down every step of this trip beforehand. So you send an agent: an AI that decides its next step by itself, takes it, and looks at what happened. Here you’ll build one.',
+    intro: 'Nobody can write down every step of this trip beforehand. So you send an agent: an AI that decides its next step by itself, takes it, and looks at what happened. Real agents work the same way, only with files, websites and programs. Here you’ll build one.',
     folder: 'agents',
     sections: [['Out on the ice', 4], ['Keeping its head', 4], ['On its own', 5]],
     stations: ICE,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole agent, and send it to Station 4 for one night.', owner: 'Ghanshyam', games: ['Station 4 is silent, and you set up the agent that goes there'], key: 'ice-boss', won: 'station-boss' },
   },
   {
-    id: 'evals', time: 175, css: 'css/evals.css', ring: true, prize: ['cup', 'cups'],      // ring: its course page is js/evals/track.js
+    id: 'evals', clear: true, time: 205, css: 'css/evals.css', ring: true, prize: ['cup', 'cups'],      // ring: its course page is js/evals/track.js
     name: 'Evals & error analysis',
     line: 'Find out if your AI got better.',
     question: 'How do you know it got better?',
     ask: 'A visitor of the race track writes, and an AI answers. Is the new version better than the old one?',
-    intro: 'The club is made up, but a language model really wrote this answer. Everybody fixes something and says “It feels better now.” Here you’ll find out if it is.',
+    intro: 'An eval is a test for an AI: many questions, and a clear rule for a good answer. Without one, people only say “It feels better now.” The track is made up, the AI’s answers are real.',
     folder: 'evals',
-    sections: [['Watch the race', 4], ['Build the test track', 4], ['Every change, a new race', 4], ['Fast, cheap, good', 3], ['After the start', 3]],
+    sections: [['Find the mistakes', 4], ['Build a test', 4], ['Test every change', 4], ['Fast, cheap, good', 3], ['After the release', 3]],
     stations: RING,
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
   },
@@ -116,13 +117,13 @@ export const COURSES = [
     id: 'langgraph', css: 'css/news.css', press: true, prize: ['stamp', 'stamps'],      // press: its course page is js/news/house.js
     name: 'LangChain & LangGraph',
     line: 'Build AI apps that don’t lose their way.',
-    time: 240,
-    question: 'Who cut out the sun?',
-    ask: 'There’s a hole in the sky, and the sun is gone!',      // this phone call travels through the course
-    intro: 'It’s 23:10, and a reader calls the smallest newspaper in town. Is it true? Who was it? The paper must be printed by five. An AI helps in the newsroom, and you build it, room by room, with LangChain and LangGraph.',
+    time: 305,
+    question: 'Build AI apps, step by step',
+    ask: 'A model answers one question. An app has to do a whole job.',
+    intro: 'LangChain and LangGraph are free code libraries for apps that use a language model. LangChain gives you ready-made parts, for example an agent that can use your functions. LangGraph lets you write your app as steps, saves after each one, and can stop to ask a person. You’ll learn both by building one app: a helper for a small newspaper.',
     folder: 'news',
-    sections: [['The new helper', 6], ['The house with the tubes', 6], ['Don’t lose the night', 5], ['The front page', 5]],
+    sections: [['LangChain: ready-made parts', 6], ['LangGraph: your app as steps', 6], ['Save, wait and recover', 5], ['Bigger apps', 5]],
     stations: NEWS,
-    boss: { id: 'boss', name: 'Printed by five', teaches: 'Set up eight rooms in one night, then the whole newsroom runs by itself.', owner: 'Raunak', games: ['Every room, every tube, and a paper that has to be out by five'], key: 'news-boss', won: 'presscard-boss' },
+    boss: { id: 'boss', name: 'Build the whole app', teaches: 'Eight tasks, one for each big idea. Then the real LangGraph runs what you’ve built.', owner: 'Raunak', games: ['Eight tasks, and one night to solve them'], key: 'news-boss', won: 'presscard-boss' },
   },
 ];

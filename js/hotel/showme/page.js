@@ -7,14 +7,14 @@ import { play } from '../../lib/sound.js';
 export async function build(root) {
   root.append(top(), sheet(
     newWords('sql query', 'column', 'sql'),
-    movie('showme', 'Show me', 29),
-    block('You say what, not how', ['A question to the database is called a [[sql query|query]]. The most important word is `SELECT`: show me. After it come the columns you want to see, with commas in between. Then `FROM`: out of which book.', 'You never tell the database how to search. You order a dish, and what happens in the kitchen is its own business.'],
+    movie('showme', 'SELECT', 36),
+    block('You say what, not how', ['A question to the database is called a [[sql query|query]]. The most important word is `SELECT`: show me. After it come the columns you want to see, with commas in between. Then `FROM`: out of which table.', 'You never tell the database how to search. You order a dish, and what happens in the kitchen is its own business.'],
       flow('From the question to the answer', [
         ['SELECT: which columns?', pic('Two of four columns are chosen', table(36, 38, ['room', 'floor', 'kind', 'price'], [['311', '3', 'double', '17'], ['312', '3', 'suite', '35'], ['401', '4', 'double', '18']], { h: 26 }), '<rect x="34" y="34" width="66" height="112" fill="#f2cd7833" stroke="#ffe9ae" stroke-width="3"/><rect x="220" y="34" width="66" height="112" fill="#f2cd7833" stroke="#ffe9ae" stroke-width="3"/>')],
         ['ORDER BY: in which order?', pic('Rows sorted by price', table(98, 38, ['room', 'price'], [['312', '35'], ['401', '18'], ['311', '17']], { h: 26, lit: [0] }), arrow(250, 60, 250, 136), words(276, 104, '35', { s: 13 }))],
         ['LIMIT: how many rows?', pic('Only the first row is left', table(98, 38, ['room', 'price'], [['312', '35'], ['401', '18'], ['311', '17']], { h: 26, lit: [0], gone: [1, 2] }), `<path d="M80 92H242" stroke="${C.RED}" stroke-width="4" stroke-dasharray="9 6"/>`)],
       ])),
-    game({ id: 'showme-lift', title: 'The lift boy’s test', how: 'Tomas runs the lift. He brings only what’s written on the note, no more and no less. Take his place for one evening.', start: lift }),
+    game({ id: 'showme-lift', title: 'The lift boy’s test', how: 'The lift brings exactly the columns after SELECT, no more and no less. Run it for one evening.', start: lift }),
     block('Without ORDER BY there is no order', 'A table is a set of rows, not a list. If you don’t say `ORDER BY`, the database may give you the rows in any order it likes. It often looks sorted, until one day it doesn’t. So if the order matters, always write it down. `DESC` means descending, from big to small.'),
     bench({ tries: [['Only two columns', 'SELECT room, price\nFROM rooms'], ['The three most expensive', 'SELECT room, price\nFROM rooms\nORDER BY price DESC\nLIMIT 3'], ['First by floor, then by price', 'SELECT floor, room, price\nFROM rooms\nORDER BY floor DESC, price'], ['Which kinds are there?', 'SELECT DISTINCT kind\nFROM rooms'], ['A new name for a column', 'SELECT room, price * 7 AS price_for_a_week\nFROM rooms']], tables: ['rooms', 'guests', 'staff'] }),
     block('Three quick questions', null, questions('showme', [

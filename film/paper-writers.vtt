@@ -1,22 +1,37 @@
 WEBVTT
 
-00:00:02.170 --> 00:00:03.990
-This bird is only paper.
+00:00:02.800 --> 00:00:05.620
+LangChain calls every model in the same way.
 
-00:00:03.990 --> 00:00:06.104
-The one who writes is a language model.
+00:00:05.620 --> 00:00:08.281
+To change the model, you change one name.
 
-00:00:06.304 --> 00:00:08.998
-With LangChain, you change it in a single line.
+00:00:09.191 --> 00:00:10.741
+What do you send to a model?
 
-00:00:09.208 --> 00:00:13.269
-A model gets a pile of messages, reads all of it, and writes one more.
+00:00:10.741 --> 00:00:12.046
+A list of messages.
 
-00:00:13.509 --> 00:00:15.017
-Then it forgets everything.
+00:00:12.936 --> 00:00:15.006
+The system message has your rules.
 
-00:00:15.197 --> 00:00:19.081
-If Paula’s first letter isn’t on the pile, nobody knows her name.
+00:00:15.006 --> 00:00:16.992
+The user message has the question.
 
-00:00:19.331 --> 00:00:22.509
-So you decide what lies on the pile, every single time.
+00:00:17.882 --> 00:00:21.499
+The model reads the whole list, and answers with a new message.
+
+00:00:22.379 --> 00:00:24.209
+And then it forgets everything.
+
+00:00:24.209 --> 00:00:25.893
+It has no memory of its own.
+
+00:00:26.833 --> 00:00:30.996
+So for the next question, your app sends the old messages along again.
+
+00:00:31.886 --> 00:00:34.786
+That’s why long chats get slow and expensive.
+
+00:00:34.786 --> 00:00:36.157
+The list keeps growing.

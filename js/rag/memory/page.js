@@ -13,7 +13,7 @@ export const nice = (t) => t.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1
 export async function build(root) {
   [data] = await Promise.all([data || load()]); const boat = data.asks[0], pay = data.asks.find((a) => a.id === 'pay');
   root.append(
-    opening(data), film('rag-memory', 'The problem', 26),
+    opening(data), film('rag-memory', 'Why RAG?', 35),
     h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), ['rag', 'llama 3.1', 'making things up', 'training data'].map((w) => term(w))),
     block('Why does this matter?', 'Everything a chatbot knows by itself comes from its [[training data]]. It hasn’t read your emails, your school’s timetable, or this morning’s news. And it doesn’t always say so. Here is the same model with the same question, twice:',
       h('div', { class: 'rag-two' }, h('div', {}, h('small', { text: 'From memory' }), h('p', { text: nice(pay.alone) }), h('b', { class: 'rag-stamp no', text: 'Made up' })), h('div', {}, h('small', { text: 'With the right page in front of it' }), h('p', { text: nice(pay.with[pay.page]) }), h('b', { class: 'rag-stamp yes', text: 'True' }))),

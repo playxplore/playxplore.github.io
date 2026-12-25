@@ -3,6 +3,8 @@
 A learning platform: understand how things work by playing with them, with games, 3D models, simulations and short films.
 Each subject is a course. The first course is **How a Transformer works**, about the kind of AI behind chatbots.
 
+**Making something new? Read [GUIDE.md](GUIDE.md) first:** our rules for courses, levels, games and films. `node tools/check_course.mjs <course>` checks them.
+
 **Live: [playxplore.github.io](https://playxplore.github.io/)** (until December 2026: Edulater, raunakpatil.com/edulater) · **Plan: [ROADMAP.md](ROADMAP.md)**
 
 **Ready to play in course 1:** all 12 stations. Every station but the interview has a film.
@@ -41,9 +43,11 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
+| `js/lib/clear.js`, `js/<course>/clear.js` | The concept first: every level opens with a box that says in plain words what the thing is, why we need it and how it works, in the real terms. Near the end comes "In an interview" (`js/lib/asked.js`): real questions, with answers that work without the course's story. The words are in the `clear.js` of each course; the first lines of `js/lib/clear.js` explain the format. The LangChain course has its own version in its pages (`js/news/parts.js`) and `js/news/answers.js`. The plan and the rules: `plans/clear.md` |
 | `js/lib/voice.js` | The voice, Paradee, and there is no other. It loads with the page. `reader.js` puts a small speaker behind every longer text, `guide.js` talks you through every game that uses `game()`, and `speaker.js` turns text into speech with a tiny voice model (`vendor/paradee/`, run by `vendor/ort/`) in the visitor's browser. New texts need no recording. If a word sounds wrong, add it to `OWN` in `speaker.js`. A text that should stay silent gets the class `no-voice` |
 | `js/lib/fresh.js` | Tells visitors when PlayXplore was updated while their page was open. It works by itself after every publish |
 | `js/boss/` | The final boss, stop 13 after the interview: build a Transformer. Its page is `js/stations/boss.js`, and `gate.js` keeps it locked until the interview goes perfectly. `model.js` is the big one, `rounds.js` its ten parts. To try it on your own computer without the interview, open `?boss=1#transformer/interview` (`?boss=7` starts at part 7) |
+| `tools/check_course.mjs` | Checks a course against GUIDE.md: names, explanations, interview answers, films, and with `--pages --voice` every page in Chrome and every word of the voice |
 | `js/loads.js` | Which files each station needs, so they load side by side. Made by `tools/loads.py`: run it after adding or renaming a file in `js/` |
 | `sw.js` | Makes browsers check for new files on every visit, so nobody gets half an update (shared) |
 | `js/lib/` | Ready-made parts for every station: game frame, film player, picture questions, new words, 3D stage, sounds, progress (shared). For bigger 3D games: `workbench.js` (beads, threads, dragging), `glow.js` (sparks, beams, glow), `sfx.js` (effects), `bench.js` (a small 3D bench inside a page) |
@@ -79,8 +83,10 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 ## The films
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
+The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm, and new ones have no music, only the voice and quiet effects (`films/quiet.mjs`).
+
 Films with `"look": "night"` share one style: dark sets, pools of light, a slow camera. Its ready-made parts (cork board, paper slips,
-beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games. To make one you need
+beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games. Paradee reads them: `SET=rag SPEED=0.93 node films/paradee.mjs recipe` instead of `voice.py`. To make one you need
 Node, ffmpeg, Python with `kokoro-onnx` and `soundfile`, the two Kokoro model files, and `gsap.min.js` and the sound effects in
 `films/assets/` (they come with HyperFrames and aren't in this repo; Raunak has them).
 
@@ -125,19 +131,21 @@ node films/render.mjs rail api
 
 Copy the new times to `films/rail/times.json` in between. To look at a film without its sound, open `films/rail/index.html?film=api&t=0`.
 
+The signs with the real terms in these films and in those about agents are in `films/terms.js`. If only words in the pictures have changed, `KEEP=1 node films/render.mjs rail api` films them again
+and keeps the voice and the sounds of the finished film. On Windows, `CHROMIUM` has to name a chrome-headless-shell, and `SITE` the address of the local site.
+
 The films of "How AI agents work" (`ice-…`) work the same way: `films/ice/kit.js` has the ice, the rover that really drives, the boards and the maps, all drawn with
 `js/agents/ice.js`, and `films/ice/scenes.js` says what happens. The two agents in film 12 really drive their hundred nights (`js/agents/rate/trials.js`).
 Record one with `node films/render.mjs ice agent`; its times are in `films/ice/times.json`.
 
 The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.
 `films/kitchen.json` has the words, `films/kitchen.js` the cast, the places and the props, and `films/scenes/kitchen-<id>.js` what happens. Paradee reads them,
-the same voice as on the site, and `films/music.py` composes the music for every film. The paintings and sounds are in `films/assets/`, which isn't in this repo
+the same voice as on the site. The paintings and sounds are in `films/assets/`, which isn't in this repo
 (Raunak has them). With the site running on port 8770:
 
 ```
 node films/paradee.mjs cook
 node films/anime.mjs kitchen-cook
-python films/music.py kitchen-cook
 npx hyperframes render films -c kitchen-cook.html -o films/out/kitchen-cook_hd.mp4 --fps 24 --quality high --workers 2 --browser-gpu
 node films/web.mjs kitchen-cook 20.3
 ```
@@ -145,27 +153,27 @@ node films/web.mjs kitchen-cook 20.3
 The last number is the second of the film that becomes its poster.
 
 The films of course 5 (`hotel-…`) play in the painted hotel: `films/hotel.json` has the words, `films/hotel.js` draws the rooms, figures, tables and brass signs,
-`films/scenes/hotel-<id>.js` says what happens, and `films/hotel.py` composes the swing music. The paintings are in `films/assets/hotel/` (Raunak has them). With the site running on port 8770:
+and `films/scenes/hotel-<id>.js` says what happens. The paintings are in `films/assets/hotel/` (Raunak has them). With the site running on port 8770:
 
 ```
-SET=hotel node films/paradee.mjs keyrack
+SET=hotel SPEED=0.93 node films/paradee.mjs keyrack
 bash films/hotel-render.sh keyrack
 node films/hotel-web.mjs keyrack
 ```
 
-The films of "Evals & error analysis" (`evals-…`) are filmed in Blender: `films/evals.json` has the words, `films/evals.py` plans them and plays the music of an old racing film, and
+The films of "Evals & error analysis" (`evals-…`) are filmed in Blender: `films/evals.json` has the words and the terms that appear as a sign, `films/evals.py` plans when each line begins, mixes the voice with quiet effects and puts everything together, and
 `tools/blender/film.py` has the shots. With the site running on port 8770, and Blender 5.2 in its usual place:
 
 ```bash
-SET=evals node films/paradee.mjs onelap
+SET=evals SPEED=0.95 node films/paradee.mjs onelap
 bash films/evals-render.sh onelap
 ```
 
 The films of "LangChain & LangGraph" (`paper-…`) are a paper theatre in stop motion: `films/paper.json` has the words, `films/paper.js` cuts, glues and moves the paper,
-`films/scenes/paper.js` says what happens in each film, and `films/paper.py` plays the music, with scissors and a typewriter as the drums. The rooms are in `films/assets/news/` (`python tools/make_news.py film`). With the site running on port 8770:
+`films/scenes/paper.js` says what happens in each film, with the clear boxes and arrows from `films/diagram.js`. They have voice and quiet sound effects, but no music. The rooms are in `films/assets/news/` (`python tools/make_news.py film`). With the site running on port 8770:
 
 ```bash
-SET=paper node films/paradee.mjs tubes
+SET=paper SPEED=0.93 node films/paradee.mjs tubes
 bash films/paper-render.sh tubes
 node films/paper-web.mjs tubes
 ```
