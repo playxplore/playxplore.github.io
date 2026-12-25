@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.120 --> 00:00:04.290
+Four colours, and four variables.
+
+00:00:04.290 --> 00:00:07.142
+With a hundred colours, nobody could read that.
+
+00:00:07.872 --> 00:00:11.169
+A list keeps all of them in one variable, and in order.
+
+00:00:11.899 --> 00:00:16.249
+Every item has an index, and Python starts counting at zero.
+
+00:00:16.249 --> 00:00:18.468
+So the first item has index zero.
+
+00:00:19.218 --> 00:00:21.438
+Minus one is the last item.
+
+00:00:21.438 --> 00:00:23.422
+And append adds a new one at the end.
+
+00:00:24.192 --> 00:00:26.292
+Five items, but index five?
+
+00:00:26.292 --> 00:00:29.664
+That’s an IndexError, because the last index is four.
+
+00:00:30.444 --> 00:00:34.818
+So a list keeps many values in order, and you get each one with its index.

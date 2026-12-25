@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:05.430
+A computer is fast, but it can’t guess what you want.
+
+00:00:05.430 --> 00:00:06.873
+You have to write it down.
+
+00:00:07.603 --> 00:00:08.833
+That’s a program:
+
+00:00:08.833 --> 00:00:11.197
+a list of instructions, line by line.
+
+00:00:11.917 --> 00:00:13.817
+Each one is called a statement.
+
+00:00:13.817 --> 00:00:15.047
+This one says:
+
+00:00:15.047 --> 00:00:16.792
+write good morning on the screen.
+
+00:00:17.502 --> 00:00:20.382
+Press run, and Python begins at the top.
+
+00:00:20.382 --> 00:00:22.246
+It does one line after the other.
+
+00:00:23.006 --> 00:00:25.704
+Change the order, and the result changes, too.
+
+00:00:26.404 --> 00:00:29.904
+If one quotation mark is missing, nothing runs.
+
+00:00:29.904 --> 00:00:33.038
+That’s a syntax error, and Python shows you the line.
+
+00:00:33.798 --> 00:00:38.603
+So a program is a list of statements, and Python runs them from top to bottom.

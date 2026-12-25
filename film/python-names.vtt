@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.060 --> 00:00:05.140
+The word gold stands in this program three times.
+
+00:00:05.140 --> 00:00:08.274
+If you want red, you have to change it three times.
+
+00:00:09.024 --> 00:00:10.774
+Use a variable instead.
+
+00:00:10.774 --> 00:00:12.289
+That’s a name for a value.
+
+00:00:13.039 --> 00:00:15.589
+Main equals gold is called an assignment.
+
+00:00:15.589 --> 00:00:17.986
+From now on, main stands for gold.
+
+00:00:18.756 --> 00:00:21.720
+Now you change one line, and all the bands are red.
+
+00:00:22.450 --> 00:00:24.550
+Careful with quotation marks:
+
+00:00:24.550 --> 00:00:27.410
+main in quotation marks is just the word main.
+
+00:00:28.190 --> 00:00:32.631
+So a variable is a name for a value, and an assignment can give it a new one.

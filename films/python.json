@@ -1,0 +1,202 @@
+{
+  "hello": {
+    "n": 1,
+    "title": "Your first program",
+    "terms": [["Program", 1, 0.9], ["Statement", 2, 0.7], ["SyntaxError", 5, 2.9]],
+    "lines": [
+      "A computer is fast, but it can’t guess what you want. You have to write it down.",
+      "That’s a program: a list of instructions, line by line.",
+      "Each one is called a statement. This one says: write good morning on the screen.",
+      "Press run, and Python begins at the top. It does one line after the other.",
+      "Change the order, and the result changes, too.",
+      "If one quotation mark is missing, nothing runs. That’s a syntax error, and Python shows you the line.",
+      "So a program is a list of statements, and Python runs them from top to bottom."
+    ]
+  },
+  "names": {
+    "n": 2,
+    "title": "Variables",
+    "terms": [["Variable", 1, 0.4], ["Assignment", 2, 1.6], ["String", 4, 3.9]],
+    "lines": [
+      "The word gold stands in this program three times. If you want red, you have to change it three times.",
+      "Use a variable instead. That’s a name for a value.",
+      "Main equals gold is called an assignment. From now on, main stands for gold.",
+      "Now you change one line, and all the bands are red.",
+      "Careful with quotation marks: main in quotation marks is just the word main.",
+      "So a variable is a name for a value, and an assignment can give it a new one."
+    ]
+  },
+  "numbers": {
+    "n": 3,
+    "title": "Strings and numbers",
+    "terms": [["String", 1, 3.3], ["int", 2, 1.0], ["float", 2, 3.9], ["TypeError", 4, 3.5]],
+    "lines": [
+      "What’s three plus four? For Python, that depends. It can be seven, or thirty-four.",
+      "Every value has a type. Three in quotation marks is a string, so it’s text.",
+      "Without them, it’s an int, a whole number. With a decimal point, it’s a float.",
+      "Numbers are added. Strings are joined, one behind the other.",
+      "A string plus a number doesn’t work at all. Python raises a TypeError.",
+      "With int, you convert the string to a number. And then it works.",
+      "So look at the type first. It decides what the plus sign does."
+    ]
+  },
+  "gaps": {
+    "n": 4,
+    "title": "input() and f-strings",
+    "terms": [["input()", 1, 0.4], ["f-string", 2, 2.8], ["String", 4, 2.8], ["int()", 4, 5.6]],
+    "lines": [
+      "This program says hello to Ana. But what if Omar starts it?",
+      "With input, a program can ask. It waits, and returns what somebody types.",
+      "Now the answer goes into the sentence. That’s what an f-string is for.",
+      "Write an f in front of the quotation mark, and put the variable in curly brackets. Python fills in its value.",
+      "One thing to know: input always returns a string. If you want to calculate, convert it with int.",
+      "So input asks, and an f-string puts the answer into your text."
+    ]
+  },
+  "ifelse": {
+    "n": 5,
+    "title": "if, elif and else",
+    "terms": [["if statement", 1, 0.5], ["Condition", 1, 2.4], ["Block", 2, 4.5], ["Indentation", 4, 0.2]],
+    "lines": [
+      "A ticket costs nine. But children pay less. So the program has to decide.",
+      "That’s what an if statement is for. It checks a condition.",
+      "A condition is either true or false. If it’s true, Python runs the block below it.",
+      "If it’s false, Python skips the block and goes to elif, and then to else. Only one block runs.",
+      "The indentation is important. The four spaces show which lines belong to the block.",
+      "So if, elif and else let a program choose, and the first condition that’s true wins."
+    ]
+  },
+  "lists": {
+    "n": 6,
+    "title": "Lists",
+    "terms": [["List", 1, 0.2], ["Index", 2, 1.0], ["append()", 3, 2.4], ["IndexError", 4, 2.5]],
+    "lines": [
+      "Four colours, and four variables. With a hundred colours, nobody could read that.",
+      "A list keeps all of them in one variable, and in order.",
+      "Every item has an index, and Python starts counting at zero. So the first item has index zero.",
+      "Minus one is the last item. And append adds a new one at the end.",
+      "Five items, but index five? That’s an IndexError, because the last index is four.",
+      "So a list keeps many values in order, and you get each one with its index."
+    ]
+  },
+  "foreach": {
+    "n": 7,
+    "title": "for loops",
+    "terms": [["for loop", 1, 0.9], ["Iteration", 3, 2.8], ["range()", 4, 0.9]],
+    "lines": [
+      "You want ten bands, so you write ten lines. And for a thousand bands?",
+      "That’s a job for a for loop. It runs the same lines again and again.",
+      "It takes one item of the list, puts it into the variable, and runs the block.",
+      "Then it takes the next one. Each round is called an iteration.",
+      "No list? Then range counts for you. Range three gives zero, one and two, but not three.",
+      "So a for loop runs its block once for every item, no matter how many there are."
+    ]
+  },
+  "aslong": {
+    "n": 8,
+    "title": "while loops",
+    "terms": [["while loop", 1, 1.5], ["Condition", 1, 4.3], ["Infinite loop", 4, 4.3]],
+    "lines": [
+      "You’re saving for a trip. How many weeks will it take? You don’t know yet.",
+      "For that, Python has the while loop. It repeats its block as long as a condition is true.",
+      "Before every round, Python checks: is there still too little money? Then it saves once more.",
+      "As soon as the condition is false, the loop ends.",
+      "But if nothing changes in the block, the condition stays true. That’s an infinite loop, and it never stops.",
+      "So use while when you don’t know the number of rounds, and make sure that something changes."
+    ]
+  },
+  "ownwords": {
+    "n": 9,
+    "title": "Functions",
+    "terms": [["Function", 1, 0.7], ["Parameters", 2, 2.8], ["Arguments", 3, 1.9], ["return", 4, 0.2]],
+    "lines": [
+      "The same four lines, three times. If there’s a mistake in them, you have to repair it three times.",
+      "Put them into a function. That’s a block of code with a name.",
+      "Def defines it. The names in the brackets are its parameters.",
+      "When you call the function, you hand in the arguments. Python jumps into the block, and comes back.",
+      "With return, a function gives back a value. If you forget it, you get None.",
+      "So you define a function once, and call it as often as you like."
+    ]
+  },
+  "lookup": {
+    "n": 10,
+    "title": "Dictionaries",
+    "terms": [["Dictionary", 1, 0.1], ["Key", 1, 3.0], ["Value", 1, 3.7], ["KeyError", 4, 2.4], ["get()", 4, 3.6]],
+    "lines": [
+      "What does the cake cost? In a list, you’d have to know its position.",
+      "A dictionary is different. It keeps pairs: a key, and its value.",
+      "Cake is the key, and five is the value. You ask with the key, and you get the value.",
+      "That’s fast, even with a million entries, because Python doesn’t search through them.",
+      "If a key isn’t there, Python raises a KeyError. With get, you decide what comes back instead.",
+      "So take a list when the order counts, and a dictionary when you look something up."
+    ]
+  },
+  "tuples": {
+    "n": 11,
+    "title": "Tuples and sets",
+    "terms": [["Tuple", 1, 0.2], ["Immutable", 1, 2.1], ["Unpacking", 2, 0.4], ["Set", 3, 0.2], ["Duplicates", 4, 1.8]],
+    "lines": [
+      "A list can change at any time. Sometimes that’s exactly what you don’t want.",
+      "A tuple can’t be changed. It’s immutable. That’s good for things that belong together, like a point on a map.",
+      "You can unpack it, and each value gets its own variable.",
+      "A set is different again. It holds every value only once, and it has no order.",
+      "Make a set out of a list, and all the duplicates are gone.",
+      "So a tuple is for values that stay together, and a set is for values without duplicates."
+    ]
+  },
+  "oneline": {
+    "n": 12,
+    "title": "List comprehensions",
+    "terms": [["List comprehension", 1, 0.4], ["Filter", 4, 1.4]],
+    "lines": [
+      "All prices go up by two. With a loop, that’s three lines: an empty list, for, and append.",
+      "A list comprehension does it in one. It makes a new list out of an old one.",
+      "Start reading at the for. It goes through the old list, item by item.",
+      "In front of it stands what goes into the new list.",
+      "And with an if at the end, you filter. Only the items that fit get in.",
+      "If the line gets too long, take a loop again.",
+      "So a list comprehension is a short loop that makes a list."
+    ]
+  },
+  "broken": {
+    "n": 13,
+    "title": "Errors and exceptions",
+    "terms": [["Exception", 1, 1.2], ["Traceback", 1, 2.9], ["try", 3, 2.4], ["except", 4, 0.3]],
+    "lines": [
+      "The program asks for a number, and somebody types ten, as a word. It stops.",
+      "Python has raised an exception, and it shows you a traceback.",
+      "Read it from the bottom. The last line says what went wrong, and the lines above say where.",
+      "If you expect an error, write the line into a try block.",
+      "Then except catches the error, and your program goes on.",
+      "But catch only the errors you expect. Otherwise you hide your own mistakes.",
+      "So a traceback tells you what happened, and try and except keep your program running."
+    ]
+  },
+  "readymade": {
+    "n": 14,
+    "title": "Files and modules",
+    "terms": [["File", 0, 3.0], ["Module", 2, 3.0], ["Standard library", 3, 3.4], ["Package", 4, 0.7]],
+    "lines": [
+      "When a program ends, its variables are gone. A file stays.",
+      "With open, Python opens a file, and the loop goes through it line by line. At the end of the block, it’s closed again.",
+      "And you don’t have to write everything yourself. A module is Python code that you can import.",
+      "Import random, and you can roll dice. That’s part of the standard library.",
+      "Other people’s packages come from the internet, with pip install.",
+      "So files keep your data, and modules give you code that’s already written."
+    ]
+  },
+  "classes": {
+    "n": 15,
+    "title": "Classes and objects",
+    "terms": [["Class", 1, 0.1], ["Object", 2, 1.4], ["Attributes", 2, 4.7], ["Methods", 4, 1.6]],
+    "lines": [
+      "Every account has an owner and a balance. With loose variables, you soon lose track.",
+      "A class keeps them together. It’s a blueprint.",
+      "What you build from it is called an object. Each object has its own values, the attributes.",
+      "Init runs when an object is created, and self is the object itself.",
+      "The functions in a class are called methods. Deposit fifty, and only Ana’s balance changes.",
+      "Forget self, and Python doesn’t know whose balance you mean.",
+      "So a class is the blueprint, and an object is what you build from it."
+    ]
+  }
+}

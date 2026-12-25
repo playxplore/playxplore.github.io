@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:02.070 --> 00:00:03.390
+What’s three plus four?
+
+00:00:03.390 --> 00:00:05.270
+For Python, that depends.
+
+00:00:05.270 --> 00:00:07.212
+It can be seven, or thirty-four.
+
+00:00:07.932 --> 00:00:09.682
+Every value has a type.
+
+00:00:09.682 --> 00:00:13.097
+Three in quotation marks is a string, so it’s text.
+
+00:00:13.807 --> 00:00:16.337
+Without them, it’s an int, a whole number.
+
+00:00:16.337 --> 00:00:18.412
+With a decimal point, it’s a float.
+
+00:00:19.182 --> 00:00:20.482
+Numbers are added.
+
+00:00:20.482 --> 00:00:23.056
+Strings are joined, one behind the other.
+
+00:00:23.786 --> 00:00:26.266
+A string plus a number doesn’t work at all.
+
+00:00:26.266 --> 00:00:28.172
+Python raises a TypeError.
+
+00:00:28.892 --> 00:00:31.412
+With int, you convert the string to a number.
+
+00:00:31.412 --> 00:00:32.478
+And then it works.
+
+00:00:33.238 --> 00:00:34.868
+So look at the type first.
+
+00:00:34.868 --> 00:00:36.983
+It decides what the plus sign does.

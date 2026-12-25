@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.070 --> 00:00:03.920
+All prices go up by two.
+
+00:00:03.920 --> 00:00:05.950
+With a loop, that’s three lines:
+
+00:00:05.950 --> 00:00:07.957
+an empty list, for, and append.
+
+00:00:09.487 --> 00:00:11.937
+A list comprehension does it in one.
+
+00:00:11.937 --> 00:00:14.071
+It makes a new list out of an old one.
+
+00:00:14.841 --> 00:00:16.261
+Start reading at the for.
+
+00:00:16.261 --> 00:00:19.131
+It goes through the old list, item by item.
+
+00:00:19.861 --> 00:00:22.524
+In front of it stands what goes into the new list.
+
+00:00:23.724 --> 00:00:26.054
+And with an if at the end, you filter.
+
+00:00:26.054 --> 00:00:28.077
+Only the items that fit get in.
+
+00:00:28.787 --> 00:00:31.509
+If the line gets too long, take a loop again.
+
+00:00:32.679 --> 00:00:36.052
+So a list comprehension is a short loop that makes a list.
