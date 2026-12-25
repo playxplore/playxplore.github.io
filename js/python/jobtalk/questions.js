@@ -9,7 +9,6 @@ const write = (from, t) => ({ from, level: 3, task: t, make: () => ({ q: t.name,
 
 export default [
   ask('hello', 1, 'What does Python do with the lines of a program?', 'It runs them from top to bottom, one after the other', 'It runs all of them at the same time', 'It sorts them first', 'Only conditions, loops and functions change this order.'),
-  ask('hello', 1, 'What is a comment in a program?', 'A line for people. Python skips it', 'A text that appears on the screen', 'An error message', 'It starts with #. A good comment says why something is done, not only what.'),
   ask('hello', 2, 'What does the Python interpreter do?', 'It reads your code and runs it', 'It translates your code into English', 'It draws the window of a program', 'You don’t have to build a separate app first. That’s why you see the result at once, and why many mistakes only show up while the program is running.'),
 
   ask('names', 1, 'What is a variable in Python?', 'A name for a value', 'A place where only numbers fit in', 'A word that Python already knows', 'With = you give a value a name. Later, the same name can belong to another value.'),
@@ -17,6 +16,7 @@ export default [
   read('names', 3, ['x = 2', 'y = 10', 'x, y = y, x', 'print(x - y)'], '8', '-8', '0', 'x, y = y, x swaps two variables in one line. Now x is 10 and y is 2.'),
 
   ask('numbers', 1, 'What’s the difference between "7" and 7?', 'The first one is a string, the second one is a number', 'There’s no difference', 'The first one is bigger', 'What stands in quotation marks is a string. You can’t calculate with it until int() or float() has converted it.'),
+  ask('numbers', 1, 'What is a comment in a program?', 'A line for people. Python skips it', 'A text that appears on the screen', 'An error message', 'It starts with #. A good comment says why something is done, not only what.'),
   read('numbers', 2, ['print("3" + "4")'], '34', '7', 'It stops with a TypeError', 'Both are strings, and + joins strings. With a string and a number, it would be a TypeError.'),
   read('numbers', 2, ['print(17 // 5, 17 % 5)'], '3 2', '3.4 2', '2 3', '// divides and leaves out the rest, and % gives you only the rest: 17 is 3 times 5, plus 2.'),
   ask('numbers', 3, 'Why is 0.1 + 0.2 not exactly 0.3 in Python?', 'The computer stores numbers in binary, and 0.1 has no exact binary form', 'It’s a mistake in Python that nobody has repaired yet', 'Because + only works with whole numbers', 'It’s the same in most languages. For money, you count in cents, or you use the module decimal.'),
