@@ -1,6 +1,6 @@
 # Plan: a course about context engineering
 
-Status (25 December 2026): this is only the plan. Nothing is built yet. Next steps: Raunak chooses the look, then one picture, then one complete level with its film.
+Status (25 December 2026): Raunak has chosen look A, the baroque theatre. Next steps: one picture of it, then one complete level with its film.
 
 **Raunak's words:** "Context engineering: Structuring system instructions, memory, dynamic filters, and compaction so relevant facts crowd out noise."
 
@@ -62,6 +62,8 @@ An assistant that answers messages for a small theatre, the **Lantern Theatre**:
 **A. A baroque theatre with wooden stage machinery (my recommendation).** Candlelight, painted sets that fly in on ropes, trapdoors, wooden wheels, wave machines.
 The comparison is explained once: "The model only sees what's on stage. That's the context window." Everything else waits in the wings. It suits the subject because a stage is small, everything on it is chosen, and it's rebuilt for every scene.
 It also gives us good movements: sets fly in (retrieval), a trapdoor opens (clearing), a long act becomes one page (compaction). Colours: warm gold, faded green and rose, deep brown. Sound: ropes, wood, a small bell.
+
+**How it looks** (first picture, 25 December 2026): a painted theatre around 1760 in candlelight, with the machinery above and below. The title stands on a playbill, and real terms stand on cream-coloured signs. The AI model is a clockwork machine with a wooden head, a teal velvet coat, cogwheels in its chest and a winding key. It reads only what's on the stage. The paintings come from Nano Banana 3 (Google Flow), and the page will say so. The final font still has to be chosen, with a free licence.
 
 **B. A museum with one small room.** The storeroom has a hundred thousand things, and twelve fit into the exhibition. It suits "choosing", but less happens in it.
 
