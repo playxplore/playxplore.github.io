@@ -89,7 +89,7 @@ const dress = (c) => { if (!c?.css) return null; return (dressed[c.id] ||= new P
 let turn = 0;
 async function show(moved) {
   if (location.hash === '#app') return;                      // the "skip to content" link
-  const mine = ++turn, { c, i } = where(); await dress(c); if (c && !app.querySelector('h1')) document.documentElement.dataset.course = c.id; if (c && i >= 0) document.documentElement.dataset.prize = (c.prize || ['bead', 'beads']).join(); const page = !c ? front.home() : i < 0 ? await front.course(c, crumbs(['Courses', '#home'])) : await station(c, i);
+  const mine = ++turn, { c, i } = where(); await dress(c); if (c && !app.querySelector('h1')) document.documentElement.dataset.course = c.id; if (c && i >= 0) document.documentElement.dataset.prize = (c.prize === false ? ['none'] : c.prize || ['bead', 'beads']).join(); const page = !c ? front.home() : i < 0 ? await front.course(c, crumbs(['Courses', '#home'])) : await station(c, i);
   if (mine !== turn) return;                                 // someone clicked on before this loaded
   document.documentElement.dataset.course = c?.id || ''; if (c && i >= 0) document.documentElement.dataset.deep = 1; else delete document.documentElement.dataset.deep; app.replaceChildren(...page);
   if (!c) front.lively().catch((e) => console.warn('3D home page', e)); else if (i < 0) front.markReady(c).catch((e) => console.error(e));

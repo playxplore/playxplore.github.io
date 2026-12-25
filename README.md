@@ -83,7 +83,7 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 ## The films
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
-The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm, and new ones have no music, only the voice and quiet effects (`films/quiet.mjs`).
+The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm and have no music, only the voice and quiet effects (`films/quiet.mjs`).
 
 Films with `"look": "night"` share one style: dark sets, pools of light, a slow camera. Its ready-made parts (cork board, paper slips,
 beads, threads, lamps, labels, camera moves) are in `films/cinema.js`. Real GPT-2 numbers used in films are in `films/real.js`. The RAG films (`rag-…`) have a set of their own, `films/chart.js`, with the models of the games. Paradee reads them: `SET=rag SPEED=0.93 node films/paradee.mjs recipe` instead of `voice.py`. To make one you need
@@ -97,13 +97,13 @@ node films/make.mjs problem
 ```
 
 The films of course 1 play inside the moon base of its level map. `films/lunar.js` is the engine (painted rooms with depth, the robot as a puppet, light, signs), `films/scenes/moon-<level>.js`
-what happens in each film, `films/lunar.py` composes the music. The real numbers are in `films/scenes/moon-data.js`, copied from `data/`. The paintings (`films/assets/moon/`) aren't in this repo; Raunak has them.
+what happens in each film, `films/lunar-sound.mjs` puts the voice and the quiet effects under the pictures. The real numbers are in `films/scenes/moon-data.js`, copied from `data/`. The paintings (`films/assets/moon/`) aren't in this repo; Raunak has them.
 Ghanshyam's earlier films of levels 5 to 11 are in `films/space/`.
 
 ```
-node films/lunar.mjs attention && python films/lunar.py attention
+node films/lunar.mjs attention
 npx hyperframes render films -c moon-attention.html -o films/out/moon-attention_hd.mp4 --quality high
-node films/lunar-web.mjs attention
+node films/lunar-web.mjs attention && node films/lunar-sound.mjs attention
 ```
 
 The films of course 3 (`learn-…`) are drawn with the lessons' own code, so they have the same leaves, flowers and machines. `films/forest/kit.js` has the

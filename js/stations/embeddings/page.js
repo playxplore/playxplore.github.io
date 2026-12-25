@@ -27,7 +27,7 @@ export async function build(root) {
     block('“scared”, as GPT-2 keeps it', `These are the first ${first.numbers.length} of the ${data.width} numbers GPT-2 keeps for “${first.word}”. Nobody chose them: they started random, and GPT-2 adjusted them while it learned.`,
       h('ol', { class: 'numrow', 'aria-label': `The first ${first.numbers.length} numbers for ${first.word}` }, first.numbers.map((n) => h('li', { text: num(n) })), h('li', { class: 'more', text: `… ${data.width - first.numbers.length} more` }))),
 
-    block('Fly through the word map', 'Every bead is a word, placed by its list of numbers. Words used in similar ways sit together. Turn the map, and tap a word to pull threads to its closest neighbours.', wordMap(data.map)),
+    block('Fly through the word map', 'Every dot is a word, placed by its list of numbers. Words used in similar ways sit together. Turn the map, and tap a word to pull threads to its closest neighbours.', wordMap(data.map)),
     h('div', { class: 'block' }, odd(data.odd)),
 
     block('Our sentence’s words, and their neighbours', 'The closest whole words to three words from our sentence, searched among all of GPT-2’s tokens that are whole lowercase words. The number is how close they are: 1 means the vectors point in the same direction.',

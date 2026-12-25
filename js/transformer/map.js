@@ -16,19 +16,19 @@ const jump = (target, block = 'center') => {
 };
 const lock = '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
 const back = (href, label) => h('a', { class: 'tf-back', href, 'aria-label': label, title: label }, '←');
-const number = (i) => String(i + 1).padStart(2, '0'), many = (n, one) => `${n} ${n === 1 ? one : `${one}s`}`;
+const number = (i) => String(i + 1).padStart(2, '0');
 const src = (name) => `art/moon/${name}.webp`;
 
-export function chart({ c, seen, next, opened, beadsOf, total, boss, days }) {
+export function chart({ c, seen, next, opened, boss, days }) {
   const n = opened(c.stations), levels = [...c.stations, boss], here = next || (boss.open ? boss : c.stations.at(-1)), first = c.stations[0];
   const info = h('dialog', { class: 'tf-info', 'aria-label': 'About this course' },
     h('button', { 'aria-label': 'Close', onclick: (e) => e.target.closest('dialog').close() }, '×'),
     h('h2', {}, 'About this course'), h('p', {}, `${c.sentence} ___`), h('p', {}, c.intro),
-    h('b', {}, 'Each game awards up to three beads.'), days > 1 && h('p', {}, `${days} days in a row.`), h('p', { class: 'small' }, 'The moon base was painted with an AI, Nano Banana. Our own code makes it move.'));
+    days > 1 && h('p', {}, `${days} days in a row.`), h('p', { class: 'small' }, 'The moon base was painted with an AI, Nano Banana. Our own code makes it move.'));
 
   /* ---------- the rooms ---------- */
   const rooms = levels.map((s, i) => {
-    const end = s === boss, now = s === here && !boss.won, locked = end && !boss.open, done = end ? !!boss.won : seen(s), beads = end ? boss.won : beadsOf(s.id), most = end ? 3 : (s.games?.length || 1) * 3;
+    const end = s === boss, now = s === here && !boss.won, locked = end && !boss.open, done = end ? !!boss.won : seen(s);
     const status = locked ? 'Locked' : now ? (n ? 'Continue' : 'Start here') : done ? 'Visited' : '';
     const picture = end ? 'core' : s.id, img = h('img', { src: src(picture), srcset: `${src(`${picture}-s`)} 720w, ${src(picture)} 1200w`, sizes: '(max-width: 760px) 108vw, 57vw', width: 1200, height: 900, alt: '', loading: i > 1 ? 'lazy' : null, decoding: 'async', draggable: 'false' });
     const canvas = h('canvas', { class: 'mo-live' });
@@ -36,7 +36,7 @@ export function chart({ c, seen, next, opened, beadsOf, total, boss, days }) {
       h('span', { class: 'mo-cave', 'aria-hidden': true }, img, canvas),
       h('span', { class: 'mo-plate' }, h('span', { class: 'mo-num' }, locked ? art(lock, 'mo-lock') : String(i + 1)),
         h('span', { class: 'mo-text' }, h('b', {}, s.name), h('span', { class: 'mo-teach' }, end ? boss.says : s.teaches),
-          h('span', { class: 'mo-facts' }, status && h('em', {}, status, now && ' →'), beads ? h('span', { class: 'mo-beads', role: 'img', 'aria-label': `${beads} of ${most} beads` }, `${beads} / ${most}`) : null))));
+          h('span', { class: 'mo-facts' }, status && h('em', {}, status, now && ' →')))));
     link.room = { id: picture, canvas, lit: done || now }; return link;
   });
   let at = 0;
@@ -67,7 +67,7 @@ export function chart({ c, seen, next, opened, beadsOf, total, boss, days }) {
     h('div', { class: 'tf-bar no-voice' }, back('#home', 'All courses'), h('b', { class: 'tf-name' }, c.name),
       h('button', { class: 'tf-about', 'aria-label': 'About this course', onclick: () => info.showModal() }, 'i'),
       h('button', { class: 'tf-progress', onclick: () => jump(rooms[levels.indexOf(here)]), title: 'Find my level' }, `${n} / ${c.stations.length} visited`),
-      h('span', { class: 'tf-score', title: 'Beads earned' }, many(total, 'bead')), menu),
+      menu),
     map];
 }
 

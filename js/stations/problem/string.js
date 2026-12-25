@@ -76,5 +76,5 @@ export function string(sentence) {
     for (const ev of ['pointerup', 'pointercancel']) c.addEventListener(ev, () => { held = target = null; c.style.cursor = ''; });
   }
   return h('div', { class: 'panel' }, h('div', { class: 'modes', role: 'group', 'aria-label': 'Which kind of model' }, modes), box, read, knob,
-    h('p', { class: 'small', text: 'Grab a bead and pull it. This picture is simplified: real older models don’t lose exactly the same share at every word, but the longer ago a word was, the harder it was to keep.' }));
+    h('p', { class: 'small', text: 'Grab a word and pull it. This picture is simplified: real older models don’t lose exactly the same share at every word, but the longer ago a word was, the harder it was to keep.' }));
 }

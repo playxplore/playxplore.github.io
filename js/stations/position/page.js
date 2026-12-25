@@ -20,7 +20,7 @@ export async function build(root) {
     flow: [
       { title: 'In: words', text: 'Each one is a list of numbers. Nothing says who came first.', pic: svg('Three words side by side', row(85, ['dog', 'bites', 'man'])) },
       { title: 'What happens: add the place', text: 'Every place has its own list of numbers. It’s added to the word’s list.', pic: svg('Each word gets a place number', [62, 160, 258].map((x) => thread(`M${x},118V58`, 4, C.gold)), row(48, ['dog', 'bites', 'man']), ['1', '2', '3'].map((n, i) => bead(62 + i * 98, 124, n, { f: C.gold, w: 40 }))) },
-      { title: 'Out: words that know their place', text: 'One list now holds both: which word it is, and where it stands.', pic: svg('Beads on a thread in order', thread('M0,85H320'), ['dog 1', 'bites 2', 'man 3'].map((w, i) => bead(56 + i * 104, 85, w, { w: 88, f: C.cyan }))) }],
+      { title: 'Out: words that know their place', text: 'One list now holds both: which word it is, and where it stands.', pic: svg('Words on a thread in order', thread('M0,85H320'), ['dog 1', 'bites 2', 'man 3'].map((w, i) => bead(56 + i * 104, 85, w, { w: 88, f: C.cyan }))) }],
   }),
   h('div', { class: 'block' }, swap(d)),
   block('What position numbers look like', `Nobody designed these numbers. GPT-2 learned them. Each dot below is one place in a text, from place 1 (pink) to place 1,021 (gold), and we show every fourth one. Places close together in a text have ended up close together here. Place 1 sits a little apart from the rest. Turn it around.`, helix(d)),
