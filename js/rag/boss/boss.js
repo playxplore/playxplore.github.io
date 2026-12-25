@@ -9,7 +9,6 @@ import { voice, speak, stop, unlock } from '../../lib/voice.js';
 // says a text of the boss aloud, once it's on the page
 const aloud = (find) => queueMicrotask(() => { const x = find(); if (voice.on && x) speak(x); });
 import { sfx } from '../../lib/sfx.js';
-import { beads } from '../../lib/game.js';
 import { bench } from '../../lib/bench.js';
 import * as props from '../props.js';
 import { DUSK } from '../day.js';
@@ -45,7 +44,7 @@ export async function fight({ from = null } = {}) {
   };
   const won = async () => {
     stopGame(); saved = null; const n = st.bad + st.hints, k = n <= 5 ? 3 : n <= 13 ? 2 : 1, sec = Math.round(st.time); progress.bead(ID, k); how.replaceChildren(); hint.style.visibility = 'hidden'; tell('**Every visitor has a true answer.** Look at the lighthouse!', 'good'); isle.beam(1); play('finale'); for (let i = 0; i < 6; i++) { if (gone) return; arena.burst((Math.random() - 0.5) * 9 * w.S, (1 + Math.random() * 3) * w.S, 60, [0xffc21d, 0x35e0b8, 0xff2f50, 0xfff0c0][i % 4], 6); await wait(calm() ? 200 : 480); } if (gone) return; aloud(() => WIN);
-    card(h('h2', { text: 'The light is on. You built a RAG system!' }), P('The whole island is awake, and every visitor gets a true answer. You beat the final boss.'), beads(k), h('p', { class: 'rb-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes, ${st.bad} ${st.bad === 1 ? 'miss' : 'misses'}, ${st.hints} ${st.hints === 1 ? 'hint' : 'hints'}` }), h('details', {}, h('summary', { text: 'Your machine, part by part' }), h('ol', {}, [...ROUNDS, CORE].map((r) => h('li', {}, h('a', { href: `#rag/${r.id}`, text: r.part }), `: ${r.learned}`)))), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn go', text: 'Finish', onclick: () => box.close() }), h('button', { type: 'button', class: 'btn', text: 'Build it again', onclick: () => { box.close(); fight(); } })));
+    card(h('h2', { text: 'The light is on. You built a RAG system!' }), P('The whole island is awake, and every visitor gets a true answer. You beat the final boss.'), h('p', { class: 'rb-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes, ${st.bad} ${st.bad === 1 ? 'miss' : 'misses'}, ${st.hints} ${st.hints === 1 ? 'hint' : 'hints'}` }), h('details', {}, h('summary', { text: 'Your machine, part by part' }), h('ol', {}, [...ROUNDS, CORE].map((r) => h('li', {}, h('a', { href: `#rag/${r.id}`, text: r.part }), `: ${r.learned}`)))), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn go', text: 'Finish', onclick: () => box.close() }), h('button', { type: 'button', class: 'btn', text: 'Build it again', onclick: () => { box.close(); fight(); } })));
   };
   if (from != null) { window.boss = { g, w, st, isle, get game() { return game; } }; saved = { ring: from, bad: 0, hints: 0, time: 0 }; }      // only on your own computer: for testing
   const old = saved && saved.ring > 0 ? saved : null; if (old) { st.ring = old.ring; for (let i = 0; i < Math.min(7, old.ring); i++) isle.light(i); } hud();

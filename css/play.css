@@ -40,9 +40,6 @@ main { min-height: calc(100vh - 134px); min-height: calc(100dvh - 134px); } .foo
 b.gap { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 600; border-radius: 99px; padding: 0 18px; min-width: 64px; text-align: center; line-height: 1.5; }
 .after { margin-top: 20px; min-height: 130px; }
 .result { padding: 12px 0; outline: none; } .result h3 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0; font-weight: 800; }
-.beads { display: flex; margin: 22px 0; } .beads i { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--line); margin-right: 14px; position: relative; background: #fff; }
-.beads i:not(:last-child)::after { content: ''; position: absolute; left: 100%; top: 50%; width: 20px; height: 4px; margin: -2px 0 0 2px; background: var(--red); }
-.beads .won { background: var(--gold); border-color: var(--gold); }
 
 .opt { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 16px; min-height: 50px; text-align: left; color: var(--ink); }
 .opt:hover:not(:disabled) { border-color: var(--ink); } .opt:disabled { cursor: default; }
@@ -54,7 +51,6 @@ b.gap { display: inline-block; background: var(--gold); color: var(--ink); font-
 @media (max-width: 560px) { .game-head, .game-body { padding-left: 18px; padding-right: 18px; } .game { margin: 0 -8px; } .tools { gap: 0; padding: 0 5px; } .sound span { display: none; } .sound { min-width: 44px; justify-content: center; } }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .opt, .slot { transition: background .15s, border-color .15s, transform .12s; } .btn:active, .opt:active:not(:disabled), .slot:active { transform: scale(.97); }
-  .beads .won { animation: land .45s cubic-bezier(.2, 1.4, .4, 1) backwards; } .beads .won:nth-child(2) { animation-delay: .15s; } .beads .won:nth-child(3) { animation-delay: .3s; }
   @keyframes land { from { transform: translateY(-40px); opacity: 0; } }
 }
 

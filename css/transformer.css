@@ -124,7 +124,6 @@
 [data-course=transformer] .slot {border-color:#8685ba}
 [data-course=transformer] .slot.full {border-color:#e3a72c; background:#fff6dc}
 [data-course=transformer] .next {justify-content:space-between; border-top:2px dashed #b0b4df; padding-top:24px}
-[data-course=transformer] .beads .won {background:radial-gradient(circle at 30% 25%,white,#ffdc4e 27%,#fa8a0c 72%)}
 .switch {display:inline-flex; flex-wrap:wrap; border-radius:12px; background:#e6e5fa; padding:4px; gap:4px}
 .switch button {background:none; border:0; font-weight:600; font-size:16px; padding:10px 14px; border-radius:9px}
 .switch [aria-pressed=true] {background:#36317d; color:white}

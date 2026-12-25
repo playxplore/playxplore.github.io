@@ -4,18 +4,18 @@ import { train, trainLength } from './paint.js';
 import { noise, layers } from './paint.js';
 
 const n = noise(31), whole = (t) => t.replace(/ (\S+)$/, '\u00a0$1');
-export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, boss, tickets, days, goOn }) {
+export async function chart({ c, h, crumbs, seen, next, opened, boss, days, goOn }) {
   const done = opened(c.stations), more = next || !c.stations.some((s) => s.soon), [to, text] = goOn(c), levels = [];
   const here = next || (boss.open ? boss : c.stations.findLast(seen));      // where the small train stands
   const stop = (s, i, k) => {
-    const end = s === boss, now = s === here, been = end ? boss.won : seen(s), state = now ? 'now' : been ? 'done' : 'todo', won = end ? boss.won : beadsOf(s.id);
-    const a = h('a', { class: 'rw-board', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('i', { 'aria-hidden': 'true' }, been ? '✓' : String(i + 1)), h('span', {}, h('b', {}, h('span', { class: 'rw-hide' }, `Level ${i + 1}: `), s.name), h('span', { class: 'rw-teach' }, whole(end ? boss.says : s.teaches)), now ? h('em', {}, done ? 'You’re here' : 'Start here') : null, won ? h('em', {}, tickets(won)) : null)), li = h('li', { class: `${state} ${k % 2 ? 'left' : 'right'}${end ? ' end' : ''}` }, a);
+    const end = s === boss, now = s === here, been = end ? boss.won : seen(s), state = now ? 'now' : been ? 'done' : 'todo';
+    const a = h('a', { class: 'rw-board', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('i', { 'aria-hidden': 'true' }, been ? '✓' : String(i + 1)), h('span', {}, h('b', {}, h('span', { class: 'rw-hide' }, `Level ${i + 1}: `), s.name), h('span', { class: 'rw-teach' }, whole(end ? boss.says : s.teaches)), now ? h('em', {}, done ? 'You’re here' : 'Start here') : null, been && !now ? h('em', {}, end ? 'Won' : 'Visited') : null)), li = h('li', { class: `${state} ${k % 2 ? 'left' : 'right'}${end ? ' end' : ''}` }, a);
     levels.push({ li, a, now }); return li;
   };
   let from = 0;
   const parts = c.sections.map(([name, count], q) => { const first = from; from += count; const list = c.stations.slice(first, from); if (q === c.sections.length - 1) list.push(boss); return h('section', {}, h('h2', {}, h('small', {}, `Part ${q + 1}`), name), h('ol', { start: first + 1 }, list.map((s, j) => stop(s, first + j, j)))); });
   const head = h('header', { class: 'rw-head' }, h('h1', {}, c.name), h('p', { class: 'rw-ask' }, `“${c.ask}”`), h('p', { class: 'lede' }, c.intro), h('a', { class: 'btn go', href: done ? to : `#${c.id}/${c.stations[0].id}` }, done && more ? text : 'Start with level 1'),
-    done || total ? h('p', { class: 'rw-log' }, `${done} of ${c.stations.length} levels opened, ${tickets(total)} collected.${days > 1 ? ` ${days} days in a row.` : ''}`) : null);
+    done ? h('p', { class: 'rw-log' }, `${done} of ${c.stations.length} levels opened.${days > 1 ? ` ${days} days in a row.` : ''}`) : null);
   const last = h('div', { class: 'rw-end', 'aria-hidden': 'true' }), hang = h('div', { class: 'rw-hang no-voice' }, parts, last), back = h('div', { class: 'rw-land', 'aria-hidden': 'true' }), cars = h('div', { class: 'rw-train' }), air = h('div', { class: 'rw-air', 'aria-hidden': 'true' }, cars);      // air: cuts off what is outside of the page
   let old = '', off = null;
   const draw = () => {

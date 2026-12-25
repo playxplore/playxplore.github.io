@@ -7,7 +7,7 @@ import { DONE, NEVER, carryOut, limits, ICE, LAST, NOTES, go, RIGHTS, REHEARSAL,
 const NAMES = ['The order', 'The limits', 'The notes', 'The freedom', 'The rehearsal', 'The night'], state = (rows) => h('ul', { class: 'ag-state' }, rows.map(([name, v, ok]) => h('li', { class: ok ? 'ok' : 'no' }, name, h('b', { text: v }))));
 const set = (name, list, first, pick) => h('div', { class: 'ag-set' }, h('b', { text: name }), chips(name, list, first, pick));
 export const fight = (place) => place.replaceChildren(game({
-  id: 'station-boss', title: 'One night for Station 4', how: 'Six lamps, one for each part of your agent. A lamp turns green when the part really works. You have as many tries as you like, but mistakes cost points.',
+  id: 'station-boss', title: 'One night for Station 4', how: 'Six lamps, one for each part of your agent. A lamp turns green when the part really works. You have as many tries as you like.',
   start(g) {
     const f = frame(g, 6), lamps = NAMES.map((n) => h('li', {}, h('i'), h('span', { text: n }))), says = () => h('div', { class: 'ag-said', role: 'status' }); g.body.prepend(h('ol', { class: 'ag-lamps', 'aria-label': 'The six lamps' }, lamps)); let bad = 0, here = 0, room = 0;
     const count = () => f.tell(bad ? `${bad} ${bad === 1 ? 'mistake' : 'mistakes'}` : 'No mistakes yet'), part = (n, text) => { room = n; here = 0; f.part(n, text); lamps.forEach((l, i) => { l.className = i < n - 1 ? 'go' : i === n - 1 ? 'on' : ''; }); count(); };

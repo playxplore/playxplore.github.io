@@ -1,5 +1,5 @@
 // The final boss: opens after a perfect interview. You build a working Transformer, part by part, from everything in the course.
-// No clock and no game over: a test run that goes wrong shows you what's wrong. Fewer of them give more beads.
+// No clock and no game over: a test run that goes wrong shows you what's wrong.
 import { h, P, calm } from '../lib/ui.js';
 import { load } from '../lib/data.js';
 import { progress } from '../lib/progress.js';
@@ -9,7 +9,6 @@ import { voice, speak, stop, unlock } from '../lib/voice.js';
 // says a text of the boss aloud, once it's on the page
 const aloud = (find) => queueMicrotask(() => { const x = find(); if (voice.on && x) speak(x); });
 import { sfx } from '../lib/sfx.js';
-import { beads } from '../lib/game.js';
 import { ROUNDS, CORE } from './rounds.js';
 
 const ID = 'interview-boss', wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -64,7 +63,7 @@ export async function fight({ from = null } = {}) {
   const won = async () => {
     st.on = false; w.active(false); saved = null; const n = st.bad + st.hints, k = n <= 6 ? 3 : n <= 15 ? 2 : 1, sec = Math.round(st.time); progress.bead(ID, k); tell('**“… because it was too scared.”**', 'good'); hint.hidden = true; stop(); play('power');
     for (let i = 1; i <= 12; i++) { arena.from((i % 2 ? -1 : 1) * 2 * w.S, B.t); arena.pulse(i / 12); await wait(calm() ? 90 : 150); if (gone) return; } quiet(); work.hidden = true; tell(''); play('finale'); await arena.finish('YOU DID IT'); if (gone) return; aloud(() => WIN);
-    card(h('h2', { text: 'It works. You built a Transformer!' }), P('Every part, in the right order, with your own hands. You beat the final boss.'), beads(k), h('p', { class: 'b-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes · ${st.bad} ${st.bad === 1 ? 'miss' : 'misses'} · ${st.hints} ${st.hints === 1 ? 'hint' : 'hints'}` }), h('details', {}, h('summary', { text: 'Your machine, part by part' }), h('ol', { class: 'b-list' }, [...ROUNDS, CORE].map((r) => h('li', {}, h('a', { href: `#transformer/${r.id}`, text: r.part }), `: ${r.learned}`)))), h('div', { class: 'b-row' }, h('button', { type: 'button', class: 'b-chip red big', text: 'Finish', onclick: () => box.close() }), h('button', { type: 'button', class: 'b-chip big', text: 'Build it again', onclick: () => { box.close(); fight(); } })));
+    card(h('h2', { text: 'It works. You built a Transformer!' }), P('Every part, in the right order, with your own hands. You beat the final boss.'), h('p', { class: 'b-small', text: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} minutes · ${st.bad} ${st.bad === 1 ? 'miss' : 'misses'} · ${st.hints} ${st.hints === 1 ? 'hint' : 'hints'}` }), h('details', {}, h('summary', { text: 'Your machine, part by part' }), h('ol', { class: 'b-list' }, [...ROUNDS, CORE].map((r) => h('li', {}, h('a', { href: `#transformer/${r.id}`, text: r.part }), `: ${r.learned}`)))), h('div', { class: 'b-row' }, h('button', { type: 'button', class: 'b-chip red big', text: 'Finish', onclick: () => box.close() }), h('button', { type: 'button', class: 'b-chip big', text: 'Build it again', onclick: () => { box.close(); fight(); } })));
   };
 
   if (from != null) window.boss = { g, w, st, get game() { return game; } };      // only on your own computer: for testing

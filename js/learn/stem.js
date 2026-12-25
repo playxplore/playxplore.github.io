@@ -9,11 +9,11 @@ import { monstera } from './monstera.js';
 const art = (h, html, cls) => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = html; return s; };
 const PICK = [3, 62, 120, 14, 77, 108, 33, 86, 131, 18, 95, 143, 117];      // which flower grows at which level: every third one is a setosa
 
-export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, boss, seeds, days, goOn }) {
+export async function chart({ c, h, crumbs, seen, next, opened, boss, days, goOn }) {
   const { flowers } = await load('iris'), n = opened(c.stations), here = Math.max(next ? c.stations.indexOf(next) : -1, c.stations.findLastIndex(seen)), more = next || !c.stations.some((s) => s.soon), levels = [];      // here: how far the liana is awake
   const [to, text] = more ? goOn(c) : [`#${c.id}/${c.stations[here].id}`, `Go back to level ${here + 1}`];
   const stop = (s, i) => {
-    const end = s === boss, now = end ? boss.open && !next : s === next, done = end ? boss.won : seen(s), state = now ? 'now' : done ? 'done' : 'todo', b = end ? boss.won : beadsOf(s.id), words = h('span', { class: 'gh-text' }, h('b', {}, h('i', {}, String(i + 1)), s.name), h('span', { class: 'gh-teach' }, end ? boss.says : whole(s.teaches)), now ? h('em', {}, n ? 'You’re here' : 'Start here') : b ? h('em', {}, seeds(b)) : null);
+    const end = s === boss, now = end ? boss.open && !next : s === next, done = end ? boss.won : seen(s), state = now ? 'now' : done ? 'done' : 'todo', words = h('span', { class: 'gh-text' }, h('b', {}, h('i', {}, String(i + 1)), s.name), h('span', { class: 'gh-teach' }, end ? boss.says : whole(s.teaches)), now ? h('em', {}, n ? 'You’re here' : 'Start here') : done ? h('em', {}, end ? 'Won' : 'Visited') : null);
     const leaf = art(h, '', 'gh-leafed'), li = h('li', { class: `${state}${i % 2 ? ' left' : ''}` }, h('a', { class: 'gh-stop', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, leaf, words));
     levels.push({ li, leaf, words, state, f: flowers[PICK[i]], i }); return li;
   };
@@ -21,7 +21,7 @@ export async function chart({ c, h, crumbs, seen, next, opened, beadsOf, total, 
   const parts = c.sections.map(([name, count], k) => { const first = from; from += count; const list = c.stations.slice(first, from); if (k === c.sections.length - 1) list.push(boss); return h('section', {}, h('h2', {}, name), h('ol', { start: first + 1 }, list.map((s, j) => stop(s, first + j)))); });
   const head = h('header', { class: 'gh-head' },
     h('div', {}, h('h1', {}, c.question), h('p', { class: 'lede' }, c.intro), h('a', { class: 'btn go', href: n ? to : `#${c.id}/${c.stations[0].id}` }, n ? text : 'Start learning'),
-      h('p', { class: 'gh-log' }, `${n} of ${c.stations.length} flowers open, ${seeds(total)} collected.${days > 1 ? ` ${days} days in a row.` : ''}`)),
+      h('p', { class: 'gh-log' }, `${n} of ${c.stations.length} flowers open.${days > 1 ? ` ${days} days in a row.` : ''}`)),
     h('figure', {}, art(h, plate(flowers[120]), 'gh-plate'), h('figcaption', {}, h('b', {}, c.ask), ' You’ll soon be able to say, and to teach a machine to say it.')));
   const vine = art(h, '', 'gh-vine'), hang = h('div', { class: 'gh-hang no-voice' }, art(h, monstera(), 'mo-box'), vine, parts), back = art(h, '', 'gh-wild');
   let old = '';

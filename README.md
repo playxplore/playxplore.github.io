@@ -71,7 +71,7 @@ To start a station, fill in `build(root)` in its file and set `ready` to `true`.
 its page is in `js/stations/problem/`. Its parts:
 
 ```js
-game({ id, title, how, start({ body, right, wrong, finish }) {} })   // finish(beads 1 to 3, headline, what it taught)
+game({ id, title, how, start({ body, right, wrong, finish }) {} })   // finish(how well it went, 1 to 3: only the sound tells; headline; what it taught)
 film('problem', 'The problem', 33)                                   // plays film/problem.mp4, with captions
 questions('problem', [{ q, pic, o: ['...'], a: 0, why }])            // a: index of the right answer
 ```
