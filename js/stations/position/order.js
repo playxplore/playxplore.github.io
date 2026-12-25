@@ -5,7 +5,7 @@ import { game } from '../../lib/game.js';
 const times = (t) => (t < 1.05 ? '' : t < 10 ? `${t.toFixed(1)} times` : t < 1e6 ? `${Math.round(t).toLocaleString('en-US')} times` : t < 1e9 ? `${Math.round(t / 1e6)} million times` : t < 1e12 ? `${Math.round(t / 1e9)} billion times` : t < 1.5e12 ? 'about a trillion times' : `${Math.round(t / 1e12).toLocaleString('en-US')} trillion times`);
 const OURS = '01234';      // the sentence as we wrote it; GPT-2 may like another good order better
 export const order = (rounds) => game({
-  id: 'position-order', title: 'Put the beads back',
+  id: 'position-order', title: 'Put the words back',
   how: 'The thread broke. Tap the words in the order that makes the best sentence. GPT-2 has rated all 120 possible orders.',
   start({ body, finish, right, wrong }) {
     let at = 0, points = 0;

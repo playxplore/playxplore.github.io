@@ -5,14 +5,14 @@ import { game } from '../../lib/game.js';
 import { sfx } from '../../lib/sfx.js';
 
 // a finger that slices would scroll the page, so on a phone you tap
-const HELP = `Tap the first bead that’s made up${matchMedia('(pointer: coarse)').matches ? '' : ', or slice through the thread in front of it'}. If all of it is true, leave the thread whole.`;
+const HELP = `Tap the first word that’s made up${matchMedia('(pointer: coarse)').matches ? '' : ', or slice through the thread in front of it'}. If all of it is true, leave the thread whole.`;
 export const facts = (rounds) => game({
   id: 'machine-facts', title: 'Fact or made up?',
   how: 'GPT-2 finishes each sentence, always taking its favourite next piece. It sounds sure every time. **Cut the thread** where it starts making things up.',
   start({ body, right, wrong, finish }) {
     const order = shuffle(rounds), most = rounds.length * 2; let at = 0, points = 0, asked = false, table = null;
     const hud = h('p', { class: 'hud' }), line = h('p', { class: 'line bench-goal' }), say = h('p', { class: 'say', role: 'status' }), fx = sfx();
-    const box = h('div', { class: 'bench low', tabindex: 0, role: 'application', 'aria-label': 'GPT-2’s words as beads on a thread. Tap a bead to cut the thread in front of it. With the keyboard: move with the arrow keys and press space.' });
+    const box = h('div', { class: 'bench low', tabindex: 0, role: 'application', 'aria-label': 'GPT-2’s words on a thread. Tap a word to cut the thread in front of it. With the keyboard: move with the arrow keys and press space.' });
     const go = btn('It’s all true', () => (asked ? judge(-1) : at < order.length ? ask() : done()), 'go'), tell = (t) => say.replaceChildren(...P(t).childNodes);
     body.replaceChildren(hud, line, box, h('div', { class: 'row bench-row' }, say, go)); go.disabled = true; tell('Loading …');
 

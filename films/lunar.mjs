@@ -1,6 +1,6 @@
-// Writes the page of a Transformer film (films/moon-<level>.html): the two canvases, the voice, the music and the sounds as timed tags. And its captions.
+// Writes the page of a Transformer film (films/moon-<level>.html): the two canvases, the voice and the sounds as timed tags (no music, see GUIDE.md). And its captions.
 //   node films/lunar.mjs problem attention     then: npx hyperframes render films -c moon-problem.html -o films/out/moon-problem_hd.mp4
-// What Paradee says is in films/scripts.json, what happens is in films/scenes/moon-<level>.js, the engine is films/lunar.js, the music films/lunar.py.
+// What Paradee says is in films/scripts.json, what happens is in films/scenes/moon-<level>.js, the engine is films/lunar.js. Its sound: films/lunar-sound.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), A = path.join(HERE, 'assets'), read = (f) => JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8')), times = read('assets/voice/times.json'), sfx = read('assets/sfx/lengths.json'), scripts = read('scripts.json'), f = (n) => +n.toFixed(3);
 for (const [from, to] of [['vendor/three/three.module.js', 'three.module.js'], ['vendor/three/three.core.js', 'three.core.js'], ...fs.readdirSync(path.join(HERE, '../fonts')).filter((x) => /harbour|outfit/.test(x) && x.endsWith('.woff2')).map((x) => [`fonts/${x}`, x])]) fs.copyFileSync(path.join(HERE, '..', from), path.join(A, to));
@@ -20,7 +20,6 @@ html, body { margin: 0; background: #05060f; } #root { position: relative; width
 <script src="assets/gsap.min.js"></script></head>
 <body><div id="root" data-composition-id="${id}" data-start="0" data-duration="${f(total)}" data-width="1920" data-height="1080">
 <canvas id="set" width="1920" height="1080" data-layout-ignore></canvas><canvas id="fx" width="1920" height="1080" data-layout-ignore></canvas>
-<audio id="music" src="assets/music/${id}.wav" data-start="0" data-duration="${f(total)}" data-track-index="11" data-volume="0.5"></audio>
 ${voice.join('\n')}
 ${sounds.join('\n')}
 </div>

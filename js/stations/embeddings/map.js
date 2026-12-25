@@ -12,7 +12,7 @@ export function wordMap(map) {
   const legend = h('ul', { class: 'legend' }, groups.map((g, i) => h('li', {}, h('i', { style: `background:${CSS[i]}` }), g)));
   let choose = () => {};
   const say = (i) => {
-    if (i == null) { read.textContent = 'Tap a bead, or pick a word, to see its closest words on the map.'; return; }
+    if (i == null) { read.textContent = 'Tap a word, or pick one, to see its closest words on the map.'; return; }
     const w = words[i];
     read.replaceChildren(`Closest to “${w.w}” among the 64 words on this map: `, ...w.near.flatMap((j, k) => [k ? ', ' : '', h('b', { text: words[j].w })]), '. (Worked out from all 768 numbers. Among all of GPT-2’s words there can be closer ones; see below.)');
   };

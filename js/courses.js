@@ -12,10 +12,11 @@ import { STATIONS as NEWS } from './news/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
+// prize: what a game gives, one to three of them (['shell', 'shells']). false: this course has no points
 // boss: stop 13, after the interview. key opens it (lib/progress.js), won is where its beads are saved. Its page is boss.js in the course's folder.
 export const COURSES = [
   {
-    id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
+    id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css', prize: false,                       // its address: #transformer, and #transformer/<station> for a station
     name: 'How a Transformer works',
     line: 'Find out how AI picks its next word.',      // under the name on the home page. Its 3D picture there: js/home/transformer.js
     cover: { src: 'film/attention.jpg', alt: 'A big lamp in a cave shines on words. A thick golden thread runs from “it” to “animal”.' },

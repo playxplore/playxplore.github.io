@@ -96,7 +96,7 @@ export const CLEAR = {
 - **Three parts,** from easy to hard. After a mistake, say what happened and why, and let people try again.
 - **The instruction (`how`) names the concept:** "The first round is blocking code: you have to hold the pot. The second round is async: your hands are free."
 - **The takeaway at the end** is one or two sentences in the real words, good enough for an interview.
-- One to three points for each game. Touch, mouse and keyboard all work, and nothing depends on colour alone.
+- One to three points for each game, or none: `prize: false` in `js/courses.js` (Raunak didn't want them in the Transformer course). Touch, mouse and keyboard all work, and nothing depends on colour alone.
 
 ## 5. Films
 

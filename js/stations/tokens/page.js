@@ -35,7 +35,7 @@ function tryIt(sentence) {
   }, { rootMargin: '400px' });
   near.observe(area);
   return h('div', { class: 'try' }, h('label', { for: 'tok-text', text: 'Type or paste anything' }), area, count, out,
-    h('p', { class: 'small', text: 'Try your name, a word in another language, an emoji, or a long made-up word. A dashed ◌ bead is only part of a letter: GPT-2 builds rare letters from several such pieces. Up to 600 characters.' }));
+    h('p', { class: 'small', text: 'Try your name, a word in another language, an emoji, or a long made-up word. A dashed ◌ token is only part of a letter: GPT-2 builds rare letters from several such pieces. Up to 600 characters.' }));
 }
 
 export async function build(root) {
@@ -47,7 +47,7 @@ export async function build(root) {
     ...about({ title: 'From text to IDs', text: 'A [[tokenizer]] cuts text into pieces called [[token|tokens]]. Each piece has its own number in GPT-2’s list of 50,257 tokens.',
       movie: ['tokens', 'Tokens', 34], words: ['token', 'tokenizer', 'vocabulary'], flow: FLOW }),
 
-    block('Our sentence, as GPT-2 sees it', `Eleven beads, each with its number. Most words are one token. “didn’t” is cut in two, and a space belongs to the word after it (the small dot).`,
+    block('Our sentence, as GPT-2 sees it', `Eleven tokens, each with its number. Most words are one token. “didn’t” is cut in two, and a space belongs to the word after it (the small dot).`,
       beads(data.sentence, 'Our sentence as GPT-2’s tokens, with their numbers'),
       P('From here on, GPT-2 never sees letters again. It gets eleven numbers: ' + data.sentence.map((t) => t.id).join(', ') + '.', 'small')),
     h('div', { class: 'block' }, chop(data.chop)),
