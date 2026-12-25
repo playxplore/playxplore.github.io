@@ -39,7 +39,7 @@ async function words(c) {
 const sec = (t) => t.split(':').reduce((a, x) => a * 60 + +x, 0), ff = (...a) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...a], { encoding: 'utf8' });
 // what stands in the pictures of a film: the "terms" in films/*.json and films/terms.js, and the words in the code that draws it
 const CLEARS = {}, sources = [], signs = (id) => {
-  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
+  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice', 'films/python']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
   const part = short(id), out = []; for (const [f, t] of sources) { if (f === `${id}.js`) out.push(t); for (const m of t.matchAll(new RegExp(`(?:export (?:const|function) ${part}\\b[\\s\\S]*?(?=\\nexport |$)|["']?\\b${part}["']?: ?(?:\\{[\\s\\S]*?"lines"|\\[\\[.*))`, 'g'))) out.push(m[0]); } return out.join(' ');
 };
 const short = (f) => f.replace(/^[a-z]+-/, '');
@@ -86,10 +86,10 @@ async function opened(c, b, W, H) {
 /* ---------- the voice ---------- */
 async function spoken(c, b) {
   const files = [], walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.js$/.test(e.name) && files.push(path.join(d, e.name)))); walk(at('js', c.folder)); const where = new Map();
-  const take = (t, f) => { for (const w of t.replace(/\$\{[^}]*\}|`[^`]*`|https?:\S+/g, ' ').replace(/\[\[[^|\]]*\|/g, '').match(/\p{L}[\p{L}’'-]*\p{L}/gu) || []) { const k = w.replace(/’/g, "'"); if (!where.has(k)) where.set(k, f); } };
+  const take = (t, f) => { for (const w of t.replace(/\\n|\$\{[^}]*\}|`[^`]*`|https?:\S+/g, ' ').replace(/\[\[[^|\]]*\|/g, '').match(/\p{L}[\p{L}’'-]*\p{L}/gu) || []) { const k = w.replace(/’/g, "'"); if (!where.has(k)) where.set(k, f); } };
   for (const f of files) for (const m of fs.readFileSync(f, 'utf8').matchAll(/'((?:[^'\\\n]|\\.){12,})'|`((?:[^`\\]|\\.){12,})`/g)) { const t = m[1] || m[2]; if (/[a-z],? [a-z]+ [a-z]/i.test(t) && /[.!?:]|[a-z] [a-z]+ [a-z]/i.test(t) && !/[{};=]|=>|<\w|^M[\d -]|\bpx\b|rgba?\(/.test(t.replace(/\$\{[^}]*\}/g, ''))) take(t, path.relative(R, f).replace(/\\/g, '/')); }
   for (const f of fs.readdirSync(at('film')).filter((x) => x.endsWith('.vtt') && c.stations.some((s) => x === `${s.id}.vtt` || x.endsWith(`-${s.id}.vtt`)))) take(read('film', f).split(/\r?\n/).filter((l) => !/-->|WEBVTT/.test(l)).join(' '), `film/${f}`);
-  await b.send('Page.navigate', { url: 'http://localhost:8770/README.md' }); await wait(1200); const list = [...where.keys()].filter((w) => w.length > 3 && !/^[A-Z]{2,5}s?$/.test(w)), found = [];
+  await b.send('Page.navigate', { url: 'http://localhost:8770/README.md' }); await wait(1200); const list = [...where.keys()].filter((w) => (w.length > 3 || /^\p{Lu}\p{Ll}+$/u.test(w)) && !/^[A-Z]{2,5}s?$/.test(w)), found = [];      // short words only if they look like a name (Ana, Mei): py, cm and pm are really spelled
   for (let i = 0; i < list.length; i += 300) found.push(...JSON.parse(await b.js(`const m=await import('/js/lib/speaker.js'),all=new Proxy({},{get:(_,c)=>c}),say=async(t)=>{try{return (await m.sounds(t,'us',all)).ids.slice(1,-1).join('').replace(/[ˈˌ ]/g,'')}catch{return ''}},L=window.L||(window.L=Object.fromEntries(await Promise.all([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(async(c)=>[c,await say(c)])))),o=[];for(const w of ${JSON.stringify(list.slice(i, i + 300))}){const s=await say(w),a=w.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase();if(!s||s===[...a].map((c)=>L[c]).join(''))o.push(w)}return JSON.stringify(o)`) || '[]'));
   for (const w of found) hm(`the voice spells "${w}" letter by letter (${where.get(w)}). Add it to OWN in js/lib/speaker.js`); console.log(`  ${list.length} words listened to`);
 }
