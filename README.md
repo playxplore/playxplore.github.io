@@ -40,6 +40,10 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/news/` | The course "LangChain & LangGraph", in a newspaper glued from paper scraps. `stations.js` is its plan, `house.js` the course page (the house, cut open), `parts.js` and `bits.js` what every level is made of. `stop.js` gives everything its rhythm, twelve pictures a second, and `glue.js` puts pictures together out of scraps |
 | `js/news/board.js`, `vendor/langgraph/` | The board with rooms and tubes, and the real LangGraph that runs it, as one file for the browser. What the language models say was recorded before, with local models: `tools/make_news_talk.py` writes `data/news*.json` |
 | `js/news/boss/` | Its final boss: one night, from 23:10 to five. `night.js` has the eight rooms, and in the end LangGraph runs what the visitor has built |
+| `js/python/` | The course "Python basics", for people who have never programmed, in a red desert with a real python. `stations.js` is its plan, `way.js` the course page (one long python between the stones), `kit.js` what every level is made of, and `desk.js` the place where visitors write and run programs. `snake.js` and `gl.js` draw the python, `stage.js` puts it into the desert, `threads.js` ties names to values. A browser without WebGL shows coloured fields instead of the python |
+| `js/python/py.js`, `vendor/pyodide/` | Real Python 3.14 for this course (Pyodide), in the visitor's browser. `worker.js` keeps it in a thread of its own, so a program that never ends can't freeze the page. `runner.js` watches every line and hands back Python's own error messages |
+| `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
+| `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
@@ -59,7 +63,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
-| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL) |
+| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); Pyodide 314.0.8 (MPL 2.0) with Python 3.14 (PSF licence) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
 Older links such as `#attention` still work.
@@ -177,6 +181,16 @@ SET=paper SPEED=0.93 node films/paradee.mjs tubes
 bash films/paper-render.sh tubes
 node films/paper-web.mjs tubes
 ```
+
+The films of "Python basics" (`python-…`) use the course's own desert and python: `films/python.json` has the words, `films/python/kit.js` and `lesson.js` the big sandstone with the screen, the code on it and the signs, and
+`films/python/part1.js` to `part8.js` say what happens in each film. Everything the screen shows is what real Python answers. They have voice and quiet effects, but no music. With the site running on ports 8770 (voice) and 8771 (pictures):
+
+```bash
+SET=python SPEED=0.93 node films/paradee.mjs hello
+node films/render.mjs python hello
+```
+
+In between, copy the times of the words from `films/assets/voice/times.json` (`python-hello`) to `films/python/times.json` (`hello`). To look at a film without its sound, open `films/python/index.html?film=hello&t=0`.
 
 ## Work together
 
