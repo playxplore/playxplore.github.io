@@ -2,7 +2,10 @@
   "onlysees": {
     "n": 1,
     "title": "What is context engineering?",
-    "terms": ["Context", "Context engineering"],
+    "terms": [
+      "Context",
+      "Context engineering"
+    ],
     "lines": [
       "A customer asks an AI to move two tickets. The AI answers politely, and makes up the price.",
       "It never saw the order or the rules. A model only knows its training, and the text it gets.",
@@ -11,6 +14,57 @@
       "Now the answer is right: six euros.",
       "But don’t put in everything. An outdated rule can make the answer wrong again.",
       "So remember: the smallest set of text that has everything the next step needs."
+    ]
+  },
+  "budget": {
+    "n": 2,
+    "title": "The context window and its budget",
+    "terms": [
+      "Context window",
+      "Token budget"
+    ],
+    "lines": [
+      "A chatbot works well in the morning. In the evening, its answers stop in the middle of a sentence.",
+      "The reason is its context window. That’s the most text a model can take in at once, counted in tokens.",
+      "Everything shares this window: the system prompt, the tools, the data, and the whole message history.",
+      "And the answer needs room in it, too.",
+      "With every message, the history grows, until there’s hardly any room left for the answer.",
+      "So plan a token budget. Give each part a share, and keep room for the answer.",
+      "And count the tokens before you send. If it’s too much, take out what this step doesn’t need."
+    ]
+  },
+  "toomuch": {
+    "n": 3,
+    "title": "Context rot",
+    "terms": [
+      "Context rot",
+      "Distractor"
+    ],
+    "lines": [
+      "Some models can read whole books at once. So why not simply put everything in?",
+      "Because more text can make the answers worse. That’s called context rot.",
+      "We tried it with twenty questions. With only the right note in the context, all twenty answers were right.",
+      "Then we added four similar notes each time: an old value, or the rule for another group. Now only eleven were right.",
+      "Text that looks right, but isn’t, is called a distractor. In our test, it did the most harm.",
+      "How strong context rot is depends on the model. So test it with your own questions.",
+      "And remember: keep what the step needs, and take out what only looks similar."
+    ]
+  },
+  "whatfirst": {
+    "n": 4,
+    "title": "Order: what stands where",
+    "terms": [
+      "Lost in the middle",
+      "Order"
+    ],
+    "lines": [
+      "Does it matter where a fact stands in a long text? We tried it.",
+      "The same twenty questions, the same long text. Only the place of the right note changed.",
+      "With nothing similar around it, the model found the note in every place.",
+      "Then we added four similar notes. At the beginning, nineteen of twenty were right. In the middle ten, at the end only nine.",
+      "In a study from 2023, other models did worst in the middle. That’s called lost in the middle.",
+      "So no place is best for every model. A good start is: rules first, then long documents, and the question last.",
+      "And then test it with your own model."
     ]
   }
 }

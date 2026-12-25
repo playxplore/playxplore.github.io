@@ -40,7 +40,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/news/` | The course "LangChain & LangGraph", in a newspaper glued from paper scraps. `stations.js` is its plan, `house.js` the course page (the house, cut open), `parts.js` and `bits.js` what every level is made of. `stop.js` gives everything its rhythm, twelve pictures a second, and `glue.js` puts pictures together out of scraps |
 | `js/news/board.js`, `vendor/langgraph/` | The board with rooms and tubes, and the real LangGraph that runs it, as one file for the browser. What the language models say was recorded before, with local models: `tools/make_news_talk.py` writes `data/news*.json` |
 | `js/news/boss/` | Its final boss: one night, from 23:10 to five. `night.js` has the eight rooms, and in the end LangGraph runs what the visitor has built |
-| `js/context/` | The course "Context engineering", in a baroque theatre. So far only level 1 is built, and the course is hidden (`#context` opens it). `stations.js` is its plan, `house.js` the course page, `stage.js` the painted stage where the context hangs on ropes, `parts.js` what every level is made of |
+| `js/context/` | The course "Context engineering", in a baroque theatre. So far levels 1 to 4 are built, and the course is hidden (`#context` opens it). `stations.js` is its plan, `house.js` the course page, `stage.js` the painted stage where the context hangs on ropes, `parts.js` what every level is made of |
+| `tools/context_budget.py`, `tools/context_long.py` | The measurements of levels 2 to 4: how a small window fills up, what similar and unrelated notes do to 20 questions, and whether the place in the text matters. `context_samples.py` and `context_prompts.py` record part 2 |
 | `tools/make_context.py`, `tools/context_marks.json` | They record what a real language model on your own computer answers to every possible context in the games, five times each, and write `data/context-*.json`. The marks say which answers are right: Claude read them all |
 | `tools/stage_art.py` | Cuts the paintings of the theatre into pieces for `art/stage/`. The paintings are on Raunak's computer |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
@@ -145,9 +146,7 @@ The films of "Context engineering" (`context-…`) play on the painted stage. `f
 
 ```
 SET=context SPEED=0.93 node films/paradee.mjs onlysees
-node films/context.mjs onlysees
-npx hyperframes render films -c context-onlysees.html -o films/out/context-onlysees_hd.mp4 --quality high --workers 2
-node films/context-web.mjs onlysees
+bash films/context-render.sh onlysees
 ```
 
 The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.

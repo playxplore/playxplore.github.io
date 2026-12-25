@@ -26,7 +26,6 @@ window.__hf.buildReady["${id}"] = (async () => { const [{ shoot }, { default: al
 window.__hf.buildReady["${id}"].catch((e) => { console.error('film ${id}', e.stack || e); window.__broken = String(e.stack || e); });
 </script></body></html>
 `);
-  fs.copyFileSync(path.join(HERE, `${id}.html`), path.join(HERE, 'index.html'));      // HyperFrames looks for one
   const cues = all[key].lines.flatMap((l, i) => { const p = l.match(/[^.?!:]+[.?!:]+/g).map((s) => s.trim()); let k = 0; return p.map((s) => { const a = at[i] + row[i].w[k][1]; k += s.split(/\s+/).length; return `${vtt(a)} --> ${vtt(k < row[i].w.length ? at[i] + row[i].w[k][1] : T.E(i) + 0.22)}\n${s}`; }); });
   fs.mkdirSync(path.join(HERE, 'out'), { recursive: true }); fs.writeFileSync(path.join(HERE, 'out', `${id}.vtt`), `WEBVTT\n\n${cues.join('\n\n')}\n`); fs.writeFileSync(path.join(HERE, 'out', `${id}.times.json`), JSON.stringify({ total, lines: row.map((r, i) => [f(at[i]), f(T.E(i))]) }));
   console.log(id, f(total), 's', at.map(f).join(' '));

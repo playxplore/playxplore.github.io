@@ -46,3 +46,39 @@ export function answers([, list, marks], first = 0) {
 }
 // which run to show first: one that's like most of the others
 export const typical = ([, , marks]) => { const n = {}; for (const m of marks) n[m] = (n[m] || 0) + 1; const most = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; return marks.indexOf(most); };
+
+/* ---------- games ---------- */
+// the frame of a game with several parts: what to do on top, the stage or a drawing on the left (it stays in view), and what you do on the right.
+export function frame({ body, right, wrong, finish }, parts) {
+  const steps = h('ol', { class: 'ce-steps', 'aria-hidden': 'true' }, Array.from({ length: parts }, (_, i) => h('li', { text: String(i + 1) }))), hud = h('p', { class: 'hud' }), say = h('p', { class: 'say' }), left = h('div', { class: 'ce-left' }), side = h('div', { class: 'ce-side' }), box = h('div', { class: 'ce-play' }, left, side); let tries = 0;
+  body.replaceChildren(h('div', { class: 'ce-bar' }, steps, hud), say, box);
+  const f = {
+    left, side, right, wrong, tried: () => { tries++; }, say: (t) => say.replaceChildren(...ticks(P(t)).childNodes),
+    part(n, text) { hud.textContent = `Part ${n} of ${parts}`; [...steps.children].forEach((li, i) => { li.className = i < n - 1 ? 'was' : i === n - 1 ? 'on' : ''; }); f.say(text); left.replaceChildren(); side.replaceChildren(); side.classList.remove('said'); if (n > 1) f.up(); },
+    // the left part stays in view by itself, so it's the place of both that has to come back into the window
+    up() { const at = box.getBoundingClientRect().top; if (at < 0 || at > innerHeight * 0.5) scrollTo({ top: scrollY + at - (innerWidth > 900 ? 14 : 0), behavior: calm() ? 'auto' : 'smooth' }); },
+    // what happened, and why. won: green
+    why(won, head, ...texts) { const el = h('div', { class: `ce-why ${won ? 'won' : ''}`, tabindex: -1, role: 'status' }, h('h3', { text: head }), texts.flat().filter(Boolean).map((t) => ticks(P(t)))); (won ? right : wrong)(); return el; },
+    // few tries are better, but only the sound says so
+    end(few, many, head, lesson) { finish(tries <= few ? 3 : tries <= many ? 2 : 1, head, lesson); },
+  };
+  return f;
+}
+export const loading = async (body, level) => { body.replaceChildren(h('p', { text: 'Loading the answers …' })); try { return await load(level); } catch (e) { console.warn('answers', e); body.replaceChildren(h('p', { text: 'The answers didn’t load. Please reload the page.' })); return null; } };
+// a slider with its value next to it
+export function slider(label, min, max, step, value, show, change) { const out = h('output', { text: show(value) }), input = h('input', { type: 'range', min, max, step, value, 'aria-label': label, 'aria-valuetext': show(value), oninput: () => { const v = +input.value; out.textContent = show(v); input.setAttribute('aria-valuetext', show(v)); change(v); } }), el = h('label', { class: 'ce-slide no-voice' }, h('span', {}, h('b', { text: label }), out), input); el.set = (v) => { input.value = v; out.textContent = show(+input.value); }; el.input = input; return el; }
+
+/* ---------- the window as a bar: what's in it, and how much room is left ---------- */
+// parts: [[kind, name, tokens], …]; kinds: sys, tool, data, hist, msg, answer. max: the size of the window. room: say how much is left for the answer
+export function meter(max, label = 'Context window') {
+  const bar = h('div', { class: 'bar' }), list = h('ul'), sum = h('b'), root = h('div', { class: 'ce-meter no-voice' }, h('p', {}, h('span', { text: label }), sum), bar, list);
+  root.set = (parts, { room = true } = {}) => {
+    const all = parts.reduce((s, p) => s + p[2], 0), wide = Math.max(max, all), over = all > max; root.classList.toggle('over', over); sum.textContent = `${all.toLocaleString('en')} of ${max.toLocaleString('en')} tokens`;
+    bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `${label}: ${all} of ${max} tokens are used`); bar.replaceChildren(...[...parts.map(([kind, , n], i) => h('i', { class: kind, style: `width:${(n / wide) * 100}%` }, n / wide > 0.045 ? h('span', { text: String(i + 1) }) : null)), over ? h('u', { style: `left:${(max / wide) * 100}%` }) : room && all < max ? h('em', { style: `width:${((max - all) / wide) * 100}%` }) : null].filter(Boolean));
+    list.replaceChildren(...[...parts.map(([kind, name, n], i) => h('li', { class: kind }, h('i', { text: String(i + 1) }), h('span', { text: name }), h('b', { text: n.toLocaleString('en') }))), room && h('li', { class: `room ${over ? 'none' : ''}` }, h('i', { text: over ? '!' : '' }), h('span', { text: over ? 'Too much' : 'Room for the answer' }), h('b', { text: Math.abs(max - all).toLocaleString('en') }))].filter(Boolean));
+    return max - all;
+  };
+  return root;
+}
+// writes an answer piece by piece, and stops after `most` pieces. Resolves with true if it was finished
+export async function typed(el, pieces, most, live = () => true) { const n = Math.min(pieces.length, most); el.textContent = ''; if (calm()) el.textContent = pieces.slice(0, n).join(''); else for (let i = 0; i < n; i += 3) { if (!live() || !el.isConnected) return null; el.textContent = pieces.slice(0, Math.min(n, i + 3)).join('').trim(); await new Promise((ok) => setTimeout(ok, 24)); } if (n < pieces.length) el.append(h('b', { class: 'ce-cut', text: ' ✂' })); return n >= pieces.length; }

@@ -133,5 +133,23 @@
 "order+spaces+wrongplay+rule+book": "wrrrr",
 "chair+spaces+wrongplay+rule+book": "rrrrr",
 "order+chair+spaces+wrongplay+rule+book": "rrrrr"
+},
+"budget": {
+"": "r",
+"t": "r",
+"f": "w",
+"r": "r",
+"a": "r",
+"tf": "w",
+"tr": "r",
+"ta": "r",
+"fr": "w",
+"fa": "w",
+"ra": "w",
+"tfr": "w",
+"tfa": "w",
+"tra": "w",
+"fra": "w",
+"tfra": "w"
 }
 }

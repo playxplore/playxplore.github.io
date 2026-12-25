@@ -1,5 +1,5 @@
 // The game of level 1: you choose what goes into the context, and a real model answers. Every possible choice was run five times before (tools/make_context.py).
-import { h, P, btn, game, stage, letter, answers, typical, load, art, play, calm } from '../parts.js';
+import { h, btn, game, stage, letter, answers, typical, frame, loading, art, play } from '../parts.js';
 
 // pic: its picture on the stage. miss: what happens without it. extra: why it doesn't belong there. true: it never may be in there. The last word: which other note it contains
 const ROUNDS = [
@@ -15,27 +15,24 @@ export const play1 = () => game({
   id: 'onlysees-context', title: 'Choose the context',
   how: 'A customer writes to a theatre, and an AI model answers. You decide what goes into its **context**. What’s on the stage is all it gets to read. The answers are real: a model wrote them for exactly this choice.',
   async start({ body, right, wrong, finish }) {
-    body.append(h('p', { text: 'Loading the answers …' })); let data; try { data = await load('onlysees'); } catch (e) { console.warn('answers', e); body.replaceChildren(h('p', { text: 'The answers didn’t load. Please reload the page.' })); return; }
-    let sent = 0; const steps = h('ol', { class: 'ce-steps', 'aria-hidden': 'true' }, ROUNDS.map((_, i) => h('li', { text: String(i + 1) }))), hud = h('p', { class: 'hud' }), say = h('p', { class: 'say' }), left = h('div', { class: 'ce-left' }), side = h('div', { class: 'ce-side' }); body.replaceChildren(h('div', { class: 'ce-bar' }, steps, hud), say, h('div', { class: 'ce-play' }, left, side));
-    // the stage stays in view by itself, so it's the place of both that has to come back into the window
-    const up = () => { const at = left.parentElement.getBoundingClientRect().top; if (at < 0 || at > innerHeight * 0.5) scrollTo({ top: scrollY + at - (innerWidth > 900 ? 14 : 0), behavior: calm() ? 'auto' : 'smooth' }); };
+    const data = await loading(body, 'onlysees'); if (!data) return; const F = frame({ body, right, wrong, finish }, ROUNDS.length), { left, side, up } = F;
     const round = (n) => {
       const r = ROUNDS[n], d = data.rounds[r.id], keys = Object.keys(r.p), need = keys.filter((k) => r.p[k][3]), on = new Set(), S = stage(); let busy = false;
-      hud.textContent = `Part ${n + 1} of ${ROUNDS.length}`; [...steps.children].forEach((li, i) => { li.className = i < n ? 'was' : i === n ? 'on' : ''; }); left.replaceChildren(S);
+      F.part(n + 1, r.task); left.append(S);
       const now = () => d.a[keys.filter((k) => on.has(k)).join('+')], count = () => S.count(`${now()[0]} tokens`);
       const cards = keys.map((k, i) => { const [pic, kind, name] = r.p[k], long = d.p[k].length > 400, b = h('button', { type: 'button', class: 'ce-card', 'aria-pressed': 'false', 'data-k': k, onclick: () => { if (busy) return; if (on.has(k)) on.delete(k); else on.add(k); b.setAttribute('aria-pressed', String(on.has(k))); S.put(k, on.has(k), { pic, name, place: i }); count(); } }, h('img', { src: art(pic), alt: '', draggable: 'false' }), h('span', {}, h('small', { text: kind }), h('span', { class: 'what', text: long ? 'The whole handbook of the box office: 19 paragraphs about prices, refunds, coats, parking and everything else.' : d.p[k] })), h('i', { 'aria-hidden': 'true' })); return b; });
-      const send = btn('Send the message', () => go(), 'go'), choose = (text) => { S.pose('stand'); side.classList.remove('said'); say.replaceChildren(...P(text).childNodes); side.replaceChildren(letter(r.who, d.user), h('h3', { text: 'What should the model get to read?' }), h('div', { class: 'ce-cards no-voice', role: 'group', 'aria-label': 'Notes for the context' }, cards), h('div', { class: 'row' }, send)); };
+      const send = btn('Send the message', () => go(), 'go'), choose = (text) => { S.pose('stand'); side.classList.remove('said'); F.say(text); side.replaceChildren(letter(r.who, d.user), h('h3', { text: 'What should the model get to read?' }), h('div', { class: 'ce-cards no-voice', role: 'group', 'aria-label': 'Notes for the context' }, cards), h('div', { class: 'row' }, send)); };
       const go = async () => {
-        if (busy) return; busy = true; send.disabled = true; sent++; const a = now(), got = [...a[2]].filter((m) => m === 'r').length, missing = need.filter((k) => !on.has(k) && ![...on].some((x) => r.p[x][6] === k)), extra = [...on].filter((k) => !need.includes(k)), most = got >= 4, bad = extra.some((k) => r.p[k][5]), won = most && !missing.length && !bad && !(r.smallest && extra.length); S.pose('read'); play('tap'); await S.think(most ? 'speak' : a[2][typical(a)] === 'w' ? 'speak' : 'puzzled'); busy = false; send.disabled = false; if (!S.isConnected) return;
-        const why = missing.map((k) => r.p[k][3]).concat(extra.sort((a, b) => !!r.p[b][5] - !!r.p[a][5]).map((k) => r.p[k][4])).slice(0, 2); (won ? right : wrong)();
+        if (busy) return; busy = true; send.disabled = true; F.tried(); const a = now(), got = [...a[2]].filter((m) => m === 'r').length, missing = need.filter((k) => !on.has(k) && ![...on].some((x) => r.p[x][6] === k)), extra = [...on].filter((k) => !need.includes(k)), most = got >= 4, bad = extra.some((k) => r.p[k][5]), won = most && !missing.length && !bad && !(r.smallest && extra.length); S.pose('read'); play('tap'); await S.think(most ? 'speak' : a[2][typical(a)] === 'w' ? 'speak' : 'puzzled'); busy = false; send.disabled = false; if (!S.isConnected) return;
+        const why = missing.map((k) => r.p[k][3]).concat(extra.sort((a, b) => !!r.p[b][5] - !!r.p[a][5]).map((k) => r.p[k][4])).slice(0, 2);
         const head = won ? (extra.length ? 'It works, although not everything in there is needed.' : 'That’s it.') : most && !missing.length ? (bad ? 'Right, but one thing must not be in there.' : 'Right, but it can be smaller.') : most ? 'Right, but only by luck.' : got ? 'It’s only right sometimes.' : a[2][typical(a)] === 'm' ? 'The model can’t answer that, and says so.' : 'That went wrong.';
-        const box = h('div', { class: `ce-why ${won ? 'won' : ''}`, tabindex: -1, role: 'status' }, h('h3', { text: head }), won ? P(r.good) : why.map((t) => P(t)));
+        const box = F.why(won, head, won ? r.good : why);
         side.classList.add('said'); side.replaceChildren(letter(r.who, d.user), answers(a, typical(a)), box, h('div', { class: 'row' }, won ? btn(n + 1 < ROUNDS.length ? 'Go on' : 'Finish', () => (n + 1 < ROUNDS.length ? round(n + 1) : end()), 'go') : btn('Change the context', () => { choose(r.task); cards[0].focus({ preventScroll: true }); up(); }, 'go')));
         box.focus({ preventScroll: true }); up();
       };
-      choose(r.task); count(); if (n) up();
+      choose(r.task); count();
     };
-    const end = () => finish(sent <= 4 ? 3 : sent <= 8 ? 2 : 1, 'You built three contexts', 'Context engineering means choosing what a model gets to read at each step. If a fact is missing, the model guesses. If something outdated, similar or private is in there, it gets mixed up. So the goal is the smallest set of tokens that has everything the step needs.');
+    const end = () => F.end(4, 8, 'You built three contexts', 'Context engineering means choosing what a model gets to read at each step. If a fact is missing, the model guesses. If something outdated, similar or private is in there, it gets mixed up. So the goal is the smallest set of tokens that has everything the step needs.');
     round(0);
   },
 });
