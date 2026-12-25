@@ -1,6 +1,7 @@
 // "How a Transformer works" in plain words and for an interview. js/lib/clear.js puts this into the levels.
 export const CLEAR = {
   theme: ['moon', 'robot', 'thread', 'bead', 'lamp', 'cave'],      // the words of the story. They must not be needed in here: tools/check_course.mjs
+  names: true,
   narrow: true,
   titles: ['What is it?', 'Why do we need it?', 'How does it work?'],
   problem: {
