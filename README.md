@@ -40,6 +40,9 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/news/` | The course "LangChain & LangGraph", in a newspaper glued from paper scraps. `stations.js` is its plan, `house.js` the course page (the house, cut open), `parts.js` and `bits.js` what every level is made of. `stop.js` gives everything its rhythm, twelve pictures a second, and `glue.js` puts pictures together out of scraps |
 | `js/news/board.js`, `vendor/langgraph/` | The board with rooms and tubes, and the real LangGraph that runs it, as one file for the browser. What the language models say was recorded before, with local models: `tools/make_news_talk.py` writes `data/news*.json` |
 | `js/news/boss/` | Its final boss: one night, from 23:10 to five. `night.js` has the eight rooms, and in the end LangGraph runs what the visitor has built |
+| `js/context/` | The course "Context engineering", in a baroque theatre. So far only level 1 is built, and the course is hidden (`#context` opens it). `stations.js` is its plan, `house.js` the course page, `stage.js` the painted stage where the context hangs on ropes, `parts.js` what every level is made of |
+| `tools/make_context.py`, `tools/context_marks.json` | They record what a real language model on your own computer answers to every possible context in the games, five times each, and write `data/context-*.json`. The marks say which answers are right: Claude read them all |
+| `tools/stage_art.py` | Cuts the paintings of the theatre into pieces for `art/stage/`. The paintings are on Raunak's computer |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
@@ -59,7 +62,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/`, `film/` | The code of the films, and the finished videos |
-| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL) |
+| `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); EB Garamond (OFL) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
 Older links such as `#attention` still work.
@@ -137,6 +140,15 @@ and keeps the voice and the sounds of the finished film. On Windows, `CHROMIUM` 
 The films of "How AI agents work" (`ice-…`) work the same way: `films/ice/kit.js` has the ice, the rover that really drives, the boards and the maps, all drawn with
 `js/agents/ice.js`, and `films/ice/scenes.js` says what happens. The two agents in film 12 really drive their hundred nights (`js/agents/rate/trials.js`).
 Record one with `node films/render.mjs ice agent`; its times are in `films/ice/times.json`.
+
+The films of "Context engineering" (`context-…`) play on the painted stage. `films/context.json` has the words, `films/context.js` the engine (camera, the machine in its poses, notes on ropes, signs, cards with real answers), `films/scenes/context.js` what happens:
+
+```
+SET=context SPEED=0.93 node films/paradee.mjs onlysees
+node films/context.mjs onlysees
+npx hyperframes render films -c context-onlysees.html -o films/out/context-onlysees_hd.mp4 --quality high --workers 2
+node films/context-web.mjs onlysees
+```
 
 The films of course 4 (`kitchen-…`) are anime: painted figures (Nano Banana 3, made in Google Flow) that our own code bends and moves, twelve drawings a second.
 `films/kitchen.json` has the words, `films/kitchen.js` the cast, the places and the props, and `films/scenes/kitchen-<id>.js` what happens. Paradee reads them,

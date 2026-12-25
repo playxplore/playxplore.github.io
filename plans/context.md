@@ -1,6 +1,6 @@
 # Plan: a course about context engineering
 
-Status (25 December 2026): Raunak has chosen look A, the baroque theatre. Next steps: one picture of it, then one complete level with its film.
+Status (26 December 2026): Raunak has chosen look A, the baroque theatre, and said yes to its first picture. Level 1 is built, with its game and its film. The other levels come after a yes to it.
 
 **Raunak's words:** "Context engineering: Structuring system instructions, memory, dynamic filters, and compaction so relevant facts crowd out noise."
 
@@ -51,7 +51,8 @@ So visitors can choose any combination, and see an answer that a real model gave
 - A small model shows mistakes that larger ones make less often. The page says which model it was, and that others may do better.
 - In a first try with 220 irrelevant lines (about 5,000 tokens), irrelevant text alone didn't hurt. Similar but wrong text did, in one case. For level 3 we have to measure with many questions. If our own numbers don't show the effect, we show the published ones, and say so.
 - Each answer has to be read by a person. A search for "6 euros" also counted "6 euros per ticket" as right.
-- Most combinations have been run only once so far. The same question can get a different answer the next time, even with fixed settings, so for the games we'll run each one several times and show how often it was right.
+- For level 1, every combination was run five times, and Claude read all answers. **Say “seats still available”, not “free seats”:** the model read “free” as “free of charge”. Similar notes did the most harm: a price list, an outdated rule, another customer’s entry.
+- In the first test, most combinations were run only once. The same question can get a different answer the next time, even with fixed settings, so for the games we'll run each one several times and show how often it was right.
 
 ## The example that runs through the course
 
@@ -63,7 +64,7 @@ An assistant that answers messages for a small theatre, the **Lantern Theatre**:
 The comparison is explained once: "The model only sees what's on stage. That's the context window." Everything else waits in the wings. It suits the subject because a stage is small, everything on it is chosen, and it's rebuilt for every scene.
 It also gives us good movements: sets fly in (retrieval), a trapdoor opens (clearing), a long act becomes one page (compaction). Colours: warm gold, faded green and rose, deep brown. Sound: ropes, wood, a small bell.
 
-**How it looks** (first picture, 25 December 2026): a painted theatre around 1760 in candlelight, with the machinery above and below. The title stands on a playbill, and real terms stand on cream-coloured signs. The AI model is a clockwork machine with a wooden head, a teal velvet coat, cogwheels in its chest and a winding key. It reads only what's on the stage. The paintings come from Nano Banana 3 (Google Flow), and the page will say so. The final font still has to be chosen, with a free licence.
+**How it looks** (first picture, 25 December 2026): a painted theatre around 1760 in candlelight, with the machinery above and below. The title stands on a playbill, and real terms stand on cream-coloured signs. The AI model is a clockwork machine with a wooden head, a teal velvet coat, cogwheels in its chest and a winding key. It reads only what's on the stage. The paintings come from Nano Banana 3 (Google Flow), and the page will say so. The font is EB Garamond (free licence, OFL).
 
 **B. A museum with one small room.** The storeroom has a hundred thousand things, and twelve fit into the exhibition. It suits "choosing", but less happens in it.
 

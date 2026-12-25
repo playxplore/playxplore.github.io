@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:02.280 --> 00:00:05.330
+A customer asks an AI to move two tickets.
+
+00:00:05.330 --> 00:00:08.510
+The AI answers politely, and makes up the price.
+
+00:00:09.240 --> 00:00:11.660
+It never saw the order or the rules.
+
+00:00:11.660 --> 00:00:14.999
+A model only knows its training, and the text it gets.
+
+00:00:15.769 --> 00:00:17.969
+That text is called the context.
+
+00:00:17.969 --> 00:00:20.070
+Choosing it is context engineering.
+
+00:00:20.800 --> 00:00:24.370
+Before each call, a program puts in what this step needs:
+
+00:00:24.370 --> 00:00:28.389
+instructions, the order, the current rule, and the available seats.
+
+00:00:29.189 --> 00:00:30.739
+Now the answer is right:
+
+00:00:30.739 --> 00:00:31.752
+six euros.
+
+00:00:32.482 --> 00:00:34.382
+But don’t put in everything.
+
+00:00:34.382 --> 00:00:37.324
+An outdated rule can make the answer wrong again.
+
+00:00:38.124 --> 00:00:39.224
+So remember:
+
+00:00:39.224 --> 00:00:42.494
+the smallest set of text that has everything the next step needs.

@@ -1,0 +1,16 @@
+{
+  "onlysees": {
+    "n": 1,
+    "title": "What is context engineering?",
+    "terms": ["Context", "Context engineering"],
+    "lines": [
+      "A customer asks an AI to move two tickets. The AI answers politely, and makes up the price.",
+      "It never saw the order or the rules. A model only knows its training, and the text it gets.",
+      "That text is called the context. Choosing it is context engineering.",
+      "Before each call, a program puts in what this step needs: instructions, the order, the current rule, and the available seats.",
+      "Now the answer is right: six euros.",
+      "But don’t put in everything. An outdated rule can make the answer wrong again.",
+      "So remember: the smallest set of text that has everything the next step needs."
+    ]
+  }
+}
