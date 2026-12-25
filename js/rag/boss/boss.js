@@ -1,5 +1,5 @@
 // The final boss of the RAG course: opens after a perfect interview. You build the island's answering machine, part by part.
-// Every finished part switches on the lights of one place. No clock and no game over; fewer misses give more shells.
+// Every finished part switches on the lights of one place. No clock and no game over.
 import { h, P, calm } from '../../lib/ui.js';
 import { load } from '../../lib/data.js';
 import { progress } from '../../lib/progress.js';

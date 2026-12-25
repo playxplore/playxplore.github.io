@@ -39,7 +39,7 @@ main { min-height: calc(100vh - 134px); min-height: calc(100dvh - 134px); } .foo
 .line { font-size: clamp(21px, 3vw, 27px); line-height: 1.6; max-width: 34em; }
 b.gap { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 600; border-radius: 99px; padding: 0 18px; min-width: 64px; text-align: center; line-height: 1.5; }
 .after { margin-top: 20px; min-height: 130px; }
-.result { padding: 12px 0; outline: none; } .result h3 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0; font-weight: 800; }
+.result { padding: 12px 0; outline: none; } .result h3 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0 0 14px; font-weight: 800; }
 
 .opt { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 16px; min-height: 50px; text-align: left; color: var(--ink); }
 .opt:hover:not(:disabled) { border-color: var(--ink); } .opt:disabled { cursor: default; }
