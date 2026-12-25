@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'out'), WEB = path.join(HERE, '..', 'film'), run = (a) => { const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-nostats', ...a], { encoding: 'utf8' }); if (r.status) throw new Error(r.stderr.slice(-900)); return r.stderr; };
 // the second of the picture that is shown before a film starts
-const POSTER = { onlysees: 30.9, budget: 28, toomuch: 27.6, whatfirst: 27.6 };
+const POSTER = { onlysees: 30.9, budget: 28, toomuch: 27.6, whatfirst: 27.6, rightlevel: 27.5, sections: 31, samples: 28.5, toolroom: 22 };
 for (const key of process.argv.slice(2)) {
   const id = `context-${key}`, hd = path.join(OUT, `${id}_hd.mp4`), web = path.join(WEB, `${id}.mp4`);
   // one steady gain for the whole film. ffmpeg's loudnorm would turn the music up wherever nobody speaks

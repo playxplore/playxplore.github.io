@@ -59,6 +59,9 @@ export function frame({ body, right, wrong, finish }, parts) {
     up() { const at = box.getBoundingClientRect().top; if (at < 0 || at > innerHeight * 0.5) scrollTo({ top: scrollY + at - (innerWidth > 900 ? 14 : 0), behavior: calm() ? 'auto' : 'smooth' }); },
     // what happened, and why. won: green
     why(won, head, ...texts) { const el = h('div', { class: `ce-why ${won ? 'won' : ''}`, tabindex: -1, role: 'status' }, h('h3', { text: head }), texts.flat().filter(Boolean).map((t) => ticks(P(t)))); (won ? right : wrong)(); return el; },
+    // with a board of results on the left: the explanation goes next to the controls, and on a phone right below the board. clear() takes the last one away and brings the board into view
+    clear() { for (const x of box.querySelectorAll('.ce-why, .fin')) x.remove(); if (innerWidth <= 900) f.up(); },
+    result(el, ...fin) { const to = innerWidth <= 900 ? left : side; to.append(el, ...fin.filter(Boolean)); el.focus({ preventScroll: true }); },
     // few tries are better, but only the sound says so
     end(few, many, head, lesson) { finish(tries <= few ? 3 : tries <= many ? 2 : 1, head, lesson); },
   };

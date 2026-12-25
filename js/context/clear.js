@@ -38,4 +38,40 @@ export const CLEAR = {
       { q: 'In which order do you build a prompt, and why?', a: ['System prompt and tool definitions first, because they never change and can be cached. Then long documents, then the message history, and the current question at the very end.', 'If a rule tends to be ignored, I repeat it briefly after the documents. I keep the order the same in every call, so that results stay comparable.'], words: ['system prompt', 'prompt caching', 'prefix', 'recency'] },
     ],
   },
+  rightlevel: {
+    what: 'The **system prompt** is the text with your instructions at the beginning of the context. It says what the job is, how the result should look, and where the limits are.',
+    why: 'Without limits, a model promises things or makes them up, just to be helpful. With rigid rules for every case, it fails as soon as somebody asks something unusual.',
+    how: 'Find the **right altitude**: the goal and the limits in a few clear sentences, no list of if-then rules. Start short, read real answers, and add a sentence for each kind of mistake.',
+    asked: [
+      { q: 'What makes a good system prompt?', a: ['It says what the job is, what good results look like, and where the limits are. There are two typical mistakes: a long list of rigid if-then rules, or something as vague as “be helpful”.', 'I start short with a good model, look at real mistakes, and add an instruction for each kind of mistake. Rules that must never be broken belong in code, not only in the prompt.'], words: ['system prompt', 'right altitude', 'edge cases', 'guardrails', 'iteration'] },
+      { q: 'Your system prompt has become very long, and the answers get worse. What do you do?', a: ['I look for contradictions and for instructions that solve a problem we no longer have. I remove them one at a time and run the same test cases, so I can see what each one really does.', 'Then I move rarely needed instructions out of the prompt and load them only for the matching tasks. Strict rules go into code.'], words: ['conflicting instructions', 'ablation', 'test cases', 'progressive disclosure'] },
+    ],
+  },
+  sections: {
+    what: '**Sections** divide a prompt into marked parts, for example with XML tags or headings: the task, your documents, the message. **Prompt injection** is an order for the model that’s hidden in text from outside.',
+    why: 'For a model, everything it reads is text. Without clear borders, it can take a sentence from an email for an instruction from you.',
+    how: 'Mark the parts clearly, and say that text from outside is data. That makes attacks rarer, but it doesn’t stop them. So your code limits what the model may do, and checks risky steps.',
+    asked: [
+      { q: 'How do you structure a long prompt?', a: ['In sections with clear markers, for example XML tags or Markdown headings: role, rules, documents, question. That way the model can tell instructions from data, and I can change one part without touching the others.', 'Text from outside, such as emails or web pages, goes into its own section, marked as data. That helps against prompt injection but doesn’t prevent it, so permissions still have to be enforced in code.'], words: ['delimiters', 'XML tags', 'Markdown', 'untrusted input'] },
+      { q: 'How do you protect an assistant against prompt injection?', a: ['In layers. I separate untrusted text from instructions, but I assume that an attack gets through sometimes. So the assistant only gets the permissions it needs, every query is filtered by the logged-in user in code, and risky actions need a check or a human confirmation.', 'I also keep a set of known attacks and run it after every change of the prompt or the model.'], words: ['least privilege', 'untrusted data', 'human in the loop', 'red teaming'] },
+    ],
+  },
+  samples: {
+    what: '**Few-shot prompting** means putting a few finished examples into the prompt: an input, and exactly the answer you want.',
+    why: 'Some things are hard to explain and easy to show, for example the form of an answer, or how a tricky case should be decided.',
+    how: 'Choose three to five examples that are typical, right, and different from each other. Mark them clearly. Then test with new inputs whether they really help, because each one costs tokens in every call.',
+    asked: [
+      { q: 'How do you choose few-shot examples?', a: ['I take a few that are typical and different from each other, include the edge cases, and show exactly the format I want. If they’re too similar, the model copies details that have nothing to do with the task. If one is wrong, it may copy the mistake.', 'For many kinds of requests, I choose the examples at run time, by similarity. Each example costs tokens on every call, so I check on a test set whether it helps.'], words: ['few-shot', 'zero-shot', 'edge case', 'diversity', 'dynamic few-shot selection'] },
+      { q: 'When would you use examples instead of more instructions?', a: ['When the pattern is easier to show than to describe: a format, a tone, or the border between two categories. I still write the general rule down, and the examples show the cases where it isn’t obvious.', 'If I need dozens of examples, I look for another way: retrieving the fitting ones, a clearer rule, structured output, or fine-tuning.'], words: ['instructions', 'classification', 'structured output', 'fine-tuning'] },
+    ],
+  },
+  toolroom: {
+    what: 'A **tool definition** tells the model about a function it may ask for: name, description, parameters. All definitions you send are part of the context.',
+    why: 'They take up room and cost money in every call, even if no tool is used. And with many similar tools, the model picks the wrong one more often.',
+    how: 'Merge overlapping tools, describe each one clearly, and load only what the task needs. With **tool search**, the model finds rarely used tools by itself when it needs them.',
+    asked: [
+      { q: 'Your agent has 80 tools and picks the wrong ones. What do you do?', a: ['First I look for overlaps, merge tools, and write clearer descriptions. Then I load only what the task needs, for example with tool search: the most used tools are always there, the others are found when needed.', 'That saves tokens and makes the choice easier. The price is an extra search step, and a tool that isn’t found can’t be used. I measure with a set of requests for which I know the right tool.'], words: ['tool definition', 'tool selection', 'tool search', 'overlap', 'evaluation'] },
+      { q: 'What makes a good tool description?', a: ['It says what the tool does, what it returns, when to use it and when not, and what each parameter means, with an example of the format. The model can’t see the code, so the description is all it has.', 'I also return clear error messages, so that the model can correct a wrong call by itself.'], words: ['name', 'description', 'parameters', 'schema', 'error message'] },
+    ],
+  },
 };

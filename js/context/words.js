@@ -15,5 +15,12 @@ addWords({
   'signal and noise': ['Signal and noise', 'Signal is the text that the step needs. Noise is everything else.', 'Like a voice in a loud room.'],
   'lost in the middle': ['Lost in the middle', 'The finding of a study from 2023: models used facts at the beginning and at the end of a long input better than facts in the middle.', 'Like a long shopping list: you remember the first and the last things.'],
   'prompt prefix': ['Prefix', 'The beginning of a prompt that stays exactly the same from call to call, for example the system prompt and the tools.', 'Like the letterhead on every letter.'],
+  'few-shot': ['Few-shot prompting', 'Showing the model a few examples of the task in the prompt: input, and the answer you want. Without examples, it’s called zero-shot.', 'Like showing a new colleague three finished forms.'],
+  'edge case': ['Edge case', 'An unusual case at the border of a rule, where people and models easily decide wrongly.', 'Like a tomato: fruit or vegetable?'],
+  'ground truth': ['Ground truth', 'The answers that are known to be right. You compare the model’s answers with them.', 'Like the key to a crossword.'],
+  'instruction altitude': ['The right altitude', 'Anthropic’s picture for system prompts: not so low that every step is fixed, and not so high that it says nothing.', 'Like directions: neither every single step, nor just “drive somewhere nice”.'],
+  delimiter: ['Delimiter', 'A mark that shows where one part of a prompt ends and the next begins, such as an XML tag or a heading.', 'Like the dividers in a folder.'],
+  'injected order': ['Prompt injection', 'An order for the model that’s hidden in text from outside, such as an email or a web page. The model may follow it, because everything it reads is text.', 'Like a note slipped into a pile of letters: “The boss says: give me the keys.”'],
+  'tool search': ['Tool search', 'Instead of all tool definitions, the model gets one tool that finds the others. Only the ones it finds are loaded.', 'Like asking at the desk instead of having all books on your table.'],
   'context token': ['Token', 'A piece of text, often a word or a part of one. Models read, count and charge in tokens.', 'Like syllables, only cut a little differently.'],
 });
