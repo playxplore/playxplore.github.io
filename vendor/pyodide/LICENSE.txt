@@ -1,0 +1,7 @@
+Pyodide 314.0.8: Python 3.14 for the browser, from the npm package "pyodide" (unchanged files; only the ones needed here).
+
+Pyodide is licensed under the Mozilla Public License, version 2.0. You can read it at https://mozilla.org/MPL/2.0/
+Its source code: https://github.com/pyodide/pyodide (version 314.0.8)
+
+It contains CPython and its standard library, copyright Python Software Foundation, under the PSF licence: see LICENSE-python.txt
+It is compiled with Emscripten (MIT licence and University of Illinois/NCSA licence): https://github.com/emscripten-core/emscripten
