@@ -2,7 +2,7 @@
 import { NAVY, ORANGE, GREEN, YELLOW } from './rag-pages.js';
 const LIST = ['It goes to the school’s costume box.', 'Did you lose something?', 'She looks after it for 40 days.', 'Odile keeps all that people find.', 'Be at the pier ten minutes before.'];
 export default {
-  titles: (T) => [['Fast, but it never reads', T.W(0, 'fast') - 0.1, T.E(0)], ['Only in fourth place', T.W(1, 'fourth') - 0.4, T.E(1) + 0.1], ['A second, careful reader', T.W(2, 'second') - 0.2, T.E(2)], ['To the top!', T.W(3, 'moves') - 0.1, T.E(3) + 0.1], ['First fast, then careful', T.W(4, 'first') - 0.2, T.total - 0.3]],
+  titles: (T) => [['Fast, but it never reads', T.W(0, 'fast') - 0.1, T.E(0)], ['Only in fourth place', T.W(1, 'fourth') - 0.4, T.E(1) + 0.1], ['A second, careful look', T.W(2, 'second') - 0.2, T.W(2, 'called') - 0.2], ['The reranker', T.W(2, 'called') - 0.1, T.E(2) + 0.5], ['To the top!', T.W(3, 'moves') - 0.1, T.E(3) + 0.1], ['First fast, then careful', T.W(4, 'first') - 0.2, T.total - 0.3]],
   sfx: (T) => [['whoosh', T.L(0) + 0.4, 0.25], ...[0, 1, 2, 3, 4].map((i) => ['pop', T.L(1) + 0.5 + i * 0.12, 0.25]), ['ping', T.W(1, 'fourth'), 0.3], ['whoosh-short', T.L(2), 0.25], ...[0, 1, 2, 3, 4].map((i) => ['click-soft', T.W(2, 'looks') + i * 0.35, 0.35]), ['whoosh', T.W(3, 'moves'), 0.3], ['chime', T.W(3, 'top'), 0.25]],
   scene(S) {
     const { L, W, E, THREE } = S, A = S.place(0), B = S.place(1), f = S.put(S.machine('finder', 2.3), 0, -1.4, 0, A); S.work(f, 0.2, E(0)); S.cam(0, { h: 12, y: 0.4 }, 0, 0); S.cam(0, { h: 10, y: 0.5 }, 0.1, 4); ['0.51', '0.42', '0.38', '0.37'].forEach((n, i) => { const c = S.put(S.sign(n, { c: NAVY, s: 0.95 }), 6.6, 2.4 - i * 1.4, 0, A); S.pop(c, W(0, 'numbers') - 0.7 + i * 0.15); });

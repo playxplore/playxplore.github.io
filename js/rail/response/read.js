@@ -33,6 +33,6 @@ export const read = () => game({
       const [status, q, opts, why] = TRUTH[i]; if (!i) f.part(3, 'People don’t want to read numbers. What does your app tell them?'); f.tell(`Screen ${i + 1} of ${TRUTH.length}`); f.row(); const said = h('div', { class: 'rw-said', role: 'status' });
       f.show(h('div', { class: `rw-code-card ${kind(status)}` }, h('b', { text: String(status) }), h('div', {}, P(q))), f.ask(opts.map(([t, ok]) => [t, !!ok]), (ok) => { said.replaceChildren(P(`**${ok ? 'Right.' : 'Better not.'}** ${why}`)); f.next(i ? 'See your result' : 'Next screen', () => (i ? end() : three(1))); }, 'three'), said);
     }
-    const end = () => f.end(14, 'You read answers like a program', 'Most answers make sense to you now', 'First the number: did it work, is it my turn, or theirs? Then the data: walk along the names until you reach the value you need.');
+    const end = () => f.end(14, 'You read answers like a program', 'Most answers make sense to you now', 'First the status code: 2xx worked, 4xx is a mistake on your side, 5xx one on theirs. Then the JSON: walk along the names until you reach the value you need.');
   },
 });

@@ -11,8 +11,8 @@ import { mix } from './mix.js';
 export async function build(root) {
   const [book, d] = await Promise.all([load('rag'), load('rag-keywords')]), title = (id) => book.pages.find((p) => p.id === id).title, best = (v) => title(d.pages[v.indexOf(Math.max(...v))]), sum = (a) => Object.values(a.words).reduce((s, v) => s.map((x, i) => x + v[i]), Array(8).fill(0));
   root.append(...top({
-    title: 'Same word, or same meaning?', lede: 'The finder compares meanings. That’s clever, but it’s bad with names and numbers. An old trick helps: simply look for the same words. The best systems do both, and it’s called [[hybrid search]].',
-    skip: ['Who is Bram?', 'meaning search: “Lost and found”', 'word search: “The Salty Spoon”', 'The small model has no idea who Bram is. But the name is on exactly one page, and a word search finds it at once.'], movie: ['rag-keywords', 'Words and meaning', 24],
+    title: 'Same word, or same meaning?', lede: 'The retriever compares meanings. That’s clever, but it’s bad with names and numbers. An old trick helps: simply look for the same words. The best systems do both, and it’s called [[hybrid search]].',
+    skip: ['Who is Bram?', 'meaning search: “Lost and found”', 'word search: “The Salty Spoon”', 'The small model has no idea who Bram is. But the name is on exactly one page, and a word search finds it at once.'], movie: ['rag-keywords', 'Hybrid search', 30],
     flow: [
       ['Word search: rare words count a lot', svg('A rare word on one page', bead(90, 85, 'Bram', { f: C.red }), thread('M120,85H200', 7, C.red), slab(245, 85, 80, 'café', C.ink))],
       ['Meaning search: finds other words for it', svg('Puppy finds dogs', bead(90, 85, 'puppy', { f: C.gold }), thread('M125,85C160,40 170,130 205,85', 5, C.plum), slab(245, 85, 80, 'dogs', C.ink))],

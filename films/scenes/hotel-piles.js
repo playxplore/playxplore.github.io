@@ -15,8 +15,8 @@ export default {
           N.forEach((_, f) => { const k = pop(t, L(2) + 0.1 + f * 0.05), x = col(f); g.fillStyle = C.brass; if (k > 0) g.fillRect(x - 110 * k, 862, 220 * k, 8); if (t < end) text(`floor ${f + 1}`, x, 896, 42, { k, color: C.gold }); });
           mixd.forEach(([f, i], j) => { const from = s + j * 0.075, u = clamp((t - from) / 0.6), X = -240 - (j % 6) * 60, x = mix(X, col(f), ease(u)), y = 800 - i * 100 - Math.sin(u * Math.PI) * 170; if (t < s && j > 9) return; if (u > 0) { const pick = t > q && t < end && f === 2; bag(x, y, 148, f, (1 - u) * 9); if (pick) glow(x, y, 120, C.light, 0.25); } });
           if (t > c && t < end) N.forEach((n, f) => { const k = pop(t, c + f * 0.12); plate(String(n), col(f), 984, { size: 60, k, lit: clamp(1 - (t - c - f * 0.12) / 0.5) }); }); void a;
-          if (t > q && t < end) { panel(1190, 330, 700, 230, { k: pop(t, q, 0.4, 1) }); if (t > q + 0.2) { text('whose pile is this?', 1190, 290, 62); text(t > m ? 'Ada, Emil, Vera, Bruno …' : '…', 1190, 375, 54, { color: C.light }); } }
-          if (t > end) { g.fillStyle = 'rgba(4,14,11,.72)'; g.fillRect(0, 0, 1920, 1080); table(960, 170, ['floor', 'pieces'], N.map((n, f) => [f + 1, n]), { w: [360, 360], h: 98, size: 58, k: (t - end) / 0.1, open: go(t, end, 0.25), lit: () => 0 }); if (t > w) { text('one pile = one row', 960, 940, 100, { k: pop(t, w), color: C.light, halo: 0.5 }); burst(960, 940, t, w, { r: 600 }); } } } },
+          if (t > q && t < end) { panel(1190, 330, 700, 230, { k: pop(t, q, 0.4, 1) }); if (t > q + 0.2) { text('whose name?', 1190, 290, 62); text(t > m ? 'Ada, Emil, Vera, Bruno …' : '…', 1190, 375, 54, { color: C.light }); } }
+          if (t > end) { g.fillStyle = 'rgba(4,14,11,.72)'; g.fillRect(0, 0, 1920, 1080); table(960, 170, ['floor', 'pieces'], N.map((n, f) => [f + 1, n]), { w: [360, 360], h: 98, size: 58, k: (t - end) / 0.1, open: go(t, end, 0.25), lit: () => 0 }); if (t > w) { text('one group = one row', 960, 940, 100, { k: pop(t, w), color: C.light, halo: 0.5 }); burst(960, 940, t, w, { r: 600 }); } } } },
     ];
   },
 };

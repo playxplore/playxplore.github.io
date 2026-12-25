@@ -1,37 +1,40 @@
 WEBVTT
 
-00:00:02.020 --> 00:00:03.170
-Saturday night.
+00:00:01.950 --> 00:00:04.400
+Data from outside is like a delivery.
 
-00:00:03.170 --> 00:00:05.876
-Everything this kitchen needs comes in from outside.
+00:00:04.400 --> 00:00:05.889
+You don’t know what’s in it.
 
-00:00:06.126 --> 00:00:08.096
+00:00:06.329 --> 00:00:08.379
 This box says: two bowls.
 
-00:00:08.096 --> 00:00:10.375
+00:00:08.379 --> 00:00:10.743
 But the two is a word, and not a number.
 
-00:00:10.585 --> 00:00:14.085
+00:00:11.143 --> 00:00:14.773
 If nobody looks inside, it goes straight into the soup.
 
-00:00:14.085 --> 00:00:17.819
+00:00:14.773 --> 00:00:18.533
 And then something breaks, much later, far away from the mistake.
 
-00:00:18.859 --> 00:00:20.485
-So put somebody at the door!
+00:00:19.753 --> 00:00:21.153
+So put a check at the door!
 
-00:00:21.255 --> 00:00:25.475
+00:00:21.153 --> 00:00:22.676
+That’s called validation.
+
+00:00:23.636 --> 00:00:28.006
 That’s what Pydantic does in Python, and Zod in TypeScript.
 
-00:00:25.475 --> 00:00:28.502
+00:00:28.006 --> 00:00:31.091
 You write the rules once, and every box gets opened.
 
-00:00:28.742 --> 00:00:30.692
+00:00:31.511 --> 00:00:33.481
 What doesn’t fit stays outside.
 
-00:00:30.692 --> 00:00:31.930
+00:00:33.481 --> 00:00:34.757
 What fits comes in.
 
-00:00:32.300 --> 00:00:34.939
-And behind the door, everybody can relax.
+00:00:35.307 --> 00:00:38.232
+And after that, everybody can rely on the data.

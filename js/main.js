@@ -53,7 +53,7 @@ async function station(c, i) {
   try {
     ahead(c, s);
     mod = await load(c, s);
-    if (mod.ready) { await mod.build(body); if (s !== c.boss) progress.see(s.id); } else body.append(...plan(s));
+    if (mod.ready) { await mod.build(body); if (c.clear) await (await import('./lib/clear.js')).clear(c, s, body); if (s !== c.boss) progress.see(s.id); } else body.append(...plan(s));
   } catch (err) {
     if (/import|export|module/i.test(err) && startAgain()) return new Promise(() => {});      // the page is about to reload
     console.error(err);

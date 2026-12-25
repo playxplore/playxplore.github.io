@@ -1,15 +1,15 @@
-// Writes the HTML of a kitchen film: painted plates as video, the two canvases, voice, music and sounds as timed tags.
+// Writes the HTML of a kitchen film: painted plates as video, the two canvases, voice and quiet sounds as timed tags. No music.
 //   node films/anime.mjs kitchen-door        then: npx hyperframes render films -c kitchen-door.html -o films/out/kitchen-door.mp4
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { quiet } from './quiet.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), A = path.join(HERE, 'assets'), read = (f) => JSON.parse(fs.readFileSync(path.join(A, f), 'utf8')), times = read('voice/times.json'), sfx = read('sfx/lengths.json'), f = (n) => +n.toFixed(3);
 for (const [from, to] of [['vendor/three/three.module.js', 'three.module.js'], ['vendor/three/three.core.js', 'three.core.js']]) fs.copyFileSync(path.join(HERE, '..', from), path.join(A, to));
-export const clock = (t, { lead = 0.7, gap = 0.42, gaps = {}, tail = 1.3 } = {}) => { const at = []; let x = lead; t.forEach((l, i) => { x += gaps[i] || 0; at.push(x); x += l.d + gap; }); return { L: (i) => at[i], E: (i) => at[i] + t[i].d, total: Math.ceil((x + tail) * 24) / 24, W: (i, w, n = 0) => { const h = t[i].w.filter(([y]) => y === w); if (!h[n]) throw new Error(`line ${i} has no "${w}": ${t[i].w.map((x) => x[0]).join(' ')}`); return at[i] + h[n][1]; } }; };
+export const clock = (t, { lead = 0.9, gap = 0.8, gaps = {}, tail = 1.6 } = {}) => { const at = []; let x = lead; t.forEach((l, i) => { x += gaps[i] || 0; at.push(x); x += l.d + gap; }); return { L: (i) => at[i], E: (i) => at[i] + t[i].d, total: Math.ceil((x + tail) * 24) / 24, W: (i, w, n = 0) => { const h = t[i].w.filter(([y]) => y === w); if (!h[n]) throw new Error(`line ${i} has no "${w}": ${t[i].w.map((x) => x[0]).join(' ')}`); return at[i] + h[n][1]; } }; };
 const TEXT = JSON.parse(fs.readFileSync(path.join(HERE, 'kitchen.json'), 'utf8'));
 const vtt = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(3).padStart(6, '0')}`;
 for (const id of process.argv.slice(2)) {
   const made = (await import(`${pathToFileURL(path.join(HERE, 'scenes', `${id}.js`))}?${Date.now()}`)).default, text = TEXT[id.replace('kitchen-', '')], film = typeof made === 'function' ? made(text) : made, row = times[id], T = clock(row, film.time);
   const plates = film.plates(T).map(([file, from, to, skip = 0], i) => `<video id="p${i}" class="clip plate" src="assets/anime/${file}" muted playsinline data-start="${f(from)}" data-duration="${f(to - from)}" data-media-start="${f(skip)}" data-track-index="1"></video>`);
-  const voice = row.map((r, i) => `<audio id="v${i}" src="assets/voice/${id}-${i}.wav" data-start="${f(T.L(i))}" data-duration="${r.d}" data-track-index="10" data-volume="1.5"></audio>`), sounds = film.sfx(T).map(([n, t, v = 0.3], i) => `<audio id="s${i}" src="assets/sfx/${n}.mp3" data-start="${f(Math.max(0, t - sfx[n].hit))}" data-duration="${f(Math.min(sfx[n].d, T.total - t))}" data-track-index="${12 + (i % 7)}" data-volume="${v}"></audio>`);
+  const voice = row.map((r, i) => `<audio id="v${i}" src="assets/voice/${id}-${i}.wav" data-start="${f(T.L(i))}" data-duration="${r.d}" data-track-index="10" data-volume="1.5"></audio>`), sounds = film.sfx(T).map(([n, t, v = 0.3], i) => `<audio id="s${i}" src="assets/sfx/${n}.mp3" data-start="${f(Math.max(0, t - sfx[n].hit))}" data-duration="${f(Math.min(sfx[n].d, T.total - t))}" data-track-index="${12 + (i % 7)}" data-volume="${quiet(n, v)}"></audio>`);
   fs.writeFileSync(path.join(HERE, `${id}.html`), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${id}</title>
 <style>
@@ -21,7 +21,6 @@ html, body { margin: 0; background: #07060c; } #root { position: relative; width
 <body><div id="root" data-composition-id="${id}" data-start="0" data-duration="${f(T.total)}" data-width="1920" data-height="1080">
 ${plates.join('\n')}
 <canvas id="set" width="1920" height="1080" data-layout-ignore></canvas><canvas id="fx" width="1920" height="1080" data-layout-ignore></canvas>
-<audio id="music" src="assets/music/${id}.wav" data-start="0" data-duration="${f(T.total)}" data-track-index="11" data-volume="0.55"></audio>
 ${voice.join('\n')}
 ${sounds.join('\n')}
 </div>

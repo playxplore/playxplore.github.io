@@ -1,5 +1,5 @@
 // Picture questions: { q, pic (our own drawing, as an SVG string), o: [answers], a: index of the right one, why }
-import { h, rich } from './ui.js';
+import { h, rich, ticks } from './ui.js';
 import { progress } from './progress.js';
 import { play } from './sound.js';
 
@@ -11,9 +11,9 @@ export function questions(station, items) {
       const right = i === item.a;
       opts.forEach((b, j) => { b.disabled = true; if (j === item.a) b.classList.add('right'); });
       if (!right) opts[i].classList.add('wrong');
-      why.replaceChildren(h('b', { text: right ? 'Yes. ' : 'Not quite. ' }), ...rich(item.why));
+      why.replaceChildren(h('b', { text: right ? 'Yes. ' : 'Not quite. ' }), ...rich(item.why)); ticks(why);
       play(right ? 'good' : 'bad'); progress.answer(`${station}-${n}`, right);
     } }));
-    return h('article', { class: 'qcard' }, fig, h('div', { class: 'in' }, h('h3', { text: item.q }), h('div', { class: 'opts' }, opts), why));
+    opts.forEach((b) => ticks(b)); return h('article', { class: 'qcard' }, fig, h('div', { class: 'in' }, ticks(h('h3', { text: item.q })), h('div', { class: 'opts' }, opts), why));
   }));
 }

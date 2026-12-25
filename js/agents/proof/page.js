@@ -59,7 +59,7 @@ const CLAIMS = [
 function proofGame() {
   return game({ id: 'show-me', title: 'Show me!', how: 'Six times, an agent says that it’s done. Which check would really show it? One try each.', start(api) {
     const f = frame(api, CLAIMS.length); let n = 0;
-    const next = () => { const [t, o, a, why] = CLAIMS[n]; f.part(n + 1, 'How do you find out if it’s true?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(o.map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < CLAIMS.length) f.next('Next one', next); else f.next('See how you did', () => f.end(CLAIMS.length, 'Nobody fools you!', 'You know what a proof is', 'A good check would look different if the work were wrong. Don’t ask the agent if it’s sure. Look at what came of it.')); })); };
+    const next = () => { const [t, o, a, why] = CLAIMS[n]; f.part(n + 1, 'How do you find out if it’s true?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(o.map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < CLAIMS.length) f.next('Next one', next); else f.next('See how you did', () => f.end(CLAIMS.length, 'Nobody fools you!', 'You know what a proof is', 'Verify the result: a good check would look different if the work were wrong. Don’t ask the agent if it’s sure. Look at what came of it.')); })); };
     next();
   } });
 }

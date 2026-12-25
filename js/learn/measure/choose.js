@@ -68,7 +68,7 @@ export const choose = (flowers) => game({
       const opts = [[`Fewer than ${len}: the two get in each other’s way`, 0], [`More than ${len}, but far from perfect`, 1], ['All 150', 0]].map(([text, ok]) => h('button', { type: 'button', class: 'opt', text, onclick: (e) => {
         opts.forEach((o, k) => { o.disabled = true; if (k === 1) o.classList.add('right'); }); if (ok) { right(); points += 1; } else { wrong(); e.currentTarget.classList.add('wrong'); }
         say.textContent = `Together they get ${both} of 150. Two weak measurements help each other, but they don’t replace a strong one.`;
-        row.replaceChildren(btn('See the result', () => finish(points >= 3 ? 3 : points >= 1.5 ? 2 : 1, points >= 3 ? 'Measured and chosen perfectly' : 'Now you know what a machine sees', 'A machine can only learn from what we measure. Choosing the right measurements is often more important than choosing the machine.'), 'go'));
+        row.replaceChildren(btn('See the result', () => finish(points >= 3 ? 3 : points >= 1.5 ? 2 : 1, points >= 3 ? 'Measured and chosen perfectly' : 'Now you know what a machine sees', 'A machine can only learn from what we measure. These measurements are called features, and choosing the right ones is often more important than choosing the model.'), 'go'));
       } }));
       stage.replaceChildren(h('div', { class: 'opts' }, opts)); row.replaceChildren();
     };

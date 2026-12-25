@@ -1,22 +1,43 @@
 WEBVTT
 
-00:00:02.170 --> 00:00:03.370
-A quarter to five.
+00:00:02.790 --> 00:00:05.220
+Imagine somebody asks you in an interview.
 
-00:00:03.370 --> 00:00:05.477
-One free desk, and eight questions.
+00:00:05.220 --> 00:00:06.327
+What is LangGraph?
 
-00:00:05.707 --> 00:00:06.927
-Rooms and tubes.
+00:00:07.267 --> 00:00:09.147
+Don’t talk about newspapers.
 
-00:00:06.927 --> 00:00:08.407
-Copies and signatures.
+00:00:09.147 --> 00:00:10.867
+Explain it in three steps.
 
-00:00:08.407 --> 00:00:09.678
-Drawers and labels.
+00:00:11.817 --> 00:00:13.237
+First, what it is.
 
-00:00:09.908 --> 00:00:11.518
-You’ve built all of it yourself.
+00:00:13.237 --> 00:00:17.983
+A framework that runs an app as a graph, with nodes, edges, and a shared state.
 
-00:00:11.728 --> 00:00:14.296
-Take a deep breath, and show the boss what you know.
+00:00:18.923 --> 00:00:20.443
+Then, why you use it.
+
+00:00:20.443 --> 00:00:25.317
+It saves every step, it can wait for a person, and it goes on after a crash.
+
+00:00:26.197 --> 00:00:27.677
+And then an example.
+
+00:00:27.677 --> 00:00:31.932
+A support app writes an answer, and a person approves it before it’s sent.
+
+00:00:32.872 --> 00:00:34.272
+What, why, example.
+
+00:00:34.272 --> 00:00:35.921
+That works for every question.
+
+00:00:36.881 --> 00:00:37.931
+Now it’s your turn.
+
+00:00:37.931 --> 00:00:38.800
+Good luck.

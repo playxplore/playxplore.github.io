@@ -1,22 +1,31 @@
 WEBVTT
 
-00:00:02.140 --> 00:00:05.779
-Before a letter reaches the writer, it passes several desks.
+00:00:02.770 --> 00:00:05.450
+An agent calls the model again and again.
 
-00:00:06.009 --> 00:00:07.759
-One blacks out the phone number.
+00:00:05.450 --> 00:00:07.569
+Sometimes, you want to step in.
 
-00:00:07.759 --> 00:00:09.068
-One counts the calls.
+00:00:08.499 --> 00:00:12.895
+Middleware is your own code that runs before and after each of these calls.
 
-00:00:09.248 --> 00:00:12.335
-And on the way back, it passes them again, in reverse.
+00:00:13.775 --> 00:00:17.859
+Before the call, it can remove private data, such as phone numbers.
 
-00:00:12.515 --> 00:00:13.645
-The order matters.
+00:00:18.769 --> 00:00:23.302
+Around the call, it can switch to a second model if the first one is down.
 
-00:00:13.645 --> 00:00:16.011
-Black out first, and only then shorten.
+00:00:24.212 --> 00:00:26.468
+After the call, it can check the answer.
 
-00:00:16.271 --> 00:00:18.137
-Nothing gets past these desks.
+00:00:27.398 --> 00:00:30.198
+Middleware is a list, and the order matters.
+
+00:00:30.198 --> 00:00:32.128
+So remove private data first.
+
+00:00:33.008 --> 00:00:35.638
+And always set a limit for the number of calls.
+
+00:00:35.638 --> 00:00:37.802
+Then a mistake can’t get expensive.

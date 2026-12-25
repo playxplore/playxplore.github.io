@@ -1,25 +1,40 @@
 WEBVTT
 
-00:00:02.190 --> 00:00:04.760
-One helper for everything soon gets lost.
+00:00:02.800 --> 00:00:06.494
+One agent with forty tools gets slow, and it makes mistakes.
 
-00:00:04.760 --> 00:00:05.883
-So who decides?
+00:00:07.434 --> 00:00:09.984
+So you split the work between several agents.
 
-00:00:06.113 --> 00:00:09.181
-One boss asks every desk, and answers herself.
+00:00:09.984 --> 00:00:11.625
+There are four common ways.
 
-00:00:09.361 --> 00:00:11.480
-Or the case wanders from hand to hand.
+00:00:12.585 --> 00:00:13.635
+Subagents.
 
-00:00:11.710 --> 00:00:13.530
-One helper with many books.
+00:00:13.635 --> 00:00:17.316
+A main agent asks the others, and then it answers itself.
 
-00:00:13.530 --> 00:00:16.232
-Or a signpost that sends everybody off at once.
+00:00:18.236 --> 00:00:19.236
+Handoffs.
 
-00:00:16.482 --> 00:00:17.862
-None of them is the best.
+00:00:19.236 --> 00:00:22.305
+One agent passes the whole conversation to the next.
 
-00:00:17.862 --> 00:00:19.391
-Count the calls, and choose.
+00:00:23.235 --> 00:00:23.935
+Router.
+
+00:00:23.935 --> 00:00:27.261
+One quick decision sends the question to the right agents.
+
+00:00:28.221 --> 00:00:29.021
+Skills.
+
+00:00:29.021 --> 00:00:32.715
+Only one agent, but it loads extra knowledge when it needs it.
+
+00:00:33.625 --> 00:00:36.205
+Every extra agent costs more calls.
+
+00:00:36.205 --> 00:00:37.404
+So start with one.

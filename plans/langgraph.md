@@ -4,7 +4,7 @@ Status (25 December 2026): everything is built: 22 levels, the final boss, 22 fi
 Raunak said yes to publishing on 25 December 2026. Tested by script in Chrome on a PC, at phone, tablet and PC sizes. Not tested: a real phone, Safari, Firefox.
 
 **Where things are:** levels in `js/news/<id>/page.js`, shared parts in `js/news/parts.js`, `bits.js`, `board.js`, `stop.js` (the rhythm of twelve pictures a second) and `glue.js` (pictures come together out of scraps), the boss in `js/news/boss/`,
-styles in `css/news.css`, films in `films/paper.json` (words), `films/paper.js` and `films/scenes/paper.js` (pictures), `films/paper.py` (music), the poster in `js/home/langgraph.js`.
+styles in `css/news.css`, films in `films/paper.json` (words), `films/paper.js` and `films/scenes/paper.js` (pictures), no music, the poster in `js/home/langgraph.js`.
 What the models said is recorded in `data/news*.json` with `tools/make_news_talk.py`. The film of a level is made with `bash films/paper-render.sh <id>` and `node films/paper-web.mjs <id>`.
 
 ## Goal

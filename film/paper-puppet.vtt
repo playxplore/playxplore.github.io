@@ -1,22 +1,37 @@
 WEBVTT
 
-00:00:02.150 --> 00:00:03.070
-What’s an agent?
+00:00:02.780 --> 00:00:03.880
+What is an agent?
 
-00:00:03.070 --> 00:00:06.001
-A head, two hands, and a note with instructions.
+00:00:03.880 --> 00:00:05.877
+A model, some tools, and a loop.
 
-00:00:06.201 --> 00:00:08.127
-And somebody has to turn the crank.
+00:00:06.827 --> 00:00:08.747
+First, the model decides.
 
-00:00:08.327 --> 00:00:12.579
-The model thinks, opens a drawer, reads what’s inside, and thinks again.
+00:00:08.747 --> 00:00:10.898
+Do I need a tool, or can I answer?
 
-00:00:12.809 --> 00:00:15.169
-Round and round, until it has an answer.
+00:00:11.778 --> 00:00:12.978
+It needs one.
 
-00:00:15.359 --> 00:00:17.268
-But more hands don’t make it smarter.
+00:00:12.978 --> 00:00:16.740
+So your app runs the tool, and adds the result to the messages.
 
-00:00:17.458 --> 00:00:21.196
-What your own code can look up first, the agent doesn’t have to do.
+00:00:17.630 --> 00:00:20.520
+Then the model reads everything, and decides again.
+
+00:00:21.430 --> 00:00:24.865
+That goes on until it answers, or until it reaches a limit.
+
+00:00:25.785 --> 00:00:28.605
+In LangChain, you build it with create agent.
+
+00:00:28.605 --> 00:00:31.276
+You give it a model, tools, and instructions.
+
+00:00:32.196 --> 00:00:36.096
+In a normal program, your code decides what happens next.
+
+00:00:36.096 --> 00:00:38.297
+In an agent, the model decides.

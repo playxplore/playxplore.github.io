@@ -39,6 +39,6 @@ export const connect = () => game({
       const [t, yes, why] = MYTHS[i]; if (!i) f.part(3, 'People say many things about MCP. Is this true?'); f.tell(`Sentence ${i + 1} of ${MYTHS.length}`); f.row(); const said = h('div', { class: 'rw-said', role: 'status' });
       f.show(h('p', { class: 'rw-wish' }, h('small', { text: 'Somebody says' }), h('b', { text: t })), f.ask([['True', !!yes], ['Not true', !yes]], (ok) => { said.replaceChildren(P(`**${ok ? 'Right.' : yes ? 'It is true.' : 'It isn’t true.'}** ${why}`)); f.next(i + 1 < MYTHS.length ? 'Next sentence' : 'See your result', () => (i + 1 < MYTHS.length ? myths(i + 1) : end())); }, 'half'), said);
     }
-    const end = () => f.end(10, 'Everything is connected', 'The trains are running', 'Many times many becomes many plus many. That’s why a shared standard is worth it, for plugs, paper sizes and AI tools.');
+    const end = () => f.end(10, 'Everything is connected', 'The trains are running', 'Without a standard, M apps and N tools need M times N connections. With MCP, it’s M plus N. That’s why a shared standard is worth it.');
   },
 });

@@ -8,14 +8,14 @@ const step = (x, y, w, t) => `<path d="M${x} ${y}H${x + w}V168H${x}Z" fill="${C.
 export async function build(root) {
   root.append(top(), sheet(
     newWords('cte', 'subquery', 'sql query'),
-    movie('stepwise', 'One step at a time', 25),
+    movie('stepwise', 'WITH: step by step', 31),
     block('Give every step a name', ['“Which stays spent more than the average?” You can’t answer that in one go. First you need the bill of each stay. Then the average of all bills. And only then can you compare.', 'With `WITH` you write down each step and give it a name. After that you can use the name like a table. Such a named step is called a [[cte|CTE]]. It exists only for this one question, and nothing is saved.'],
       flow('A staircase of questions', [
         ['Step 1: a bill for each stay', pic('The first step', step(24, 118, 90, 'bill'))],
         ['Step 2: the average of all bills', pic('The second step', step(24, 118, 90, 'bill'), step(114, 80, 90, 'average'))],
         ['Step 3: compare', pic('The third step', step(24, 118, 90, 'bill'), step(114, 80, 90, 'average'), step(204, 42, 90, 'answer'))],
       ])),
-    game({ id: 'stepwise-stairs', title: 'Up the grand staircase', how: 'A big question stands at the top of the stairs. Put the steps in order, then climb them yourself.', start: stairs }),
+    game({ id: 'stepwise-stairs', title: 'Up the grand staircase', how: 'A big query is built step by step, with WITH. Put the steps in order, then write them yourself.', start: stairs }),
     block('Small brackets, or steps with names?', ['For one single value, a question in brackets is enough: `WHERE price > (SELECT AVG(price) FROM rooms)`. That’s a [[subquery]].', 'As soon as brackets stand in brackets, take WITH. You read it from top to bottom like a recipe, and you can check every step on its own. That’s how you find mistakes.'], code('-- in brackets: read from the inside out\nSELECT COUNT(*) FROM (\n  SELECT stay_id, SUM(amount) AS total FROM orders GROUP BY stay_id\n) WHERE total > 20\n\n-- with a name: read from top to bottom\nWITH bill AS (\n  SELECT stay_id, SUM(amount) AS total FROM orders GROUP BY stay_id\n)\nSELECT COUNT(*) FROM bill WHERE total > 20')),
     bench({ tries: [['The whole staircase', 'WITH bill AS (\n  SELECT stay_id, SUM(amount) AS total\n  FROM orders\n  GROUP BY stay_id\n),\naverage AS (\n  SELECT AVG(total) AS value FROM bill\n)\nSELECT bill.stay_id, bill.total\nFROM bill, average\nWHERE bill.total > average.value\nORDER BY bill.total DESC'], ['Rooms above the average price', 'SELECT room, price\nFROM rooms\nWHERE price > (SELECT AVG(price) FROM rooms)'], ['Guests who came back', 'WITH visits AS (\n  SELECT guest_id, COUNT(*) AS n\n  FROM stays\n  GROUP BY guest_id\n)\nSELECT g.name, v.n\nFROM visits v\nJOIN guests g USING (guest_id)\nWHERE v.n > 3\nORDER BY v.n DESC'], ['Is there at least one?', 'SELECT name\nFROM guests g\nWHERE EXISTS (\n  SELECT 1 FROM luggage l\n  WHERE l.guest_id = g.guest_id AND l.kind = \'violin case\'\n)']], tables: ['orders', 'stays', 'rooms', 'guests', 'luggage'] }),
     block('Three quick questions', null, questions('stepwise', [
@@ -48,6 +48,6 @@ function stairs(api) {
     [() => code('WITH visits AS (\n  SELECT guest_id, COUNT(*) AS n\n  FROM stays\n  GROUP BY guest_id\n)\nSELECT AVG(n)\nFROM visits'), 'What does this find out?', [['How many times a guest comes on average', true], ['How many guests there are', false], ['How long a stay is on average', false]], 'First the visits of each guest, then the average of them. An average of a count: that always takes two steps.'],
     [() => code('WITH a AS (SELECT x FROM b),\n     b AS (SELECT 1 AS x)\nSELECT * FROM a'), 'Why is this a bad idea?', [['Step a stands on step b, but b comes later', true], ['Names must be longer', false], ['WITH may only have one step', false]], 'Most databases refuse this. A step can only stand on steps before it.'],
     [() => code("SELECT name FROM guests\nWHERE guest_id NOT IN (\n  SELECT guest_id FROM keylog\n)"), 'This gives you nobody at all. What’s behind it?', [['There’s a NULL in the list, and then NOT IN is never clearly true', true], ['Everybody has taken a key', false], ['NOT IN doesn’t exist', false]], 'When the maids take a key, no guest is written down, so there are NULLs in the list. Use NOT EXISTS, or a LEFT JOIN with IS NULL.'],
-  ], 'Finish', () => r.end(10, 'At the top, and not even out of breath!', 'You’re up.', 'Split a big question into small ones. WITH gives every step a name, and you can check each one on its own.')); };
+  ], 'Finish', () => r.end(10, 'At the top, and not even out of breath!', 'You’re up.', 'Split a big query into small ones. WITH gives every step a name, a CTE, and you can check each one on its own.')); };
   one();
 }

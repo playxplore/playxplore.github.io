@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:02.180 --> 00:00:06.510
-In this hotel, a question travels by air, from station to station.
+00:00:02.480 --> 00:00:04.680
+You write a query from top to bottom.
 
-00:00:06.720 --> 00:00:08.250
+00:00:04.680 --> 00:00:07.348
+But the database works through it in another order.
+
+00:00:08.168 --> 00:00:09.718
 You write select first.
 
-00:00:08.250 --> 00:00:09.638
+00:00:09.718 --> 00:00:11.188
 But it isn’t read first.
 
-00:00:09.858 --> 00:00:10.888
+00:00:12.008 --> 00:00:13.208
 First comes from:
 
-00:00:10.888 --> 00:00:11.738
-fetch the book.
+00:00:13.208 --> 00:00:14.258
+open the table.
 
-00:00:11.738 --> 00:00:12.438
+00:00:14.258 --> 00:00:15.058
 Then where:
 
-00:00:12.438 --> 00:00:13.938
-throw out single rows.
+00:00:15.058 --> 00:00:16.590
+filter single rows.
 
-00:00:14.148 --> 00:00:17.676
-Then group by makes piles, and having throws out whole piles.
+00:00:17.430 --> 00:00:20.926
+Then group by makes groups, and having filters whole groups.
 
-00:00:17.886 --> 00:00:21.897
-Only now does select pick the columns, and order by puts them in line.
+00:00:21.736 --> 00:00:26.291
+Only now does select pick the columns, and order by puts the rows in line.
 
-00:00:22.097 --> 00:00:24.497
+00:00:27.111 --> 00:00:29.631
 That’s why where doesn’t know any totals yet.
 
-00:00:24.497 --> 00:00:25.654
+00:00:29.631 --> 00:00:30.803
 But having does.

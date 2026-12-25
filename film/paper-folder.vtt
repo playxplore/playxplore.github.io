@@ -1,25 +1,28 @@
 WEBVTT
 
-00:00:02.170 --> 00:00:04.450
-A folder travels from room to room.
+00:00:02.760 --> 00:00:05.360
+The steps of an app need each other’s results.
 
-00:00:04.450 --> 00:00:06.649
-Everything the newsroom knows is in it.
+00:00:05.360 --> 00:00:07.744
+In LangGraph, they share them in the state.
 
-00:00:06.859 --> 00:00:08.503
-Every room may read all of it.
+00:00:08.684 --> 00:00:12.848
+State is one record with fields, such as tip, place and witness.
 
-00:00:08.683 --> 00:00:10.663
-But it hands back only what’s new:
+00:00:13.758 --> 00:00:16.933
+Every node gets the whole state, and can read all of it.
 
-00:00:10.663 --> 00:00:12.308
-one slip for one pocket.
+00:00:17.813 --> 00:00:20.113
+It returns only what has changed.
 
-00:00:12.488 --> 00:00:14.524
-What a room keeps in its head is lost.
+00:00:20.113 --> 00:00:21.950
+LangGraph puts that into the state.
 
-00:00:14.704 --> 00:00:18.305
-And if everybody uses the same pocket, the last one wins.
+00:00:22.870 --> 00:00:25.045
+What a node doesn’t return is lost.
 
-00:00:18.555 --> 00:00:20.918
-So give every note a pocket with a clear name.
+00:00:25.925 --> 00:00:30.625
+And if two nodes write to the same field, the new value replaces the old one.
+
+00:00:31.575 --> 00:00:34.607
+So give every fact its own field, with a clear name.

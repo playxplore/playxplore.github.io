@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00.870 --> 00:03.553
-Two chairs, a microphone, and eight questions.
+00:00.980 --> 00:04.408
+A job interview. Eight questions about testing an AI.
 
-00:03.873 --> 00:05.628
-Where do you start? With reading.
+00:05.118 --> 00:07.715
+Where do you start? By reading real answers.
 
-00:05.938 --> 00:09.345
-Then you sort, you build a track, and you test every change.
+00:08.465 --> 00:12.766
+Then you sort the mistakes, you build a test set, and you test every change.
 
-00:09.665 --> 00:12.018
-You look at the slowest lap, and at the fuel.
+00:13.496 --> 00:15.671
+You measure the latency, and the costs.
 
-00:12.318 --> 00:14.454
-And after the start, you keep watching.
+00:16.381 --> 00:18.686
+And after the release, you keep watching.
 
-00:14.824 --> 00:16.614
-So, how do you know that it got better?
+00:19.476 --> 00:21.756
+So, how do you know that your AI got better?
 
-00:16.654 --> 00:18.010
+00:21.796 --> 00:23.158
 Now you can answer that.

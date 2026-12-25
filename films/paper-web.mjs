@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'out'), WEB = path.join(HERE, '..', 'film'), run = (a) => { const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-nostats', ...a], { encoding: 'utf8' }); if (r.status) throw new Error(r.stderr.slice(-900)); return r.stderr; };
 // the second of the picture that is shown before a film starts
-const POSTER = { needit: 23.8, writers: 5.4, labels: 6.6, puppet: 5.4, frame: 6.6, proofers: 18, folder: 7.9, tubes: 7.9, column: 5.4, bell: 5.2, runners: 4.2, redraft: 5.4, carbon: 5.2, signature: 3.6, backcopy: 4.4, badline: 4.2, archive: 4.6, ticker: 9.2, sportsdesk: 7.9, leader: 5.3, backlight: 7, presscard: 5.2 };
+const POSTER = { needit: 46, writers: 21.5, labels: 18.5, puppet: 5.8, frame: 25.8, proofers: 12.6, folder: 21.8, tubes: 18, column: 30.4, bell: 28.6, runners: 30, redraft: 17.2, carbon: 24.6, signature: 16.2, backcopy: 24.8, badline: 12.6, archive: 35, ticker: 16.5, sportsdesk: 19.6, leader: 16.6, backlight: 20, presscard: 17.8 };
 for (const key of process.argv.slice(2)) {
   const id = `paper-${key}`, hd = path.join(OUT, `${id}_hd.mp4`), web = path.join(WEB, `${id}.mp4`);
   // one steady gain for the whole film. ffmpeg's loudnorm would turn the music up wherever nobody speaks

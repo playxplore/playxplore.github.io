@@ -15,7 +15,7 @@ addWords({
   'promise': ['Promise', 'What TypeScript gives you right away when an answer comes later. With await, you get the answer out of it.', 'Like the number you get when you order at a counter.'],
   'dependency': ['Dependency', 'One step needs the result of another step, so it can’t start earlier.', 'Like eggs that must be cooked before you can cut them.'],
   'rate limit': ['Rate limit', 'How often, or how many times at once, you may ask an API. If you ask more, it refuses.', 'Like a sign at the bakery: three rolls per person.'],
-  'semaphore': ['Semaphore', 'A gate that only lets a certain number through at the same time. The others wait in front of it.', 'Like a kitchen with three burners: the fourth pot has to wait.'],
+  'semaphore': ['Semaphore', 'It only lets a certain number of calls run at the same time. The others wait.', 'Like a kitchen with three burners: the fourth pot has to wait.'],
   '429': ['429', 'The number an API sends back when you ask too often. Its name is “Too Many Requests”.', 'Like a supplier who says: slow down!'],
   'streaming': ['Streaming', 'An answer comes in small pieces while it’s still being made.', 'Like getting your dumplings one by one, fresh from the pan.'],
   'async generator': ['Async generator', 'A function that hands out one piece after the other, and waits in between. You collect the pieces with “async for” in Python, or “for await” in TypeScript.', 'Like a belt that brings one small dish after another.'],

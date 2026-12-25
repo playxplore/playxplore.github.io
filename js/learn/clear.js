@@ -1,0 +1,86 @@
+// "How supervised and unsupervised learning work" in plain words and for an interview, without the flowers. js/lib/clear.js puts this into the levels.
+export const CLEAR = {
+  theme: ['iris', 'petal', 'sepal', 'flower', 'bee', 'jaguar', 'leaf', 'jungle'],      // the words of the story. They must not be needed in here: tools/check_course.mjs
+  narrow: true,
+  titles: ['What is it?', 'Why do we need it?', 'How does it work?'],
+  rules: {
+    name: 'What is machine learning?',
+    what: '**Machine learning** means that a program finds a rule by itself, from examples. Nobody writes the rule down.',
+    why: 'Some things are easy to do but hard to explain: recognising a face, or spam. You’d need thousands of rules, and there would still be exceptions.',
+    how: 'You show the program many **examples**. It searches for a pattern that fits them. The result is called a **model**. You then give it something new, and it makes a **prediction**.',
+    asked: [{ q: 'What is machine learning, and when would you use it?', a: ['Machine learning is a way to build software in which a model learns patterns from data instead of following rules written by a person. I use it when the rules are too complex or change often, and when there’s enough good data, for example for spam detection or price forecasts.', 'If a simple rule does the job, I write the rule. It’s cheaper, and everybody can understand it.'], words: ['pattern', 'model', 'training data', 'prediction'] }],
+  },
+  measure: {
+    name: 'Features: what the machine sees',
+    what: 'A **feature** is one property of an example, written as a number: a length, a price, an age. The machine sees only the features, never the thing itself.',
+    why: 'If the important property is missing, no method in the world can find the pattern. Choosing good features often helps more than choosing a clever method.',
+    how: 'Write your examples as a table: one row for each example, one column for each feature. The right answer, if there is one, is the **label**.',
+    asked: [{ q: 'What are features and labels?', a: ['Features are the input variables that describe an example, for example size, age and location of a house. The label is the value that the model should predict, for example the price. Turning raw data into useful features is called feature engineering. It often has a bigger effect than the choice of the algorithm.'], words: ['input variable', 'target', 'feature engineering'] }],
+  },
+  classify: {
+    name: 'Classification',
+    what: '**Classification** means sorting something into one of several groups: spam or not spam, cat or dog. It’s **supervised learning**, because every example comes with the right answer.',
+    why: 'Many decisions in software are exactly this kind: is this payment suspicious? Which department should get this email?',
+    how: 'A simple method is **k-nearest neighbours**: look for the k most similar examples you know, and let them vote. The answer with the most votes wins.',
+    asked: [
+      { q: 'What is supervised learning?', a: ['In supervised learning, the training data contains the right answers, called labels. The model learns the connection between the input and the label, and can then predict the label for new inputs. The two main types are classification, where the label is a category, and regression, where it’s a number.'], words: ['labelled data', 'classification', 'regression'] },
+      { q: 'How does k-nearest neighbours work?', a: ['For a new example, the algorithm calculates the distance to all known examples and takes the k closest ones. The most frequent class among them is the prediction. A small k reacts to noise, a large k blurs the borders. The features should have a similar scale, because large numbers would dominate the distance.'], words: ['distance', 'majority vote', 'feature scaling'] },
+    ],
+  },
+  regress: {
+    name: 'Regression',
+    what: '**Regression** predicts a number: a price, a temperature, how many days something takes. It’s supervised learning, too.',
+    why: 'Not every question has a yes or a no as an answer. Often you want to know how much, how long or how many.',
+    how: 'In **linear regression** you look for the line that fits the examples best. The **error** measures how far it misses. The line is moved a little, again and again, until the error stops getting smaller. That’s **gradient descent**.',
+    asked: [{ q: 'What’s the difference between classification and regression?', a: ['Both are supervised learning. Classification predicts a category, for example “spam”. Regression predicts a continuous number, for example a price. So they need different metrics: accuracy, precision and recall for classification, and the mean absolute or mean squared error for regression.'], words: ['category', 'continuous value', 'mean squared error'] }],
+  },
+  tree: {
+    name: 'Decision trees',
+    what: 'A **decision tree** asks one yes-or-no question after another, until it reaches an answer.',
+    why: 'It’s one of the few methods that a person can read and check. That matters if somebody asks: “Why did the program say no?”',
+    how: 'The machine tries every question on the examples and takes the one that separates the groups best. Then it does the same with each half. If the tree gets too deep, it only learns the examples by heart.',
+    asked: [{ q: 'How does a decision tree learn, and what’s its weakness?', a: ['At every node, the algorithm chooses the feature and the threshold that split the data best, for example measured by Gini impurity. It repeats this for each branch. Trees are easy to explain, but a single deep tree overfits quickly.', 'That’s why people often use many trees together, for example a random forest or gradient boosting.'], words: ['split', 'Gini impurity', 'overfitting', 'random forest'] }],
+  },
+  overfit: {
+    name: 'Overfitting and underfitting',
+    what: '**Overfitting**: the model has learned the examples by heart and fails with new ones. **Underfitting**: the model is too simple and is bad at both.',
+    why: 'A model is only useful if it works with data that it has never seen. That’s called **generalisation**. A perfect score on the training data proves nothing.',
+    how: 'Compare the result on the training data with the result on new data. A big gap means overfitting. What helps: more data, a simpler model, or stopping earlier.',
+    asked: [{ q: 'What is overfitting, and how do you deal with it?', a: ['Overfitting means that a model fits the training data too closely, including noise, and performs badly on new data. I notice it when the training score is much better than the validation score.', 'To reduce it, I use more data, a simpler model, regularization, early stopping or cross-validation. Underfitting is the opposite: the model is too simple, and both scores are bad.'], words: ['generalization', 'validation set', 'regularization', 'early stopping', 'bias and variance'] }],
+  },
+  fairtest: {
+    name: 'Training set and test set',
+    what: 'Before the machine learns, you put some examples aside. That’s the **test set**. It learns from the rest, the **training set**.',
+    why: 'If you test with the same examples that it learned from, you only check its memory. It’s like an exam with questions that everybody knows already.',
+    how: 'Mix the data, keep about 20% for the test, and train with the rest. One split can be lucky. With **cross-validation**, you repeat it with other parts and take the average.',
+    asked: [{ q: 'Why do you split data into training, validation and test sets?', a: ['The model learns from the training set. The validation set is for comparing models and settings. The test set is used only once, at the end, for an honest estimate on unseen data. If I look at the test set again and again while improving the model, I slowly fit the model to it, and the result gets too optimistic. That’s overfitting to the test set.'], words: ['validation set', 'cross-validation', 'unseen data', 'overfitting to the test set'] }],
+  },
+  cluster: {
+    name: 'Clustering',
+    what: '**Clustering** finds groups in data without anybody saying what the groups are. It’s **unsupervised learning**: there are no labels.',
+    why: 'Labels are expensive, and often nobody knows them. Clustering shows you patterns that you haven’t looked for, for example types of customers.',
+    how: 'A common method is **k-means**. You choose the number of groups. The machine puts a centre anywhere for each one. Every example goes to its nearest centre, and each centre moves to the middle of its group. Repeat until nothing changes.',
+    asked: [{ q: 'What’s the difference between supervised and unsupervised learning?', a: ['Supervised learning uses labelled data and learns to predict the label. Unsupervised learning has no labels. It looks for structure in the data, for example groups with clustering, or fewer dimensions with PCA.', 'The result of unsupervised learning is harder to judge, because there’s no right answer to compare it with.'], words: ['labels', 'structure', 'clustering', 'dimensionality reduction', 'k-means'] }],
+  },
+  squeeze: {
+    name: 'Fewer dimensions (PCA)',
+    what: '**Dimensionality reduction** makes many features into a few, and keeps as much information as possible. **PCA** is the best-known method.',
+    why: 'Nobody can look at a table with 200 columns. With two or three numbers for each example, you can draw it. Many methods also get faster and better.',
+    how: 'PCA looks for the direction in which the examples differ most. That’s the first new axis. The second one stands at a right angle to it and takes most of the rest.',
+    asked: [{ q: 'What does PCA do?', a: ['Principal component analysis finds new axes, the principal components, along which the data varies most. The first component explains the largest part of the variance, the second one the next largest. If I keep only the first few, I get fewer dimensions with little loss. It’s useful for visualization, compression and removing noise. The new axes are harder to interpret, though.'], words: ['variance', 'principal component', 'visualization'] }],
+  },
+  reward: {
+    name: 'Reinforcement learning',
+    what: 'In **reinforcement learning**, a program tries things out and gets a **reward** when something goes well. Nobody shows it the right way.',
+    why: 'Sometimes there’s no list of right answers, only a goal: win the game, keep the balance. The result often comes many steps after the decision.',
+    how: 'The program is called the **agent**. It takes an action, sees what happens, and gets a reward. For each situation it remembers which action was worth it. It has to **explore** new ways, and also use what it already knows.',
+    asked: [{ q: 'What is reinforcement learning?', a: ['An agent interacts with an environment. In each state it chooses an action and receives a reward. The goal is a policy that maximizes the total reward over time. A central problem is the balance between exploration, trying new actions, and exploitation, using the best known one. It’s used in games, robotics, and also to align language models with human feedback.'], words: ['agent', 'environment', 'policy', 'exploration and exploitation', 'RLHF'] }],
+  },
+  hidden: {
+    name: 'Self-supervised learning',
+    what: 'In **self-supervised learning**, a part of the data is hidden, and the machine has to guess it. The data itself contains the answer.',
+    why: 'Labels made by people are slow and expensive. But there are billions of texts and pictures without labels. This way, a machine can learn from them.',
+    how: 'Cover a word in a sentence, let the model guess, and compare. Language models such as GPT learned like this: they always guess the next word.',
+    asked: [{ q: 'What is self-supervised learning, and why is it important for language models?', a: ['The training signal comes from the data itself: a part of the input is hidden, and the model predicts it. GPT-style models predict the next token, BERT-style models predict masked tokens. No manual labels are needed, so models can be trained on enormous amounts of text. Afterwards they can be fine-tuned for a task with much less labelled data.'], words: ['next-token prediction', 'masked language modelling', 'pretraining', 'fine-tuning'] }],
+  },
+};

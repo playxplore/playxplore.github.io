@@ -26,7 +26,7 @@ export const cheater = (flowers) => game({
     };
     const three = () => {
       f.part(3, 'In the next room, there are 50 setosa and 3 rare virginica. A machine gets 50 of 53 right, that’s 94%. But it always says “setosa”. How many of the rare ones does it find?'); f.show(h('div', { class: 'gh-plot gh-crowd' }, Object.assign(h('div'), { innerHTML: `<svg viewBox="0 0 700 170" role="img" aria-label="50 setosa and 3 virginica">${[...flowers.slice(0, 20), flowers[120], ...flowers.slice(20, 34), flowers[108], ...flowers.slice(34, 46), flowers[131], ...flowers.slice(46, 50)].map((x, i) => `<g transform="translate(${24 + (i % 18) * 38} ${32 + Math.floor(i / 18) * 52})">${flower(x, 3.2)}</g>`).join('')}</svg>` })));
-      f.ask([['None', 1], ['Nearly all: it’s 94% good', 0], ['About half of them', 0]], (ok) => { f.say(`${ok ? 'Exactly, none' : 'None at all'}. The 94% comes only from the common kind. When something is rare, look at each kind on its own.`); f.next('See the result', () => f.end(3, 'Nobody can fool you', 'Case closed', 'Test on flowers the machine has never seen, take enough of them, and look behind the number. Then you know what a machine can really do.')); });
+      f.ask([['None', 1], ['Nearly all: it’s 94% good', 0], ['About half of them', 0]], (ok) => { f.say(`${ok ? 'Exactly, none' : 'None at all'}. The 94% comes only from the common kind. When something is rare, look at each kind on its own.`); f.next('See the result', () => f.end(3, 'Nobody can fool you', 'Case closed', 'Keep the test data apart from the training data, take enough of it, and look behind the accuracy. Then you know what a machine can really do.')); });
     };
     one();
   },

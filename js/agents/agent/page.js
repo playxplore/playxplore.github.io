@@ -70,7 +70,7 @@ const CASES = [
 function sorting() {
   return game({ id: 'who-decides', title: 'Who decides the next step?', how: 'Eight programs at work. Is it a chatbot, a list of fixed steps, or an agent? One try each.', start(api) {
     const f = frame(api, CASES.length); let n = 0;
-    const next = () => { const [t, a, why] = CASES[n]; f.part(n + 1, 'What’s at work here?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(['A chatbot', 'Fixed steps', 'An agent'].map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < CASES.length) f.next('Next one', next); else f.next('See how you did', () => f.end(CASES.length, 'You can tell them all apart!', 'You know the three kinds now', 'Don’t ask how clever it is. Ask who decides what comes next: you, a fixed list, or the AI itself. Only the last one is an agent.')); }, 'three')); };
+    const next = () => { const [t, a, why] = CASES[n]; f.part(n + 1, 'What’s at work here?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(['A chatbot', 'Fixed steps', 'An agent'].map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < CASES.length) f.next('Next one', next); else f.next('See how you did', () => f.end(CASES.length, 'You can tell them all apart!', 'You know the three kinds now', 'Don’t ask how clever it is. Ask who decides what comes next: you, a fixed workflow, or the AI itself. Only the last one is an agent.')); }, 'three')); };
     next();
   } });
 }

@@ -21,7 +21,7 @@ const CODE = {
   ts: [['for (let step = 0; step < 8; step++) {\n  const reply = await ai(messages);\n  if (reply.answer) return reply.answer;\n  messages.push(await runSafely(reply.tool));\n}\nthrow new Error("no answer after 8 steps");', 1], ['while (true) {\n  const reply = await ai(messages);\n  if (reply.answer) return reply.answer;\n  messages.push(await runSafely(reply.tool));\n}', 0, 'If the AI goes round in circles, this never ends.'], ['for (let step = 0; step < 8; step++) {\n  const reply = await ai(messages);\n  if (reply.answer) return reply.answer;\n  await runSafely(reply.tool);\n}\nreturn "";', 0, 'The result never gets back to the AI, so it asks again and again. And in the end, there’s an empty answer without a word.']],
 };
 export const waiter = () => game({
-  id: 'toolloop-waiter', title: 'Between parrot and kitchen', how: 'You’re the code. The parrot wants things, and you decide what gets done. Then you build a loop that ends every single time.',
+  id: 'toolloop-waiter', title: 'Between parrot and kitchen', how: 'You’re the code. The parrot is the AI: it asks for tools, and you decide what gets done. Then you build a loop that ends every single time.',
   start(api) {
     const r = rounds(api, 4);
     const one = () => {

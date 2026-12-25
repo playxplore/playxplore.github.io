@@ -17,7 +17,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['stall', 'belt']), six(), sheet(
     newWords('gather', 'promise', 'task group', 'exception', 'cancel'),
-    movie('kitchen-onefails', 'One of many fails', 30),
+    movie('kitchen-onefails', 'When one of many fails', 33),
     block('Nine answers and one error', 'You ask ten places at the same time, and one of them fails. That’s completely normal. The question is what happens to the other nine. Normally, asyncio.gather and Promise.all throw everything away: the first error jumps out, and the rest is lost. Often that’s a pity. Sometimes it’s exactly right.',
       flow('Three ways to deal with it', [
         ['All or nothing', pic('One pot burns, and there’s nothing to serve', burnt(76, 100), slip(222, 84, 130, 'Nothing', '#ff9c86'))],

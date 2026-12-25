@@ -5,34 +5,39 @@
   "Many older models worked like a whisper line. They read one word at a time, and squeezed everything into one small memory.",
   "By the end, the first words had often faded away.",
   "In 2017 came the Transformer. Now the last word can look straight back at every word before it.",
-  "But how does it know which words matter? Follow this sentence, and find out." ] },
+  "But how does it know which words matter? Follow this sentence, and find out."
+ ] },
  "basics": { "look": "night", "ground": "#070d15", "lines": [
   "A computer can't hold the meaning of a word. But it can hold numbers.",
   "So every word becomes a list of numbers. With three numbers, you can draw the list as an arrow.",
   "To compare two arrows, multiply their numbers place by place, and add it all up. That's the dot product.",
   "Same direction: a high score. A right angle: zero. Opposite ways: below zero.",
   "Scores can be any size. Softmax turns them into shares that add up to one hundred percent.",
-  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces." ] },
+  "For our sentence, GPT-2's biggest share goes to scared. Next: how it cuts the sentence into pieces."
+ ] },
  "tokens": { "look": "night", "ground": "#070d15", "lines": [
   "GPT-2 can't read letters, or even words. It reads tokens.",
   "A tokenizer cuts the text into pieces from a fixed list. For GPT-2, that list has fifty thousand, two hundred and fifty-seven pieces.",
   "Common words stay whole. Rare words are cut into smaller pieces that GPT-2 knows well.",
   "Our sentence becomes eleven beads. Didn't is cut in two.",
-  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers." ] },
+  "Then each bead swaps its text for a number. From here on, GPT-2 only sees the numbers."
+ ] },
  "embeddings": { "look": "night", "ground": "#070d15", "lines": [
   "A token's number is only a label. Twelve thousand and eight tells GPT-2 nothing about being scared.",
   "So each token is swapped for a long list of numbers: its embedding. GPT-2 uses seven hundred and sixty-eight.",
   "Nobody wrote these lists by hand. GPT-2 learned them while reading.",
   "Words used in similar places got similar lists. Scared floats next to frightened, terrified and afraid.",
   "Cats find the dogs, colours find each other, and numbers line up together.",
-  "Now our words carry meaning. Next: does the order of the words matter?" ] },
+  "Now our words carry meaning. Next: does the order of the words matter?"
+ ] },
  "position": { "look": "night", "ground": "#070d15", "lines": [
   "Dog bites man. That's a normal day.",
   "Man bites dog. That's news. Same three words, in another order.",
   "But attention alone can't tell them apart. It sees the words as if they lay in a bag.",
   "So we give every place its own list of numbers, and add it to the word.",
   "Now the model can tell that dog came first, and man came last.",
-  "Nobody wrote these lists. GPT-2 learned them, one for each of its 1,024 places." ] },
+  "Nobody wrote these lists. GPT-2 learned them, one for each of its 1,024 places."
+ ] },
  "attention": { "look": "night", "ground": "#070d15", "lines": [
   "The animal didn't cross the street, because it was too scared.",
   "Who was scared? You know at once. A model has to work it out.",
@@ -40,351 +45,403 @@
   "And every word holds up a label. That's the key. The better the match, the stronger the thread.",
   "In one part of GPT-2, it sends 85 percent of its attention to animal.",
   "Then it collects what those words have to say. That's the value.",
-  "There's one rule: no looking ahead. The next word is what the model has to guess." ] },
+  "There's one rule: no looking ahead. The next word is what the model has to guess."
+ ] },
  "heads": { "look": "night", "ground": "#070d15", "lines": [
   "One pair of eyes can't follow everything in a text.",
   "So GPT-2 has twelve heads, side by side, and each one looks in its own way.",
   "One looks at the word just before. One goes back to the first word. One finds the same word, earlier on.",
   "Nobody gave them these jobs. They came out of training.",
   "Then everything they found is joined together, like threads in one cloth.",
-  "Switch one head off, and often you hardly notice. But a few of them matter a lot." ] },
+  "Switch one head off, and often you hardly notice. But a few of them matter a lot."
+ ] },
  "block": { "look": "night", "ground": "#070d15", "lines": [
   "Attention collects information. But someone has to work with it.",
   "That's the second part: a small network, that works on each word by itself.",
   "Together, they make one block.",
   "A shortcut runs past both parts. Each part only adds something, so the word itself isn't lost.",
   "GPT-2 stacks twelve of these blocks, like floors in a tower.",
-  "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared." ] },
+  "On the way up, its best guess changes. Much. Close. Dangerous. And at the top: scared."
+ ] },
  "predict": { "look": "night", "ground": "#070d15", "lines": [
   "After all the layers, GPT-2 gives every one of its fifty thousand tokens a score.",
   "Softmax turns the scores into chances. For our sentence, scared gets almost fifteen percent.",
   "Then GPT-2 picks one, like spinning a wheel where likely words get bigger slices.",
   "Temperature changes the wheel. Cold, and the favourite takes nearly everything. Hot, and every slice gets closer in size.",
   "The picked word joins the sentence, and the whole machine runs again for the next one.",
-  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training." ] },
+  "One piece at a time, that's how a chatbot writes. But how did GPT-2 learn its scores? That's training."
+ ] },
  "training": { "look": "night", "ground": "#070d15", "lines": [
   "Where did GPT-2's numbers come from? At the start, they were random, and so was its writing.",
   "Training is a loop. Guess the next piece. Measure how wrong the guess was: that's the loss.",
   "Then nudge every number a little, in the direction that makes the loss smaller. And again. Millions of times.",
   "Picture the loss as a landscape. Training rolls a ball downhill, one step at a time.",
   "Steps too small, and it crawls. Too big, and it jumps right over the valley.",
-  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words." ] },
+  "We trained our own tiny model on Aesop's fables. Watch the nonsense turn into words."
+ ] },
  "machine": { "look": "night", "ground": "#070d15", "lines": [
   "You've met every part. Now watch the whole machine at work.",
   "Our sentence is cut into eleven tokens. Each one becomes a list of numbers, with its place added.",
   "Then it climbs twelve floors. On each floor, attention collects, and a small network works with it.",
   "At the top, every token gets a score, and softmax turns the scores into chances. Out comes scared.",
   "But nothing in the machine checks facts. GPT-2 finished this sentence with a man named John D Rockefeller.",
-  "It writes what sounds likely, one piece at a time. And now you know how." ] },
- "rag-memory": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "This is Tindle Island. You won't find it on any map, because we made it up.",
-  "So ask a chatbot when the last boat leaves on a Sunday. It never read about this island.",
-  "It answers anyway: five o'clock. That sounds right. But it's invented.",
-  "Now hand it the right page of the island's handbook, and ask again.",
-  "Half past three, because the crew sings in the choir. The model didn't change. It just had something to read." ] },
- "rag-recipe": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "RAG is a machine with three parts.",
-  "The finder looks for the page that fits the question. That's retrieval.",
-  "The packer puts the page and the question on one sheet. The question is augmented.",
-  "And the writer reads the sheet and answers. That's generation.",
-  "If the answer is wrong, look into the machines, one by one. Very often, it was the finder." ] },
- "rag-chunks": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "It writes what sounds likely, one piece at a time. And now you know how."
+ ] },
+ "rag-memory": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "This is Tindle Island. You won’t find it on any map, because we made it up.",
+  "So ask a language model when the last boat leaves on a Sunday. It never read about this island.",
+  "It answers anyway: five o’clock. That sounds right, but it’s invented. That’s called a hallucination.",
+  "Now hand it the right page of the island’s handbook, and ask again.",
+  "Half past three, because the crew sings in the choir. The model didn’t change. It just had something to read. That’s the idea of RAG."
+ ] },
+ "rag-recipe": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "RAG means: retrieval-augmented generation. That’s a long name for three simple steps.",
+  "Step one, retrieval. The retriever searches your documents for the pages that fit the question.",
+  "Step two, augmented. The app puts these pages and the question into one text: the prompt.",
+  "Step three, generation. The language model reads the prompt, and answers.",
+  "If an answer is wrong, look at the steps one by one. Very often, it was the retriever."
+ ] },
+ "rag-chunks": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
   "Nobody reads a whole book to answer one small question.",
-  "So every document is cut into pieces, called chunks.",
-  "Too big, and the one important line drowns.",
-  "Too small, and a piece makes no sense. She keeps it for forty days. Who is she?",
-  "Cut where a thought ends, and let the pieces overlap a little. Then every piece can stand alone." ] },
- "rag-vectors": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "A visitor says puppy. The handbook says dog. How should a computer know?",
-  "A small model turns every text into a list of three hundred and eighty-four numbers.",
+  "So before anything else, every document is cut into small pieces, called chunks.",
+  "If a chunk is too big, the one important line drowns in it.",
+  "If it’s too small, it makes no sense. She keeps it for forty days. Who is she?",
+  "So cut where a thought ends, and let the chunks overlap a little. Then every chunk can stand alone."
+ ] },
+ "rag-vectors": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "A visitor says puppy. The handbook says dog. How should a computer know that they belong together?",
+  "An embedding model turns every text into a list of three hundred and eighty-four numbers. That list is called an embedding.",
   "You can think of the numbers as a place on a map. Puppy lands close to dog, and far away from boats.",
-  "Every page gets its place, and so does every question.",
-  "Then finding the right page is easy: take the one that lies closest. It's usually right, but not always." ] },
- "rag-index": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "Every page gets its embedding, and so does every question.",
+  "Then search is easy: take the page that lies closest. It’s usually right, but not always."
+ ] },
+ "rag-index": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
   "Eight pages are compared in no time. But what about eight million?",
   "Looking at every single one, for every question, would take far too long.",
-  "So an index ties pages that are close to each other together.",
+  "So a vector database builds an index. It ties embeddings that are close to each other together.",
   "A search starts anywhere, takes a big jump, and then hops from neighbour to neighbour.",
-  "A few hundred looks instead of millions. Once in a while it misses the very best page. That's the price of speed." ] },
- "rag-search": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "The question gets its place on the map, too. Now cast a net around it.",
-  "The pieces inside go to the writer. The size of the net is called top k.",
-  "Too small, and the answer may still be outside.",
-  "Too big, and it's in there, but it gets lost among everything else.",
-  "That really happened to us: right with two pieces, wrong with five. More isn't always better." ] },
- "rag-keywords": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "Who is Bram? A search by meaning has no idea. It's just a name.",
-  "But the name stands on exactly one page. A simple word search finds it at once.",
-  "Now somebody asks for a hot meal. Those words aren't in the handbook.",
+  "A few hundred looks instead of millions. Once in a while it misses the very best page. That’s the price of speed."
+ ] },
+ "rag-search": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "The question gets an embedding, too. Now cast a net around it.",
+  "The chunks inside go to the language model. How many you take is called top k.",
+  "Take too few, and the answer may still be outside.",
+  "Take too many, and it’s in there, but it gets lost among everything else.",
+  "That really happened to us: right with two chunks, wrong with five. More isn’t always better."
+ ] },
+ "rag-keywords": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "Who is Bram? A search by meaning has no idea. It’s just a name.",
+  "But the name stands on exactly one page. A simple word search, or keyword search, finds it at once.",
+  "Now somebody asks for a hot meal. Those words aren’t in the handbook.",
   "This time, the search by meaning wins. It leads straight to the café.",
-  "So good systems use both, and add up their points. That's called hybrid search." ] },
- "rag-rerank": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "So good systems use both, and add up their points. That’s called hybrid search."
+ ] },
+ "rag-rerank": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
   "The first search is fast, but it never really reads. It only compares numbers.",
-  "Ask for a lost hat, and the best piece comes back in fourth place.",
-  "So a second, careful reader looks at the best few again, together with the question.",
-  "And moves the right one to the top.",
-  "It's too slow for a whole library. But for eight pieces, it's perfect: first fast, then careful." ] },
- "rag-augment": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "The writer knows nothing about our island. It sees one sheet of paper, and nothing else.",
-  "At the top: the rules. Use only these pages. If the answer isn't there, say so.",
-  "Then the pages that were found. And at the end, the question.",
-  "The sheet has an edge. What doesn't fit, stays outside. So only bring what helps.",
-  "Leave out one page that matters, and the writer may fill the gap with a hotel that doesn't exist." ] },
- "rag-answer": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
-  "Now the writer writes. Word by word, but with the right pages in front of it.",
-  "After every sentence, it notes where that came from.",
-  "Ring the bell at the pier. That's line seven. You can look it up.",
+  "Ask for a lost hat, and the best chunk comes back in fourth place.",
+  "So a second model looks at the best few again, together with the question. It’s called a reranker.",
+  "And it moves the right one to the top.",
+  "It’s too slow for a whole library. But for eight chunks, it’s perfect: first fast, then careful."
+ ] },
+ "rag-augment": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "The language model knows nothing about our island. It sees one text, and nothing else: the prompt.",
+  "At the top stand the rules. Use only these pages. If the answer isn’t there, say so.",
+  "Then come the pages that were found. And at the end, the question.",
+  "The prompt has an edge. It’s called the context window. What doesn’t fit, stays outside.",
+  "Leave out one page that matters, and the model may fill the gap with a hotel that doesn’t exist."
+ ] },
+ "rag-answer": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
+  "Now the language model writes. Word by word, but with the right pages in its prompt.",
+  "After every sentence, it notes where that came from. That’s called a citation.",
+  "Ring the bell at the pier. That’s line seven. You can look it up.",
   "But this one has no line. A night ferry? Nobody wrote that. Cut it off.",
-  "An answer is grounded when every sentence is tied to a source." ] },
- "rag-checks": { "look": "chart", "ground": "#bfdcea", "voice": "bf_emma", "lines": [
+  "An answer is grounded when every sentence is tied to a source."
+ ] },
+ "rag-checks": { "look": "chart", "ground": "#bfdcea", "voice": "paradee", "lines": [
   "An angry visitor: the ticket cost six shells, not four!",
-  "So we follow the question back, from machine to machine.",
-  "The writer did its job. The packer, too. The finder brought the right page. But the page was from last year.",
+  "So we follow the question back, step by step.",
+  "The model did its job. The prompt was fine, too. The retriever brought the right page. But the page was from last year.",
   "Swap the page, and the answer is right again.",
-  "And then ask all the old questions once more. Only a test shows you that nothing else broke." ] },
+  "And then ask all the old questions once more. That’s an evaluation. Only a test shows you that nothing else broke."
+ ] },
  "learn-rules": { "look": "forest", "ground": "#072420", "lines": [
   "A lamp that goes on at eight. For that, you write a rule, and you're done.",
   "But these two irises are different kinds. How do you tell them apart? Try to write that down.",
   "So we turn it around. We show a machine a hundred flowers, and each one has its name.",
   "It starts with any line. Every flower on the wrong side pushes the line a little.",
   "Nobody wrote this rule. The machine found it, and it gets ninety-four of a hundred right.",
-  "That's machine learning: you bring the examples, and the machine looks for the rule." ] },
+  "That's machine learning: you bring the examples, and the machine looks for the rule."
+ ] },
  "learn-measure": { "look": "forest", "ground": "#072420", "lines": [
   "You see a flower. A machine doesn't.",
   "It gets four numbers: how long and how wide a sepal is, and the same for a petal.",
   "Colour and smell aren't in the list. So for the machine, they don't exist.",
   "Take two of the numbers, and every flower gets a place on a map. Look: each kind has its own corner.",
   "But choose well. With the width of a sepal, the machine names seventy of a hundred and fifty flowers right. With the width of a petal, it's a hundred and forty-four.",
-  "What you measure decides what a machine can learn." ] },
+  "What you measure decides what a machine can learn."
+ ] },
  "learn-classify": { "look": "forest", "ground": "#072420", "lines": [
   "Here's a flower without a name. Which kind is it?",
   "The machine knows a hundred and fifty other flowers. Each of them has a name tag.",
   "It puts the new one on the map, and asks the five nearest neighbours.",
   "Two say versicolor, three say virginica. So virginica it is.",
   "But if it only asks the nearest one, the answer is versicolor. It matters how many you ask.",
-  "All the examples came with the right answer. That's why it's called supervised learning." ] },
+  "All the examples came with the right answer. That's why it's called supervised learning."
+ ] },
  "learn-regress": { "look": "forest", "ground": "#072420", "lines": [
   "This petal is five centimetres long. How wide is it?",
   "Now the answer isn't a name. It's a number.",
   "The machine starts with a flat line. The red lines show how far it misses: nine millimetres, on average.",
   "So it turns the line a little, and misses by less. And again. And again.",
   "After sixty small steps, it misses by less than two millimetres. And our petal? One point seven centimetres wide.",
-  "GPT-2 learned with the same idea. But this line has two numbers to change. GPT-2 has a hundred and twenty-four million." ] },
+  "GPT-2 learned with the same idea. But this line has two numbers to change. GPT-2 has a hundred and twenty-four million."
+ ] },
  "learn-tree": { "look": "forest", "ground": "#072420", "lines": [
   "You know the game: guess what it is, with as few questions as possible.",
   "Here are a hundred and fifty flowers of three kinds. What do you ask first?",
   "The machine tries every question it can ask, a hundred and nineteen of them. It keeps the one that sorts the flowers best.",
   "Is the petal longer than two point four five centimetres? All setosas say no. One question, and the first kind is found.",
   "Then it does the same with the others. After two questions, a hundred and forty-four flowers have the right name.",
-  "That's a decision tree. And unlike most machines, you can read every step." ] },
+  "That's a decision tree. And unlike most machines, you can read every step."
+ ] },
  "learn-overfit": { "look": "forest", "ground": "#072420", "lines": [
   "This machine gets ninety-six percent right. Impressive?",
   "Look closer. It has learned its flowers by heart. Around every odd one, it draws a little island.",
   "And when new flowers come? Only seventy-two percent.",
   "So let it ask fifteen neighbours instead of one. The islands melt away. On the old flowers it gets worse. On the new ones, it gets better: seventy-eight.",
   "And if it asks seventy-five, it hardly looks at the flower any more.",
-  "What counts isn't what a machine remembers. It's how well it does with something new." ] },
+  "What counts isn't what a machine remembers. It's how well it does with something new."
+ ] },
  "learn-fairtest": { "look": "forest", "ground": "#072420", "lines": [
   "How good is our machine? Ask it about flowers it already knows, and it looks like a genius.",
   "A fair test is like an exam. Mix all the flowers, and keep some back. The machine never sees them.",
   "It learns from the others. Only then it has to name the ones you kept.",
   "Five flowers, all right. A hundred percent! Mix again, five others: eighty.",
   "With a small test, luck decides. So take fifty flowers, and test again and again.",
-  "Now the results stay close together, around ninety-six percent. That's a number you can trust." ] },
+  "Now the results stay close together, around ninety-six percent. That's a number you can trust."
+ ] },
  "learn-cluster": { "look": "forest", "ground": "#072420", "lines": [
   "The wind took all the name tags. Can a machine still find the three kinds?",
   "It puts three flags anywhere. Every flower joins the nearest one.",
   "Then each flag moves to the middle of its group. Some flowers change sides, and the flags move again.",
   "After nine moves, nothing changes any more. Three groups, and nobody named a single flower.",
   "Now look at the name tags. A hundred and forty-four of a hundred and fifty flowers are with their own kind.",
-  "That's unsupervised learning. The machine finds the groups. What they mean is up to you." ] },
+  "That's unsupervised learning. The machine finds the groups. What they mean is up to you."
+ ] },
  "learn-squeeze": { "look": "forest", "ground": "#072420", "lines": [
   "Hold a mug in front of a lamp. Its shadow is just a box. Turn the mug, and there's the handle.",
   "Our flowers are a cloud of points. From this side, the three kinds lie on top of each other.",
   "So the machine turns the cloud, and looks for the side where the points are spread out most.",
   "That's how four numbers become two. And they keep ninety-eight percent of the differences.",
   "The test: with all four numbers, the machine names a hundred and forty-five flowers right. With the two new ones: a hundred and forty-five.",
-  "It's called PCA, and it needs no name tags at all." ] },
+  "It's called PCA, and it needs no name tags at all."
+ ] },
  "learn-reward": { "look": "forest", "ground": "#072420", "lines": [
   "A bee looks for nectar. Nobody tells it the way.",
   "First flight: a spider's web. Minus ten points.",
   "But the bee remembers. For every place, it keeps a number: how good was it to go there?",
   "After fifty flights, the arrows lead straight to the flower. Nine moves, the shortest way.",
   "That's learning from rewards. But be careful. Here, a sweet drop gives three points on every visit, and the bee never gets to the flower.",
-  "It isn't stupid. It does exactly what you pay for." ] },
+  "It isn't stupid. It does exactly what you pay for."
+ ] },
  "learn-hidden": { "look": "forest", "ground": "#072420", "lines": [
   "Two eyes in the dark. You can't see the rest, but you know what it is.",
   "A machine can learn like that, too. Cover one number of a flower, and let the machine guess it.",
   "It says six centimetres. Now look: five point seven. Not bad.",
   "The answer was there all the time. It was only covered. So nobody has to write name tags.",
   "It works with words, too. Cover the next word, guess it, and look.",
-  "GPT-2 did that with about eight million web pages. That's how it learned to write." ] },
+  "GPT-2 did that with about eight million web pages. That's how it learned to write."
+ ] },
  "rail-api": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "You want to know if the 21:40 train is late. You don't call anybody. You open an app.",
   "But the app doesn't know it either. It's only a program on your phone.",
   "So it asks another program, the one at the railway. A question like that is called a request.",
   "The railway's program doesn't understand everything. It has a menu: these requests, written exactly like this.",
   "Ours is on the menu, so an answer comes back. Twelve minutes late.",
-  "This menu is an API. One program asks, another one answers, and both know the rules." ] },
+  "This menu is an API. One program asks, another one answers, and both know the rules."
+ ] },
  "rail-request": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "A request is only a few lines of text. Let's load one onto a train.",
   "First, the method. GET means: give me something. POST means: here's something for you.",
   "Then the address. It says which part of the program should do the work.",
   "The headers are short notes, like: my load is written in JSON.",
   "And sometimes there's a body. That's the load: who gets the message, and what it says.",
-  "Method, address, headers, body. If one of them is wrong, you get an error back." ] },
+  "Method, address, headers, body. If one of them is wrong, you get an error back."
+ ] },
  "rail-response": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "The answer is back. Before you read it, look at the signal.",
   "200 starts with a two. Everything worked.",
   "404 starts with a four. The mistake is on your side: this train doesn't exist, so change your request.",
   "503 starts with a five. The problem is on their side. Wait a little, and ask again.",
   "And the data? It comes as JSON. Every value has a name, so a program finds it right away.",
-  "Late: twelve. That's all your app was looking for." ] },
+  "Late: twelve. That's all your app was looking for."
+ ] },
  "rail-keys": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "Some doors at the railway are locked. Without a key, the program asks: who are you?",
   "An API key is a long secret text. It travels along with every request.",
   "This small key opens the timetable, and nothing else. At the signals, it isn't allowed in.",
   "This one opens everything. That's handy, until somebody else finds it.",
   "And that's easy, if you write it into code that everybody can read.",
-  "So take the smallest key that does the job, and keep it out of your code." ] },
+  "So take the smallest key that does the job, and keep it out of your code."
+ ] },
  "rail-change": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "There's a storm, and the line drops. You sent something, but no answer came back.",
   "Did it get lost on the way there? Or on the way back? From here, you can't see that.",
   "If you only wanted to read something, just ask again. Reading twice does no harm.",
   "But this was a ticket, and the first order had arrived. Now you've got two of them.",
   "So give the order a number. If the same number comes twice, the railway knows: I've already done this.",
-  "You get the old answer, and only one ticket." ] },
+  "You get the old answer, and only one ticket."
+ ] },
  "rail-aitool": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "Is my train late? An AI can't know that. All it can do is write text.",
   "So the app shows it a list of tools. Each one has a name and a description.",
   "The AI picks one, and writes down what it needs: get_train, with the number 2140.",
   "It doesn't run anything itself. The app does that, and gets the result.",
   "The result goes back to the AI as text. Now it can answer: twelve minutes late.",
-  "So the description matters a lot. It's all the AI knows about a tool." ] },
+  "So the description matters a lot. It's all the AI knows about a tool."
+ ] },
  "rail-standard": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "Three AI apps want to use four tools.",
   "If each pair needs its own connection, that's twelve pieces of work.",
   "One more app, and it's sixteen.",
   "MCP is one shared standard. Every app learns it once, and so does every tool.",
   "Now it's three plus four: seven parts instead of twelve.",
-  "And one more app? That's only one more part, and it can use all four tools." ] },
+  "And one more app? That's only one more part, and it can use all four tools."
+ ] },
  "rail-roles": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "Host, client, server. Three words that are easy to mix up.",
   "The host is the app that you open. It talks to the AI, and it asks for your yes.",
   "The server is a program that offers tools. This one knows the trains, and that one sends messages.",
   "Between them sits a client. It's a part of the app, and it talks to one server only.",
   "So three servers need three clients. No server hears what the others say.",
-  "A server can run on your own computer, or far away. The messages are the same." ] },
+  "A server can run on your own computer, or far away. The messages are the same."
+ ] },
  "rail-wire": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "What do a client and a server say to each other? Most of the time, it's one of three messages.",
   "server/discover: what can you do? The server names its versions, and what it offers.",
   "tools/list: which tools do you have? Back comes a list, with names and descriptions.",
   "tools/call: please run this one, with this number. Back comes the result.",
   "Every message has an id, and the answer carries the same one. So nobody mixes them up.",
-  "And all of it is text. You can read every line." ] },
+  "And all of it is text. You can read every line."
+ ] },
  "rail-offers": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "An MCP server can offer three kinds of things. The big difference is who decides.",
   "Tools do something, like looking up a train or sending a message. The AI picks them.",
   "Resources are there to be read, like tonight's timetable. The app decides when it needs them.",
   "Prompts are ready-made texts with a gap, like: plan my trip to Norrholm. You pick them yourself.",
   "So ask one question: who starts it?",
-  "The AI, the app, or you. Then you know which of the three it is." ] },
+  "The AI, the app, or you. Then you know which of the three it is."
+ ] },
  "rail-server": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "An MCP server can be very small. This one has eleven lines that do something.",
   "First it gets a name: railway.",
   "Then comes an ordinary function. It takes the number of a train, and says how late it is.",
   "One line above it turns the function into a tool. The AI will read its name and its description.",
   "And the last line starts the server. From now on, it waits for messages.",
-  "That's it. Every app that speaks MCP can use your tool." ] },
+  "That's it. Every app that speaks MCP can use your tool."
+ ] },
  "rail-consent": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "An AI with tools can do real things. So who says yes?",
   "Looking up a train changes nothing. That can run by itself.",
   "A message to Mira is different. You see it first, and then you say yes.",
   "And here's a web page about Norrholm. Between the lines, somebody has hidden an order for the AI.",
   "For an AI, everything is text. It can't reliably tell your order from a stranger's.",
-  "So the last word is yours. If you didn't ask for it, don't let it through." ] },
-"ice-agent": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "So the last word is yours. If you didn't ask for it, don't let it through."
+ ] },
+ "ice-agent": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Station 4 has been silent since Tuesday. Somebody has to find out why.",
   "A chatbot can give you advice. It answers, and then it stops.",
   "A fixed program drives the same way every time. At the first crack in the ice, it's stuck.",
   "An agent looks where it is, and decides on the next step by itself.",
   "It sees the crack, takes another way, and looks again.",
-  "Nobody wrote down these steps beforehand. That's what makes it an agent." ] },
-"ice-loop": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "Nobody wrote down these steps beforehand. That's what makes it an agent."
+ ] },
+ "ice-loop": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Every agent runs in the same small circle. Look, think, act.",
   "Look: what's around me? Snow in the north, rough ice in the east.",
   "Think: what brings me closer? The AI writes down one next step.",
   "Act: a tool does it. The rover drives one field, and the battery goes down.",
   "Then it starts again, with what it has just seen.",
-  "Each step is small. But round after round, it gets to Station 4." ] },
-"ice-goal": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "Each step is small. But round after round, it gets to Station 4."
+ ] },
+ "ice-goal": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Take care of Station 4! What does that mean, and when is it done?",
   "The agent has to guess. It drives there, takes a look, and comes home.",
   "So say how you can tell that it's done: Station 4 answers on the radio.",
   "Say what it must not do, and what it has to work with.",
   "Now it can check for itself, and so can you.",
-  "A wish is easy to write. A goal is easy to check." ] },
-"ice-stop": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "A wish is easy to write. A goal is easy to check."
+ ] },
+ "ice-stop": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "An agent doesn't get tired. If nobody stops it, it goes on and on.",
   "The best reason to stop: the goal is reached.",
   "The second one: it's stuck. It has tried the same step again and again, and nothing changed.",
   "And the third: the budget is used up. The steps, the time or the money.",
   "Set these limits before it starts. Too tight, and it turns back just before the goal. Too wide, and it wastes your money.",
-  "And when it stops, it should tell you why." ] },
-"ice-context": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "And when it stops, it should tell you why."
+ ] },
+ "ice-context": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "An AI can only work with what's in front of it. That's its context window.",
   "The order goes in, then every step, and everything the tools send back.",
   "After a long day, the window is full. Something has to go.",
   "If the order goes first, the agent no longer knows what it's doing here.",
   "So keep the order, sum up the old steps, and drop what nobody needs.",
-  "The window should hold what matters now, and not much more." ] },
-"ice-logbook": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "The window should hold what matters now, and not much more."
+ ] },
+ "ice-logbook": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Yesterday, the rover found a crack at D3. Today, it drives to the same crack again.",
   "Its window was empty in the morning. An AI doesn't remember yesterday by itself.",
   "So give it a logbook: a file that's still there tomorrow.",
   "Before a trip it reads, and after a trip it writes.",
   "A good note is short, true, and useful next time.",
-  "And it has a date, because the ice moves. An old note can be wrong." ] },
-"ice-plan": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "And it has a date, because the ice moves. An old note can be wrong."
+ ] },
+ "ice-plan": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Several jobs, one rover, and only one day.",
   "Without a plan, it takes the first job it sees, and drives the same way twice.",
   "A plan puts the steps in order. The radio needs a fuse, so the fuse comes first.",
   "Then a storm closes the way.",
   "A good agent looks up, and makes a new plan for the rest of the day.",
-  "So plan first, and check after every step." ] },
-"ice-proof": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "So plan first, and check after every step."
+ ] },
+ "ice-proof": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Done, says the agent. The radio works again.",
   "But that's only a sentence. An AI can write it without having done anything.",
   "So ask for proof from outside. Call Station 4. Does it answer?",
   "If it doesn't, the agent goes back to work, and it knows what's missing.",
   "Good proof is something the agent can't make up: a test, a measurement, an answer.",
-  "And you decide what counts as proof before it starts." ] },
-"ice-team": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "And you decide what counts as proof before it starts."
+ ] },
+ "ice-team": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "One rover looks for a lost sledge in three valleys. That takes all day.",
   "Three rovers take one valley each, and they're done much sooner.",
   "But when all three need the same crane, they stand in line.",
   "A team costs more, too. Everyone needs an order, and everyone reports back.",
   "So one agent leads. It splits up the work, and puts the results together.",
-  "Start with one agent. Take a team if the work really falls apart into pieces." ] },
-"ice-freedom": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "Start with one agent. Take a team if the work really falls apart into pieces."
+ ] },
+ "ice-freedom": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "What may an agent do alone? Ask two questions. Can you undo it? And how bad can it get?",
   "Reading the weather: nothing can happen. It just does that.",
   "Moving a flag: easy to undo. It does that, and writes it down.",
   "Blowing up a wall of ice: nobody can take that back. So it asks a person first.",
   "And some things it can't do at all, because nobody gave it the tool.",
-  "If it asks about everything, you'll soon say yes without reading. So let it ask when it matters." ] },
-"ice-wrong": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "If it asks about everything, you'll soon say yes without reading. So let it ask when it matters."
+ ] },
+ "ice-wrong": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "An agent gets ninety-nine of a hundred steps right. That sounds good.",
   "But a trip can have fifty steps. The chance that all of them work is only about sixty percent.",
   "And one mistake leads to the next. Everything after it builds on it.",
   "Luckily, there's a record: what it thought, what it did, and what it saw.",
   "Go back to the first mistake. The later ones only followed.",
-  "Fix that one, and most of the others go away." ] },
-"ice-rate": { "look": "ice", "ground": "#eaf4fb", "lines": [
+  "Fix that one, and most of the others go away."
+ ] },
+ "ice-rate": { "look": "ice", "ground": "#eaf4fb", "lines": [
   "Agent A came home. Agent B didn't. Is A better?",
   "One trip can't tell you that. Maybe B just had bad weather.",
   "So send both of them out many times, and count.",
   "Give both the same nights. If only one of them gets the storms, the test isn't fair.",
   "And count what really happened, not what they say. Did Station 4 answer?",
-  "Now the numbers tell you which one to send." ] }
+  "Now the numbers tell you which one to send."
+ ] }
 }

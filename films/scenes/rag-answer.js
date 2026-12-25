@@ -1,7 +1,7 @@
 // The answer: sentences tied to their lines, and one without a line that is cut off.
 import { NAVY, BRICK, GREEN, ORANGE } from './rag-pages.js';
 export default {
-  titles: (T) => [['The writer writes', T.L(0) + 0.1, T.E(0) - 0.4], ['With its sources', T.W(1, 'notes') - 0.4, T.E(1) + 0.1], ['Line 7. Look it up!', T.W(2, 'line') - 0.3, T.E(2) + 0.1], ['No line? Cut it off!', T.W(3, 'no') - 0.2, T.E(3) + 0.1], ['Grounded', T.W(4, 'grounded') - 0.3, T.total - 0.3]],
+  titles: (T) => [['The model writes', T.L(0) + 0.1, T.E(0) - 0.4], ['With its sources', T.W(1, 'notes') - 0.4, T.W(1, 'called') - 0.2], ['Citations', T.W(1, 'called') - 0.1, T.E(1) + 0.5], ['Line 7. Look it up!', T.W(2, 'line') - 0.3, T.E(2) + 0.1], ['No line? Cut it off!', T.W(3, 'no') - 0.2, T.E(3) + 0.1], ['Grounded', T.W(4, 'grounded') - 0.3, T.total - 0.3]],
   sfx: (T) => [['typing', T.L(0) + 0.2, 0.25], ['pop', T.W(1, 'notes'), 0.3], ['whoosh-short', T.W(2, 'line') - 0.2, 0.3], ['chime', T.W(2, 'seven'), 0.2], ['error', T.W(3, 'no'), 0.2], ['click', T.W(3, 'cut'), 0.5], ['whoosh', T.W(3, 'cut') + 0.2, 0.25], ['sparkle', T.W(4, 'tied'), 0.2]],
   scene(S) {
     const { L, W, E } = S, A = S.place(0), w = S.put(S.writer(2.3), 0, -2.2, 0, A); S.cam(0, { h: 13.5, y: -0.9 }, 0, 0); S.cam(0, { h: 11.5, y: -0.9 }, 0.1, 4); S.work(w, 0.2, E(0)); S.route([[6, 0], [13, 3], [20, 0]], A, L(1) - 0.5, 0.9);

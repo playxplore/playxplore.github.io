@@ -1,22 +1,40 @@
 WEBVTT
 
-00:00:02.200 --> 00:00:03.200
-Four drawers.
+00:00:02.780 --> 00:00:04.800
+A model can only write text.
 
-00:00:03.200 --> 00:00:05.100
-The model can’t look inside.
+00:00:04.800 --> 00:00:06.553
+It can’t open your database.
 
-00:00:05.100 --> 00:00:06.730
-It only reads the labels.
+00:00:07.443 --> 00:00:10.173
+With a tool, it can ask your app to do that.
 
-00:00:06.920 --> 00:00:09.584
-If they all say useful tool, it has to guess.
+00:00:10.173 --> 00:00:12.226
+A tool is one of your own functions.
 
-00:00:09.794 --> 00:00:12.946
-A good label says what the drawer does, and when to use it.
+00:00:13.116 --> 00:00:15.166
+The model sees three things:
 
-00:00:13.126 --> 00:00:15.523
-But a label is a request, not a lock.
+00:00:15.166 --> 00:00:17.696
+the name, the description, and the inputs.
 
-00:00:15.723 --> 00:00:18.735
-What must never happen doesn’t belong on the table at all.
+00:00:17.696 --> 00:00:19.137
+It never sees your code.
+
+00:00:20.077 --> 00:00:21.327
+Now it can answer:
+
+00:00:21.327 --> 00:00:23.975
+please call search archive, with harbour clock.
+
+00:00:24.885 --> 00:00:28.762
+Your app runs the function, and sends the result back to the model.
+
+00:00:29.662 --> 00:00:32.219
+And the model answers, with a real fact.
+
+00:00:33.169 --> 00:00:34.889
+So write a good description.
+
+00:00:34.889 --> 00:00:36.886
+It decides which tool gets called.

@@ -1,34 +1,37 @@
 WEBVTT
 
-00:00:02.010 --> 00:00:05.222
-Long before the first guest comes, somebody reads your code.
+00:00:02.010 --> 00:00:05.258
+Long before your program runs, somebody reads your code.
 
-00:00:05.452 --> 00:00:07.552
-The type checker looks at every line.
+00:00:05.858 --> 00:00:07.238
+It’s the type checker.
 
-00:00:07.552 --> 00:00:09.382
+00:00:07.238 --> 00:00:08.758
+It looks at every line.
+
+00:00:08.758 --> 00:00:10.608
 A text, where a number should be?
 
-00:00:09.382 --> 00:00:10.129
+00:00:10.608 --> 00:00:11.367
 Found it!
 
-00:00:10.419 --> 00:00:12.467
-No guest will ever see that mistake.
+00:00:12.047 --> 00:00:14.157
+No user will ever see that mistake.
 
-00:00:12.887 --> 00:00:16.016
-But then a box arrives from outside, and it’s closed.
+00:00:14.957 --> 00:00:18.810
+But then data arrives from outside, like a box that’s closed.
 
-00:00:16.226 --> 00:00:18.226
-The inspector can read the label.
+00:00:19.420 --> 00:00:21.500
+The type checker can read the label.
 
-00:00:18.226 --> 00:00:19.729
+00:00:21.500 --> 00:00:23.022
 But not what’s really in it.
 
-00:00:19.949 --> 00:00:22.627
+00:00:23.622 --> 00:00:26.334
 Because when the program runs, the types are gone.
 
-00:00:23.897 --> 00:00:26.097
-So trust the inspector with your code.
+00:00:28.004 --> 00:00:30.324
+So trust the type checker with your code.
 
-00:00:26.097 --> 00:00:28.985
-And for everything else, put somebody at the door.
+00:00:30.324 --> 00:00:33.434
+And for everything from outside, put a check at the door.

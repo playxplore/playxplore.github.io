@@ -30,6 +30,6 @@ export const gate = () => game({
         else { done = true; go.disabled = true; f.win('It does its job, and nothing else.'); said.replaceChildren(P(why)); f.next(i + 1 < JOBS.length ? 'Next app' : 'See your result', () => (i + 1 < JOBS.length ? three(i + 1) : end())); } }, 'go');
       f.show(h('p', { class: 'rw-wish' }, h('small', { text: 'Its job' }), h('b', { text: job })), h('div', { class: 'rw-two' }, h('div', {}, sets, h('div', { class: 'row' }, go)), said));
     }
-    const end = () => f.end(12, 'Nobody gets past you', 'The barrier works', 'Let reading run, ask before anything changes, and don’t offer what’s too dangerous. And never give one AI private data, strangers’ texts and a way out at the same time.');
+    const end = () => f.end(12, 'Nobody gets past you', 'The barrier works', 'Let reading run, ask before anything changes, and don’t offer what’s too dangerous. Orders hidden in a text are called prompt injection. And never give one AI private data, strangers’ texts and a way out at the same time.');
   },
 });

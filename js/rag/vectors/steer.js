@@ -3,7 +3,7 @@
 import { rig, many, beadsFor } from '../rig.js';
 
 const GOLD = 0xffc21d, TEAL = 0x35e0b8, BLUE = 0x3f8cff, RED = 0xff2f50;
-export const steer = (d, pages) => rig({ id: 'vectors-steer', title: 'Steer by meaning', how: 'Eight pages lie in the fog. Drag two words into the launcher, and watch where their meaning flies. Light up all eight pages.', size: '', label: 'A launcher with two hooks, twelve words to hang on it, and eight pages around it.' }, (g) => {
+export const steer = (d, pages) => rig({ id: 'vectors-steer', title: 'Steer by meaning', how: 'Every page has a place on the map, given by its embedding. Drag two words into the launcher, and watch where their meaning flies. Light up all eight pages.', size: '', label: 'A launcher with two hooks, twelve words to hang on it, and eight pages around it.' }, (g) => {
   const { w, arena, onTick, pop, props } = g, title = (id) => pages.find((p) => p.id === id).title, shots = new Set(); let t = 0, flying = null, sims = null, tries = 0, small = false, last = null;
   const M = props.mats(), room = props.place(g), gun = w.group(), hoops = [-1, 1].map(() => { const h = w.group(); h.add(props.ring(1.28, 0.09, M.brass, 0.5), props.ring(1.42, 0.035, M.steel, 0.5)); gun.add(h); return h; }); gun.add(props.solid(props.ring(0.3, 0.1, M.brass).geometry, M.brass)); room.add(gun);
   const place = (i) => { const a = Math.PI / 2 + (i + 0.5) / 8 * Math.PI * 2; return small ? [(i % 2 ? 1 : -1) * 2.05, 7.75 - Math.floor(i / 2) * 1.5] : [Math.cos(a) * 5.4, 2.05 + Math.sin(a) * 2.75]; };

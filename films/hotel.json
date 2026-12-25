@@ -1,47 +1,47 @@
 {
  "keyrack": {
   "n": 1,
-  "title": "The key rack",
+  "title": "Tables, rows and keys",
   "lines": [
-   "Welcome to the grand hotel. Tonight, seventy two keys hang behind the front desk.",
-   "Every hook has a number. And every number is there only once.",
-   "A database keeps things in the same way: in tables.",
-   "One row is one room. One column says one thing about it, such as the price.",
-   "And the column that tells them all apart is the primary key.",
+   "A database stores facts, so that you can find them again. Tonight, it’s seventy two keys.",
+   "Every key has a number. And every number is there only once.",
+   "A database keeps its data in tables.",
+   "One row is one thing, here one room. One column is one fact about it, such as the price.",
+   "And the column that tells all the rows apart is called the primary key.",
    "But look. One hook is empty. Who has the key to three twelve?"
   ]
  },
  "showme": {
   "n": 2,
-  "title": "Show me",
+  "title": "SELECT", "terms": [["Query", 4, 4.3, "tl"]],
   "lines": [
-   "This hotel writes everything down. So how do you get an answer out of it?",
-   "You ask in a language called SQL. And the first word is always: select.",
-   "Select room, price, from rooms. Say what you want, and from which book.",
+   "This hotel keeps everything in a database. So how do you get an answer out of it?",
+   "You ask in a language called SQL. And the first word is almost always: select.",
+   "Select room, price, from rooms. Say what you want, and from which table.",
    "The database brings exactly these columns, and leaves the rest behind.",
-   "You don’t say how to find it. You only say what you’d like to see.",
+   "You don’t say how to find it. You only say what you’d like to see. That’s called a query.",
    "Add order by price, and the cheapest room comes first."
   ]
  },
  "only": {
   "n": 3,
-  "title": "Only these",
+  "title": "WHERE",
   "lines": [
    "Seventy two rooms. But this guest wants one for less than fifteen coins.",
-   "Don’t read the whole list. Use the word where.",
-   "Where price is less than fifteen. Now every room has to answer: true, or false?",
-   "Only the true ones keep their light on.",
+   "Don’t read the whole table. Use the word where. It filters the rows.",
+   "Where price is less than fifteen. The database checks this condition for every row: true, or false?",
+   "Only the rows where it’s true stay in your answer. Here, they keep their light on.",
    "With and, both conditions have to be true. With or, one of them is enough.",
    "So mix them with care, and put brackets around what belongs together."
   ]
  },
  "emptyhook": {
   "n": 4,
-  "title": "The empty hook",
+  "title": "NULL",
   "lines": [
-   "One hook is empty. What does the hotel know about this key?",
+   "One hook is empty. What does the database know about this key?",
    "In the column for its return, there is nothing. Not zero, not a dash. Nothing at all.",
-   "The database calls this null. It means: nobody wrote it down.",
+   "SQL calls this null. It means: unknown. Nobody wrote it down.",
    "Is nothing equal to nothing? The database shrugs, and says: unknown.",
    "So never ask: equals null. Ask: is null.",
    "And there it is. Room three twelve, taken at eleven forty, and never returned."
@@ -49,107 +49,107 @@
  },
  "howmany": {
   "n": 5,
-  "title": "How many?",
+  "title": "COUNT, SUM and AVG", "terms": [["Aggregate functions", 1, 0.8, "bl"]],
   "lines": [
-   "It’s closing time, and the manager wants one number, not a thousand slips.",
-   "Count tells you how many rows there are. Sum adds them up.",
+   "It’s closing time, and the manager wants one number, not a thousand rows.",
+   "That’s a job for aggregate functions. Count tells you how many rows there are. Sum adds them up.",
    "Average, minimum, maximum: many rows go in, and one value comes out.",
-   "But be careful with empty fields. They aren’t counted, and they don’t weigh anything.",
+   "But be careful with empty fields, with null. These functions skip them.",
    "Four guests, two tips: the average is taken from two, not from four.",
    "So always ask: what exactly am I counting?"
   ]
  },
  "piles": {
   "n": 6,
-  "title": "Into piles",
+  "title": "GROUP BY",
   "lines": [
    "The night train is here, and with it a mountain of luggage. How much of it goes to each floor?",
    "One total doesn’t help here. We need one for every floor.",
-   "Group by floor. And every suitcase rolls onto its own pile.",
-   "Now count works once for each pile. Six floors, six answers.",
-   "But don’t ask a pile for the name of its owner. A pile has many.",
-   "In the answer, there’s only room for what the whole pile shares."
+   "That’s what group by is for. Every suitcase for the same floor goes into the same group.",
+   "Now count works once for each group. Six floors, six answers.",
+   "But don’t ask a group for the name of its owner. A group has many.",
+   "The answer has one row for each group. So it can only show what the whole group shares."
   ]
  },
  "sieve": {
   "n": 7,
-  "title": "Which piles?",
+  "title": "HAVING",
   "lines": [
-   "In this hotel, a question travels by air, from station to station.",
+   "You write a query from top to bottom. But the database works through it in another order.",
    "You write select first. But it isn’t read first.",
-   "First comes from: fetch the book. Then where: throw out single rows.",
-   "Then group by makes piles, and having throws out whole piles.",
-   "Only now does select pick the columns, and order by puts them in line.",
+   "First comes from: open the table. Then where: filter single rows.",
+   "Then group by makes groups, and having filters whole groups.",
+   "Only now does select pick the columns, and order by puts the rows in line.",
    "That’s why where doesn’t know any totals yet. But having does."
   ]
  },
  "registers": {
   "n": 8,
-  "title": "Why many books?",
+  "title": "Several tables", "terms": [["Normalisation", 3, 5.4, "tl"], ["Foreign key", 4, 4.9, "br"]],
   "lines": [
-   "The old porter wrote everything into one single book.",
-   "Then Ada moved to Oslo. He changed one line, and forgot the others.",
-   "Now the book says Paris, and it says Oslo. Which one is true?",
-   "So take it apart. One book for guests, one for rooms, and one for stays.",
-   "Every fact is written down once. And numbers lead from one book to the next.",
-   "If Ada moves again, you change one line, and it’s right everywhere."
+   "The old porter wrote everything into one single table.",
+   "Then Ada moved to Oslo. He changed one row, and forgot the others.",
+   "Now the table says Paris, and it says Oslo. Which one is true?",
+   "So take it apart. One table for guests, one for rooms, and one for stays. That’s called normalising.",
+   "Every fact is stored once. And numbers lead from one table to the next. They’re called foreign keys.",
+   "If Ada moves again, you change one row, and it’s right everywhere."
   ]
  },
  "match": {
   "n": 9,
-  "title": "The match",
+  "title": "JOIN",
   "lines": [
-   "Two books, one dance floor. The guests are on the left, the stays on the right.",
-   "How do they find each other? By the number on their card.",
-   "Join lays the books side by side, and on says which numbers have to fit.",
-   "Every pair becomes one row. Whoever came twice dances twice.",
-   "But if you forget the on, everybody dances with everybody.",
+   "Two tables, one dance floor. The guests are on the left, the stays on the right.",
+   "How do they find each other? By the guest’s number. It’s in both tables.",
+   "Join puts the tables side by side, and on says which numbers have to match.",
+   "Every pair becomes one row. A guest who came twice is in there twice.",
+   "But if you forget the on, everybody is paired with everybody.",
    "That’s more than a hundred thousand pairs, and hardly one of them is right."
   ]
  },
  "noshow": {
   "n": 10,
-  "title": "Who never came?",
+  "title": "LEFT JOIN",
   "lines": [
-   "Dinner for everybody in the guest book. But some of them never came.",
+   "Here’s everybody from the table guests. But some of them never came.",
    "An ordinary join doesn’t mention them. It only shows pairs.",
-   "Left join sets a chair for every guest, with or without a partner.",
-   "Where nobody sits, the database writes null.",
-   "And now the trick: keep only the empty chairs.",
+   "A left join keeps every guest. It sets a chair for each of them, with or without a partner.",
+   "Where there’s no partner, the database writes null.",
+   "And now the trick: keep only the rows with null, the empty chairs.",
    "That’s how you find what isn’t there."
   ]
  },
  "double": {
   "n": 11,
-  "title": "Counted twice",
+  "title": "When a join counts twice", "terms": [["Fan-out", 4, 4.5, "tl"]],
   "lines": [
-   "Mister Walrus stayed for four nights. That’s what the book says.",
+   "Mister Walrus stayed for four nights. That’s one row in the table.",
    "Then he ordered dinner, champagne, and clean laundry.",
    "Join the orders, and his stay appears three times, like in a hall of mirrors.",
    "Add up the nights now, and you get twelve.",
-   "No error, no warning. Just a wrong number that looks quite normal.",
+   "No error, no warning. Just a wrong number that looks quite normal. That’s called fan-out.",
    "So count the rows before the join, and after it. And add up first, then join."
   ]
  },
  "stepwise": {
   "n": 12,
-  "title": "One step at a time",
+  "title": "WITH: step by step", "terms": [["CTE", 1, 4.7, "tl"]],
   "lines": [
    "Who spent more than the average guest? That’s too much for one step.",
-   "So build a staircase. The word with gives every step a name.",
+   "So build a staircase. The word with gives every step a name. Such a step is called a CTE.",
    "Step one: the bill for each stay.",
    "Step two: the average of all bills. It stands on step one.",
    "Step three: keep the bills above it. And at the top, the names.",
-   "Four small questions, and you can check each of them on its own."
+   "Four small queries, and you can check each of them on its own."
   ]
  },
  "ranking": {
   "n": 13,
-  "title": "Ranking",
+  "title": "Window functions", "terms": [["Window function", 2, 0.2, "tr"]],
   "lines": [
    "Ladies and gentlemen, the prize for the most popular room!",
-   "Group by would only send us the winner. All the others would have to leave.",
-   "A window function keeps everybody on stage, and writes a place beside each name.",
+   "Group by would give us one row for each group. All the others would have to leave.",
+   "A window function keeps every row, and writes a place beside it.",
    "Over says who competes with whom. Partition by floor: six small contests.",
    "If two are equal, rank gives both the same place, and leaves out the next.",
    "Then keep place one, and you have the best room on every floor."
@@ -157,46 +157,46 @@
  },
  "change": {
   "n": 14,
-  "title": "Changing things",
+  "title": "INSERT, UPDATE, DELETE", "terms": [["Transaction", 3, 2.3, "br"]],
   "lines": [
-   "So far, we’ve only looked. Now you get the pen.",
+   "So far, we’ve only read data. Now you get the pen, and change it.",
    "Update rooms, set price to one. Oh no. Somebody forgot the where!",
    "Seventy two rooms, and each of them costs one coin.",
-   "Luckily, we had said begin. So it’s only written in pencil.",
+   "Luckily, we had said begin. That starts a transaction. So it’s only written in pencil.",
    "Rollback! The clock turns back, and every price is as it was.",
-   "Look first, change second. And only then, commit."
+   "Look first, change second. And only then, commit. Now it’s saved."
   ]
  },
  "fast": {
   "n": 15,
-  "title": "Fast",
+  "title": "Indexes", "terms": [["Full table scan", 1, 5.6, "br"]],
   "lines": [
-   "Find every entry for room three twelve. And quick, please!",
-   "Piet starts on page one, and reads all one thousand eight hundred and seventy seven lines.",
+   "Find every row for room three twelve. And quick, please!",
+   "Piet reads the whole table, all one thousand eight hundred and seventy seven rows. That’s a full table scan.",
    "Mister Heron opens a drawer. The cards in it are sorted by room.",
    "Too high? Half of them are out. Too low? Half of the rest.",
-   "Eleven looks, and he’s there. That’s an index.",
-   "For a billion lines, he’d need about thirty. Piet is still reading."
+   "Eleven looks, and he’s there. A sorted list like this is called an index.",
+   "For a billion rows, he’d need about thirty. Piet is still reading."
   ]
  },
  "wary": {
   "n": 16,
-  "title": "SQL and AI",
+  "title": "SQL and AI", "terms": [["SQL injection", 5, 6.8, "br"]],
   "lines": [
-   "A new automaton sits at the desk. It writes SQL faster than anybody.",
-   "It never hesitates. But it doesn’t know your books.",
+   "Today, an AI can write SQL for you. And it writes faster than anybody.",
+   "It never hesitates. But it doesn’t know your data.",
    "How many guests aren’t from Vienna? A hundred and ninety one, it says.",
-   "It forgot the twenty seven who never told us their city.",
+   "It forgot the twenty seven guests whose city is null.",
    "So check every answer in a second way. And let it read, but never write.",
-   "Whatever a guest types goes into a sealed envelope. It’s a value, never a command."
+   "And what a guest types goes in as a parameter, like a sealed envelope. It’s a value, never a command. That stops SQL injection."
   ]
  },
  "frontdesk": {
   "n": 17,
   "title": "The interview",
   "lines": [
-   "The manager is waiting. Eight questions, from easy to hard.",
-   "Don’t guess. Read each question twice, like a good porter.",
+   "The job interview. Eight questions, from easy to hard.",
+   "Don’t guess. Read each question twice.",
    "What is one row? Can anything be empty? Can anything be there twice?",
    "If you don’t know, say how you’d find out. That’s worth a lot.",
    "And if all eight are right, there’s a key waiting for you.",

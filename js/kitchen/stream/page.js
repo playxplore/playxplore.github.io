@@ -15,7 +15,7 @@ export async function build(root) {
   const data = await load('kitchen'), talk = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="14" fill="#fffdf4" stroke="#24121a" stroke-width="3"/>${words(x + w / 2, y + 26, t, { s: 17 })}`;
   root.append(...film(['stall', 'belt']), seats(), sheet(
     newWords('streaming', 'async generator', 'token', 'await'),
-    movie('kitchen-stream', 'Bowl by bowl', 33),
+    movie('kitchen-stream', 'Streaming', 35),
     block('Same time, better feeling', 'An AI writes its answer one [[token]] after the other. You can wait until all of it is there, or you can show every piece as soon as it comes. That’s called [[streaming]]. The last word comes at the same moment. But the guest has something to read almost at once, and that changes everything.',
       flow('Streaming in three pictures', [
         ['The AI hands out small pieces', pic('The cook hands out three small bowls', at(66, 98, cook(), 1), arrow(112, 90, 28), at(184, 100, bowl, 0.6), at(236, 100, bowl, 0.6), at(288, 100, bowl, 0.6))],
@@ -28,7 +28,7 @@ export async function build(root) {
     block('Three quick questions', null, questions('stream', [
       { q: 'What does streaming make faster?', a: 1, pic: pic('A clock and a guest', at(104, 94, figure('guest1', 'happy', 250, 142), 0.6), at(238, 84, clock(30, 40))), o: ['The whole answer', 'The time until you see the first word', 'The internet connection'], why: 'The AI writes just as fast as before. You only show it earlier.' },
       { q: 'You need a list of prices as JSON. Should you use the pieces right away?', a: 2, pic: pic('Half a piece of data', `<rect x="54" y="50" width="212" height="70" rx="8" fill="#2a1719"/>${words(160, 94, '{"ramen": 9, "eg', { s: 21, f: '#a5dba0' })}`), o: ['Yes, every piece at once', 'Yes, but only every second one', 'No, collect them and read them at the end'], why: 'Half a JSON text can’t be read. Collect everything, check it, and then use it.' },
-      { q: 'Which words collect the pieces of a stream?', a: 0, pic: pic('A belt with bowls', at(70, 92, bowl, 0.85), at(160, 92, bowl, 0.85), at(250, 92, bowl, 0.85), '<rect x="14" y="120" width="292" height="14" rx="5" fill="#5a3230" stroke="#24121a" stroke-width="3"/>'), o: ['“async for” in Python, “for await” in TypeScript', '“while true” in both', '“print” in both'], why: 'The loop waits for the next piece, and in between, the cook is free for others.' },
+      { q: 'Which words collect the pieces of a stream?', a: 0, pic: pic('A belt with bowls', at(70, 92, bowl, 0.85), at(160, 92, bowl, 0.85), at(250, 92, bowl, 0.85), '<rect x="14" y="120" width="292" height="14" rx="5" fill="#5a3230" stroke="#24121a" stroke-width="3"/>'), o: ['“async for” in Python, “for await” in TypeScript', '“while true” in both', '“print” in both'], why: 'The loop waits for the next piece, and in between, other tasks can run.' },
     ])),
     P(`The answer of the AI, the guests and the pieces in the game are made up. Real AIs do cut words like that. The programs ran on our computer with Python ${data.with.python} and Node ${data.with.node}, and ai() inside them is only a stand-in that hands out one word every 0.4 seconds. The two guests were painted with an AI, Nano Banana 3.`, 'source')));
 }

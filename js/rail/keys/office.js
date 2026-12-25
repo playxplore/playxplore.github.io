@@ -36,6 +36,6 @@ export const office = () => game({
       const [q, opts, why] = LAST[i]; if (!i) f.part(3, q); else f.say(q); f.tell(`Question ${i + 1} of 2`); f.row(); const said = h('div', { class: 'rw-said', role: 'status' });
       f.show(f.ask(opts.map(([t, ok]) => [t, !!ok]), (ok) => { said.replaceChildren(P(`**${ok ? 'Right.' : 'Better not.'}** ${why}`)); f.next(i ? 'See your result' : 'Next question', () => (i ? end() : three(1))); }, 'three'), said);
     }
-    const end = () => f.end(12, 'Every key in good hands', 'The office can open', 'Give every app its own key, as small as possible, and keep it out of the code. If one gets out, turn it off.');
+    const end = () => f.end(12, 'Every key in good hands', 'The office can open', 'Give every app its own API key with as few permissions as possible. That’s called least privilege. Keep keys out of the code, and if one gets out, revoke it.');
   },
 });

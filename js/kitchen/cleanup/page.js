@@ -16,15 +16,15 @@ export async function build(root) {
   const data = await load('kitchen'), door = '<g stroke="#24121a" stroke-width="3.500" stroke-linejoin="round"><rect x="-30" y="-54" width="60" height="104" fill="#8a5230"/><path d="M-30 -54L6 -42V62L-30 50Z" fill="#c98848"/><circle cx="-4" cy="8" r="4" fill="#edc766"/></g>', fire = '<path d="M0 34Q-30 26 -24 -4Q-14 4 -12 -8Q-14 -34 8 -48Q4 -26 18 -16Q32 0 22 18Q16 34 0 34Z" fill="#f07a35" stroke="#24121a" stroke-width="3.500" stroke-linejoin="round"/><path d="M0 30Q-14 22 -8 6Q0 10 2 -4Q14 6 10 20Q8 30 0 30Z" fill="#ffd45e"/>';
   root.append(...film([]), evening(), sheet(
     newWords('resource', 'leak', 'context manager', 'finally'),
-    movie('kitchen-cleanup', 'Always clean up', 35),
-    block('Open, use, close. In every case', 'Files, connections and lines to an AI are like taps: you open them, use them, and close them. The last step gets lost easily, because an error jumps right over it. A forgotten tap is called a [[leak]]. One hurts nobody. After a few hundred, your app stands still, and nobody knows why.',
+    movie('kitchen-cleanup', 'Close what you open', 38),
+    block('Open, use, close. In every case', 'Files and connections are like taps: you open them, use them, and close them. The last step gets lost easily, because an error jumps right over it. A connection that nobody closes is called a [[leak]]. One hurts nobody. After a few hundred, your app stands still, and nobody knows why.',
       flow('How a leak happens in three pictures', [
         ['Something gets opened', pic('A cook next to an open tap', at(96, 98, cook(), 1.15), at(214, 92, tap(true), 1.15))],
-        ['Then something burns', pic('A fire in a pot and a frightened cook', at(110, 98, cook('bored'), 1.15), at(228, 116, pot({ hot: false })), at(228, 62, fire, 0.95))],
-        ['And nobody thinks of the tap', pic('An open tap, all alone', at(150, 82, tap(true), 1.5), '<path d="M40 140q14 -10 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#2f7f97" stroke-width="5" stroke-linecap="round"/>')],
+        ['Then there’s an error', pic('A fire in a pot and a frightened cook', at(110, 98, cook('bored'), 1.15), at(228, 116, pot({ hot: false })), at(228, 62, fire, 0.95))],
+        ['And nobody closes it', pic('An open tap, all alone', at(150, 82, tap(true), 1.5), '<path d="M40 140q14 -10 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#2f7f97" stroke-width="5" stroke-linecap="round"/>')],
       ])),
     h('div', { class: 'block' }, taps(data)),
-    block('The same evening in code', 'In both programs, something burns. The left one jumps out of the function and never comes to its last line. The right one closes the gas first, and only then the error goes on.', race(data, [['Closes at the end', 'cleanup-leak', /gas off/], ['Closes in every case', 'cleanup-with', /finally|with gas|gas off|withGas\(cook/]])),
+    block('The same evening in code', 'In both programs, there’s an error. The left one jumps out of the function and never comes to its last line. The right one turns off the gas first, and only then the error goes on.', race(data, [['Closes at the end', 'cleanup-leak', /gas off/], ['Closes in every case', 'cleanup-with', /finally|with gas|gas off|withGas\(cook/]])),
     block('In Python and in TypeScript', 'Python has the word with. What comes after it is a [[context manager]], and files, connections and locks already are one. For things that have to wait, there’s async with. TypeScript has try and [[finally]]. Newer versions also know the word using, which closes a thing at the end of its block.', spot(pic('', at(88, 90, door, 1.05), at(222, 92, tap(false), 1.35), words(88, 160, 'with', { s: 18 }), words(222, 160, 'finally', { s: 18 })))),
     block('Three quick questions', null, questions('cleanup', [
       { q: 'A program opens a file, then there’s an error, and close() stands in the last line. What happens to the file?', a: 1, pic: pic('An open tap', at(150, 78, tap(true), 1.5)), o: ['It gets closed as always', 'It stays open', 'It gets deleted'], why: 'The error jumps out before the last line. So close() never runs.' },

@@ -19,7 +19,7 @@ const LOOPS = {
   ts: [['for (let i = 0; i < 5; i++) {\n  try {\n    return await ask(AbortSignal.timeout(3000));\n  } catch (error) {\n    if (!worthRetrying(error)) throw error;\n    await sleep(1000 * 2 ** i * (0.5 + Math.random()));\n  }\n}\nthrow new Error("no answer after 5 tries");', 1], ['while (true) {\n  try {\n    return await ask();\n  } catch {\n    await sleep(1000);\n  }\n}', 0, 'No limit for the waiting, none for the tries, and it even repeats when the key is wrong. This can go on for ever.'], ['for (let i = 0; i < 5; i++) {\n  try {\n    return await ask();\n  } catch {\n  }\n}\nreturn undefined;', 0, 'Five tries without a pause, and in the end nobody hears that it didn’t work.']],
 };
 export const timer = () => game({
-  id: 'patience-timer', title: 'Knock again?', how: 'How long do you wait, what’s worth a second try, and when is it over? Five short jobs for somebody with good nerves.',
+  id: 'patience-timer', title: 'Knock again?', how: 'Timeouts, retries and backoff: how long do you wait, what’s worth a second try, and when is it over? Five short jobs for somebody with good nerves.',
   start(api) {
     const r = rounds(api, 5);
     const limit = (n) => {

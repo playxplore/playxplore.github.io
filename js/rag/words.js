@@ -16,7 +16,7 @@ addWords({
   index: ['Index', 'A store that is built so that you find things in it quickly.', 'Like the register at the back of a book.'],
   'vector database': ['Vector database', 'A database for embeddings. You give it a list of numbers, and it brings back the most similar ones.', 'Like a map that shows you everything nearby.'],
   'nearest neighbours': ['Nearest neighbours', 'The points that are closest to a given point.', 'Like the houses next to yours.'],
-  'top-k': ['Top-k', 'How many pieces the finder brings: the best k. Top 3 means the three most similar ones.', 'Like asking for the three best hits.'],
+  'top-k': ['Top-k', 'How many pieces the retriever brings: the best k. Top 3 means the three most similar ones.', 'Like asking for the three best hits.'],
   'keyword search': ['Keyword search', 'Looks for the same words as in the question. Rare words count more than common ones.', 'Like the search function in a document, only smarter.'],
   'hybrid search': ['Hybrid search', 'Word search and meaning search together. Their points are added up.', 'Like asking two friends with different strengths.'],
   reranker: ['Reranker', 'A second, slower and more careful model that reads question and piece together, and sorts the best few again.', 'Like a second interview for the best candidates.'],

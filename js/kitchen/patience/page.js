@@ -18,7 +18,7 @@ export async function build(root) {
   const data = await load('kitchen');
   root.append(...film(['store', 'stall', 'belt']), waves(), sheet(
     newWords('timeout', 'retry', 'backoff', 'jitter', 'idempotent', 'rate limit'),
-    movie('kitchen-patience', 'Wait, retry, give up', 34),
+    movie('kitchen-patience', 'Timeouts and retries', 43),
     block('Be patient, but not for ever', 'Other computers get tired, too. They’re overloaded, they restart, a line breaks. Often it helps to ask again. But how? You need three things: a [[timeout]], so that you never wait for ever. A pause that gets longer each time, the [[backoff]]. And a last try, after which you say clearly that it didn’t work.',
       flow('Patience in three pictures', [
         ['Don’t wait for ever', pic('A cook looks at a clock', at(104, 98, cook('bored'), 1.15), at(226, 84, clock(34, 200)))],
@@ -31,8 +31,8 @@ export async function build(root) {
     block('Not everything is worth a second try', 'If you’re told “too many requests” or “overloaded”, wait and ask again. If you’re told “wrong key” or “this dish doesn’t exist”, asking again changes nothing. And be careful with everything that does something, such as paying. A timeout doesn’t mean that nothing happened. Send an order number along, so that it only counts once. That’s called [[idempotent]].', spot(pic('', at(94, 92, figure('cat', 'busy'), 0.64), at(236, 78, crate(), 1.4), words(236, 146, 'No. 17', { s: 20 })))),
     block('Three quick questions', null, questions('patience', [
       { q: 'What does a timeout tell you?', a: 1, pic: pic('A clock', at(160, 84, clock(46, 200))), o: ['That the other side did nothing', 'Only that you didn’t get an answer in time', 'That your key is wrong'], why: 'Perhaps the order arrived, and only the answer got lost. That’s why paying twice is a real danger.' },
-      { q: 'Why does the pause double every time?', a: 0, pic: pic('Pauses that get longer', bars([[24, '#ffb02e'], [48, '#ffb02e'], [96, '#ffb02e']], 48)), o: ['So that a tired supplier gets time to recover', 'So that your program looks busy', 'Because computers can only double'], why: 'If the trouble is short, you’re back quickly. If it’s long, you don’t make it worse.' },
-      { q: 'What’s the little bit of chance good for?', a: 2, pic: pic('An angry supplier', at(160, 92, figure('cat', 'angry'), 0.66)), o: ['It makes your program faster', 'It hides the errors', 'So that not everybody comes back at the same moment'], why: 'If a thousand apps wait exactly two seconds, there are a thousand at the door again.' },
+      { q: 'Why does the pause double every time?', a: 0, pic: pic('Pauses that get longer', bars([[24, '#ffb02e'], [48, '#ffb02e'], [96, '#ffb02e']], 48)), o: ['So that an overloaded server gets time to recover', 'So that your program looks busy', 'Because computers can only double'], why: 'If the trouble is short, you’re back quickly. If it’s long, you don’t make it worse.' },
+      { q: 'What’s the little bit of chance good for?', a: 2, pic: pic('An angry supplier', at(160, 92, figure('cat', 'angry'), 0.66)), o: ['It makes your program faster', 'It hides the errors', 'So that not everybody comes back at the same moment'], why: 'If a thousand apps wait exactly two seconds, there are a thousand requests at once again.' },
     ])),
     P(`The supplier and the twelve apps are worked out by a small program on this page: at most four orders per half second, and at most six tries for each app. The race programs ran on our computer with Python ${data.with.python} and Node ${data.with.node}. The supplier was painted with an AI, Nano Banana 3.`, 'source')));
 }

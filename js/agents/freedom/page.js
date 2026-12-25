@@ -45,7 +45,7 @@ const ASK = [
 function freeGame() {
   return game({ id: 'do-or-ask', title: 'Do it, ask, or never', how: 'Eight times, the agent wants to do something. May it just do it? Does it have to ask you first? Or should it not be able to do that at all?', start(api) {
     const f = frame(api, ASK.length); let n = 0;
-    const next = () => { const [t, a, why] = ASK[n]; f.part(n + 1, 'What may it do?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(['Just do it', 'Ask me first', 'Never'].map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < ASK.length) f.next('Next one', next); else f.next('See how you did', () => f.end(ASK.length, 'Well drawn lines!', 'You know when it has to ask', 'If it can be undone and only touches you, let it work. If not, it asks. And its own limits and its own record are out of its reach.')); }, 'three')); };
+    const next = () => { const [t, a, why] = ASK[n]; f.part(n + 1, 'What may it do?'); f.show(h('div', { class: 'ag-case', text: t }), f.ask(['Just do it', 'Ask me first', 'Never'].map((x, i) => [x, i === a]), (ok) => { f.say(`${ok ? 'Yes.' : 'Not quite.'} ${why}`); if (++n < ASK.length) f.next('Next one', next); else f.next('See how you did', () => f.end(ASK.length, 'Well drawn lines!', 'You know when it has to ask', 'If it can be undone and only touches you, let it work. If not, it asks a person first. That’s called human in the loop. And its own limits and its own record are out of its reach.')); }, 'three')); };
     next();
   } });
 }
