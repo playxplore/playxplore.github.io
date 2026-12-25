@@ -4,7 +4,7 @@ import { sound } from './sound.js';
 
 // wood: marimba, wood blocks and an accordion instead of bells and metal (the RAG course)
 export function sfx({ hum = false, wood = false } = {}) {
-  let T = null, kit = null, building = null, gone = false, last = 0;
+  let T = null, kit = null, building = null, gone = false, last = 0, sparks = 0;
   const build = async () => {
     T = await sound.tone(); if (!T || gone) return;
     const out = new T.Limiter(-4).toDestination(), room = new T.Reverb({ decay: 2.4, wet: 0.28 }).connect(out), bus = new T.Gain(1).connect(room), sweep = new T.Filter(800, 'bandpass').connect(bus), low = new T.Filter(320, 'lowpass').connect(bus), bed = new T.Gain(0).connect(room), wah = new T.Filter(260, 'lowpass').connect(bed);
@@ -31,7 +31,8 @@ export function sfx({ hum = false, wood = false } = {}) {
     bad: (t) => { kit.buzz.triggerAttackRelease('E2', 0.16, t); kit.buzz.triggerAttackRelease('C2', 0.3, t + 0.19); },
     drop: (t) => { kit.thud.triggerAttackRelease('C1', 0.5, t); kit.clank.triggerAttackRelease('C4', 0.1, t + 0.01, 1); },
     whoosh: (t) => { kit.sweep.frequency.cancelScheduledValues(t); kit.sweep.frequency.setValueAtTime(300, t); kit.sweep.frequency.exponentialRampToValueAtTime(3400, t + 0.4); kit.air.triggerAttackRelease(0.35, t); },
-    weld: (t) => { for (let i = 0; i < 26; i++) kit.spark.triggerAttackRelease(0.02, t + i * 0.062 + Math.random() * 0.03, 0.4 + Math.random() * 0.6); },
+    // two repairs can follow each other quickly: the sparks of the second one begin when the first ones are over
+    weld: (t) => { for (let i = 0; i < 26; i++) { const at = t + i * 0.062 + Math.random() * 0.03; if (at < sparks + 0.03) continue; sparks = at; kit.spark.triggerAttackRelease(0.02, at, 0.4 + Math.random() * 0.6); } },
     done: (t) => { kit.thud.triggerAttackRelease('G1', 0.5, t); ['C4', 'E4', 'G4', 'C5'].forEach((n, i) => kit.bell.triggerAttackRelease(n, 0.4, t + i * 0.07)); },
     floor: (t, k = 0) => { kit.click.triggerAttackRelease('C3', 0.05, t); kit.bell.triggerAttackRelease(NOTES[Math.max(0, Math.min(11, Math.round(k) - 1))], 0.2, t + 0.01, 0.6); },
     power: (t) => { NOTES.forEach((n, i) => kit.bell.triggerAttackRelease(n, 0.3, t + i * 0.13, 0.7)); kit.pad.triggerAttackRelease(['C3', 'G3', 'E4'], 2.6, t); kit.thud.triggerAttackRelease('C1', 0.8, t + 1.75); },
