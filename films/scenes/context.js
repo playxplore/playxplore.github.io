@@ -325,4 +325,58 @@ export default {
     },
     sfx: (T) => [...[0, 1, 2, 3, 4].map((i) => ['whoosh-short', T.W(0, 'worked') - 0.8 + i * 0.2, 0.12]), ['error', T.W(0, 'fits') + 0.05, 0.22], ['whoosh-short', T.W(1, 'summary') - 0.2, 0.28], ['chime', T.W(1, 'fresh'), 0.18], ['error', T.W(2, 'missing') + 0.05, 0.24], ...['values', 'decisions', 'open'].map((w) => ['click-soft', T.W(3, w), 0.24]), ['pop', T.W(4, 'eight'), 0.2], ['chime', T.W(4, 'eleven'), 0.24], ['click-soft', T.W(5, 'complete'), 0.2], ['click-soft', T.W(5, 'short'), 0.2], ['whoosh-short', T.W(6, 'test') - 0.1, 0.24], ['chime', T.E(6) + 0.2, 0.2]],
   },
+  prefix: {
+    time: { lead: 2.2, gap: 0.9, tail: 2.4 },
+    draw(t, k) {
+      const { T, camera, inside, room, machine, note, term, card, meter, go, drop, mix } = k, L = T.L, W = T.W, E = T.E;
+      camera([[0, 960, 540, 1], [0.7, 985, 545, 1.42, 3.6], [L(1) - 0.4, 1000, 540, 1.46, 2.4], [L(2) - 0.5, 985, 495, 1.34, 2.4], [L(4) - 0.5, 985, 535, 1.42, 2.4], [L(5) - 0.5, 985, 495, 1.34, 2.4], [L(6) - 0.5, 985, 530, 1.38, 2.4]], t);
+      const down = 92 * (go(t, L(2) - 0.5, 1) - go(t, L(4) - 0.6, 1));
+      inside(() => { room(); note('bigbook', 'Handbook', 1010, 474 + down, t, W(0, 'long') - 0.7, { size: 30, h: 132, k: 0, b: L(4) - 0.6 }); note('sheet', 'Question', 1260, 474 + down, t, W(0, 'questions') - 0.5, { size: 28, h: 92, k: 1, b: L(3) - 0.5 }); note('sheet', '15:42:07', 850, 474 + down, t, W(3, 'time') - 0.8, { size: 28, h: 88, k: 2, b: L(4) - 0.6 });
+        [['desk', 'Tools', 'tools', 830], ['seal', 'System prompt', 'system', 990], ['bigbook', 'Handbook', 'handbook', 1160], ['sheet', 'Time, question', 'changes', 1335]].forEach(([p, n, w, x], i) => note(p, n, x, 472, t, W(4, w) - 0.7, { size: 26, h: i === 3 ? 84 : 114, k: 4 + i, b: L(5) - 0.6 + i * 0.05 })); note('drawer', 'Cache', 1110, 474, t, W(6, 'cache') - 1.4, { size: 31, h: 122, k: 9 });
+        machine([[0, 'stand'], [W(0, 'read'), 'puzzled'], [L(1), 'read'], [L(2), 'read'], [W(2, 'twentieth'), 'speak'], [L(3), 'puzzled'], [L(4), 'read'], [L(5), 'stand'], [L(6), 'read'], [E(6), 'speak']], t, { x: 612, y: 752, h: 432 }); });
+      term('Prompt caching', 'The same beginning isn’t read again', t, W(1, 'caching') - 0.9, { b: L(2) - 0.4, x: 1270, y: 700, size: 86, low: true });
+      const first = go(t, W(2, 'first') - 0.2, 2.4), kept = t > W(2, 'after') - 0.3, broke = t > W(3, 'everything') - 0.3, on = drop(t, L(2) - 0.4, L(4) - 0.5); meter(broke ? 'With the time at the top' : kept ? 'Every other request' : 'The first request', broke ? [[go(t, W(3, 'everything') - 0.2, 1.6), '#a02a22', 'All of it is read again']] : kept ? [[0.97, '#1c6a4a', 'From the cache'], [0.03, '#a02a22', '']] : [[first, '#a02a22', 'Read']], { y: 46, d: on });
+      term(broke ? '2.5 seconds, every time' : kept ? '0.05 seconds' : '2.5 seconds', broke ? 'Llama 3.1, 3,624 tokens' : kept ? 'From the second request on' : 'Llama 3.1, 3,624 tokens', t, W(2, 'two') - 0.4, { b: L(4) - 0.4, x: 1270, y: 800, size: 78, low: true });
+      term('Stable things first', 'Changing things last', t, W(4, 'stable') - 0.4, { b: L(5) - 0.4, x: 1270, y: 710, size: 88, low: true });
+      meter('Context window', [[0.82, '#1d5f78', 'Still just as full']], { y: 46, d: drop(t, W(5, 'room') - 0.6, L(6) - 0.5) }); term('Faster and cheaper, not smaller', '', t, W(5, 'saves') - 0.4, { b: L(6) - 0.4, x: 1250, y: 760, size: 70, low: true });
+      card('Usage of one request', 'Read from the cache: 3,596 tokens. New: 28.', t, W(6, 'usage') - 0.3, { x: 1290, y: 680, w: 900, size: 42, tint: k.C.brass, mark: 'right', word: 'It works', stamp: W(6, 'came') });
+    },
+    sfx: (T) => [['whoosh-short', T.W(0, 'long') - 0.4, 0.2], ['whoosh-short', T.W(1, 'caching') - 0.7, 0.26], ['click-soft', T.W(2, 'two'), 0.2], ['chime', T.W(2, 'twentieth'), 0.24], ['error', T.W(3, 'everything') + 0.05, 0.24], ...['tools', 'system', 'handbook', 'changes'].map((w) => ['click-soft', T.W(4, w), 0.22]), ['whoosh-short', T.W(5, 'room') - 0.3, 0.2], ['pop', T.W(6, 'usage'), 0.2], ['chime', T.E(6) + 0.2, 0.2]],
+  },
+  fourways: {
+    time: { lead: 2.2, gap: 0.9, tail: 2.4 },
+    draw(t, k) {
+      const { T, camera, inside, room, machine, note, term, card, score, go } = k, L = T.L, W = T.W, E = T.E;
+      camera([[0, 960, 540, 1], [0.7, 985, 545, 1.42, 3.6], [L(1) - 0.4, 1000, 540, 1.46, 2.4], [L(3) - 0.5, 985, 535, 1.42, 2.4], [L(5) - 0.5, 1000, 540, 1.46, 2.4], [L(6) - 0.5, 985, 530, 1.38, 2.4]], t);
+      inside(() => { room(); [['sheet', 'Order', 860], ['book', 'Rules', 1030], ['script', 'Conversation', 1200], ['bigbook', 'Results', 1360]].forEach(([p, n, x], i) => note(p, n, x, 472, t, W(0, 'context') - 1.3 + i * 0.22, { size: 26, h: 112, k: i, b: L(1) - 0.6 + i * 0.05 }));
+        note('sheet', 'Begins 19:30', 900, 472, t, L(1) - 0.2, { size: 27, h: 108, k: 5, b: L(2) - 0.6 }); note('seal', 'Guess: 18:00', 1110, 472, t, W(1, 'guessed') - 0.6, { size: 27, h: 108, k: 6, b: L(2) - 0.55, off: W(1, 'poisoning') }); note('oldscroll', 'Copy: 17:30', 1320, 472, t, W(1, 'working') - 0.6, { size: 27, h: 108, k: 7, b: L(2) - 0.5, off: W(1, 'poisoning') + 0.2 });
+        note('seal', 'New rule', 880, 472, t, W(2, 'ten') - 0.8, { size: 28, h: 92, k: 8, b: L(3) - 0.6 }); [1050, 1160, 1270, 1380].forEach((x, i) => note('script', 'Old', x, 472, t, W(2, 'old') - 0.7 + i * 0.2, { size: 27, h: 122, k: 9 + i, b: L(3) - 0.55 + i * 0.04 }));
+        note('sheet', 'Tickets', 950, 472, t, L(3) - 0.3, { size: 28, h: 112, k: 13, b: L(4) - 0.6 }); note('desk', 'Ten were late', 1230, 472, t, W(3, 'late') - 0.7, { size: 28, h: 112, k: 14, b: L(4) - 0.5, off: W(3, 'confusion') });
+        note('oldscroll', 'From 8 years', 940, 472, t, W(4, 'leaflet') - 0.7, { size: 28, h: 114, k: 15, b: L(5) - 0.6, off: W(4, 'clash') }); note('book', 'From 6 years', 1240, 472, t, W(4, 'new') - 0.7, { size: 28, h: 114, k: 16, b: L(5) - 0.5 });
+        [['seal', 'Guess', 860], ['script', 'Old answers', 1030], ['desk', 'Late guests', 1205], ['oldscroll', 'Old leaflet', 1370]].forEach(([p, n, x], i) => note(p, n, x, 472, t, L(5) - 0.4 + i * 0.12, { size: 26, h: 108, k: 20 + i, b: L(6) - 0.6 + i * 0.05, off: W(5, 'took') + i * 0.2 }));
+        note('book', 'Context', 1110, 474, t, L(6) - 0.2, { size: 31, h: 124, k: 18 });
+        machine([[0, 'puzzled'], [W(0, 'look'), 'read'], [L(1), 'read'], [W(1, 'working'), 'speak'], [L(2), 'speak'], [L(3), 'read'], [W(3, 'subtracted'), 'speak'], [L(4), 'puzzled'], [L(5), 'read'], [W(5, 'three'), 'speak'], [L(6), 'stand'], [E(6), 'speak']], t, { x: 612, y: 752, h: 432 }); });
+      term('Context poisoning', 'A mistake is treated as a fact', t, W(1, 'poisoning') - 0.8, { b: L(2) - 0.4, x: 1270, y: 710, size: 84, low: true }); term('Context distraction', 'Old patterns are stronger than the new rule', t, W(2, 'distraction') - 0.8, { b: L(3) - 0.4, x: 1270, y: 710, size: 84, low: true });
+      card('The AI model calculates', '“Saturday: 60 − 10 = 50”', t, W(3, 'subtracted') - 0.3, { b: W(3, 'confusion') - 1, x: 1290, y: 690, w: 820, tint: k.C.brass, mark: 'wrong', word: 'They had tickets too', stamp: W(3, 'tickets') }); term('Context confusion', 'It uses what doesn’t belong to the task', t, W(3, 'confusion') - 0.6, { b: L(4) - 0.4, x: 1270, y: 710, size: 84, low: true });
+      card('The AI model answers', '“I’m afraid not … children must now be at least 6 years old.”', t, W(4, 'child') - 0.3, { b: W(4, 'clash') - 1, x: 1290, y: 640, w: 900, tint: k.C.brass, mark: 'wrong', word: 'The child is 7', stamp: W(4, 'seven') }); term('Context clash', 'Two parts contradict each other', t, W(4, 'clash') - 0.6, { b: L(5) - 0.4, x: 1270, y: 710, size: 88, low: true });
+      score('After the repair: 3 of 3 right', 3, 3, { x: 1290, y: 730, o: go(t, W(5, 'then') - 0.2, 0.4) * (1 - go(t, L(6) - 0.4, 0.4)), per: 3, size: 60 });
+      term('Change one thing at a time', 'Then repair the cause', t, W(6, 'one') - 0.4, { x: 1250, y: 720, size: 76, low: true });
+    },
+    sfx: (T) => [['error', T.W(0, 'wrong') + 0.05, 0.2], ['error', T.W(1, 'guessed') + 0.05, 0.2], ['whoosh-short', T.W(1, 'poisoning') - 0.6, 0.24], ['whoosh-short', T.W(2, 'distraction') - 0.6, 0.24], ['error', T.W(3, 'subtracted') + 0.1, 0.22], ['whoosh-short', T.W(3, 'confusion') - 0.4, 0.24], ['error', T.W(4, 'seven') + 0.05, 0.22], ['whoosh-short', T.W(4, 'clash') - 0.4, 0.24], ['chime', T.W(5, 'three'), 0.26], ['click-soft', T.W(6, 'one'), 0.22], ['chime', T.E(6) + 0.2, 0.2]],
+  },
+  doesithelp: {
+    time: { lead: 2.2, gap: 0.9, tail: 2.4 },
+    draw(t, k) {
+      const { T, camera, inside, room, machine, note, term, score, go } = k, L = T.L, W = T.W, E = T.E, N = [['sheet', 'Date', 805, 104], ['book', 'Rules', 905, 112], ['seal', 'Length', 1003, 96], ['oldscroll', 'Example', 1106, 104], ['script', 'Praise', 1207, 112], ['desk', 'Pressure', 1308, 100], ['bigbook', 'History', 1412, 118]];
+      camera([[0, 960, 540, 1], [0.7, 985, 545, 1.42, 3.6], [L(2) - 0.4, 1000, 540, 1.4, 2.4], [L(6) - 0.5, 985, 530, 1.36, 2.4]], t);
+      const away = { 0: [W(3, 'date') - 0.2, W(3, 'length') - 0.9], 2: [W(3, 'length') - 0.2, L(4) - 0.7], 4: [W(4, 'praise') - 0.2], 5: [W(4, 'pressure') - 0.2], 6: [W(4, 'history') - 0.2] };
+      inside(() => { room(); N.forEach(([p, n, x, h], i) => { const a = L(0) - 0.5 + i * 0.62, gone = away[i]; if (!gone) note(p, n, x, 472, t, a, { size: 21, h, k: i, b: L(6) - 0.5 }); else { note(p, n, x, 472, t, a, { size: 21, h, k: i, b: gone[0], off: i > 3 ? gone[0] - 0.5 : false }); if (gone[1]) note(p, n, x, 472, t, gone[1], { size: 21, h, k: i, b: L(6) - 0.5 }); } });
+        note('sheet', 'Few tests', 940, 472, t, W(6, 'few') - 0.7, { size: 28, h: 84, k: 9 }); note('bigbook', 'Many tests', 1240, 472, t, W(6, 'chance') - 0.6, { size: 28, h: 126, k: 10 });
+        machine([[0, 'read'], [W(0, 'nobody'), 'puzzled'], [L(1), 'read'], [L(2), 'speak'], [L(3), 'puzzled'], [L(4), 'read'], [W(4, 'still'), 'speak'], [L(5), 'stand'], [L(6), 'read'], [E(6), 'speak']], t, { x: 592, y: 752, h: 432 }); });
+      term('Ablation', 'Leave out one part, and measure again', t, W(1, 'ablation') - 1, { b: L(2) - 0.4, x: 1270, y: 710, size: 92, low: true });
+      const n = t < W(3, 'date') - 0.3 ? 8 : t < W(3, 'length') - 0.8 ? 6 : t < L(4) - 0.4 ? 4 : 8, says = n === 6 ? 'Without the date' : n === 4 ? 'Without the length' : t < L(3) ? 'With all seven parts' : 'Without these three'; score(`${says}: ${n} of 8`, n, 8, { x: 1270, y: 730, o: go(t, W(2, 'eight') - 0.4, 0.4) * (1 - go(t, L(4) - 0.7, 0.3) * (1 - go(t, W(4, 'still') - 0.5, 0.4))) * (1 - go(t, L(5) - 0.4, 0.4)), per: 8, size: 48 });
+      term('They only cost tokens', 'With every single request', t, W(5, 'these') - 0.4, { b: L(6) - 0.4, x: 1260, y: 710, size: 78, low: true }); term('Is it real, or chance?', 'More tests, and several runs', t, W(6, 'difference') - 0.4, { b: W(6, 'after') - 0.6, x: 1260, y: 710, size: 78, low: true }); term('New model, measure again', '', t, W(6, 'after') - 0.2, { x: 1250, y: 750, size: 74, low: true });
+    },
+    sfx: (T) => [...[0, 1, 2, 3, 4, 5, 6].map((i) => ['whoosh-short', T.L(0) - 0.3 + i * 0.62, 0.11]), ['whoosh-short', T.W(1, 'ablation') - 0.8, 0.26], ['chime', T.W(2, 'right'), 0.2], ['error', T.W(3, 'date') + 0.1, 0.2], ['error', T.W(3, 'length') + 0.1, 0.22], ...['praise', 'pressure', 'history'].map((w) => ['whoosh-short', T.W(4, w) - 0.1, 0.18]), ['chime', T.W(4, 'still'), 0.24], ['click-soft', T.W(6, 'chance'), 0.22], ['chime', T.E(6) + 0.2, 0.2]],
+  },
 };

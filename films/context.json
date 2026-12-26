@@ -340,5 +340,58 @@
       "First make it complete, and only then make it short.",
       "And test it. Ask questions about the time before the compaction."
     ]
+  },
+  "prefix": {
+    "n": 21,
+    "title": "Prompt caching",
+    "terms": [
+      "Prompt caching",
+      "Prefix"
+    ],
+    "lines": [
+      "Ten questions about the same long handbook. Does the model have to read it ten times?",
+      "Not if the beginning stays the same. The provider keeps it. This is prompt caching.",
+      "On our own computer, the first reading took two and a half seconds. After that, a twentieth of a second.",
+      "Then we wrote the exact time at the very top. Now everything was read again, each time.",
+      "So stable things come first: tools, system prompt, handbook. Whatever changes comes last.",
+      "The cache doesn’t make any room. It only saves time and money.",
+      "And check the usage numbers: how much really came from the cache?"
+    ]
+  },
+  "fourways": {
+    "n": 22,
+    "title": "When context fails",
+    "terms": [
+      "Poisoning",
+      "Distraction",
+      "Confusion",
+      "Clash"
+    ],
+    "lines": [
+      "The answer is wrong. Don’t guess why. Look at what was in the context.",
+      "This agent had guessed a time, and went on working with it. That’s context poisoning.",
+      "Here, ten old answers had no signature, so the model ignored the new rule. That’s context distraction.",
+      "Ten guests were late, and the model subtracted them from the tickets. That’s context confusion.",
+      "An old leaflet contradicted the new rule, and a child of seven wasn’t let in. That’s context clash.",
+      "Each time, we took out what did the harm, and nothing else. Then three of three answers were right.",
+      "So change one thing, run it again, and then repair the cause."
+    ]
+  },
+  "doesithelp": {
+    "n": 23,
+    "title": "Does it help?",
+    "terms": [
+      "Ablation",
+      "Variance"
+    ],
+    "lines": [
+      "Every prompt grows. Somebody adds a sentence, and nobody dares to take one out.",
+      "So leave out one part, and run the same tests again. This is called an ablation.",
+      "Our prompt had seven parts, and all eight test answers were right.",
+      "Without the date, two were wrong. Without the rule about the length, four.",
+      "Without the praise, without the pressure, without the long history of the house: still all right.",
+      "So these three can go. They only cost tokens.",
+      "But with few tests, a difference can be chance. And after a change of model, measure again."
+    ]
   }
 }

@@ -41,7 +41,7 @@ export const mark = (m) => { const i = h('i', { class: `ce-mark ${m}`, role: 'im
 export function answers([, list, marks], first = 0) {
   const text = h('p', { class: 'ce-says' }), verdict = h('span', { class: 'ce-verdict' }), tabs = list.map((_, i) => h('button', { type: 'button', 'aria-label': `Run ${i + 1}: ${SAYS[marks[i]]}`, onclick: () => show(i) }, h('span', { text: String(i + 1) }), mark(marks[i])));
   const show = (i) => { text.textContent = list[i]; verdict.className = `ce-verdict ${marks[i]}`; verdict.textContent = SAYS[marks[i]]; tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
-  const n = [...marks].filter((m) => m === 'r').length, root = h('div', { class: 'ce-answer' }, h('div', { class: 'ce-talk' }, h('small', { text: 'The AI model answers' }), text, verdict), h('div', { class: 'ce-runs no-voice', role: 'group', 'aria-label': 'The same context, run five times' }, h('span', {}, h('b', { text: `${n} of ${list.length}` }), ' runs right'), h('div', {}, tabs)));
+  const n = [...marks].filter((m) => m === 'r').length, root = h('div', { class: 'ce-answer' }, h('div', { class: 'ce-talk' }, h('small', { text: 'The AI model answers' }), text, verdict), h('div', { class: 'ce-runs no-voice', role: 'group', 'aria-label': `The same context, run ${['', 'once', 'twice', 'three times', 'four times', 'five times'][list.length]}` }, h('span', {}, h('b', { text: `${n} of ${list.length}` }), ' runs right'), h('div', {}, tabs)));
   show(first); return root;
 }
 // which run to show first: one that's like most of the others

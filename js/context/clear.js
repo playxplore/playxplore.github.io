@@ -182,4 +182,31 @@ export const CLEAR = {
       { q: 'What belongs in the task for a subagent?', a: ['The goal and what it’s for, exactly what to look for, the form and length of the result, and the limits: which sources and tools, what isn’t part of it, and what to do if something is missing. The subagent doesn’t know the conversation.', 'With a vague task, several subagents do the same thing twice, or bring back a nice text without the facts I need.'], words: ['objective', 'output format', 'boundaries', 'sources', 'duplicate work'] },
     ],
   },
+  prefix: {
+    what: '**Prompt caching** means: the provider keeps the beginning of a prompt that it has already read. If the next prompt begins with exactly the same text, the model goes on from there.',
+    why: 'An application sends the same long beginning with every request: tools, system prompt, documents. Reading it again each time takes time and costs money. From the cache, it’s much **faster and cheaper**.',
+    how: 'Put **stable parts first** and changing parts last. Append new messages, and don’t edit old ones. Mark the end of the stable part, and check in the **usage numbers** that the cache is really used.',
+    asked: [
+      { q: 'How do you arrange a prompt for caching?', a: ['The cache works on an unchanged beginning. So stable parts come first: tools, system prompt, fixed documents. Whatever changes comes last. A timestamp at the very top makes the cache useless.', 'New things are appended, and old ones aren’t edited. Clearing and compaction change earlier parts, so I do them rarely and thoroughly.'], words: ['prefix', 'cache hit', 'stable first', 'append-only', 'cache lifetime'] },
+      { q: 'Your costs have doubled since the last release, but the number of requests is the same. What do you check?', a: ['I look at the usage numbers: how many tokens were read from the cache, and how many were written? If hardly anything is read from it anymore, something at the beginning of the prompt now changes with every request.', 'Typical causes are a date with seconds, a random id, tools in a changing order, or a system prompt with the user’s name in it. I compare two requests in a row and look for the first difference.'], words: ['cache read tokens', 'cache write tokens', 'usage', 'first difference', 'tool order'] },
+    ],
+  },
+  fourways: {
+    what: 'There are four typical ways in which a context fails: **poisoning** (a mistake stays in it and is repeated), **distraction** (too much history), **confusion** (things that don’t belong there are used) and **clash** (two parts contradict each other).',
+    why: 'If you only look at the bad answer, you change the prompt by guessing. If you know the pattern, you know where to look and what to repair.',
+    how: 'Look at the **exact context** the model got. Change **one thing**, run it again several times, and compare. Then repair the cause: the source of the wrong fact, the amount of history, the filter, or the contradiction.',
+    asked: [
+      { q: 'Your agent suddenly gives bad answers. How do you find out why?', a: ['I look at the exact context that the model got at that step, not only at my template. Then I ask: is the fact missing, is it wrong, does something contradict it, or is it buried?', 'I remove or replace one piece at a time and run it again. If the fact was missing, I fix the retrieval. If it was there and wasn’t used, I fix the order, the amount or the instruction.'], words: ['trace', 'poisoning', 'distraction', 'confusion', 'clash'] },
+      { q: 'Should failed attempts stay in the context?', a: ['Usually yes, in short form. A failed call with its error message tells the model what doesn’t work, so it doesn’t try the same thing again.', 'A wrong fact is something else. It has to be corrected or removed, together with everything that was copied from it, because the model treats it as true.'], words: ['error message', 'repeated action', 'wrong fact', 'copies', 'correction'] },
+    ],
+  },
+  doesithelp: {
+    what: 'In an **ablation**, you leave out one part of the context at a time and measure what changes. It shows which parts really help.',
+    why: 'Prompts grow: everybody adds a sentence, and nobody dares to take one out. Each part costs tokens with every request, and some have **no effect** or even do harm.',
+    how: 'Collect fixed **test cases**. Run them with and without the part, **several times**, and compare quality, cost and time. If nothing gets worse, take the part out. After a change of model, measure again.',
+    asked: [
+      { q: 'How do you know that a piece of context is worth its tokens?', a: ['With a fixed set of test cases. I run it with and without the piece, several times, and compare quality, cost and time. If nothing gets worse, the piece goes.', 'I also check whether the necessary fact was in the context at all, because that separates retrieval mistakes from model mistakes. After a model change I measure again, because old workarounds may no longer be needed.'], words: ['ablation', 'test set', 'baseline', 'retrieval error', 'model change'] },
+      { q: 'The new prompt got 9 out of 10, and the old one 8 out of 10. Is it better?', a: ['I can’t tell yet. With ten cases, one more right answer can be chance. I run more cases, repeat each of them, and look at how much the result jumps when nothing changes.', 'I also compare case by case: which ones got better, and which got worse? A new mistake in an important case can weigh more than two small improvements.'], words: ['sample size', 'variance', 'repeated runs', 'case by case', 'regression'] },
+    ],
+  },
 };
