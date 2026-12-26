@@ -33,7 +33,7 @@ export const special = (T) => {
         text(352, 118, 'came with Python', { size: 32, w: 700, f: DIM, o: G(5, 'ones', -0.2) }); text(846, 118, 'your own', { size: 32, w: 700, f: GOLD, o: G(5, 'your') }); PAIRS.forEach(([a, b], i) => { const y = 192 + i * 104, k = go(t, W(5, 'own') + 0.14 * i, 0.35); frame(622, y - 40, 448, 80, { k }); typed(mid(b, 32, 846), y + 11, b, t, W(5, 'own') + 0.14 * i, 0.4, { size: 32 }); const v = go(t, W(5, 'ones') - 0.2 + 0.14 * i, 0.35); frame(196, y - 40, 312, 80, { k: v }); if (v > 0.5) code(mid(a, 32, 352), y + 11, a, { size: 32, o: v * 2 - 1 }); text(565, y + 14, '=', { size: 44, w: 700, f: GOLD, o: go(t, W(5, 'came') + 0.1 * i, 0.3) }); });
       });
     },
-    cam: calm(T, [[T.L(1) - 0.4, 640, 312, 1.12]]), licks: [1.1, T.E(0) + 0.3, T.E(2) + 0.2, T.E(4) + 0.3, T.E(5) + 0.8], poster: T.E(1) + 0.4,
+    cam: calm(T, [[T.L(1) - 0.4, 640, 312, 1.12]]), licks: [1.1, T.E(0) + 0.3, T.E(2) + 0.2, T.E(4) + 0.3, T.E(5) + 0.8], poster: 20.69,
     sounds: [...stones([T.S(0, 'class'), T.S(0, 'five'), T.S(0, 'seven')], 0.6), ...stones([T.S(0, 'doesn\'t')], 0.8), keys(T.L(1) - 0.4, 60), ...stones([T.S(1, 'special')]), slide(T.S(1, 'plus'), 0.5), ...stones([T.S(1, 'plus') + 0.45], 0.65), ...when.flatMap((a) => [keys(a, 18), ...stones([a + 0.5, a + 0.9], 0.45)]), ...stones([T.S(3, 'overloading') - 0.35], 0.7), keys(T.S(4, 'property'), 12), slide(T.S(4, 'behind'), 0.5), keys(T.S(4, 'behind') + 0.1, 40), ...stones([T.S(4, 'value') - 0.05], 0.65), keys(T.S(5, 'own'), 30), ...stones([0, 1, 2].map((i) => T.S(5, 'ones') - 0.3 + 0.14 * i), 0.4)],
   };
 };
