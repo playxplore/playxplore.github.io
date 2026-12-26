@@ -170,7 +170,7 @@ The list was compared with the official topics of three exams for beginners and 
 
 ## Where it stands (26 December 2026)
 
-All 40 levels, 39 films, the interview, the final boss and the poster are built. The course is hidden: only your own computer shows it on the home page. Still to do by a human: the "Now for real" steps once on each cloud, listening to the films, and a yes from Raunak.
+All 40 levels, 39 films, the interview, the final boss and the poster are built. Raunak said yes the same day, so the home page shows it. Still to do by a human: the "Now for real" steps once on each cloud, and listening to the films.
 
 ## Order of the work
 
