@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.070 --> 00:00:06.235
+Under every app lies a stack of layers, from the building up to your data.
+
+00:00:06.945 --> 00:00:09.195
+With IaaS, you rent the machine.
+
+00:00:09.195 --> 00:00:10.907
+Everything on it is your job.
+
+00:00:11.627 --> 00:00:14.420
+With PaaS, you only bring your app and your data.
+
+00:00:15.140 --> 00:00:17.360
+With SaaS, the program is finished.
+
+00:00:17.360 --> 00:00:18.415
+You just use it.
+
+00:00:19.135 --> 00:00:23.524
+The more the provider does, the less work you have, and the less you can change.
+
+00:00:24.264 --> 00:00:26.905
+This is called the shared responsibility model.
+
+00:00:27.605 --> 00:00:30.896
+But your data, and who may see it, always stay your job.

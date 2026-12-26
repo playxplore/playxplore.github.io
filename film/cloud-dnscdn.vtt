@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.130 --> 00:00:03.730
+Somebody types in a name.
+
+00:00:03.730 --> 00:00:05.752
+DNS turns it into an address.
+
+00:00:06.532 --> 00:00:08.926
+Now the browser knows which server to ask.
+
+00:00:09.636 --> 00:00:11.686
+The server shows its certificate.
+
+00:00:11.686 --> 00:00:14.910
+So the connection is safe, with HTTPS.
+
+00:00:15.610 --> 00:00:19.856
+But from Sydney to Frankfurt and back, it's a long way, every time.
+
+00:00:20.596 --> 00:00:23.511
+A CDN keeps copies close to the visitors.
+
+00:00:24.251 --> 00:00:26.860
+The next visitor gets the picture from nearby.
+
+00:00:27.590 --> 00:00:30.644
+Only never keep things there that belong to one person.

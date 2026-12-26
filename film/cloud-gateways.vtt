@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.110 --> 00:00:03.880
+Many programs, one door:
+
+00:00:03.880 --> 00:00:05.560
+that's an API gateway.
+
+00:00:06.270 --> 00:00:07.870
+It checks your token first.
+
+00:00:07.870 --> 00:00:10.012
+Without a token, you stay outside.
+
+00:00:10.772 --> 00:00:12.805
+Then it sends you to the right program.
+
+00:00:13.535 --> 00:00:16.872
+And a rate limit stops everybody who asks too often.
+
+00:00:17.602 --> 00:00:20.944
+A workflow runs several steps, one after the other.
+
+00:00:21.654 --> 00:00:24.837
+If one of them fails, it tries again after a pause.
+
+00:00:25.577 --> 00:00:28.578
+And if it still fails, it undoes the steps before.

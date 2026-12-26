@@ -1,0 +1,1297 @@
+{
+ "whatcloud": {
+  "n": 1,
+  "title": "What is the cloud?",
+  "terms": [
+   [
+    "Server",
+    0,
+    1.2
+   ],
+   [
+    "Cloud provider",
+    2,
+    1.4
+   ],
+   [
+    "Data center",
+    3,
+    1.4
+   ],
+   [
+    "On demand",
+    4,
+    3
+   ],
+   [
+    "Elasticity",
+    5,
+    5
+   ],
+   [
+    "Pay as you go",
+    6,
+    2.6
+   ]
+  ],
+  "lines": [
+   "Every app needs a server: a computer that runs day and night.",
+   "You could buy one. Then you pay first, wait for weeks, and repair it yourself.",
+   "Or you rent one from a cloud provider, such as AWS, Azure, or Google Cloud.",
+   "Their servers stand in data centers all over the world.",
+   "You ask for one, and moments later it runs. That's called on demand.",
+   "More visitors? You add servers. Fewer visitors? You give them back. That's elasticity.",
+   "And you only pay for what you use. That's called pay as you go."
+  ]
+ },
+ "servicemodels": {
+  "n": 2,
+  "title": "IaaS, PaaS and SaaS",
+  "terms": [
+   [
+    "IaaS",
+    1,
+    0.2
+   ],
+   [
+    "PaaS",
+    2,
+    0.2
+   ],
+   [
+    "SaaS",
+    3,
+    0.2
+   ],
+   [
+    "Shared responsibility",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Under every app lies a stack of layers, from the building up to your data.",
+   "With IaaS, you rent the machine. Everything on it is your job.",
+   "With PaaS, you only bring your app and your data.",
+   "With SaaS, the program is finished. You just use it.",
+   "The more the provider does, the less work you have, and the less you can change.",
+   "This is called the shared responsibility model.",
+   "But your data, and who may see it, always stay your job."
+  ]
+ },
+ "regions": {
+  "n": 3,
+  "title": "Regions and availability zones",
+  "terms": [
+   [
+    "Region",
+    1,
+    0.5
+   ],
+   [
+    "Latency",
+    1,
+    3
+   ],
+   [
+    "Availability zone",
+    2,
+    2
+   ],
+   [
+    "Edge location",
+    6,
+    0.5
+   ]
+  ],
+  "lines": [
+   "The cloud always runs somewhere, and you choose the place.",
+   "That place is called a region. A close region means low latency: the answer comes back sooner.",
+   "Every region has several availability zones, each with its own power and network.",
+   "If all your servers stand in one zone, one power failure stops everything.",
+   "Spread them over three zones, and the app goes on.",
+   "For big disasters, you keep a copy in a second region. That costs more.",
+   "So choose by law, distance, services, and price."
+  ]
+ },
+ "accounts": {
+  "n": 4,
+  "title": "Accounts, projects and subscriptions",
+  "terms": [
+   [
+    "Account",
+    1,
+    0.5
+   ],
+   [
+    "Subscription",
+    1,
+    2
+   ],
+   [
+    "Project",
+    1,
+    3
+   ],
+   [
+    "Organization",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "Everything you create in the cloud lies in a box.",
+   "On AWS, the box is an account. On Azure, a subscription. On Google Cloud, a project.",
+   "It has its own access, its own limits, and its own costs.",
+   "So a mistake in development never reaches production.",
+   "A company has many boxes. An organization connects them.",
+   "A rule that's set at the top counts for everything below.",
+   "That's why big companies never put everything into one box."
+  ]
+ },
+ "costalarm": {
+  "n": 5,
+  "title": "Free accounts and budgets",
+  "terms": [
+   [
+    "MFA",
+    1,
+    1
+   ],
+   [
+    "Budget",
+    2,
+    1
+   ],
+   [
+    "Credits",
+    0,
+    2
+   ]
+  ],
+  "lines": [
+   "All three clouds give you credits, so you can try them for free.",
+   "First, protect the main login with a second step, called MFA.",
+   "Then set a budget. It sends you a mail when the money runs low.",
+   "But a budget only warns you. It doesn't stop anything.",
+   "A stopped machine still pays for its disk.",
+   "Gateways and load balancers cost money every hour, even without visitors.",
+   "So after every test, delete what you don't need."
+  ]
+ },
+ "threeways": {
+  "n": 6,
+  "title": "Console, CLI and Cloud Shell",
+  "terms": [
+   [
+    "Console",
+    1,
+    0.5
+   ],
+   [
+    "CLI",
+    2,
+    0.5
+   ],
+   [
+    "SDK",
+    3,
+    0.5
+   ],
+   [
+    "API",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "There are three ways to ask the cloud for something.",
+   "In the console, you click on a web page.",
+   "With the CLI, you type a command. You can save it, and run it again.",
+   "With an SDK, your own program does it.",
+   "All three send the same request to the same API.",
+   "So the same permissions count for all of them.",
+   "To begin, open Cloud Shell. It's a terminal in your browser, with everything installed."
+  ]
+ },
+ "iamroles": {
+  "n": 7,
+  "title": "IAM: users, groups and roles",
+  "terms": [
+   [
+    "Authentication",
+    1,
+    1
+   ],
+   [
+    "Authorization",
+    2,
+    1
+   ],
+   [
+    "Role",
+    3,
+    0.5
+   ],
+   [
+    "Group",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "Every request to the cloud has to answer two questions.",
+   "Who are you? That's authentication. A password, and a second step.",
+   "And may you do this? That's authorization.",
+   "A role is a list of permissions, for example to read files.",
+   "People with the same job go into a group, and the group gets the role.",
+   "Anna joins the group, and can start to work.",
+   "When Anna changes the job, the old access has to go."
+  ]
+ },
+ "leastpriv": {
+  "n": 8,
+  "title": "Policies and least privilege",
+  "terms": [
+   [
+    "Policy",
+    1,
+    0.5
+   ],
+   [
+    "Least privilege",
+    3,
+    1
+   ]
+  ],
+  "lines": [
+   "In the cloud, everything is forbidden at the beginning.",
+   "A policy opens one door: this action, on this resource.",
+   "A star opens all doors at once. That's quick, and dangerous.",
+   "So give only what the job needs. That's called least privilege.",
+   "If somebody breaks in, they don't get far.",
+   "And a rule that denies always wins, even if others allow it.",
+   "Begin with nothing, and add what's missing."
+  ]
+ },
+ "machineid": {
+  "n": 9,
+  "title": "Identities for programs",
+  "terms": [
+   [
+    "Access key",
+    1,
+    1
+   ],
+   [
+    "Identity",
+    4,
+    1
+   ],
+   [
+    "Temporary credentials",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "A program also has to say who it is.",
+   "Many people write an access key into the code.",
+   "The code is copied, and soon a stranger has the key, too.",
+   "And it works until somebody notices, and deletes it.",
+   "It's better to give the machine an identity.",
+   "Then it gets temporary credentials, which end by themselves.",
+   "And where there's no key in the code, nobody can steal one."
+  ]
+ },
+ "virtualmachines": {
+  "n": 10,
+  "title": "Virtual machines",
+  "terms": [
+   [
+    "Virtual machine",
+    0,
+    1
+   ],
+   [
+    "Image",
+    2,
+    0.5
+   ],
+   [
+    "Size",
+    2,
+    1.5
+   ],
+   [
+    "Disk",
+    2,
+    2.5
+   ],
+   [
+    "SSH",
+    4,
+    0.5
+   ]
+  ],
+  "lines": [
+   "A virtual machine is a computer that you rent.",
+   "One big server in the data center is divided into many of them.",
+   "You choose an image with the operating system, a size, and a disk.",
+   "After about a minute, it's running, and you pay by the second.",
+   "With SSH, you open a terminal on it, from wherever you are.",
+   "When you stop it, the machine costs nothing more. But its disk does.",
+   "If you don't need it any more, delete both."
+  ]
+ },
+ "scaling": {
+  "n": 11,
+  "title": "Load balancers and autoscaling",
+  "terms": [
+   [
+    "Load balancer",
+    1,
+    0.5
+   ],
+   [
+    "Health check",
+    2,
+    0.5
+   ],
+   [
+    "Autoscaling",
+    4,
+    0.5
+   ]
+  ],
+  "lines": [
+   "One machine is enough, until too many visitors come.",
+   "A load balancer spreads the requests over several machines.",
+   "With a health check, it asks each one: are you all right?",
+   "If one doesn't answer, it gets no more visitors.",
+   "Autoscaling adds machines when they get too busy.",
+   "And at night, it takes them away again, so you don't pay for them.",
+   "New machines need a few minutes, so keep a small reserve."
+  ]
+ },
+ "containers": {
+  "n": 12,
+  "title": "Containers",
+  "terms": [
+   [
+    "Image",
+    2,
+    0.5
+   ],
+   [
+    "Registry",
+    3,
+    1
+   ],
+   [
+    "Container",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "The program runs on your computer. But on the server, something is missing.",
+   "So you pack it together with everything it needs.",
+   "This package is called an image. It never changes.",
+   "You push it to a registry, with a number for the version.",
+   "From there, the cloud starts it as a container, once or a hundred times.",
+   "Because the image is always the same, it runs the same everywhere.",
+   "And if the new version is broken, you simply start the old one again."
+  ]
+ },
+ "kubernetes": {
+  "n": 13,
+  "title": "Kubernetes",
+  "terms": [
+   [
+    "Desired state",
+    0,
+    1
+   ],
+   [
+    "Pod",
+    1,
+    1
+   ],
+   [
+    "Node",
+    1,
+    2.5
+   ],
+   [
+    "Kubernetes",
+    2,
+    0.5
+   ]
+  ],
+  "lines": [
+   "You write down what you want: four copies of the shop, always.",
+   "Each copy is a pod. The pods run on machines, called nodes.",
+   "Kubernetes compares again and again: what's wanted, and what's there?",
+   "A pod crashes. Only three are left, so it starts a new one.",
+   "A whole node fails. Its pods are started on the other nodes.",
+   "A new version comes in one pod at a time, so visitors notice nothing.",
+   "For one small app, that's too much. For sixty services, it's worth it."
+  ]
+ },
+ "functions": {
+  "n": 14,
+  "title": "Serverless functions",
+  "terms": [
+   [
+    "Event",
+    0,
+    1
+   ],
+   [
+    "Function",
+    1,
+    1
+   ],
+   [
+    "Cold start",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "A photo arrives in a bucket. That's an event.",
+   "It wakes up a function. This one makes a small copy.",
+   "It saves the copy in a second bucket, and disappears again.",
+   "A hundred photos at once? Then it runs a hundred times.",
+   "And when nothing happens, it costs nothing.",
+   "After a long pause, the first call is slower. That's a cold start.",
+   "But never let it write into the bucket that wakes it. It would never stop."
+  ]
+ },
+ "whichcompute": {
+  "n": 15,
+  "title": "Choosing a compute service",
+  "terms": [
+   [
+    "Compute",
+    0,
+    1
+   ],
+   [
+    "Function",
+    1,
+    1
+   ],
+   [
+    "Container",
+    2,
+    1
+   ],
+   [
+    "Virtual machine",
+    3,
+    1
+   ],
+   [
+    "Kubernetes",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "The cloud has many places to run a program. So which one?",
+   "Short work after an event? Take a function.",
+   "A web app that should scale by itself? Take a container without servers.",
+   "An old program with its own operating system? Take a virtual machine.",
+   "Many services from many teams? Then Kubernetes is worth the work.",
+   "The more control you want, the more you have to look after.",
+   "So take the simplest place that still does the job."
+  ]
+ },
+ "vpc": {
+  "n": 16,
+  "title": "Virtual networks and subnets",
+  "terms": [
+   [
+    "Virtual network",
+    0,
+    1
+   ],
+   [
+    "Subnet",
+    1,
+    0.5
+   ],
+   [
+    "Internet gateway",
+    3,
+    1
+   ],
+   [
+    "NAT gateway",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "A virtual network is your own closed part of the cloud.",
+   "You divide it into subnets. Each one gets a part of the addresses.",
+   "At first, nobody can come in, and nobody can go out.",
+   "A route to an internet gateway makes a subnet public.",
+   "Here, visitors can come in. So only the load balancer stands here.",
+   "The app may go out through a NAT gateway, but nobody comes in.",
+   "And the database has no way outside at all."
+  ]
+ },
+ "firewalls": {
+  "n": 17,
+  "title": "Firewall rules",
+  "terms": [
+   [
+    "Port",
+    0,
+    1
+   ],
+   [
+    "Firewall rule",
+    1,
+    1
+   ],
+   [
+    "Stateful",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "Every program on a machine listens at a port. That's a door with a number.",
+   "A firewall rule says who may come through which door.",
+   "Port four four three is for web pages. It's open for everybody.",
+   "Port twenty-two is for you alone, because it leads into the machine.",
+   "The firewall is stateful. If a request may come in, the answer may go out.",
+   "A stranger looks for the database. There's no rule, so it's blocked.",
+   "Open only what you really need, and nothing else."
+  ]
+ },
+ "dnscdn": {
+  "n": 18,
+  "title": "DNS, HTTPS and CDN",
+  "terms": [
+   [
+    "DNS",
+    0,
+    1
+   ],
+   [
+    "Certificate",
+    2,
+    0.5
+   ],
+   [
+    "HTTPS",
+    2,
+    1.5
+   ],
+   [
+    "CDN",
+    4,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Somebody types in a name. DNS turns it into an address.",
+   "Now the browser knows which server to ask.",
+   "The server shows its certificate. So the connection is safe, with HTTPS.",
+   "But from Sydney to Frankfurt and back, it's a long way, every time.",
+   "A CDN keeps copies close to the visitors.",
+   "The next visitor gets the picture from nearby.",
+   "Only never keep things there that belong to one person."
+  ]
+ },
+ "joinnets": {
+  "n": 19,
+  "title": "VPN, peering and private endpoints",
+  "terms": [
+   [
+    "VPN",
+    1,
+    0.5
+   ],
+   [
+    "Dedicated line",
+    2,
+    1
+   ],
+   [
+    "Peering",
+    3,
+    1
+   ],
+   [
+    "Private endpoint",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Your office wants to talk to your network in the cloud.",
+   "A VPN goes over the internet, in an encrypted tunnel.",
+   "If you send a lot, you can rent a dedicated line.",
+   "Two networks in the cloud are connected by peering.",
+   "But if A knows B, and B knows C, A still can't reach C.",
+   "A private endpoint brings one service into your own network.",
+   "So the bucket doesn't need a public address any more."
+  ]
+ },
+ "buckets": {
+  "n": 20,
+  "title": "Object storage",
+  "terms": [
+   [
+    "Object",
+    0,
+    0.5
+   ],
+   [
+    "Bucket",
+    0,
+    1.5
+   ],
+   [
+    "Public access",
+    2,
+    1
+   ],
+   [
+    "Signed URL",
+    4,
+    1
+   ],
+   [
+    "Versioning",
+    6,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Object storage keeps files as objects, in a bucket.",
+   "A bucket is never full, and your app reads it with a role.",
+   "But if public access is on, everybody can read it.",
+   "So keep it closed, also when a customer needs one bill.",
+   "Send a signed URL. It opens one object, for one hour.",
+   "After that, the link doesn't open anything any more.",
+   "And with versioning, an old file can always come back."
+  ]
+ },
+ "storageclass": {
+  "n": 21,
+  "title": "Storage classes and lifecycle rules",
+  "terms": [
+   [
+    "Storage class",
+    1,
+    1
+   ],
+   [
+    "Lifecycle rule",
+    4,
+    1
+   ],
+   [
+    "Archive",
+    3,
+    1
+   ]
+  ],
+  "lines": [
+   "In the first month, a file is opened a lot. Later, hardly ever.",
+   "So there are storage classes. The first one is good for reading.",
+   "The next one is cheaper to keep, but every reading costs extra.",
+   "And the archive costs nearly nothing. But you may wait for hours.",
+   "A lifecycle rule moves the files by their age.",
+   "After seven years, it deletes them.",
+   "You write the rule once, and it works for ten years."
+  ]
+ },
+ "disks": {
+  "n": 22,
+  "title": "Disks and shared files",
+  "terms": [
+   [
+    "Block storage",
+    0,
+    1
+   ],
+   [
+    "File storage",
+    2,
+    1
+   ],
+   [
+    "Snapshot",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "Block storage is a disk for one machine.",
+   "A database can change small parts of it, thousands of times a second.",
+   "File storage is a folder that many machines share.",
+   "All of them see the same files at the same time.",
+   "A snapshot is a copy of the disk at one moment.",
+   "If the disk breaks, you make a new one from the snapshot.",
+   "Then you lose hours, and not everything."
+  ]
+ },
+ "manageddb": {
+  "n": 23,
+  "title": "Managed SQL databases",
+  "terms": [
+   [
+    "Managed database",
+    0,
+    0.5
+   ],
+   [
+    "Standby",
+    1,
+    1
+   ],
+   [
+    "Failover",
+    2,
+    1.5
+   ],
+   [
+    "Read replica",
+    4,
+    0.5
+   ]
+  ],
+  "lines": [
+   "In a managed database, the cloud makes backups and updates.",
+   "A standby in another zone always has the same data.",
+   "If the main database fails, the standby takes over. That's a failover.",
+   "But it doesn't make anything faster. It only waits.",
+   "A read replica answers questions, and may be a moment behind.",
+   "If somebody deletes a table, it's gone in all three.",
+   "Then only the backup helps. It goes back to one minute before."
+  ]
+ },
+ "nosql": {
+  "n": 24,
+  "title": "NoSQL databases and caches",
+  "terms": [
+   [
+    "NoSQL",
+    0,
+    0.5
+   ],
+   [
+    "Partition key",
+    1,
+    0.5
+   ],
+   [
+    "Hot partition",
+    3,
+    1
+   ],
+   [
+    "Cache",
+    5,
+    0.5
+   ]
+  ],
+  "lines": [
+   "NoSQL spreads the data over many machines.",
+   "The partition key decides where each item goes.",
+   "If the key is the date, all orders of today go to one place.",
+   "That's a hot partition. The others have nothing to do.",
+   "With the customer as the key, all of them share the work.",
+   "And a cache keeps frequent answers in memory.",
+   "So the database only gets a question when it's really new."
+  ]
+ },
+ "warehouse": {
+  "n": 25,
+  "title": "Data warehouses and pipelines",
+  "terms": [
+   [
+    "Data warehouse",
+    1,
+    1
+   ],
+   [
+    "Column storage",
+    2,
+    1
+   ],
+   [
+    "Partition",
+    4,
+    1
+   ],
+   [
+    "Pipeline",
+    5,
+    0.5
+   ]
+  ],
+  "lines": [
+   "How much did we sell in each country? That's a question about a billion rows.",
+   "So you ask it in a data warehouse, not in the shop.",
+   "It stores the data by columns.",
+   "For a sum, it only reads the two columns that you need.",
+   "With partitions, it only reads the days that you ask for.",
+   "A pipeline brings the new data there every night.",
+   "And the shop stays fast, because nobody disturbs its database."
+  ]
+ },
+ "queues": {
+  "n": 26,
+  "title": "Queues, pub/sub and events",
+  "terms": [
+   [
+    "Queue",
+    2,
+    0.5
+   ],
+   [
+    "Dead-letter queue",
+    4,
+    1.5
+   ],
+   [
+    "Pub/sub",
+    5,
+    0.5
+   ]
+  ],
+  "lines": [
+   "In a rush, orders arrive faster than the worker can take them.",
+   "Without help, many of them get lost.",
+   "A queue keeps them until the worker has time.",
+   "A message can arrive twice. So check whether it's already done.",
+   "What always fails goes into a dead-letter queue.",
+   "With pub/sub, every subscriber gets its own copy.",
+   "The shop doesn't even have to know who's listening."
+  ]
+ },
+ "gateways": {
+  "n": 27,
+  "title": "API gateways and workflows",
+  "terms": [
+   [
+    "API gateway",
+    0,
+    1
+   ],
+   [
+    "Rate limit",
+    3,
+    1
+   ],
+   [
+    "Workflow",
+    4,
+    0.5
+   ],
+   [
+    "Retry",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Many programs, one door: that's an API gateway.",
+   "It checks your token first. Without a token, you stay outside.",
+   "Then it sends you to the right program.",
+   "And a rate limit stops everybody who asks too often.",
+   "A workflow runs several steps, one after the other.",
+   "If one of them fails, it tries again after a pause.",
+   "And if it still fails, it undoes the steps before."
+  ]
+ },
+ "monitoring": {
+  "n": 28,
+  "title": "Monitoring, logs and alerts",
+  "terms": [
+   [
+    "Metric",
+    0,
+    1.5
+   ],
+   [
+    "Alert",
+    2,
+    0.5
+   ],
+   [
+    "Trace",
+    3,
+    0.5
+   ],
+   [
+    "Audit log",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Your app tells you how it is, with numbers. Those are metrics.",
+   "At ten past two, the answers suddenly get slow.",
+   "An alert wakes you, but only if it lasts for some minutes.",
+   "A trace shows where the time goes in one request.",
+   "It's the database. And its logs tell you why.",
+   "The audit log shows who changed something at that moment.",
+   "Now you know what to repair, and it took you five minutes."
+  ]
+ },
+ "infracode": {
+  "n": 29,
+  "title": "Infrastructure as code",
+  "terms": [
+   [
+    "Infrastructure as code",
+    0,
+    1
+   ],
+   [
+    "Plan",
+    2,
+    0.5
+   ],
+   [
+    "Apply",
+    3,
+    1
+   ],
+   [
+    "Drift",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "With infrastructure as code, you write down what should exist.",
+   "For example two servers and a database.",
+   "The plan shows what will change. Read it slowly.",
+   "Only then you say apply, and the servers appear.",
+   "Somebody gives the database a nicer name. The plan wants to delete it. Stop.",
+   "And if somebody changes things by hand, that's drift.",
+   "The next plan finds it and brings everything back."
+  ]
+ },
+ "cicd": {
+  "n": 30,
+  "title": "CI/CD and safe releases",
+  "terms": [
+   [
+    "CI/CD",
+    1,
+    1
+   ],
+   [
+    "Canary release",
+    3,
+    1
+   ],
+   [
+    "Rollback",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Somebody changes a line of the program.",
+   "With CI and CD, tests and builds run by themselves.",
+   "But no test finds everything.",
+   "So only five percent get the new version. That's a canary release.",
+   "Now you compare. The new version makes more errors.",
+   "So all of them go back to the old one. That's a rollback.",
+   "Most customers haven't noticed anything."
+  ]
+ },
+ "recovery": {
+  "n": 31,
+  "title": "Backups and disaster recovery",
+  "terms": [
+   [
+    "RPO",
+    1,
+    1
+   ],
+   [
+    "RTO",
+    2,
+    1
+   ],
+   [
+    "Pilot light",
+    4,
+    1
+   ],
+   [
+    "Restore test",
+    6,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Suddenly, everything is gone. What now?",
+   "RPO asks: how old is your last copy? That's what you lose.",
+   "RTO asks: how long until you're back?",
+   "The cheapest plan is a copy in another region. But it takes hours.",
+   "With a pilot light, the database already runs there.",
+   "You start the servers, and send everybody over.",
+   "But practice it. A backup only counts when you've restored it."
+  ]
+ },
+ "troubleshoot": {
+  "n": 32,
+  "title": "Troubleshooting",
+  "terms": [
+   [
+    "Timeout",
+    1,
+    0.5
+   ],
+   [
+    "Connection refused",
+    3,
+    0.5
+   ],
+   [
+    "Access denied",
+    4,
+    1
+   ]
+  ],
+  "lines": [
+   "The page doesn't open. Don't guess, read the message.",
+   "A timeout means that nobody answers.",
+   "So look at the network: the route and the firewall.",
+   "Refused means that the machine is there, but no program is listening.",
+   "And with access denied, the role is missing a right.",
+   "If the list is empty, look at the region first.",
+   "Then change only one thing, and try again."
+  ]
+ },
+ "encryption": {
+  "n": 33,
+  "title": "Encryption and secrets",
+  "terms": [
+   [
+    "At rest",
+    1,
+    1
+   ],
+   [
+    "In transit",
+    2,
+    1
+   ],
+   [
+    "KMS",
+    3,
+    1
+   ],
+   [
+    "Secret store",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "Your data lies on a disk that you'll never see.",
+   "Encrypted at rest, a stolen disk is only noise.",
+   "In transit, TLS protects it on its way.",
+   "The main key stays in the key service, KMS. It writes down who uses it.",
+   "And passwords? In the code, everybody can read them.",
+   "So they go into a secret store, and the app fetches them.",
+   "Has a key got out? Make a new one, at once."
+  ]
+ },
+ "threats": {
+  "n": 34,
+  "title": "Threat protection and compliance",
+  "terms": [
+   [
+    "Zero Trust",
+    0,
+    1
+   ],
+   [
+    "WAF",
+    2,
+    1
+   ],
+   [
+    "Defense in depth",
+    5,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Zero Trust means that nobody is trusted just for being inside.",
+   "An attacker wants to get to the customers' data.",
+   "The first layer is the firewall for web pages, the WAF.",
+   "The second one asks for a second factor at every login.",
+   "And if somebody gets in, their role can do very little.",
+   "One layer can fail. Several together are defense in depth.",
+   "And a detection service calls you, if something looks strange."
+  ]
+ },
+ "governance": {
+  "n": 35,
+  "title": "Governance: guardrails for a company",
+  "terms": [
+   [
+    "Guardrail",
+    2,
+    1
+   ],
+   [
+    "Tag",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "A company has many teams, and each one builds what it needs.",
+   "Then somebody makes a bucket public. Who stops that?",
+   "A guardrail at the top. It counts for all accounts below.",
+   "So the public bucket can't even be created.",
+   "Let a new rule only report at first, and block later.",
+   "And a tag on everything shows whose it is.",
+   "So nobody has to ask any more who pays for this server."
+  ]
+ },
+ "payless": {
+  "n": 36,
+  "title": "Paying less",
+  "terms": [
+   [
+    "Right-sizing",
+    1,
+    1
+   ],
+   [
+    "Commitment",
+    4,
+    0.5
+   ],
+   [
+    "Spot",
+    5,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Most cloud bills are too high. Let's look at one.",
+   "First, delete what nobody needs, and take the right size.",
+   "Switch the test machines off at night.",
+   "This part is always there, day and night.",
+   "For that, you sign a commitment. It gets much cheaper.",
+   "Work that can be interrupted runs on spot machines.",
+   "Now it's less than half, and nobody has noticed."
+  ]
+ },
+ "migrate": {
+  "n": 37,
+  "title": "Moving to the cloud",
+  "terms": [
+   [
+    "Rehost",
+    2,
+    0.5
+   ],
+   [
+    "Replatform",
+    3,
+    0.5
+   ],
+   [
+    "Refactor",
+    4,
+    0.5
+   ],
+   [
+    "Retire",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "In the cellar, there are four old programs.",
+   "Not all of them have to move in the same way.",
+   "Rehost means that you move it as it is.",
+   "Replatform changes a part, for example the database.",
+   "And refactor builds it again, out of small parts.",
+   "The fourth one, nobody needs. You retire it.",
+   "Begin with a small one, and always keep a way back."
+  ]
+ },
+ "cloudai": {
+  "n": 38,
+  "title": "AI services",
+  "terms": [
+   [
+    "Model behind an API",
+    1,
+    1
+   ],
+   [
+    "RAG",
+    3,
+    1
+   ],
+   [
+    "Training",
+    5,
+    1
+   ]
+  ],
+  "lines": [
+   "You'd like to use AI. Do you need your own model?",
+   "Usually not. You send your question to a big model, through an API.",
+   "But it doesn't know your own documents. So it guesses.",
+   "With RAG, the program first looks for the right page.",
+   "Now the answer is right, and you can see where it's from.",
+   "Training is for your own patterns, with many good examples.",
+   "So begin with the easy way. Often, it's enough."
+  ]
+ },
+ "whichcloud": {
+  "n": 39,
+  "title": "AWS, Azure or Google Cloud?",
+  "terms": [
+   [
+    "Same ideas, other names",
+    1,
+    0.5
+   ],
+   [
+    "Lock-in",
+    5,
+    1
+   ],
+   [
+    "Multi-cloud",
+    6,
+    0.5
+   ]
+  ],
+  "lines": [
+   "Which cloud is the best one? That's the wrong question.",
+   "A bucket, a server, a function: all three have them. Only the names change.",
+   "So ask first: where does the data have to stay?",
+   "What does your team already know?",
+   "And which contracts does the company have?",
+   "The more special parts you use, the harder it gets to leave. That's lock-in.",
+   "Multi-cloud sounds safe, but it doubles the work."
+  ]
+ }
+}

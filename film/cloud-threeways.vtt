@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:04.769
+There are three ways to ask the cloud for something.
+
+00:00:05.509 --> 00:00:07.975
+In the console, you click on a web page.
+
+00:00:08.695 --> 00:00:10.995
+With the CLI, you type a command.
+
+00:00:10.995 --> 00:00:13.014
+You can save it, and run it again.
+
+00:00:13.724 --> 00:00:16.438
+With an SDK, your own program does it.
+
+00:00:17.168 --> 00:00:20.342
+All three send the same request to the same API.
+
+00:00:21.102 --> 00:00:23.337
+So the same permissions count for all of them.
+
+00:00:24.067 --> 00:00:26.247
+To begin, open Cloud Shell.
+
+00:00:26.247 --> 00:00:29.646
+It's a terminal in your browser, with everything installed.

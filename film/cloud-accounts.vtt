@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:04.851
+Everything you create in the cloud lies in a box.
+
+00:00:05.571 --> 00:00:08.421
+On AWS, the box is an account.
+
+00:00:08.421 --> 00:00:10.341
+On Azure, a subscription.
+
+00:00:10.341 --> 00:00:12.294
+On Google Cloud, a project.
+
+00:00:12.994 --> 00:00:16.687
+It has its own access, its own limits, and its own costs.
+
+00:00:17.457 --> 00:00:20.711
+So a mistake in development never reaches production.
+
+00:00:21.441 --> 00:00:23.471
+A company has many boxes.
+
+00:00:23.471 --> 00:00:25.348
+An organization connects them.
+
+00:00:26.098 --> 00:00:29.224
+A rule that's set at the top counts for everything below.
+
+00:00:29.944 --> 00:00:33.566
+That's why big companies never put everything into one box.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:04.518
+In the cellar, there are four old programs.
+
+00:00:05.278 --> 00:00:07.749
+Not all of them have to move in the same way.
+
+00:00:08.499 --> 00:00:10.799
+Rehost means that you move it as it is.
+
+00:00:11.549 --> 00:00:15.112
+Replatform changes a part, for example the database.
+
+00:00:15.842 --> 00:00:18.828
+And refactor builds it again, out of small parts.
+
+00:00:19.538 --> 00:00:21.438
+The fourth one, nobody needs.
+
+00:00:21.438 --> 00:00:22.525
+You retire it.
+
+00:00:23.225 --> 00:00:26.403
+Begin with a small one, and always keep a way back.

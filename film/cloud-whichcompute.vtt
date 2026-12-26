@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.070 --> 00:00:04.690
+The cloud has many places to run a program.
+
+00:00:04.690 --> 00:00:05.637
+So which one?
+
+00:00:06.427 --> 00:00:07.827
+Short work after an event?
+
+00:00:07.827 --> 00:00:08.893
+Take a function.
+
+00:00:09.623 --> 00:00:11.923
+A web app that should scale by itself?
+
+00:00:11.923 --> 00:00:13.923
+Take a container without servers.
+
+00:00:14.643 --> 00:00:17.573
+An old program with its own operating system?
+
+00:00:17.573 --> 00:00:18.956
+Take a virtual machine.
+
+00:00:19.706 --> 00:00:21.886
+Many services from many teams?
+
+00:00:21.886 --> 00:00:23.950
+Then Kubernetes is worth the work.
+
+00:00:24.670 --> 00:00:27.947
+The more control you want, the more you have to look after.
+
+00:00:28.707 --> 00:00:31.586
+So take the simplest place that still does the job.

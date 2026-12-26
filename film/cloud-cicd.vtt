@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.150 --> 00:00:04.471
+Somebody changes a line of the program.
+
+00:00:05.181 --> 00:00:09.031
+With CI and CD, tests and builds run by themselves.
+
+00:00:09.741 --> 00:00:11.552
+But no test finds everything.
+
+00:00:12.332 --> 00:00:14.852
+So only five percent get the new version.
+
+00:00:14.852 --> 00:00:16.365
+That's a canary release.
+
+00:00:17.135 --> 00:00:18.315
+Now you compare.
+
+00:00:18.315 --> 00:00:20.264
+The new version makes more errors.
+
+00:00:21.034 --> 00:00:23.164
+So all of them go back to the old one.
+
+00:00:23.164 --> 00:00:24.315
+That's a rollback.
+
+00:00:25.075 --> 00:00:27.433
+Most customers haven't noticed anything.

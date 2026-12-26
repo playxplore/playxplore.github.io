@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:03.610
+You'd like to use AI.
+
+00:00:03.610 --> 00:00:05.001
+Do you need your own model?
+
+00:00:05.751 --> 00:00:06.901
+Usually not.
+
+00:00:06.901 --> 00:00:10.134
+You send your question to a big model, through an API.
+
+00:00:10.824 --> 00:00:13.024
+But it doesn't know your own documents.
+
+00:00:13.024 --> 00:00:14.139
+So it guesses.
+
+00:00:14.859 --> 00:00:17.929
+With RAG, the program first looks for the right page.
+
+00:00:18.689 --> 00:00:21.801
+Now the answer is right, and you can see where it's from.
+
+00:00:22.541 --> 00:00:26.020
+Training is for your own patterns, with many good examples.
+
+00:00:26.800 --> 00:00:28.580
+So begin with the easy way.
+
+00:00:28.580 --> 00:00:29.865
+Often, it's enough.

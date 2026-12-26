@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:02.100 --> 00:00:05.372
+One machine is enough, until too many visitors come.
+
+00:00:06.102 --> 00:00:09.941
+A load balancer spreads the requests over several machines.
+
+00:00:10.661 --> 00:00:12.731
+With a health check, it asks each one:
+
+00:00:12.731 --> 00:00:13.837
+are you all right?
+
+00:00:14.537 --> 00:00:17.661
+If one doesn't answer, it gets no more visitors.
+
+00:00:18.391 --> 00:00:21.392
+Autoscaling adds machines when they get too busy.
+
+00:00:22.102 --> 00:00:25.729
+And at night, it takes them away again, so you don't pay for them.
+
+00:00:26.499 --> 00:00:30.015
+New machines need a few minutes, so keep a small reserve.

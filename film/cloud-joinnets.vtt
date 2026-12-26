@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:04.776
+Your office wants to talk to your network in the cloud.
+
+00:00:05.506 --> 00:00:09.176
+A VPN goes over the internet, in an encrypted tunnel.
+
+00:00:09.886 --> 00:00:12.868
+If you send a lot, you can rent a dedicated line.
+
+00:00:13.618 --> 00:00:16.564
+Two networks in the cloud are connected by peering.
+
+00:00:17.264 --> 00:00:20.861
+But if A knows B, and B knows C, A still can't reach C.
+
+00:00:21.591 --> 00:00:25.326
+A private endpoint brings one service into your own network.
+
+00:00:26.086 --> 00:00:28.848
+So the bucket doesn't need a public address any more.

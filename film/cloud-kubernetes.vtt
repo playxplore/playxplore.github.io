@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:03.680
+You write down what you want:
+
+00:00:03.680 --> 00:00:05.675
+four copies of the shop, always.
+
+00:00:06.395 --> 00:00:07.975
+Each copy is a pod.
+
+00:00:07.975 --> 00:00:10.414
+The pods run on machines, called nodes.
+
+00:00:11.144 --> 00:00:13.514
+Kubernetes compares again and again:
+
+00:00:13.514 --> 00:00:15.234
+what's wanted, and what's there?
+
+00:00:15.964 --> 00:00:17.264
+A pod crashes.
+
+00:00:17.264 --> 00:00:19.923
+Only three are left, so it starts a new one.
+
+00:00:20.663 --> 00:00:22.143
+A whole node fails.
+
+00:00:22.143 --> 00:00:24.302
+Its pods are started on the other nodes.
+
+00:00:25.032 --> 00:00:29.438
+A new version comes in one pod at a time, so visitors notice nothing.
+
+00:00:30.168 --> 00:00:32.468
+For one small app, that's too much.
+
+00:00:32.468 --> 00:00:34.606
+For sixty services, it's worth it.

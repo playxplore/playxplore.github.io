@@ -3,6 +3,6 @@
 import { trace } from './trace.js';
 import { SCENES } from './scenes.js';
 import { FILMS } from './films.js';
-const q = new URLSearchParams(location.search), c = document.getElementById('c'), s = { ...SCENES, ...FILMS }[q.get('scene')](q); c.width = +(q.get('w') || 1280); c.height = +(q.get('h') || 720);
+const q = new URLSearchParams(location.search), c = document.getElementById('c'), s = (q.get('file') ? (await import(`./${q.get('file')}.js`)).default : { ...SCENES, ...FILMS })[q.get('scene')](q); c.width = +(q.get('w') || 1280); c.height = +(q.get('h') || 720);
 window.VIEW = await trace({ canvas: c, spp: 16, ...s, ...(q.get('spp') ? { spp: +q.get('spp') } : {}), dbg: +(q.get('dbg') || 0), part: q.get('part')?.split(',').map(Number) }); VIEW.show(); for (const [k, p] of Object.entries(s.points || {})) console.log(k, ...VIEW.place(p).map((v) => v.toFixed(1))); window.DONE = true;
 </script>

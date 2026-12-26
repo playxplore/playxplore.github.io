@@ -1,0 +1,9 @@
+// A small Terraform: compares what's written down with what exists, and says what would happen. The same rules as the real one, for four kinds of things
+const FORCE = { aws_instance: ['availability_zone', 'ami'], aws_db_instance: ['storage_encrypted', 'username'], aws_s3_bucket: ['bucket'], aws_security_group: ['name'] };
+export function plan(have, want) {
+  const out = []; for (const id of new Set([...Object.keys(have), ...Object.keys(want)])) { const a = have[id], b = want[id], type = id.split('.')[0]; if (!a) out.push({ id, do: 'create', set: Object.entries(b).map(([k, v]) => [k, undefined, v]) }); else if (!b) out.push({ id, do: 'destroy', set: [] }); else { const set = Object.keys({ ...a, ...b }).filter((k) => a[k] !== b[k]).map((k) => [k, a[k], b[k], (FORCE[type] || []).includes(k)]); if (set.length) out.push({ id, do: set.some((s) => s[3]) ? 'replace' : 'update', set }); } }
+  const n = (...k) => out.filter((x) => k.includes(x.do)).length; return { out, add: n('create', 'replace'), change: n('update'), destroy: n('destroy', 'replace') };
+}
+const SIGN = { create: '  +', destroy: '  -', update: '  ~', replace: '-/+' }, SAY = { create: 'will be created', destroy: 'will be destroyed', update: 'will be updated in-place', replace: 'must be replaced' }, q = (v) => (typeof v === 'string' ? `"${v}"` : String(v));
+export const lines = (p) => (p.out.length ? [...p.out.flatMap((x) => [{ t: `  # ${x.id} ${SAY[x.do]}`, c: x.do }, ...x.set.map(([k, a, b, force]) => ({ t: `${a === undefined ? '      +' : '      ~'} ${k} = ${a === undefined ? '' : `${q(a)} -> `}${q(b)}${force ? '  # forces replacement' : ''}`, c: force ? 'destroy' : x.do })), { t: '', c: '' }]), { t: `Plan: ${p.add} to add, ${p.change} to change, ${p.destroy} to destroy.`, c: 'sum' }] : [{ t: 'No changes. Your infrastructure matches the configuration.', c: 'sum' }]);
+export { SIGN };

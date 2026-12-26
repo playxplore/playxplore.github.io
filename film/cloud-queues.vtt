@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:05.797
+In a rush, orders arrive faster than the worker can take them.
+
+00:00:06.527 --> 00:00:08.618
+Without help, many of them get lost.
+
+00:00:09.358 --> 00:00:11.892
+A queue keeps them until the worker has time.
+
+00:00:12.622 --> 00:00:14.622
+A message can arrive twice.
+
+00:00:14.622 --> 00:00:16.503
+So check whether it's already done.
+
+00:00:17.233 --> 00:00:19.845
+What always fails goes into a dead-letter queue.
+
+00:00:20.555 --> 00:00:24.107
+With pub/sub, every subscriber gets its own copy.
+
+00:00:24.817 --> 00:00:27.527
+The shop doesn't even have to know who's listening.

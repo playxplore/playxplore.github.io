@@ -1,4 +1,5 @@
-"""Computes the pictures of "Python, part 2" and saves them in art/python2/ (those behind the films in films/python2/).
+"""Computes the pictures of "Python, part 2" (saved in art/python2/, those behind the films in films/python2/)
+and of "How AWS, Azure and Google Cloud work" (names with cloud-: art/cloud/, with stage-: films/cloud/).
 
     .venv/bin/python tools/light/make.py            says what there is
     .venv/bin/python tools/light/make.py way-wide   computes everything whose name begins with way-wide
@@ -23,9 +24,20 @@ for shape, width in (('wide', 1920), ('tall', 780)):
     for on in (0, 1):
         for i, p in enumerate(SHAPES[shape]):
             JOBS[f'way-{shape}-{i}{"-on" if on else ""}'] = ('way', width, round(width * p['h'] / p['w']), 16, f'shape={shape}&nr={i}&on={on}', 78)
+# "How AWS, Azure and Google Cloud work": saved in art/cloud/, scenes in tools/light/cloud.js. ship: from the side, empty and full
+SHIP = {'wide': (2400, 67.8, 10.2), 'tall': (1080, 38.5, 14.6)}
+JOBS |= {f'cloud-{n}': (scene, w, h, rays, f'file=cloud&{query}', quality) for n, (scene, w, h, rays, query, quality) in {
+    'head-wide': ('port', 2200, 1238, 20, 'view=wide', 82), 'head-tall': ('port', 860, 1500, 20, 'view=tall', 80), 'quay-wide': ('port', 2200, 960, 20, 'view=quay', 82), 'quay-tall': ('port', 800, 1160, 20, 'view=quay-tall', 80), 'sides': ('sides', 1200, 2618, 16, '', 80),
+    **{f'ship-{s}{"-full" if full else ""}': ('side', w, round(w * b / a), 24, f'shape={s}&full={full}', 84) for s, (w, a, b) in SHIP.items() for full in (0, 1)}}.items()}
+# the pieces for the films of that course: saved in films/cloud/. Sizes in js/cloud/stage.js
+JOBS |= {f'stage-{n}': ('piece', w, h, 48, f'file=cloud&piece={n}', 90) for n, (w, h) in {'cabinet': (408, 696), 'center': (1000, 720), 'floor': (2784, 608), 'beam': (2784, 352), 'hook': (432, 240)}.items()}
 
 
 def place(name):
+    if name.startswith('stage-'):
+        return os.path.join(ROOT, 'films', 'cloud', f'{name[6:]}.webp')
+    if name.startswith('cloud-'):
+        return os.path.join(ROOT, 'art', 'cloud', f'{name[6:]}.webp')
     return os.path.join(ROOT, *(['films', 'python2', f'{name[5:]}.webp'] if name.startswith('film-') else ['art', 'python2', f'{name}.webp']))
 
 
