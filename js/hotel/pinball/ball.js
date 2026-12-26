@@ -1,9 +1,9 @@
 // The pinball table of "The night shift" without any picture: walls, flippers, lamps, plates and balls. table.js draws it, game.js says what the plates mean.
 // x goes from -5 to 5, y from 0 (behind the flippers) to 19 (the arch at the top). The table leans, so everything rolls towards y = 0.
 export const R = 0.31, WIDE = 5, TOP = 14, LEAN = 13.5, STEP = 1 / 480, FASTEST = 29;
-export const FLIP = { x: 2.55, y: 2.75, long: 2.1, thick: 0.23, thin: 0.14, rest: -0.47, up: 0.7, fast: 16, back: 11 };
+export const FLIP = { x: 2.55, y: 2.75, long: 2.1, thick: 0.23, thin: 0.14, rest: -0.47, up: 0.5, fast: 15, back: 11 };
 // the three places for plates: [x, y, angle]. Each one faces the flippers
-export const SPOTS = [[-2.8, 11.3, 0.35], [0, 13.15, 0], [2.8, 11.3, -0.35]], PLATE = 1.24;
+export const SPOTS = [[-2.65, 11.2, 0.3], [0, 13.05, 0], [2.65, 11.2, -0.3]], PLATE = 1.24;
 export const BELL = { x: 0, y: 16.35, r: 0.86 }, LAMPS = [{ x: -2.35, y: 15.1, r: 0.52 }, { x: 2.35, y: 15.1, r: 0.52 }];
 export const SLING = [[-3.42, 6.75], [-3.42, 5.05], [-2.38, 4.3]], GUIDE = [[-4.27, 5.9], [-4.27, 4.12], [-2.66, 3.08]], LEDGE = [[-5, 9.5], [-4.3, 8.5], [-5, 7.9]];
 const flat = (list) => list.map(([x, y]) => [-x, y]);
