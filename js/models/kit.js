@@ -62,7 +62,7 @@ export function frame({ body, right, wrong, finish }, parts) {
   };
 }
 // a table with a heading for each row. On a phone, each row becomes a small block, and each cell says which column it's from
-export const table = (name, head, rows) => h('div', { class: 'wm-table wm-fold', tabindex: 0, role: 'region', 'aria-label': name }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows.map(([a, ...b]) => h('tr', {}, h('th', { scope: 'row' }, [...T(String(a)).childNodes]), b.map((t, i) => h('td', { 'data-head': head[i + 1] || '' }, [...T(String(t)).childNodes])))))));
+export const table = (name, head, rows) => h('div', { class: 'wm-table wm-fold', tabindex: 0, role: 'region', 'aria-label': name }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows.map(([a, ...b]) => h('tr', {}, h('th', { scope: 'row' }, [...T(String(a)).childNodes]), b.map((t, i) => h('td', { 'data-head': String(head[i + 1] || '').replace(/\?$/, '') }, [...T(String(t)).childNodes])))))));
 // a table of numbers that stays a table. cls(row, column) can mark a cell
 export const grid = (head, rows, cls = () => null) => h('div', { class: 'wm-table wm-grid', tabindex: 0, role: 'region', 'aria-label': 'Data' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { scope: 'col', text: t })))), h('tbody', {}, rows.map((r, i) => h('tr', {}, r.map((t, j) => h('td', { class: cls(i, j), text: String(t) })))))));
 
