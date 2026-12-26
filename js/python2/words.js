@@ -1,0 +1,111 @@
+// New words of the course "Python, part 2", in plain language: [name, what it means, an everyday comparison]. Every key starts with "p2 ", so that no other course is in the way
+import { addWords } from '../lib/glossary.js';
+
+addWords({
+  'p2 method': ['String method', 'A function that belongs to strings. It stands behind the string, with a dot between them: name.strip(). It gives back a new value.', 'Like the buttons on a washing machine: they only make sense on that machine.'],
+  'p2 immutable': ['Immutable', 'It can’t be changed once it exists. Strings, numbers and tuples are immutable. What looks like a change is always a new value.', 'Like a printed page: for another text, you print another page.'],
+  'p2 split': ['split()', 'Cuts a string into a list of strings. In the brackets stands the separator. If they’re empty, it cuts wherever there are spaces.', 'Like cutting a paper strip at every mark.'],
+  'p2 join': ['join()', 'Makes one string out of a list of strings. The string before the dot goes between the items: ", ".join(names)', 'Like threading beads, with a knot between every two.'],
+  'p2 separator': ['Separator', 'The text that stands between two values, such as a comma or a semicolon.', 'Like the lines between the columns of a table.'],
+  'p2 chaining': ['Chaining', 'Several method calls in one line, each behind the one before. Every method works with what the last one gave back.', 'Like stations on an assembly line.'],
+  // level 2
+  'p2 nested': ['Nested data', 'Lists and dictionaries that hold other lists and dictionaries. You reach a value with one pair of brackets for every step.', 'Like a box with smaller boxes in it.'],
+  'p2 json': ['JSON', 'A text format for nested data. Programs in all languages use it to send and save values. The name stands for JavaScript Object Notation.', 'Like a form that everybody fills in the same way.'],
+  'p2 loads': ['json.loads()', 'Makes Python values out of a JSON text. The s stands for string.', 'Like unpacking a parcel.'],
+  'p2 dumps': ['json.dumps()', 'Makes a JSON text out of Python values, ready to be sent or saved.', 'Like packing a parcel.'],
+  'p2 keyerror': ['KeyError', 'The error you get when a dictionary doesn’t have the key you ask for. With get(), you get None or a value of your choice instead.', 'Like asking for a drawer that isn’t there.'],
+  // level 3
+  'p2 key': ['Key function', 'A function that sorted() asks about every item. Only its answers are compared. min() and max() take one as well.', 'Like sorting people by height: you compare the heights, not the people.'],
+  'p2 lambda': ['Lambda', 'A small function without a name, written in one line: lambda x: x * 2. It can hold only one expression, and it gives back its result.', 'Like a note with one instruction on it, used once.'],
+  'p2 reverse': ['reverse=True', 'Turns the order around: the biggest first instead of the smallest.', 'Like reading a list from the bottom.'],
+  'p2 stable': ['Stable sort', 'Items with the same key stay in the order they had before. Python’s sort always does this.', 'Like a queue where nobody pushes in.'],
+  'p2 inplace': ['In place', 'The list itself is changed, and there’s no new one. The method sort() works in place, the function sorted() doesn’t.', 'Like tidying a shelf, instead of building a second one.'],
+  // level 4
+  'p2 date': ['date and datetime', 'A date is a day in the calendar. A datetime is a day with a time. Both come from the module datetime, and both are immutable.', 'Like a page of a calendar, with or without a clock on it.'],
+  'p2 timedelta': ['timedelta', 'A span of time, such as three days or two hours. You can add it to a date.', 'Like the time that a journey takes, not the time when it starts.'],
+  'p2 strftime': ['strftime() and strptime()', 'strftime() writes a date as text, strptime() reads one from a text. Both need a format such as %d.%m.%Y. The f stands for format, the p for parse.', 'Like a template that says where the day goes and where the month.'],
+  'p2 timezone': ['Time zone', 'Says how far the clocks in a place are ahead of UTC or behind it.', 'Like the row of clocks in a hotel lobby.'],
+  'p2 utc': ['UTC', 'The time that all time zones are measured from. It’s the same everywhere, and it has no summer time.', 'Like sea level, from which the height of every mountain is measured.'],
+  'p2 aware': ['Naive and aware', 'A datetime with a time zone is aware, one without is naive. Python doesn’t compare the two with < or >, and it doesn’t subtract them.', 'Like “at eight”: that’s only clear if you know where.'],
+  // level 5
+  'p2 regex': ['Regular expression', 'A pattern that describes what a text looks like. People often say regex for short. In Python, the module re works with them.', 'Like a description of a person: tall, with a red coat.'],
+  'p2 rawstring': ['Raw string', 'A string with an r in front. Python leaves every backslash in it as it is, so patterns arrive at re unchanged.', 'Like a parcel with a note on it: do not open.'],
+  'p2 charclass': ['Character class', 'Square brackets that stand for one character out of several: [aeiou], [0-9]. With ^ at the start, it’s any character except these.', 'Like a door that lets in only certain people.'],
+  'p2 quantifier': ['Quantifier', 'Says how often the part before it may come: + is once or more, * never or more, ? once or not at all, {3} exactly three times.', 'Like “two to four eggs” in a recipe.'],
+  'p2 group': ['Group', 'A part of a pattern in round brackets. You get this part on its own, with .group(1) or .groups().', 'Like underlining the part of a sentence that you need.'],
+  // level 6
+  'p2 positional': ['Positional and keyword arguments', 'A positional argument finds its parameter by its place: order(7). A keyword argument has a name: order(table=7).', 'Like seats in a theatre: either you sit down in order, or your name is on the seat.'],
+  'p2 args': ['*args', 'A parameter with one star. It collects all further positional arguments in a tuple. The name is free, args is only a habit.', 'Like a basket for everything that comes after the first item.'],
+  'p2 kwargs': ['**kwargs', 'A parameter with two stars. It collects all further keyword arguments in a dictionary: the names are the keys. It stands for keyword arguments.', 'Like a form with an extra page for notes: every note has a heading.'],
+  'p2 unpacking': ['Unpacking', 'Taking a list or a dictionary apart with a star, for example in a call: area(*size).', 'Like emptying a bag onto the table.'],
+  'p2 kwonly': ['Keyword-only', 'A parameter behind the star. It has to be given by its name, so nobody can mix it up with another value.', 'Like medicine that you only get if you say its exact name.'],
+  // level 7
+  'p2 recursion': ['Recursion', 'A function calls itself, each time with a smaller problem.', 'Like a set of Russian dolls: you open one, and there’s a smaller one inside.'],
+  'p2 basecase': ['Base case', 'The smallest problem, whose answer is clear at once. Here the function doesn’t call itself any more.', 'Like the smallest doll, the one you can’t open.'],
+  'p2 callstack': ['Call stack', 'The pile of all calls that aren’t finished yet. The newest one lies on top, and it’s finished first.', 'Like a pile of plates: you put one on top, and you take the top one off first.'],
+  'p2 recursionerror': ['RecursionError', 'The error that Python raises when too many calls are waiting for each other, by default at about 1,000. Mostly the base case is missing, or it’s never reached.', 'Like a fuse that blows before something burns.'],
+  // level 8
+  'p2 firstclass': ['Functions are values', 'A function can stand in a variable or a list, be an argument, and be given back, like a number or a string. People say: functions are first-class objects.', 'Like a recipe: you can cook it, but you can also hand the sheet to somebody.'],
+  'p2 decorator': ['Decorator', 'A function that takes a function and gives back a new one, usually with something added. With @ you put it above a definition.', 'Like wrapping a present: what’s inside stays the same.'],
+  'p2 wrapperfn': ['Wrapper', 'The new function inside a decorator, often called inner or wrapper. It does something, calls the old function, and passes on its result.', 'Like the paper around the present.'],
+  'p2 closure': ['Closure', 'A function that remembers values from the place where it was made, even after that place is gone.', 'Like a letter that somebody takes along from home.'],
+  'p2 wraps': ['functools.wraps', 'Copies the name and the docstring of the old function to the new one. Without it, every decorated function would be called inner.', 'Like putting the name of the person back on the wrapped present.'],
+  'p2 cache': ['functools.cache', 'A decorator that comes with Python. It remembers the result for every argument, so the same work is never done twice.', 'Like writing down a phone number, so you only look it up once.'],
+  // level 9
+  'p2 generator': ['Generator', 'What you get when you call a function with yield. It makes its values one at a time, when somebody asks for them.', 'Like a tap: the water comes when you open it, not all at once.'],
+  'p2 yieldword': ['yield', 'Hands out a value and pauses the function. With the next request, it goes on right there.', 'Like a bookmark: you put the book down, and later you go on at the same page.'],
+  'p2 nextword': ['next()', 'Asks an iterator for its next value.', 'Like “Next, please!”'],
+  'p2 iterator': ['Iterator', 'An object that knows what comes next. A for loop makes one with iter() and calls next() on it until it’s empty. Every generator is an iterator.', 'Like a finger that moves along a list.'],
+  'p2 stopiteration': ['StopIteration', 'The signal that there are no more values. A for loop catches it and ends.', 'Like the last page of a book.'],
+  'p2 genexp': ['Generator expression', 'A list comprehension with round brackets: (n * n for n in numbers). It doesn’t build a list, it makes the values one by one.', 'Like reading the names out instead of writing them all down first.'],
+  // level 10
+  'p2 special': ['Special method', 'A method that Python calls by itself, for example __len__ for len(). Its name has two underscores on each side. People also say dunder method, from “double underscore”.', 'Like the plug on a lamp: it has a fixed shape, so it fits every socket.'],
+  'p2 eqlt': ['__eq__ and __lt__', 'They say what == and < mean for your objects. The names stand for “equal” and “less than”.', 'Like agreeing on a rule before a race: who counts as faster?'],
+  'p2 strrepr': ['__str__ and __repr__', '__str__ gives a friendly text for people, __repr__ the exact text for programmers.', 'Like a nickname and the full name in a passport.'],
+  'p2 property': ['Property', 'A method with @property above it. You read it like an attribute, without brackets, and it’s worked out each time.', 'Like the display on a scale: you just look at it, and it measures at that moment.'],
+  'p2 setter': ['Setter', 'A method that runs when a property gets a new value. It can check the value first.', 'Like somebody at the door who looks at your ticket.'],
+  // level 11
+  'p2 dataclass': ['Data class', 'A class that mainly holds values. With @dataclass above it, Python writes __init__, __repr__ and __eq__ by itself.', 'Like a form that prints itself: you only say which lines it has.'],
+  'p2 field': ['Field', 'One value in a data class: a name, a colon and a type, for example price: int.', 'Like one line in a form.'],
+  'p2 order': ['order=True', 'An option of @dataclass. Objects can then be compared with <, field by field, from top to bottom.', 'Like a list of names: first the last name counts, then the first name.'],
+  'p2 frozen': ['frozen=True', 'An option of @dataclass. Nobody can change the objects any more, so they can be keys in a dictionary.', 'Like something under glass.'],
+  'p2 factory': ['default_factory', 'A function that makes a new default value for every object, for example field(default_factory=list).', 'Like a new notebook for every pupil, and not one for the whole class.'],
+  // level 12
+  'p2 isa': ['Inheritance', 'A class gets all attributes and methods of another one: class Sparrow(Bird). It says “is a”.', 'Like a child that gets the family’s recipes.'],
+  'p2 hasa': ['Composition', 'An object has other objects as its parts, and leaves work to them. It says “has a”.', 'Like a bicycle with a lamp: you can change the lamp and keep the bicycle.'],
+  'p2 override': ['Override', 'A child class has a method with the same name as its parent. Then its own one runs.', 'Like cooking the family’s recipe in your own way.'],
+  'p2 super': ['super()', 'Stands for the parent class. With it, a child calls the method of its parent.', 'Like asking your parents to do their part first.'],
+  'p2 abstract': ['Abstract class', 'A class that only says which methods its children must have. Nobody can make an object of it.', 'Like a job advert: it says what somebody must be able to do.'],
+  // level 13
+  'p2 contextmanager': ['Context manager', 'An object that works with a with statement. It does something before the block and something after it.', 'Like a host who opens the door for you and closes it behind you.'],
+  'p2 enter': ['__enter__', 'The method that runs before the block. What it gives back stands behind as.', 'Like getting the key at the reception.'],
+  'p2 exit': ['__exit__', 'The method that runs after the block, also when there was an error. It learns which error it was.', 'Like giving the key back when you leave, whatever happened in the room.'],
+  'p2 finally': ['finally', 'The part of a try statement that runs in any case, with or without an error.', 'Like switching off the stove: you do it even if the food is burnt.'],
+  'p2 decoratorcm': ['@contextmanager', 'A decorator from contextlib. It makes a context manager out of a generator with one yield.', 'Like a sandwich: the block is what goes between the two slices.'],
+  // level 14
+  'p2 unittest': ['Unit test', 'A few lines that run one function with an example and compare the result with what it should be.', 'Like trying a new key in the lock before you close the door.'],
+  'p2 assertword': ['assert', 'A statement that says: this has to be true. If it isn’t, Python raises an AssertionError.', 'Like a guard who only speaks up when something is wrong.'],
+  'p2 edge': ['Edge case', 'A value right where the answer changes, or an unusual one: zero, an empty list, the last day of a month.', 'Like the corners of a room: that’s where the dust collects.'],
+  'p2 pytest': ['pytest', 'A package that finds all functions whose names begin with test_, runs them, and says which ones have failed.', 'Like a teacher who collects all exercise books and marks them.'],
+  'p2 regression': ['Regression test', 'A test for a mistake that was there once. It makes sure that this mistake doesn’t come back.', 'Like a sign at the place where somebody slipped.'],
+  // level 15
+  'p2 bug': ['Bug', 'A mistake in a program. The program may stop with an error, or it simply gives a wrong result.', 'Like a wrong turn: you arrive somewhere, but not where you wanted.'],
+  'p2 debugger': ['Debugger', 'A tool that stops a running program and shows you all its values.', 'Like pausing a film to look at one picture.'],
+  'p2 breakpoint': ['Breakpoint', 'A line where the program should stop. You can also write breakpoint() into your code.', 'Like a bookmark: the book opens exactly there.'],
+  'p2 logword': ['Log', 'A diary that a program writes while it’s running. In Python, the module logging does that.', 'Like the logbook of a ship.'],
+  'p2 loglevel': ['Log level', 'How important a message is: DEBUG, INFO, WARNING, ERROR or CRITICAL. Whatever lies below the chosen level isn’t written.', 'Like a phone that only rings for important calls.'],
+  // level 16
+  'p2 module': ['Module', 'A file with Python code. Other files can import it.', 'Like one chapter of a book.'],
+  'p2 package': ['Package', 'A folder with modules. People also use this word for everything you can install with pip.', 'Like the whole book with all its chapters.'],
+  'p2 mainname': ['__name__', 'A variable that every file has. In the file you start, it’s "__main__". In an imported one, it’s the name of the module.', 'Like a name tag: whoever starts the show wears the one that says “main”.'],
+  'p2 pip': ['pip', 'The program that installs packages for Python. It gets them from PyPI, a public store on the internet.', 'Like an app store, only without pictures.'],
+  'p2 venv': ['Virtual environment', 'A folder with a Python of its own and its own packages, for one single project.', 'Like a toolbox for each job, so nothing gets mixed up.'],
+  'p2 circular': ['Circular import', 'Two files import each other. Python has read one of them only halfway when the other one needs it.', 'Like two people at a door, and each says “after you”.'],
+  // level 17
+  'p2 bigo': ['Big O', 'A short way to say how the work grows when there’s more data.', 'Like asking: does a bigger party need one more cook, or ten?'],
+  'p2 constant': ['O(1)', 'Constant: it takes the same time, however much data there is.', 'Like opening a drawer when you know which one it is.'],
+  'p2 linear': ['O(n)', 'Linear: twice as much data, twice as much work.', 'Like reading a book: twice as many pages take twice as long.'],
+  'p2 quadratic': ['O(n²)', 'Quadratic: twice as much data, four times as much work.', 'Like everybody shaking hands with everybody.'],
+  'p2 hash': ['Hash', 'A number that Python works out from a value. The same value always has the same hash while the program is running.', 'Like the number on a coat check ticket: it leads straight to the right hook.'],
+  'p2 gil': ['GIL', 'Global interpreter lock. It lets only one thread at a time run Python code.', 'Like one microphone in a room: everybody may talk, but one after the other.'],
+});

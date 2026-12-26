@@ -11,6 +11,7 @@ import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
 import { STATIONS as CONTEXT } from './context/stations.js';
 import { STATIONS as SNAKE } from './python/stations.js';
+import { STATIONS as WELL } from './python2/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -152,5 +153,17 @@ export const COURSES = [
     sections: [['Values and text', 4], ['Decide and repeat', 4], ['Functions and collections', 4], ['Real programs', 4]],
     stations: SNAKE,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Write one program that needs everything you learned.', owner: 'Ghanshyam', games: ['A whole program of your own, built in six steps'], key: 'python-boss', won: 'jobtalk-boss' },
+  },
+  {
+    id: 'python2', clear: true, css: 'css/python2.css', well: true,      // well: its course page is js/python2/well.js
+    name: 'Python, part 2',
+    line: 'Go on after the basics.',
+    time: 365,
+    question: 'What comes after the basics?',
+    intro: 'You know the basics of Python. Now learn what comes next, step by step: better functions and classes, tests, and the tools that professionals use.',
+    folder: 'python2',
+    sections: [['Text and data', 5], ['Functions that do more', 4], ['Classes that do more', 4], ['Work like a professional', 5]],
+    stations: WELL,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'A web shop stopped at 12:07. Write the program that finds out why.', owner: 'Ghanshyam', games: ['What happened at 12:07?'], key: 'python2-boss', won: 'nexttalk-boss' },
   },
 ];
