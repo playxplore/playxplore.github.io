@@ -15,7 +15,7 @@ export function make(u) {
   const stone = ink(u, ['#c5573f', '#ffb765', '#fff0c6'], { a: 0.42, b: 0.9 }), dome = ink(u, ['#0b5f66', '#1fb0a6', '#a9f3df'], { a: 0.42, b: 0.86, smooth: 0.9 }), gold = ink(u, ['#c96a10', '#ffbd2e', '#fff0a8'], { a: 0.4, b: 0.86, smooth: 0.8 });
 
   /* the evening sky */
-  put(root, flat(disc(0.86, 44)), '#ffb27f', 1.02, 2.12, -1.62); put(root, flat(disc(0.6, 44)), '#fff0bd', 1.02, 2.12, -1.6);
+  put(root, flat(disc(0.86, 44)), '#ffb27f', 1.02, 2.12, -1.58); put(root, flat(disc(0.6, 44)), '#fff0bd', 1.02, 2.12, -1.565);      // the paper lies at -1.6: anything at the same depth flickers
   for (const [x, y, s] of [[-1.62, 2.52, 0.9], [-0.92, 2.32, 0.55], [2.0, 2.62, 0.7]]) put(root, flat([[-0.7, 0], [0.75, 0], [0.5, 0.06], [0.2, 0.07], [0.05, 0.12], [-0.25, 0.12], [-0.35, 0.05]].map(([a, b]) => [a * s, b * s])), '#ffd6bd', x, y, -1.55);
 
   /* the stairs: pyramids of steps in three rows, each row stands a little further back */
