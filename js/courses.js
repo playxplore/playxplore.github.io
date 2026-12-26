@@ -22,7 +22,7 @@ import { STATIONS as DOCK } from './cloud/stations.js';
 export const COURSES = [
   {
     id: 'python', clear: true, css: 'css/python.css', snake: true,      // snake: its course page is js/python/way.js
-    name: 'Python basics',
+    name: 'Python basics', poster: 'Python Basics',
     line: 'Write your first programs.',
     time: 320,
     question: 'How do you write a program?',
