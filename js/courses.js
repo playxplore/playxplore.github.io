@@ -61,13 +61,13 @@ export const COURSES = [
   },
   {
     id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
-    name: 'How supervised and unsupervised learning work',
-    line: 'And learning from rewards.',
-    question: 'How do supervised and unsupervised learning work?',
+    name: 'Machine learning, part 1',
+    line: 'Supervised and unsupervised learning.',
+    question: 'How does a machine learn from examples?',
     ask: 'Which kind of iris is this?',      // this question travels through the course
     intro: 'Machines can find a rule themselves if you show them examples. With name tags on the examples, it’s supervised learning. Without them, it’s unsupervised. You’ll try both with 150 real flowers, and then two more ways: with rewards, and with a part hidden.',
     folder: 'learn',
-    sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
+    sections: [['First steps', 2], ['Predict something', 5], ['Is it any good?', 3], ['Learning without answers', 2], ['Other ways to learn', 4]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },

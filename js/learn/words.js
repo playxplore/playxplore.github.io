@@ -1,4 +1,4 @@
-// New words of the course "How supervised and unsupervised learning work", in plain language: [name, what it means, an everyday comparison]
+// New words of the course "Machine learning, part 1", in plain language: [name, what it means, an everyday comparison]
 import { addWords } from '../lib/glossary.js';
 
 addWords({
@@ -13,7 +13,6 @@ addWords({
   neighbours: ['Nearest neighbours', 'A machine that names a new thing after the most similar things it knows. Its short name is k-NN, and k is how many neighbours it asks.', 'Like guessing someone’s home town by their accent: you think of people who sound the same.'],
   regression: ['Regression', 'The answer is a number, such as a length, a price or a temperature.', 'Like guessing how long a drive takes.'],
   error: ['Error', 'How far a guess is from the truth. Learning means making the error smaller.', 'Like the distance between your arrow and the middle of the target.'],
-  'training loop': ['Learning in small steps', 'The machine measures its error, changes its numbers a little so that the error shrinks, and repeats. This is called gradient descent.', 'Like walking down a hill in fog: feel where it goes down, take a step, feel again.'],
   outlier: ['Outlier', 'An example that’s far away from all the others. It can be a mistake, or something really unusual.', 'Like one guest who arrives at a party three hours early.'],
   tree: ['Decision tree', 'A machine that asks one yes-or-no question after another. The answers lead to a name.', 'Like the game where you guess a person with twenty questions.'],
   leaf: ['Leaf', 'The end of a tree, where no more questions come. It gives the answer.', 'Like the last page of a “choose your own story” book.'],
@@ -31,4 +30,15 @@ addWords({
   exploration: ['Exploration', 'Trying something new now and then, instead of always doing what worked so far.', 'Like ordering a dish you don’t know, although you have a favourite.'],
   'self-supervised': ['Self-supervised learning', 'A part of each example is hidden, and the machine guesses it. The data itself knows the answer, so nobody has to write labels.', 'Like covering a word in a book and guessing it, then looking.'],
   'learned rule': ['Model', 'What’s left when the learning is done: the rule the machine found. It can be used on new things.', 'Like a recipe you worked out by cooking a dish many times.'],
+  'ml gradient': ['Gradient', 'The slopes in all directions together: for every number of the machine, how the error changes if you turn it a little.', 'Like feeling with your foot in which direction a hill goes down.'],
+  'ml learning rate': ['Learning rate', 'How big the steps are while a machine learns. Too small is slow, and too big jumps past the goal.', 'Like the length of your steps when you look for the lowest place in the fog.'],
+  'ml loss': ['Loss', 'Another word for the error that a machine tries to make small while it learns.', 'Like a golf score: lower is better.'],
+  logistic: ['Logistic regression', 'A machine that answers a yes-or-no question with a probability. In spite of its name, it’s used for classification.', 'Like a weather report: 70% chance of rain.'],
+  probability: ['Probability', 'How likely something is, as a number between 0 and 1. People also write it as 0% to 100%.', 'Like a coin: heads has a probability of one half.'],
+  sigmoid: ['Sigmoid', 'An S-shaped curve that presses any number into the space between 0 and 1.', 'Like a dimmer: you can turn it as far as you like, but the lamp only goes from dark to bright.'],
+  'log loss': ['Log loss', 'An error for probabilities. It’s small for sure and right answers, and very big for sure and wrong ones.', 'Like a bet: whoever puts everything on the wrong horse loses most.'],
+  'confusion matrix': ['Confusion matrix', 'A table with four boxes: found, false alarm, missed, and rightly left out.', 'Like the notes of a goalkeeper: which balls were caught, and which ones went in.'],
+  precision: ['Precision', 'Of all the things that the machine picked, the share that’s right.', 'Like a mushroom basket: how many of them can you really eat?'],
+  recall: ['Recall', 'Of all the things that it should have found, the share that it found.', 'Like looking for Easter eggs: how many of the hidden ones are in your basket?'],
+  f1: ['F1 score', 'One number for precision and recall together. It’s only high if both are high.', 'Like a team of two climbers: they’re only as fast as the slower one.'],
 });

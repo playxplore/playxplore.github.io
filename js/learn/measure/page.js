@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 2: a machine only sees measurements. The flowers are real (data/iris.json), and all results are worked out in the visitor's browser.
+// Machine learning, part 1: a machine only sees measurements. The flowers are real (data/iris.json), and all results are worked out in the visitor's browser.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -32,7 +32,7 @@ export async function build(root) {
       { q: 'You want to guess how long a train ride takes. Which feature helps most?', a: 2, pic: pic('A line between two stations', '<path class="gh-cut" d="M58 86H262"/><circle class="gh-stopper" cx="58" cy="86" r="12"/><circle class="gh-stopper" cx="262" cy="86" r="12"/>'), o: ['The colour of the train', 'The name of the driver', 'The distance'], why: 'A good feature has something to do with the answer. The colour of a train doesn’t make it faster.' },
       { q: 'Why did a dice roll name about one flower in three?', a: 0, pic: pic('A dice', '<rect class="gh-dice" x="118" y="43" width="84" height="84" rx="14"/>' + [[140, 65], [180, 65], [160, 85], [140, 105], [180, 105]].map(([x, y]) => `<circle class="gh-pip" cx="${x}" cy="${y}" r="8"/>`).join('')), o: ['There are three kinds, so blind guessing gets about a third', 'A dice knows a little about flowers', 'The dice was broken'], why: 'The dice has nothing to do with the flower. With three kinds of 50 flowers each, pure luck gets about 50 of 150.' },
     ])),
-    P('The flowers are real. Edgar Anderson measured them, and R. A. Fisher published the list in 1936. The machine on this page names each flower by looking at the most similar ones among the other 149. How that works is what level 3 is about. The dice is thrown by your browser, new every time.', 'source')));
+    P('The flowers are real. Edgar Anderson measured them, and R. A. Fisher published the list in 1936. The machine on this page names each flower by looking at the most similar ones among the other 149. How that works is what level 5 is about. The dice is thrown by your browser, new every time.', 'source')));
 }
 
 const table = (rows) => h('div', { class: 'gh-table' }, h('table', {}, h('thead', {}, h('tr', {}, ['', ...PARTS.map((p) => p[0]), 'Kind'].map((t) => h('th', { scope: 'col', text: t })))),

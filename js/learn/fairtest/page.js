@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 7: a fair test. All tests run live, with the machine from level 3.
+// Machine learning, part 1: a fair test. All tests run live, with the machine from level 3.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';

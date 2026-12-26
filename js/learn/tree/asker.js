@@ -33,7 +33,7 @@ export const asker = (flowers) => game({
     };
     const four = () => {
       const t = grow(flowers, 8), least = leavesOf(t).filter((l) => l.g.length < 4).length; f.part(4, `With 8 questions, the machine’s tree gets ${rightIn(t)} of 150. But ${least} of its ${leavesOf(t).length} groups have fewer than four flowers. What do you think of that?`);
-      f.ask([['Great: more questions are always better', 0], ['Careful: it may have learned single flowers by heart', 1], ['The tree is broken', 0]], (ok) => { f.say(`${ok ? 'Good instinct' : 'Be careful here'}. A question that’s only about one or two flowers says little about new ones. The next level is about exactly that.`); f.next('See the result', () => f.end(4, `${mine} of 150 with two questions`, 'Your tree stands', 'A decision tree learns which questions to ask. The best question is the one that leaves the least mixture. And you can read a small tree from top to bottom.')); });
+      f.ask([['Great: more questions are always better', 0], ['Careful: it may have learned single flowers by heart', 1], ['The tree is broken', 0]], (ok) => { f.say(`${ok ? 'Good instinct' : 'Be careful here'}. A question that’s only about one or two flowers says little about new ones. Level 9, Overfitting, is about exactly that.`); f.next('See the result', () => f.end(4, `${mine} of 150 with two questions`, 'Your tree stands', 'A decision tree learns which questions to ask. The best question is the one that leaves the least mixture. And you can read a small tree from top to bottom.')); });
     };
     one();
   },
