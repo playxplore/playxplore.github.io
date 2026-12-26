@@ -54,7 +54,7 @@ export function frame({ body, right, wrong, finish }, parts) {
   body.append(hud, task, stage, hint, row);
   return {
     stage, say, right, wrong, part(n, t) { hud.textContent = `Part ${n} of ${parts}`; task.replaceChildren(...T(t).childNodes); say(''); tries = 0; stage.replaceChildren(); row.replaceChildren(); task.focus({ preventScroll: true }); }, task: (t) => task.replaceChildren(...T(t).childNodes),
-    show: (...k) => stage.replaceChildren(...k), next: (t, fn) => { const b = btn(t, fn, 'go'); row.replaceChildren(b); b.focus({ preventScroll: true }); see(); }, buttons: (...b) => row.replaceChildren(...b),
+    show: (...k) => stage.replaceChildren(...k), next: (t, fn) => { const b = btn(t, () => fn(), 'go'); row.replaceChildren(b); b.focus({ preventScroll: true }); see(); }, buttons: (...b) => row.replaceChildren(...b),
     win(t) { right(); points += tries ? 0.5 : 1; say(t, 'yes'); }, lose(t) { tries++; wrong(); say(t, 'no'); }, miss() { tries++; }, get tries() { return tries; },
     // cards to choose one from: [title, text or element, is it right?, what we say]. Wrong ones can be tried again
     choose(list, done, cls = '') { const all = list.map(([t, more, ok, why]) => h('button', { type: 'button', class: 'wm-card', onclick: (e) => { const b = e.currentTarget; if (ok) { all.forEach((q) => { q.disabled = true; }); b.classList.add('right'); this.win(why); done(); } else { b.disabled = true; b.classList.add('wrong'); this.lose(why); } } }, h('b', { text: t }), typeof more === 'string' ? h('span', { text: more }) : more)); const el = h('div', { class: `wm-cards ${cls}` }, all); stage.append(el); return el; },
