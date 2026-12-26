@@ -128,7 +128,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'Build the whole app', teaches: 'Eight tasks, one for each big idea. Then the real LangGraph runs what you’ve built.', owner: 'Raunak', games: ['Eight tasks, and one night to solve them'], key: 'news-boss', won: 'presscard-boss' },
   },
   {
-    id: 'context', hidden: true, clear: true, time: 300, css: 'css/context.css', stage: true,      // hidden: only level 1 is built. stage: its course page is js/context/house.js
+    id: 'context', clear: true, time: 330, css: 'css/context.css', stage: true,      // stage: its course page is js/context/house.js
     name: 'Context engineering',
     line: 'Give AI what it needs, and no more.',
     question: 'What should a model get to read?',

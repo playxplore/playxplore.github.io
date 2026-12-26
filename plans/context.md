@@ -1,6 +1,6 @@
 # Plan: a course about context engineering
 
-Status (26 December 2026): Raunak has chosen look A, the baroque theatre, and said yes to its first picture. Levels 1 to 23 are built, with games and films. Still missing: the practice interview (level 24), the final boss, the poster and the course time. Raunak has said yes to building the others in the same way, part by part.
+Status (26 December 2026): Raunak has chosen look A, the baroque theatre, and said yes to its first picture. All 24 levels, the practice interview, the final boss and the poster are built. Raunak has said yes to building the others in the same way, part by part.
 
 **Raunak's words:** "Context engineering: Structuring system instructions, memory, dynamic filters, and compaction so relevant facts crowd out noise."
 
