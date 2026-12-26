@@ -235,5 +235,97 @@
 "rrw",
 "rrr"
 ]
+},
+"part3": {
+"unopened": 12,
+"agent": {
+"front": [
+"www",
+"rrr",
+"wrr",
+"rrr",
+"rrr",
+"rrr",
+"www",
+"www"
+],
+"demand": [
+"www",
+"wwr",
+"www",
+"rwr",
+"www",
+"rww",
+"rrr",
+"www"
+],
+"first": [
+"rrw",
+"rrr",
+"rrr",
+"rrr",
+"rrr",
+"wrr",
+"www",
+"www"
+]
+},
+"packs": {
+"none": [
+"www",
+"www",
+"www",
+"www",
+"www",
+"www",
+"www",
+"www"
+],
+"one": [
+"rrr",
+"rrr",
+"rww",
+"rrr",
+"rrr",
+"rww",
+"wwr",
+"wrr"
+],
+"full": [
+"wrr",
+"rrr",
+"www",
+"rwr",
+"rrr",
+"rrw",
+"rrr",
+"rrr"
+]
+},
+"pages": {
+"nothing": [
+"rrr",
+"www",
+"rww"
+],
+"cut": [
+"rrr",
+"www",
+"www"
+],
+"how": [
+"rrr",
+"rww",
+"www"
+],
+"date": [
+"rww",
+"rrr",
+"rrr"
+],
+"empty": "wwwwww",
+"code": "wwwwww",
+"help": "rrrwrw"
+}
 }
 }

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:02.280 --> 00:00:04.880
+A system prompt grows with every mistake.
+
+00:00:04.880 --> 00:00:07.229
+After a year, it’s as thick as a book.
+
+00:00:07.949 --> 00:00:11.744
+But a guest who wants to change a ticket only needs one chapter of it.
+
+00:00:12.484 --> 00:00:16.464
+With progressive disclosure, the model first sees a short list:
+
+00:00:16.464 --> 00:00:18.920
+a name, and one line for each chapter.
+
+00:00:19.660 --> 00:00:23.730
+It chooses one, and only then the program loads the full text.
+
+00:00:23.730 --> 00:00:25.564
+Agent Skills work like this.
+
+00:00:26.334 --> 00:00:31.899
+In our test, one chapter worked about as well as all eight, and it was only a quarter as long.
+
+00:00:32.639 --> 00:00:34.219
+The label decides.
+
+00:00:34.219 --> 00:00:36.119
+“Module seven” says nothing.
+
+00:00:36.119 --> 00:00:37.962
+Say when the instructions are needed.
+
+00:00:38.702 --> 00:00:41.082
+What’s always true stays in the prompt.
+
+00:00:41.082 --> 00:00:43.841
+Everything else waits until a request needs it.

@@ -134,5 +134,75 @@
       "So merge what overlaps, describe each tool clearly, and load only what the task needs.",
       "With tool search, the model finds the rarely used ones by itself."
     ]
+  },
+  "ondemand": {
+    "n": 9,
+    "title": "Load it when it’s needed",
+    "terms": [
+      "Up front",
+      "Just-in-time retrieval",
+      "Reference"
+    ],
+    "lines": [
+      "An assistant has ten files. Must the model read all of them each time?",
+      "Loading them all up front cost thirteen hundred tokens here, and fourteen of twenty-four answers were right.",
+      "With just-in-time retrieval, the context only has the names of the files.",
+      "But a name isn’t the content. Half the time, our small model opened nothing, and made something up.",
+      "So the model chooses first, and the program opens the file. Now sixteen were right, for half the tokens.",
+      "Small things that are always needed stay up front. Big or changing ones are loaded on demand.",
+      "And give your files clear names. The model sees nothing else at first."
+    ]
+  },
+  "filters": {
+    "n": 10,
+    "title": "Dynamic filters",
+    "terms": [
+      "Dynamic filter",
+      "Top-k",
+      "Access control"
+    ],
+    "lines": [
+      "What does it cost to move two tickets? There are twenty-four notes, and the model reads them all.",
+      "It mixes up two guests with similar names. Only one of nine answers was right.",
+      "A dynamic filter is code that decides what enters the context: for this guest, on this day.",
+      "First come hard filters. May this person see it? Is it about them? Is it still valid?",
+      "Then a search keeps only the best few. Now eight of nine were right.",
+      "And secrets? We told the model never to reveal a door code. It got out in seventeen of eighteen tries.",
+      "With a filter, it never did. What isn’t in the context can’t get out."
+    ]
+  },
+  "skillbook": {
+    "n": 11,
+    "title": "Instructions only when needed",
+    "terms": [
+      "Progressive disclosure",
+      "Agent Skill"
+    ],
+    "lines": [
+      "A system prompt grows with every mistake. After a year, it’s as thick as a book.",
+      "But a guest who wants to change a ticket only needs one chapter of it.",
+      "With progressive disclosure, the model first sees a short list: a name, and one line for each chapter.",
+      "It chooses one, and only then the program loads the full text. Agent Skills work like this.",
+      "In our test, one chapter worked about as well as all eight, and it was only a quarter as long.",
+      "The label decides. “Module seven” says nothing. Say when the instructions are needed.",
+      "What’s always true stays in the prompt. Everything else waits until a request needs it."
+    ]
+  },
+  "shorter": {
+    "n": 12,
+    "title": "Short tool results",
+    "terms": [
+      "Tool result",
+      "Pagination"
+    ],
+    "lines": [
+      "A guest asks about one show. The tool returns everything it has, about all of them.",
+      "Ids, time stamps, image links: more than four thousand tokens. And one of four answers was wrong.",
+      "A tool result stays in the context. An agent sends it again with every following step.",
+      "So return fewer fields, and only the rows that are needed. Now it’s six hundred tokens, and all four are right.",
+      "Long lists come page by page, or even better, with a filter.",
+      "And errors? An empty list looks like “no shows”. A helpful message says what to do next.",
+      "A good tool returns what the step needs, and says what’s missing."
+    ]
   }
 }

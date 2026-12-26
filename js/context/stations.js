@@ -1,6 +1,6 @@
 // The levels of the course "Context engineering". Each one's page is js/context/<id>/page.js. The plan: plans/context.md
 // Ids must not be used by another course: progress is saved by id. soon: not built yet.
-const BUILT = ['onlysees', 'budget', 'toomuch', 'whatfirst', 'rightlevel', 'sections', 'samples', 'toolroom'];
+const BUILT = ['onlysees', 'budget', 'toomuch', 'whatfirst', 'rightlevel', 'sections', 'samples', 'toolroom', 'ondemand', 'filters', 'skillbook', 'shorter'];
 const s = (id, name, teaches, ...games) => ({ id, name, owner: 'Raunak', teaches, games, ...(BUILT.includes(id) ? {} : { soon: true }) });
 export const STATIONS = [
   s('onlysees', 'What is context engineering?', 'Choose everything a model gets to read, not only the question.', 'Choose the context, and see what a real model answers'),

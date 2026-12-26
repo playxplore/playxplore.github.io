@@ -74,4 +74,40 @@ export const CLEAR = {
       { q: 'What makes a good tool description?', a: ['It says what the tool does, what it returns, when to use it and when not, and what each parameter means, with an example of the format. The model can’t see the code, so the description is all it has.', 'I also return clear error messages, so that the model can correct a wrong call by itself.'], words: ['name', 'description', 'parameters', 'schema', 'error message'] },
     ],
   },
+  ondemand: {
+    what: 'With **just-in-time retrieval**, the context only has **references**, such as file names, links or search queries. The content is loaded when a step needs it.',
+    why: 'Loading everything up front costs tokens in every call, hides the important parts, and the data can be out of date. Most requests need only a small part of it.',
+    how: 'Load small facts that are always needed **up front**. For everything else, give the model names with one line about what’s inside, and a tool to open them. Your program checks that something was really loaded.',
+    asked: [
+      { q: 'Would you load everything up front, or on demand?', a: ['Up front is fast and simple, and it suits small things that are needed in nearly every call. On demand keeps the context small and the data fresh, but it takes extra steps, and the agent can search in the wrong place.', 'I usually combine them: the basic facts up front, and everything else through search or file tools. I decide by size, by how often it’s needed, and by how fast it changes.'], words: ['just-in-time retrieval', 'reference', 'latency', 'stale data', 'hybrid'] },
+      { q: 'Your agent has a tool to read documents, but it answers without using it. What do you do?', a: ['A small model may treat a file name as if it had read the file, and make up the content. So I don’t only rely on the instruction. My program checks whether a document was loaded, and if not, it makes the model choose one first, or returns “I have to look that up”.', 'I also improve the names and descriptions of the documents, and I ask for a source in each answer, which my program compares with what was really loaded.'], words: ['hallucination', 'tool call', 'grounding', 'source', 'validation'] },
+    ],
+  },
+  filters: {
+    what: 'A **dynamic filter** is code that decides, for each request, which pieces of data enter the context: by permission, customer, date and relevance.',
+    why: 'Similar or outdated entries lead to wrong answers. And what a model has read can get out, even if the prompt forbids it.',
+    how: 'First come **hard filters** with yes or no: may this person see it, is it about this customer, is it still valid? Then a search ranks the rest, and only the best few stay (**top-k**). For that, every entry needs metadata.',
+    asked: [
+      { q: 'How do you make sure that only relevant facts reach the model?', a: ['I filter in steps. First come hard filters in code: permissions, the right customer, valid dates, the right language. Then I rank what’s left by relevance, keep the best few within a token budget, and remove duplicates.', 'Filters that are too strict lose the right fact, for example a general rule that belongs to no customer. So I also measure how often the needed entry gets through.'], words: ['metadata filter', 'access control', 'top-k', 'relevance', 'recall'] },
+      { q: 'Some documents are confidential. Is it enough to tell the model not to reveal them?', a: ['No. A model can’t keep a secret that’s in its context, because other instructions, a trick or simple repetition can bring it out. A sentence in the prompt only makes that rarer.', 'I check permissions before retrieval, with the rights of the person who’s asking, not with the rights of the app. What this person may not see never enters the context.'], words: ['access control', 'permissions', 'prompt injection', 'data leak', 'least privilege'] },
+    ],
+  },
+  skillbook: {
+    what: '**Progressive disclosure** means that the model first sees a short list of instructions, each with a name and one line. It loads the full text only for the task at hand. **Agent Skills** work this way.',
+    why: 'System prompts grow with every new case. Then every request pays for all of them, and rules for one case get in the way of another.',
+    how: 'Keep what’s always true in the system prompt. Move the rest into separate sets of instructions with a label that says **when** they’re needed. The model or a **router** picks one, and your program loads it.',
+    asked: [
+      { q: 'Your system prompt has grown to 30 pages. What now?', a: ['I keep what’s always true, and move the rest into separate instructions, each with a name and a short description. The model, or a router in my code, loads the matching one for each task.', 'That keeps the context small and makes the parts easier to test. The descriptions have to be good, otherwise the right instructions are never loaded. So I test the selection with real requests.'], words: ['progressive disclosure', 'skill', 'router', 'description', 'evaluation'] },
+      { q: 'What belongs in a file like CLAUDE.md or AGENTS.md, and what doesn’t?', a: ['Facts and rules that count in every session and that nobody can guess: commands, conventions, folders that must not be changed. It’s loaded every time, so each line has to be worth it.', 'Long steps for rare tasks go into a skill. What’s visible in the code gets deleted. And something that must never go wrong belongs in a check that runs automatically, because the file is only context, not a guarantee.'], words: ['always loaded', 'conventions', 'skill', 'hook', 'token cost'] },
+    ],
+  },
+  shorter: {
+    what: 'A **tool result** is what a tool returns to the model. A short one has only the fields and rows that the step needs, and it says so if something was cut.',
+    why: 'The result goes into the context, and in an agent it’s sent again with every following step. A long result costs tokens each time and hides the one line that counts.',
+    how: 'Return useful fields only, add **parameters** to filter with, and use **pagination** with a sensible limit. If something is missing, the result says how much, and how to get the rest.',
+    asked: [
+      { q: 'A tool returns 20,000 tokens of JSON. What do you do?', a: ['I change the tool so that it returns only the fields that are needed, with filters, page by page, and with a sensible limit. Large results go into a file, and the model gets a summary and the path.', 'The model can also filter the data with code before anything enters the context. And it has to be clear when something was cut, so that the model can ask for more instead of taking it for everything.'], words: ['pagination', 'filtering', 'truncation', 'token budget', 'file reference'] },
+      { q: 'How do you write a good error message for a tool that a model uses?', a: ['It says what was wrong with this call and what to do next, for example the names that are allowed, or an example of the right date format. An error code or an empty list doesn’t help: an empty list even looks like a real answer.', 'Then the model can correct its call by itself. I also limit how often it may try, so that it doesn’t repeat the same mistake forever.'], words: ['actionable error', 'retry', 'validation', 'parameters', 'empty result'] },
+    ],
+  },
 };

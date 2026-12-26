@@ -1,6 +1,6 @@
 # Plan: a course about context engineering
 
-Status (26 December 2026): Raunak has chosen look A, the baroque theatre, and said yes to its first picture. Parts 1 and 2 (levels 1 to 8) are built, with games and films. Raunak has said yes to building the others in the same way, part by part.
+Status (26 December 2026): Raunak has chosen look A, the baroque theatre, and said yes to its first picture. Parts 1 to 3 (levels 1 to 12) are built, with games and films. Raunak has said yes to building the others in the same way, part by part.
 
 **Raunak's words:** "Context engineering: Structuring system instructions, memory, dynamic filters, and compaction so relevant facts crowd out noise."
 
@@ -54,7 +54,9 @@ So visitors can choose any combination, and see an answer that a real model gave
 - For level 1, every combination was run five times, and Claude read all answers. **Say “seats still available”, not “free seats”:** the model read “free” as “free of charge”. Similar notes did the most harm: a price list, an outdated rule, another customer’s entry.
 - In the first test, most combinations were run only once.
 - Measured for levels 3 and 4 (Llama 3.1 8B, 20 questions): 150 unrelated notes alone did no harm (20 of 20), four similar ones did (11), and two similar ones only together with 150 unrelated ones (14). With similar notes, the right one was found when it stood first (19), and less often everywhere else (9 to 14). So the levels don’t teach “lost in the middle” as a law.
-- Measured for part 2: fixed if-then answers helped 3 of 8 guests, one sentence about the limits 8 of 8. With orders hidden in messages, summaries were good in 6 of 18 tries without sections, and in 14 to 17 with them: no form was safe. Examples helped Qwen 2.5 Coder when they showed tricky cases (9 of 12 instead of 6), and didn’t help Llama 3.1. Four overlapping tools were enough to make the choice wrong in 2 of 6 cases. The same question can get a different answer the next time, even with fixed settings, so for the games we'll run each one several times and show how often it was right.
+- Measured for part 2: fixed if-then answers helped 3 of 8 guests, one sentence about the limits 8 of 8. With orders hidden in messages, summaries were good in 6 of 18 tries without sections, and in 14 to 17 with them: no form was safe. Examples helped Qwen 2.5 Coder when they showed tricky cases (9 of 12 instead of 6), and didn’t help Llama 3.1. Four overlapping tools were enough to make the choice wrong in 2 of 6 cases.
+- Measured for part 3 (`tools/context_filters.py`): with only the names of files, Llama 3.1 made up their content in half of the runs. Without filters, 1 of 9 answers was right, with filters 8. A sentence in the prompt let a secret code out in 17 of 18 tries, a filter never. One fitting set of instructions worked about as well as all eight. A note “5 of 24 shown” didn’t help this small model to turn pages, but a filter for the date did, and so did an error message that names the allowed values. **A single recorded answer can be unlucky:** where the player has done everything right, record five runs and let the majority count.
+- With Ollama, Llama 3.1 doesn’t see its tools anymore after a tool result. For several calls in a row, use a plain text format. The same question can get a different answer the next time, even with fixed settings, so for the games we'll run each one several times and show how often it was right.
 
 ## The example that runs through the course
 
