@@ -167,5 +167,47 @@ export const CLEAR = {
     how: '**Split first.** Learn medians, scaling and the choice of columns only from the training data. Keep what belongs together in one part. With time, the test comes after the training.',
     asked: [{ q: 'What is data leakage, and how do you avoid it?', a: ['The model gets information that it won’t have later. Typical cases: a column that’s only filled in after the event, scaling or choosing columns before the split, the same customer in training and test, or a random split for data over time.', 'I check for every column when its value is known. I split first, by group or by time if needed, and put all steps that learn something into a pipeline. If a result is surprisingly good, or one feature is far stronger than all others, I search for a leak before I tell anybody.'], words: ['train/test split', 'pipeline', 'group split', 'time split', 'too good to be true'] }],
   },
+  //labelling
+  labelling: {
+    what: '**Labelling** means that somebody writes the right answer next to each example, so that a model can learn from it or be tested with it.',
+    why: 'A model can’t be better than its labels. And if two careful people don’t agree, the model learns a mixture of two opinions.',
+    how: 'Write a **guideline** with difficult examples, let several people label the same part, and measure the agreement with **Cohen’s kappa**. A language model can label first, if people check it.',
+    asked: [{ q: 'How do you get good labels?', a: ['I write guidelines with clear limits and pictures or texts of difficult cases. In a test round, several people label the same examples, and I measure the agreement with Cohen’s kappa, because plain agreement looks too good if one label is very common.', 'If it’s low, I first improve the guideline, not the people. Then I mix in some examples from a gold standard to watch the quality. A language model can label first, but I check all unsure cases and a random sample of the rest against people.'], words: ['guideline', 'inter-annotator agreement', 'Cohen’s kappa', 'gold standard', 'LLM labelling'] }],
+  },
+  //cleantext
+  cleantext: {
+    what: 'Raw web text is full of menus, adverts and rubbish. Preparing it means **extracting** the real text, **filtering** by quality, and removing doubles, private data and test questions.',
+    why: 'A language model learns whatever it reads. Repeated rubbish wastes training, and test questions in the data make every result too good.',
+    how: 'Simple numbers go a long way: length, share of small words, share of signs, repetition. Large projects add a small model for quality. And you always read a **sample of what was thrown away**.',
+    asked: [{ q: 'How is web text prepared for training a language model?', a: ['The main text is extracted from the HTML, then come filters for language, quality and repetition. After that, near duplicates are removed, personal data is reduced, and texts that contain test questions are taken out.', 'Every filter also loses good text, for example poems, tables or dialects. So I look at samples of what stays and what goes. In the end, the only real proof is to train small models with and without a filter, and compare them.'], words: ['boilerplate removal', 'quality filter', 'deduplication', 'decontamination', 'ablation'] }],
+  },
+  //nearsame
+  nearsame: {
+    what: '**Near duplicates** are texts that are nearly the same. **MinHash** gives each text a short fingerprint, so that similar texts have similar fingerprints.',
+    why: 'Copies make a model learn texts by heart, and they leak between training and test. But comparing every pair is impossible: a million texts make 500 billion pairs.',
+    how: 'Cut each text into pieces of a few words (**shingles**). The share of common pieces is the **Jaccard similarity**, and MinHash estimates it. With **LSH**, only likely pairs get compared.',
+    asked: [{ q: 'How do you find near duplicates among millions of texts?', a: ['Exact copies first, with a normal hash. Then I split each text into overlapping pieces of a few words and calculate a MinHash, a short fingerprint. The share of equal values estimates the Jaccard similarity of the two texts.', 'To avoid comparing all pairs, I use locality-sensitive hashing: the fingerprint is cut into bands, and only texts with an equal band are compared. The number and size of the bands decide between missed copies and extra work. It finds shared passages, but no translations or paraphrases.'], words: ['shingles', 'Jaccard', 'MinHash', 'LSH', 'bands'] }],
+  },
+  //redact
+  redact: {
+    what: '**Personal data** in texts means names, numbers, addresses, and everything else that points to one person. **Redaction** removes or replaces it.',
+    why: 'Shared texts, logs and training data can give people away. A language model may even repeat a phone number that it has read.',
+    how: '**Patterns** find what has a fixed form, such as emails. A model for **named entities** finds names. Replace with a placeholder, and measure on a sample what slipped through.',
+    asked: [{ q: 'How do you remove personal data from text?', a: ['Patterns find things with a fixed form, such as emails and phone numbers. For names and places, I use a model for named entity recognition, because “Rose” can be a person or a flower. I replace them with placeholders such as [NAME_1], so the text stays readable.', 'I measure recall on a sample that people have marked, because what’s missed is the real risk. 98% on a million names still leaves 20,000. And even without names, somebody can be recognised by the content, so I don’t call it anonymous too quickly.'], words: ['regular expressions', 'NER', 'recall', 'placeholder', 'pseudonymisation'] }],
+  },
+  //pictures
+  pictures: {
+    what: 'Preparing pictures means: one size, the right way up, the same colours, no copies. **Data augmentation** makes more training pictures through small changes.',
+    why: 'Photos come crooked, dark and in every size. And there are nearly always too few of them. A model that has only seen perfect pictures fails in real life.',
+    how: 'Turn, move, crop and darken a little, just as it **really happens**. Never change the meaning: a mirrored 7 isn’t a 7. Split first, and only change the **training** pictures.',
+    asked: [{ q: 'What is data augmentation?', a: ['I make changed copies of the training pictures, for example cropped, slightly turned or darker, so the model learns that these things don’t matter. The changes should be ones that happen in reality, and they must not change the label: mirroring is fine for cats, but not for digits or arrows.', 'I only do it with the training data, after the split. Otherwise nearly the same picture is in training and test. Before that, I fix the orientation, bring all pictures to one size without squeezing them, and remove near duplicates with a perceptual hash.'], words: ['augmentation', 'label-preserving', 'EXIF orientation', 'perceptual hash', 'leakage'] }],
+  },
+  //synthetic
+  synthetic: {
+    what: '**Synthetic data** is made up by a program: by rules, by a simulation, or by a model that has learned from real data.',
+    why: 'It can fill gaps, test programs, and stand in for private data. But it only knows what its maker knew. It can’t tell you anything new about the world.',
+    how: 'Keep the **connections** between the columns, not only the averages. Mark every made-up row, mix it with real data, and always **test on real data**.',
+    asked: [{ q: 'When does synthetic data help?', a: ['For rare cases, for testing software, or when real data is private. It repeats the assumptions and mistakes of its maker, so it can’t replace missing knowledge. I check that the relationships between columns are kept, and not only the averages.', 'I mark it, mix it with real data, and test only on real data. And it isn’t automatically anonymous: a generator can memorise real rows, above all unusual ones, so I check how close the made-up rows are to real people.'], words: ['simulation', 'correlation', 'train synthetic, test real', 'memorisation', 'model collapse'] }],
+  },
   ///last
 };
