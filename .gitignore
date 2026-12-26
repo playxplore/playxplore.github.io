@@ -9,6 +9,9 @@ __pycache__/
 *.pt
 *.safetensors
 
+# The finished films have their own repository: git clone https://github.com/playxplore/film.git film
+/film/
+
 # Films: built files (the sources are films/*.mjs, kit.js, voice.py, scripts.json and scenes/)
 films/out/
 films/assets/

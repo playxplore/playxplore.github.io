@@ -18,6 +18,7 @@ This file is read automatically by every Claude that works here, Raunak's and Gh
 ## How to work here
 
 - Start the site with `python -m http.server 8770` (no build step). After adding or renaming files in `js/`: `python tools/loads.py`.
+- The finished films have their own repository. Get them once: `git clone https://github.com/playxplore/film.git film`. Commit new films in there, not here.
 - For a new course, write the plan first (`plans/<course>.md`), then one picture of the look, then one complete level with its film. Show each of them before you go on.
 - Before you call a course finished: `node tools/check_course.mjs <course> --pages --voice`. Then read the pages like a newcomer.
 - After replacing words in many files, play the games again. Text and code are close together here.
