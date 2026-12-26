@@ -6,8 +6,8 @@ import { python, skin, UNIT, NAPE, mine, body, shadow, PAINT } from './snake.js'
 import { stage, grass, picture, nice } from './stage.js';
 import { studio } from './gl.js';
 import { clamp } from './noise.js';
-import { desk, boxes, editor, errorBox, run, wake, wait, onReady, python as state, py, T, listing, colours, printed, skinOf } from './desk.js';
-export { desk, editor, errorBox, run, wake, wait, py, T, listing, colours, printed, skinOf, mine, skin, shuffle };
+import { desk, arriving, boxes, editor, errorBox, run, wake, wait, onReady, python as state, py, T, listing, colours, printed, skinOf } from './desk.js';
+export { desk, arriving, editor, errorBox, run, wake, wait, py, T, listing, colours, printed, skinOf, mine, skin, shuffle };
 
 export const cinema = (id, name, seconds) => film(`python-${id}`, name, seconds);      // the film of a level (films/python)
 export const words = (...list) => h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), list.map((w) => term(`py ${w}`)));
@@ -98,7 +98,7 @@ export const prints = (t, name = 'It prints') => h('div', { class: `py-prints ${
 export function repairs(list) {
   return h('ol', { class: 'py-fixes' }, list.map(({ code, ok, good, want, inputs }) => {
     const out = h('div', { class: 'py-out', 'aria-live': 'polite' }), one = !code.includes('\n'), ed = editor({ code, label: one ? 'A line with a mistake' : 'A program with a mistake', one, go: () => go() }), press = btn('Run', () => go(), 'py-run'), li = h('li', {}, want && h('p', { class: 'py-want' }, 'It should print ', h('b', { text: want })), h('div', { class: `py-try ${one ? '' : 'long'}` }, ed.el, one ? null : ed.keys, press), out); let busy = false;
-    const go = async () => { if (busy) return; busy = true; press.disabled = true; out.replaceChildren(); if (!state.ready) out.append(h('p', { text: 'Python is waking up …' })); const r = await run(ed.code, { inputs }), bad = errorBox(r), text = printed(r).trim(), fine = !bad && (ok ? ok(r, ed.code) : text === want); ed.clean(); if (!one && bad) ed.oops(r.error?.line); out.replaceChildren(...[text && h('div', { class: 'py-line', text }), bad || (fine ? T(good, 'py-good') : T('There’s no mistake now, but it does something else than it was meant to.'))].filter(Boolean)); li.classList.toggle('fixed', fine); play(fine ? 'good' : 'bad'); press.disabled = false; busy = false; }; return li;
+    const go = async () => { if (busy) return; busy = true; press.disabled = true; out.replaceChildren(); if (!state.ready) out.append(arriving()); const r = await run(ed.code, { inputs }), bad = errorBox(r), text = printed(r).trim(), fine = !bad && (ok ? ok(r, ed.code) : text === want); ed.clean(); if (!one && bad) ed.oops(r.error?.line); out.replaceChildren(...[text && h('div', { class: 'py-line', text }), bad || (fine ? T(good, 'py-good') : T('There’s no mistake now, but it does something else than it was meant to.'))].filter(Boolean)); li.classList.toggle('fixed', fine); play(fine ? 'good' : 'bad'); press.disabled = false; busy = false; }; return li;
   }));
 }
 // lines that are put in order: tap one to use it, tap it in the program to take it out again
@@ -118,7 +118,7 @@ export function frame({ body, right, wrong, finish }, parts, what = 'Part') {
     stage, get points() { return points; },
     part(n, t) { hud.textContent = `${what} ${n} of ${parts}`; task.replaceChildren(...T(t).childNodes); say(''); tries = 0; rescue = null; count.replaceChildren(); stage.replaceChildren(); row.replaceChildren(); task.focus({ preventScroll: true }); },      // the next Tab goes to the first button of the new part
     // the first program of a visit may have to wait until Python has started
-    async wake() { if (state.ready) return; say('Python is waking up. The first time takes a few seconds …'); await wake(); say(''); },
+    async wake() { if (state.ready) return; say('Python is loading.'); hint.replaceChildren(arriving()); await wake(); say(''); },
     add: (n) => { points += n; }, say, tell: (t) => { count.textContent = t; }, show: (...k) => stage.replaceChildren(...k.filter(Boolean)), row: (...k) => row.replaceChildren(...k.filter(Boolean)), next: (t, fn) => { const b = btn(t, fn, 'go'); row.replaceChildren(b); b.focus({ preventScroll: true }); see(); }, good: right, bad: wrong,
     win(t) { right(); points += tries ? 0.5 : 1; say(t, 'yes'); }, lose(t) { tries++; wrong(); if (tries >= 3 && rescue) row.replaceChildren(btn('Show me one way', () => { const go = rescue; rescue = null; row.replaceChildren(); go(); })); say(t, 'no'); },
     // for tasks where you write code: after three misses, a button puts one good way into the editor
@@ -192,7 +192,7 @@ const KIND = { str: 'a string', int: 'a whole number', float: 'a number with a d
 export function lab({ code, ideas, value = false, says = {}, signs, given, setup = '' }) {
   const out = h('div', { class: 'py-out', 'aria-live': 'polite' }), ed = editor({ code, label: 'One line to try out', one: true, signs, go: () => go(), change: () => mark() }), press = btn('Run', () => go(), 'py-run'), all = ideas.map((t) => h('button', { type: 'button', class: 'py-idea', onclick: () => { ed.code = t; go(); } }, colours(t))), mark = () => all?.forEach((b, i) => b.setAttribute('aria-pressed', String(ideas[i] === ed.code.trim()))); let turn = 0;
   const go = async (quiet) => {
-    const me = ++turn, line = ed.code.trim(); if (!state.ready) out.replaceChildren(h('p', { text: 'Python is waking up …' })); const r = await run(value ? setup : line, value ? { given, tests: [line, `type(${line}).__name__`] } : { given }); if (me !== turn) return; const t = r.tests[0], bad = value && t?.error ? errorBox({ error: { ...t.error, line: null } }) : errorBox(r), more = says[line];
+    const me = ++turn, line = ed.code.trim(); if (!state.ready) out.replaceChildren(arriving()); const r = await run(value ? setup : line, value ? { given, tests: [line, `type(${line}).__name__`] } : { given }); if (me !== turn) return; const t = r.tests[0], bad = value && t?.error ? errorBox({ error: { ...t.error, line: null } }) : errorBox(r), more = says[line];
     out.replaceChildren(...[bad, !bad && value && h('div', { class: 'py-line' }, h('b', {}, colours(t.v)), h('small', {}, 'Type: ', h('b', { text: r.tests[1].v.replace(/["']/g, '') }), KIND[r.tests[1].v.replace(/["']/g, '')] ? `, ${KIND[r.tests[1].v.replace(/["']/g, '')]}` : '')), !bad && !value && h('div', { class: 'py-line', text: printed(r).trimEnd() || 'Python takes it.' }), more && T(more)].filter(Boolean)); if (quiet !== true) play(bad ? 'bad' : 'tap');
   };
   mark(); onReady(() => { if (!turn) go(true); });      // the first line is already worked out when you get here
