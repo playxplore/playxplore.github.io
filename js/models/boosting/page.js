@@ -27,7 +27,7 @@ function speeds() {
   const p = picks('Learning rate', RATES.map(String), show, 1); show(1); return h('div', { class: 'wm-panel' }, p, f, c.box, legend(['l', 'new watches'], ['l k3', 'training']));
 }
 export function build(root) {
-  level(root, { id: 'boosting', title: 'Gradient boosting', lede: 'In a random forest, the trees don’t know each other. Here, they work one after the other, and each one repairs what’s still wrong.', desk: desk(), words: ['boosting', 'residual', 'early'], film: ['Repairing, step by step', 40],
+  level(root, { id: 'boosting', title: 'Gradient boosting', lede: 'In a random forest, the trees don’t know each other. Here, they work one after the other, and each one repairs what’s still wrong.', desk: desk(), words: ['boosting', 'residual', 'early'], film: ['Repairing, step by step', 33],
     quick: [
       ['What does tree number 5 learn?', ['The same as tree number 1', 'What the first four trees still got wrong', 'A new random sample'], 1, 'Its target isn’t the answer itself, but the residual, the part that’s still missing.', 'Bars of errors that get smaller', [90, 60, 40, 26, 16].map((v, i) => slab(40 + i * 50, 150 - v, 38, '', C.gold, C.ink, v)).join('')],
       ['You make the learning rate ten times smaller. What do you also need?', ['More trees', 'Fewer trees', 'Fewer rows'], 0, 'Each step is smaller, so you need more of them. The result is often a little better.', 'Many small steps', path('M30 40' + Array.from({ length: 12 }, () => 'h20v8').join(''), C.blue, 4)],

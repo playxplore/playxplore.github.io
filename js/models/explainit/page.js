@@ -23,7 +23,7 @@ function single() {
 }
 export function build(root) {
   const colsArt = (mix) => [0, 1, 2].map((k) => [0, 1, 2, 3].map((r) => slab(70 + k * 64, 20 + r * 36, 56, String((mix === k ? [3, 1, 4, 2][r] : r + 1)), mix === k ? C.gold : C.white, C.ink, 30)).join('')).join('');
-  level(root, { id: 'explainit', title: 'Explain a prediction', lede: 'The score is great. But why? If you don’t know what the model looks at, you don’t know when it will fail.', desk: desk(), words: ['perm', 'shap'], film: ['Which column does it need?', 40],
+  level(root, { id: 'explainit', title: 'Explain a prediction', lede: 'The score is great. But why? If you don’t know what the model looks at, you don’t know when it will fail.', desk: desk(), words: ['perm', 'shap'], film: ['Which column does it need?', 33],
     quick: [
       ['You mix up a column, and the score stays the same. What does that mean?', ['The model doesn’t need this column', 'The column is the most important one', 'The model is broken'], 0, 'Or it gets the same information from another column. So look for columns that are closely related.', 'A table with one mixed column', colsArt(1)],
       ['One column is far more important than all the others. What do you check first?', ['Whether it’s a leak', 'Whether the text is big enough', 'Nothing, that’s ideal'], 0, 'Too good is suspicious. Is this column known at the moment of the prediction?', 'One very long bar', slab(40, 30, 240, '', C.ruby, C.ink, 30) + slab(40, 76, 40, '', C.steel, C.ink, 30) + slab(40, 122, 26, '', C.steel, C.ink, 30)],

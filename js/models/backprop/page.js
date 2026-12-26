@@ -30,7 +30,7 @@ function desk() {
 }
 export function build(root) {
   const c = chart({ x: [1, 10], y: [0, 1.15], xt: [1, 4, 7, 10], yt: [0, 0.5, 1], xn: 'layers back', yn: 'what’s left of the slope', h: 260, label: 'The slope becomes smaller with every layer' }); c.line('s', Array.from({ length: 10 }, (_, i) => [i + 1, 0.25 ** i]), 'k1'); c.line('r', [[1, 0.985], [10, 0.985]], '');
-  level(root, { id: 'backprop', title: 'Backpropagation', lede: 'The guess is wrong. Which of the many weights was it? Backpropagation sends the error back through the network, and tells each weight its share.', desk: desk(), words: ['backprop', 'forwardpass', 'chain'], film: ['The way back', 40],
+  level(root, { id: 'backprop', title: 'Backpropagation', lede: 'The guess is wrong. Which of the many weights was it? Backpropagation sends the error back through the network, and tells each weight its share.', desk: desk(), words: ['backprop', 'forwardpass', 'chain'], film: ['The way back', 33],
     quick: [
       ['The slope of a weight is −0.8. Where does the weight move?', ['Up', 'Down', 'Nowhere'], 0, 'A negative slope means: more weight, less loss. So gradient descent makes it bigger.', 'A line that falls to the right', path('M50 40L270 140', C.blue, 5) + dot(120, 72, C.gold, 10) + arrow(126, 50, 190, 78, C.ruby)],
       ['Why don’t we simply try every weight a little up and down?', ['It would be wrong', 'With millions of weights, it takes far too long', 'The loss doesn’t allow it'], 1, 'Each try needs a complete way forward. Backpropagation gets all slopes with one way forward and one back.', 'One arrow forward, one back', arrow(50, 70, 270, 70, C.blue) + arrow(270, 116, 50, 116, C.ruby)],

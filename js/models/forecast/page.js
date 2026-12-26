@@ -26,7 +26,7 @@ function desk() {
 }
 export function build(root) {
   const wave = (k) => `M34 ${130 - k * 0}` + Array.from({ length: 4 }, (_, i) => `C${50 + i * 62} ${128 - i * 14 * k} ${60 + i * 62} ${40 - i * 0} ${74 + i * 62} ${60 - i * 8 * k}S${88 + i * 62} ${134 - i * 14 * k} ${96 + i * 62} ${130 - i * 14 * k}`).join('');
-  level(root, { id: 'forecast', title: 'Forecasts', lede: 'How many watches will be ordered next Saturday? You need the answer today, because somebody has to build them. The past knows a lot about it.', desk: desk(), words: ['series', 'season', 'naive'], film: ['What comes next?', 40],
+  level(root, { id: 'forecast', title: 'Forecasts', lede: 'How many watches will be ordered next Saturday? You need the answer today, because somebody has to build them. The past knows a lot about it.', desk: desk(), words: ['series', 'season', 'naive'], film: ['What comes next?', 36],
     quick: [
       ['You mix the days and take a random quarter as the test. What’s wrong?', ['Nothing', 'The model learns from days after the test day', 'The test is too small'], 1, 'In real use, it never knows the future. Always test on the time after the training.', 'Days mixed at random', Array.from({ length: 10 }, (_, i) => slab(30 + i * 26, 76, 22, '', [2, 5, 6].includes(i) ? C.gold : C.blue, C.ink, 30)).join('')],
       ['What’s a good baseline for daily sales?', ['Always zero', 'The same weekday last week', 'The best day of the year'], 1, 'It already contains the weekly pattern. Many complicated models hardly beat it.', 'Two weeks with the same shape', path('M30 120L60 110L90 60L120 50L140 130', C.steel, 4) + path('M170 116L200 106L230 56L260 46L280 126', C.blue, 4)],

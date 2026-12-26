@@ -25,7 +25,7 @@ function desk() {
 }
 export function build(root) {
   const bell = (x, col, o = 1) => `<path d="M${x - 60} 140C${x - 26} 140 ${x - 24} 50 ${x} 50S${x + 26} 140 ${x + 60} 140Z" fill="${col}" opacity="${o}"/>`;
-  level(root, { id: 'driftml', title: 'Notice when it gets worse', lede: 'A broken program shows an error. A model that has become old shows nothing. It just answers, and is wrong a little more often every month.', desk: desk(), words: ['drift', 'concept', 'retrain'], film: ['The quiet mistake', 40],
+  level(root, { id: 'driftml', title: 'Notice when it gets worse', lede: 'A broken program shows an error. A model that has become old shows nothing. It just answers, and is wrong a little more often every month.', desk: desk(), words: ['drift', 'concept', 'retrain'], film: ['The quiet mistake', 33],
     quick: [
       ['The real hours are only known after four weeks. What can you watch right now?', ['The inputs and the predictions', 'Nothing at all', 'Only the speed'], 0, 'If the inputs look different from the training, that’s an early warning.', 'Two curves that move apart', bell(120, C.steel) + bell(190, C.blue, 0.7)],
       ['Customers suddenly want small watches, so the same watch sells differently. What’s that?', ['Data drift', 'Concept drift', 'A bug'], 1, 'The input is the same, but the right answer has changed.', 'The same box leads to another answer', slab(30, 70, 90, 'watch') + arrow(126, 80, 190, 50) + arrow(126, 100, 190, 130, C.ruby) + label(236, 56, '2023: 90') + label(236, 136, 'now: 30', 16, C.ruby)],

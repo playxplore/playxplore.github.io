@@ -23,7 +23,7 @@ function desk() {
 }
 export function build(root) {
   const rare = Array.from({ length: 50 }, (_, i) => dot(40 + (i % 10) * 27, 38 + Math.floor(i / 10) * 26, i === 23 || i === 38 ? C.ruby : C.blue, 8)).join('');
-  level(root, { id: 'rarecases', title: 'Rare cases', lede: 'Of 400 watches, 386 are fine. A model that always says “fine” is right 96.5% of the time. And every faulty watch goes to a customer.', desk: desk(), words: ['imbalance', 'weight'], film: ['The 96 percent trap', 40],
+  level(root, { id: 'rarecases', title: 'Rare cases', lede: 'Of 400 watches, 386 are fine. A model that always says “fine” is right 96.5% of the time. And every faulty watch goes to a customer.', desk: desk(), words: ['imbalance', 'weight'], film: ['The 96 percent trap', 35],
     quick: [
       ['99.5% accuracy for a rare illness. What do you ask first?', ['How many ill people did it find?', 'How long did the training take?', 'Nothing, it’s excellent'], 0, 'If only 1 in 200 is ill, always saying “healthy” gets 99.5% too.', 'Many blue and two red dots', rare],
       ['What does a class weight of 24 do?', ['It copies the model 24 times', 'A mistake with a rare case counts 24 times', 'It deletes the common cases'], 1, 'So the training can’t get cheap by ignoring the rare class.', 'A small red weight balances a big blue one', path('M60 110H260', C.ink, 4) + path('M160 110V140', C.ink, 4) + slab(60, 58, 60, '24×', C.ruby, '#fff', 48) + slab(190, 58, 70, 'good', C.blue, '#fff', 48)],

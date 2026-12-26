@@ -24,7 +24,7 @@ function desk() {
 }
 export function build(root) {
   const strip = (k) => Array.from({ length: 5 }, (_, i) => slab(22 + i * 56, 0, 52, '', i === k ? C.gold : C.blue, C.ink, 20)).join(''), five = pic('Five rows. In each one, another fifth is the test', [0, 1, 2, 3, 4].map((k) => `<g transform="translate(0 ${24 + k * 28})">${strip(k)}</g>`).join(''));
-  level(root, { id: 'crossval', title: 'Cross-validation', lede: 'One test gives one number. With another split, the same model gets a very different one. So how good is it really?', desk: desk(), words: ['crossval', 'fold'], film: ['Five tests instead of one', 40],
+  level(root, { id: 'crossval', title: 'Cross-validation', lede: 'One test gives one number. With another split, the same model gets a very different one. So how good is it really?', desk: desk(), words: ['crossval', 'fold'], film: ['Five tests instead of one', 32],
     quick: [
       ['With 5 folds, how often is each row in the test?', ['Exactly once', 'Five times', 'Never'], 0, 'Each row is tested once, and helps with the training four times.', 'Five folds', [0, 1, 2, 3, 4].map((i) => slab(22 + i * 56, 70, 52, String(i + 1), i === 2 ? C.gold : C.blue, i === 2 ? C.ink : '#fff')).join('')],
       ['Model A: 1.95 ± 0.35. Model B: 1.90 ± 0.40. Which one is better?', ['B, clearly', 'You can’t tell from this', 'A, clearly'], 1, 'The difference is much smaller than the spread. Take the simpler one, or collect more data.', 'Two overlapping bars', path('M60 66H250', C.blue, 10) + dot(155, 66, C.ink, 7) + path('M44 116H258', C.gold, 10) + dot(150, 116, C.ink, 7)],

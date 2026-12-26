@@ -21,7 +21,7 @@ function desk() {
   const p = picks('Look at', VIEW.map((v) => v[0]), (i) => VIEW[i][1]()); VIEW[0][1](); return bench('Who may pay in instalments?', 'The model learned from the clerk’s old decisions. Look at the average first, then at the two shops.', p, f, b, n);
 }
 export function build(root) {
-  level(root, { id: 'fairmodel', title: 'Is it fair?', lede: 'The watch company lets some customers pay in instalments. A model decides who. On average, it does well. But the average hides something.', desk: desk(), words: ['bias', 'proxy'], film: ['Behind the average', 40],
+  level(root, { id: 'fairmodel', title: 'Is it fair?', lede: 'The watch company lets some customers pay in instalments. A model decides who. On average, it does well. But the average hides something.', desk: desk(), words: ['bias', 'proxy'], film: ['Behind the average', 37],
     quick: [
       ['A model is right 90% of the time. Is it fair?', ['Yes, 90% is a lot', 'You only know after looking at each group', 'Fairness has nothing to do with numbers'], 1, 'The 10% mistakes may all hit the same group.', 'One high bar and one low bar', slab(70, 30, 60, '', C.blue, C.ink, 120) + slab(180, 100, 60, '', C.ruby, C.ink, 50)],
       ['You delete the column “shop”. Is the problem gone?', ['Yes, always', 'Not if another column gives it away', 'Only with trees'], 1, 'Years as a customer nearly tells you the shop, because the new shop has only new customers. That’s a proxy.', 'A deleted column and one that points to it', slab(40, 70, 90, 'shop', C.pale) + path('M40 70L130 110M130 70L40 110', C.ruby, 4) + arrow(196, 90, 140, 90) + slab(200, 70, 90, 'years', C.gold)],

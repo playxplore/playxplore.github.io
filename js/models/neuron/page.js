@@ -27,7 +27,7 @@ function one() {
   return cols(panel('Turn the weights', T('The inputs are 0.5 (noise) and −0.4 (swing).'), slide('Weight of the noise', -3, 3, 0.1, w1, (v) => v.toFixed(1), (v) => { w1 = v; show(); }), slide('Weight of the swing', -3, 3, 0.1, w2, (v) => v.toFixed(1), (v) => { w2 = v; show(); }), slide('Bias', -2, 2, 0.1, b, (v) => v.toFixed(1), (v) => { b = v; show(); }), out), panel('The activation function', T('It bends the sum. Big sums end near 1 or −1.'), c.box));
 }
 export function build(root) {
-  level(root, { id: 'neuron', title: 'A first neural network', lede: 'Loud and with a big swing: check it. Quiet and with a small swing: check it, too. No straight line can say that. A network with a few neurons can.', desk: desk(), words: ['neuron', 'hidden', 'activation'], film: ['Lines that bend', 40],
+  level(root, { id: 'neuron', title: 'A first neural network', lede: 'Loud and with a big swing: check it. Quiet and with a small swing: check it, too. No straight line can say that. A network with a few neurons can.', desk: desk(), words: ['neuron', 'hidden', 'activation'], film: ['Lines that bend', 34],
     quick: [
       ['What happens without activation functions?', ['Ten layers can’t do more than one', 'The network learns faster', 'Nothing changes'], 0, 'Sums of sums are only sums again. The bend in between makes the difference.', 'Two straight lines give a straight line', path('M30 140L140 60', C.blue, 5) + label(160, 100, '+', 26) + path('M180 130L290 50', C.blue, 5)],
       ['How many weights and biases has a network with 2 inputs, 3 hidden neurons and 1 output?', ['6', '9', '13'], 2, 'Hidden: 3 × 2 weights and 3 biases. Output: 3 weights and 1 bias. Together 13.', 'A network with two, three and one', netArt(2, 3)],

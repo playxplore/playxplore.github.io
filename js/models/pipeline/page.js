@@ -30,7 +30,7 @@ function desk() {
   return bench('60 watches, 400 columns of dice', 'We take the 10 best of 400 columns, and train a model with them. When do we choose them: before the split, or after it?', f, h('div', { class: 'row' }, go), n);
 }
 export function build(root) {
-  level(root, { id: 'pipeline', title: 'Pipelines and data leakage', lede: 'Your model gets 80% in the test, and in real use, it’s no better than a coin. Usually, the reason isn’t the model. The test had already leaked into the training.', desk: desk(), words: ['leakage', 'pipe'], film: ['The leak', 40],
+  level(root, { id: 'pipeline', title: 'Pipelines and data leakage', lede: 'Your model gets 80% in the test, and in real use, it’s no better than a coin. Usually, the reason isn’t the model. The test had already leaked into the training.', desk: desk(), words: ['leakage', 'pipe'], film: ['The leak', 33],
     quick: [
       ['You predict whether a watch comes back. Which column is a leak?', ['The length of the spring', 'The date of the repair', 'The kind of the watch'], 1, 'There’s only a repair date if the watch came back. On the day of the sale, nobody knows it.', 'A timeline from sale to repair', path('M30 100H290', C.steel, 3) + dot(80, 100, C.blue, 9) + label(80, 76, 'sale') + dot(240, 100, C.ruby, 9) + label(240, 76, 'repair')],
       ['When do you split the data?', ['After the scaling', 'At the very end', 'Before anything learns from it'], 2, 'Scaling learns a mean, and a selection learns which columns are good. Both belong after the split.', 'Split, then prepare, then model', slab(20, 70, 76, 'split', C.gold) + arrow(100, 90, 120, 90) + slab(124, 70, 86, 'prepare') + arrow(214, 90, 232, 90) + slab(236, 70, 68, 'model', C.blue, '#fff')],

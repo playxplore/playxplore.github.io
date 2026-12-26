@@ -23,7 +23,7 @@ function desk() {
 }
 export function build(root) {
   const row = (kind, i) => [LINES[i], ...[0, 1, 2].map((k) => (k === i ? '1' : '0'))];
-  level(root, { id: 'prepfeat', title: 'Prepare the features', lede: 'A spring is 402 millimetres long, and a watch gets 2 drops of oil. For many models, 402 is simply more important than 2. That’s wrong, and easy to repair.', desk: desk(), words: ['scaling', 'std', 'onehot'], film: ['The same scale', 40],
+  level(root, { id: 'prepfeat', title: 'Prepare the features', lede: 'A spring is 402 millimetres long, and a watch gets 2 drops of oil. For many models, 402 is simply more important than 2. That’s wrong, and easy to repair.', desk: desk(), words: ['scaling', 'std', 'onehot'], film: ['The same scale', 34],
     quick: [
       ['Income is in thousands, age in years. Which model needs scaling?', ['A decision tree', 'k-nearest neighbours', 'None of them'], 1, 'It measures distances, so the bigger numbers would win. A tree only asks if one value is above a limit.', 'A long and a short bar', slab(40, 50, 230, 'income 42,000', C.blue, '#fff') + slab(40, 104, 60, 'age 35', C.gold)],
       ['You number the kinds: Classic 0, Diver 1, Slim 2. What does a linear model believe?', ['Slim is twice as much as Diver', 'They’re three different things', 'Nothing, it ignores them'], 0, 'It sees numbers with an order. One column for each kind tells it the truth.', 'Three names with numbers', slab(24, 70, 84, 'Classic 0') + slab(118, 70, 84, 'Diver 1') + slab(212, 70, 84, 'Slim 2')],

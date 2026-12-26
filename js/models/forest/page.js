@@ -22,7 +22,7 @@ function desk() {
   const s = slide('Number of trees', 1, 100, 1, 1, String, show); show(1); return bench('One tree, or a hundred?', 'Add trees. Grey: the error of each tree alone. Blue: the error of their average.', s, f, c.box, n);
 }
 export function build(root) {
-  level(root, { id: 'forest', title: 'Random forests', lede: 'One deep decision tree learns its data by heart. Ask a hundred different ones, take the average, and most of the nonsense disappears.', desk: desk(), words: ['forest', 'bootstrap', 'bagging'], film: ['A hundred trees', 40],
+  level(root, { id: 'forest', title: 'Random forests', lede: 'One deep decision tree learns its data by heart. Ask a hundred different ones, take the average, and most of the nonsense disappears.', desk: desk(), words: ['forest', 'bootstrap', 'bagging'], film: ['A hundred trees', 33],
     quick: [
       ['Why does each tree get another sample of the rows?', ['To save memory', 'So that the trees make different mistakes', 'So that they’re all equal'], 1, 'If all trees were the same, their average would be just one tree again.', 'Three different trees', treeArt(60, 50, [C.blue, C.gold]) + treeArt(160, 50, [C.gold, C.gold, C.blue]) + treeArt(260, 50, [C.blue])],
       ['You go from 300 to 3,000 trees. What happens?', ['Strong overfitting', 'The error is cut in ten', 'Hardly anything, it only takes longer'], 2, 'The average is already stable. More trees don’t make a forest overfit.', 'A curve that becomes flat', path('M40 30V150H290', C.steel, 2) + path('M44 40C60 120 90 132 290 134', C.blue, 4)],

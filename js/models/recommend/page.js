@@ -24,7 +24,7 @@ function desk() {
 }
 export function build(root) {
   const face = (x, y, col) => `<circle cx="${x}" cy="${y - 14}" r="11" fill="${col}"/><path d="M${x - 18} ${y + 20}C${x - 18} ${y - 2} ${x + 18} ${y - 2} ${x + 18} ${y + 20}Z" fill="${col}"/>`;
-  level(root, { id: 'recommend', title: 'Recommendations', lede: 'Somebody loves diving watches and finds the elegant ones boring. What do you show them next? Ask the customers who like the same things.', desk: desk(), words: ['collab', 'cold'], film: ['People like you', 40],
+  level(root, { id: 'recommend', title: 'Recommendations', lede: 'Somebody loves diving watches and finds the elegant ones boring. What do you show them next? Ask the customers who like the same things.', desk: desk(), words: ['collab', 'cold'], film: ['People like you', 30],
     quick: [
       ['What does collaborative filtering look at?', ['The colour and price of the products', 'Who rated or bought what', 'Only what’s new'], 1, 'It doesn’t need to know anything about the products themselves.', 'Two people who like the same thing', face(70, 90, C.blue) + face(250, 90, C.blue) + path('M96 90L140 90M224 90L180 90', C.steel, 3) + dot(160, 90, C.gold, 14)],
       ['A new customer opens your shop. What do you show?', ['Nothing', 'Popular products, and you ask one or two questions', 'A random page'], 1, 'There are no stars yet, so there’s nobody to compare with. That’s the cold start.', 'A person with a question mark', face(120, 90, C.steel) + label(210, 108, '?', 54, C.gold)],

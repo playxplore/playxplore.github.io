@@ -24,7 +24,7 @@ function desk() {
 }
 export function build(root) {
   const cloud = [[60, 130], [84, 120], [100, 112], [120, 108], [138, 98], [160, 90], [178, 84], [196, 76], [214, 68], [236, 60], [150, 100], [110, 104]].map(([x, y]) => dot(x, y, C.steel, 6)).join('');
-  level(root, { id: 'anomaly', title: 'Finding unusual cases', lede: 'The lathe has broken only twice in ten years, and each time in another way. You can’t train a classifier with two examples. But you know very well what’s normal.', desk: desk(), words: ['anomaly', 'zscore'], film: ['What doesn’t fit?', 40],
+  level(root, { id: 'anomaly', title: 'Finding unusual cases', lede: 'The lathe has broken only twice in ten years, and each time in another way. You can’t train a classifier with two examples. But you know very well what’s normal.', desk: desk(), words: ['anomaly', 'zscore'], film: ['What doesn’t fit?', 33],
     quick: [
       ['Why not simply train a classifier?', ['There are hardly any examples of faults', 'Classifiers can’t use numbers', 'It would be too exact'], 0, 'And the next fault may look different from all others. So you learn what’s normal.', 'Many normal dots, one red one', cloud + dot(90, 60, C.ruby, 9)],
       ['20 degrees is normal, and so is snow. What about both together?', ['Normal', 'Unusual', 'Impossible to say'], 1, 'Each value is fine, and the pair isn’t. So look at the features together.', 'A point far away from a slanted cloud', cloud + dot(210, 130, C.ruby, 9)],

@@ -20,7 +20,7 @@ function desk() {
   const s = slide('Penalty (alpha)', 0, 40, 1, 0, (v) => says(ALPHAS[v]), show); show(0); return bench('A model with too much freedom', 'Blue: 12 watches from the training. Grey: 60 new ones. Raise the penalty, and watch the curve.', s, f, c.box, n);
 }
 export function build(root) {
-  level(root, { id: 'ridge', title: 'Regularization', lede: 'With nine weights for twelve points, a model can bend towards every accident. A small penalty for big weights stops that.', desk: desk(), words: ['regular', 'alpha', 'lasso'], film: ['A price for big weights', 40],
+  level(root, { id: 'ridge', title: 'Regularization', lede: 'With nine weights for twelve points, a model can bend towards every accident. A small penalty for big weights stops that.', desk: desk(), words: ['regular', 'alpha', 'lasso'], film: ['A price for big weights', 32],
     quick: [
       ['What does the penalty make smaller?', ['The training data', 'The weights', 'The number of rows'], 1, 'Big weights cost extra. So the model only uses them if they really help.', 'Big bars become small bars', slab(40, 40, 50, '', C.ruby, C.ink, 110) + slab(100, 60, 50, '', C.ruby, C.ink, 90) + slab(190, 116, 50, '', C.blue, C.ink, 34) + slab(250, 124, 50, '', C.blue, C.ink, 26)],
       ['Training error and validation error are both high. What do you do with alpha?', ['Make it smaller', 'Make it bigger', 'It has nothing to do with it'], 0, 'The model is too stiff. That’s underfitting: give it a little more freedom.', 'A flat line through a curve', path('M40 130C90 20 150 30 180 90S260 140 290 60', C.steel, 3, 'stroke-dasharray="2 9"') + path('M40 88H290', C.ruby, 4)],
