@@ -199,5 +199,35 @@ addWords({
   'rn imputation': ['Imputation', 'Filling a gap with a value that you’ve worked out from the other data.', 'Like guessing a word that a stain has covered.'],
   'rn median': ['Median', 'The value in the middle, when all values stand in order. A few extreme values hardly change it.', 'Like the person in the middle of a row that’s sorted by height.'],
   'rn indicator': ['Missing indicator', 'An extra column that says whether a value was missing before you filled it.', 'Like a pencil mark next to a number that you’ve only guessed.'],
+  //datapipe
+  'rn orchestrator': ['Orchestrator', 'A program that starts the steps of a pipeline in the right order, tries again, and reports problems.', 'Like the conductor of an orchestra.'],
+  'rn schedule': ['Schedule', 'The times at which a pipeline starts by itself, for example every night at one.', 'Like an alarm clock.'],
+  'rn retry': ['Retry', 'Trying a failed step again, usually after a short pause that gets longer each time.', 'Like calling again when the line is busy.'],
+  'rn backfill': ['Backfill', 'Running a pipeline for past days, because they’re missing or the code has changed.', 'Like doing the homework of the days when you were ill.'],
+  'rn etl': ['ETL', 'Extract, transform, load: first clean the data, then store it in the warehouse.', 'Like washing vegetables before they go into the fridge.'],
+  'rn elt': ['ELT', 'Extract, load, transform: store the raw data first, and clean it inside the warehouse.', 'Like putting everything into the fridge, and washing it when you cook.'],
+  'rn dag': ['DAG', 'Directed acyclic graph: a plan of steps with arrows and without circles. It says what has to be finished before what.', 'Like a recipe: first the dough, then the oven.'],
+  //dataversion
+  'rn fingerprint': ['Fingerprint', 'A short number that’s calculated from a whole file. If one single value changes, the number changes.', 'Like a seal on a letter.'],
+  'rn lineage': ['Lineage', 'The path of the data: from which sources, and through which steps, a table was made.', 'Like a family tree.'],
+  'rn data version': ['Data version', 'One exact state of a data set that you can get back later.', 'Like a photo of a room before you tidy it up.'],
+  'rn dvc': ['DVC', 'Data Version Control: a tool that keeps big files outside of Git, and only a small reference inside.', 'Like a coat check: Git keeps the ticket, not the coat.'],
+  'rn time travel': ['Time travel', 'Asking a table how it looked at an earlier time. Delta Lake and Iceberg can do that.', 'Like leafing back in a diary.'],
+  'rn seed': ['Random seed', 'The start value for random numbers. With the same seed, you get the same “chance” each time.', 'Like a deck of cards that’s always shuffled in the same way.'],
+  'rn lock file': ['Lock file', 'A list with the exact version of every package.', 'Like a shopping list with brand and size.'],
+  //driftwatch
+  'rn data drift': ['Data drift', 'The incoming data changes compared to the data that the model learned from.', 'Like a shop that suddenly gets other customers.'],
+  'rn concept drift': ['Concept drift', 'The connection between input and result changes, although the inputs look the same.', 'Like a word that gets a new meaning.'],
+  'rn psi': ['PSI', 'Population stability index: a number for how different two distributions are. 0 means the same.', 'Like comparing two bags of coloured sweets by counting the colours.'],
+  'rn baseline': ['Baseline', 'What you compare with, here the training data.', 'Like your normal temperature when you look at a thermometer.'],
+  'rn monitoring': ['Monitoring', 'Watching a running system all the time, with numbers and alarms.', 'Like the instruments in a car.'],
+  'rn retraining': ['Retraining', 'Training a model again with newer data.', 'Like a refresher course.'],
+  //datacard
+  'rn data card': ['Data card', 'A short sheet that goes with a data set: where it’s from, what’s in it, what’s missing, and what it’s not for.', 'Like the label on a medicine.'],
+  'rn data dictionary': ['Data dictionary', 'A table that explains each column: meaning, unit, allowed values.', 'Like the key of a map.'],
+  'rn sentinel': ['Sentinel value', 'A value that really stands for something else, for example 99,999 for “not known”.', 'Like an empty chair with a sign on it: “taken”.'],
+  'rn intended use': ['Intended use', 'What a data set was made for, and what it shouldn’t be used for.', 'Like “not for children under three”.'],
+  'rn known gaps': ['Known gaps', 'Groups, times or cases that are missing in the data, as far as you know.', 'Like the white areas on an old map.'],
+  'rn provenance': ['Provenance', 'Where data comes from, and through whose hands it went.', 'Like the history of a painting.'],
   ///missing
 });

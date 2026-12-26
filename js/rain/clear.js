@@ -209,5 +209,33 @@ export const CLEAR = {
     how: 'Keep the **connections** between the columns, not only the averages. Mark every made-up row, mix it with real data, and always **test on real data**.',
     asked: [{ q: 'When does synthetic data help?', a: ['For rare cases, for testing software, or when real data is private. It repeats the assumptions and mistakes of its maker, so it can’t replace missing knowledge. I check that the relationships between columns are kept, and not only the averages.', 'I mark it, mix it with real data, and test only on real data. And it isn’t automatically anonymous: a generator can memorise real rows, above all unusual ones, so I check how close the made-up rows are to real people.'], words: ['simulation', 'correlation', 'train synthetic, test real', 'memorisation', 'model collapse'] }],
   },
+  //datapipe
+  datapipe: {
+    what: 'A **data pipeline** runs the steps from the source to the finished table by itself: fetching, cleaning, joining, checking.',
+    why: 'New data arrives every day, and nobody can clean it by hand every day. Sooner or later, each step fails once, or runs twice. A good pipeline survives both.',
+    how: 'A step begins when the one before is **finished**. Errors that pass get **retries**, others call a person. Each run **replaces** its day as a whole, so it’s **idempotent**, and you can run old days again (**backfill**).',
+    asked: [{ q: 'What makes a good data pipeline?', a: ['Every step can run twice without doubling anything, so it’s idempotent. I usually replace a whole day or partition instead of adding rows. The day comes in from outside, so I can run old days again. There are checks between the steps, retries for errors that pass, and an alert if something is missing or late.'], words: ['idempotent', 'partition', 'retries', 'backfill', 'alerting'] }, { q: 'What’s the difference between ETL and ELT?', a: ['With ETL, I transform the data before I load it into the warehouse. With ELT, I load it raw first, and transform it inside, usually with SQL. ELT is common today, because storage is cheap, and I can repeat the transformation without fetching again. ETL still makes sense if private data must not get into the warehouse.'], words: ['extract', 'load', 'transform', 'warehouse', 'dbt'] }],
+  },
+  //dataversion
+  dataversion: {
+    what: '**Data versioning** lets you get back the exact data of an earlier result. **Lineage** shows from which sources and steps a table was made.',
+    why: 'Data changes every day. Without versions, nobody can say why today’s number differs from last week’s, or make an old result again.',
+    how: 'For each run, keep the version of the **code**, the **data**, the **settings**, the **packages** and the **random seed**. Keep big files outside of Git, for example with DVC. Tables in between can be made again.',
+    asked: [{ q: 'How do you make a result reproducible?', a: ['I write down five things with every result: the commit of the code, the version or fingerprint of the data, the settings, the exact packages from a lock file, and the random seed. Then the same input gives the same output.', 'Big files don’t go into Git. A tool such as DVC keeps them in cheap storage, and Git only keeps a small reference. For tables, formats like Delta Lake or Iceberg can show an earlier state. If two runs differ, I compare fingerprints step by step, and find the place where they part.'], words: ['commit', 'data version', 'lock file', 'seed', 'lineage'] }],
+  },
+  //driftwatch
+  driftwatch: {
+    what: '**Data drift** means that new data looks different from the data that the model learned from. **Concept drift** means that the connection between input and result has changed.',
+    why: 'A model doesn’t notice that the world has changed. It gives answers as confidently as before, and slowly gets worse, without any error message.',
+    how: 'Compare the **distributions** of new data with the training data, for example with the **PSI**, and compare predictions with what really happened. Then look for the reason, before you train again.',
+    asked: [{ q: 'What is data drift, and what do you do about it?', a: ['The incoming data changes compared to the training data, for example because of new customers or a new form. If the relationship between input and target changes, it’s concept drift. I compare the distributions of the columns regularly, not only the averages, and I watch the real error as soon as the true results are known.', 'When there’s an alarm, I first check if the source is broken, because retraining on broken data makes it worse. Then I check whether the model really got worse. Seasons and harmless changes don’t need anything. If it did, I retrain with newer data, and the new model has to beat the old one.'], words: ['distribution', 'PSI', 'baseline', 'concept drift', 'retraining'] }],
+  },
+  //datacard
+  datacard: {
+    what: 'A **data card** or datasheet is a short document that goes with a data set. It says what somebody can’t see in the table itself.',
+    why: 'Others will use your data without asking you. If they don’t know that 99,999 means “not known”, or that villages are missing, they draw wrong conclusions.',
+    how: 'Write down the **source**, what **one row** is, each **column** with its unit and codes, the **known gaps**, what you’ve changed, the **licence**, and what it’s **not for**. Do it while you work.',
+    asked: [{ q: 'What belongs into the documentation of a data set?', a: ['Where it comes from, when and how it was collected, what one row stands for, and what each column means, with units and special codes. Then the known gaps, what was cleaned or filled, how reliable the labels are, the licence, and a contact.', 'The most useful part is often what it shouldn’t be used for. I write it along with the work, because later nobody remembers the decisions. Datasheets for Datasets and the data cards on Hugging Face are good templates.'], words: ['provenance', 'data dictionary', 'known gaps', 'intended use', 'licence'] }],
+  },
   ///last
 };
