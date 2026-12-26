@@ -77,7 +77,7 @@ async function station(c, i) {
 function where() {
   const [a, b] = location.hash.slice(1).split('/'), c = COURSES.find((x) => x.id === a);
   if (c) return { c, i: stops(c).findIndex((s) => s.id === b) };
-  const old = COURSES[0], i = old.stations.findIndex((s) => s.id === a);
+  const old = COURSES.find((x) => x.id === 'transformer'), i = old.stations.findIndex((s) => s.id === a);
   if (i < 0) return {};
   history.replaceState(null, '', `#${old.id}/${a}`);
   return { c: old, i };

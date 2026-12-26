@@ -76,7 +76,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
 | `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
-| `films/`, `film/` | The code of the films, and the finished videos |
+| `films/` | The code of the films |
+| `film/` | The finished videos, with their pictures and captions. They aren't in this repository, but in [playxplore/film](https://github.com/playxplore/film): see "The films" |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); EB Garamond (OFL); Pyodide 314.0.8 (MPL 2.0) with Python 3.14 (PSF licence) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
@@ -99,6 +100,15 @@ For the interview, add your questions to `js/stations/interview/ghanshyam.js` or
 Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary.js`.
 
 ## The films
+
+**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same.
+On your own computer, get them once, into the folder `film/` of this repository (git ignores it here):
+
+```
+git clone https://github.com/playxplore/film.git film
+```
+
+New films are written into the same folder. Commit and push them **there**: `cd film`, then `git add`, `git commit`, `git push`. Do that before the course goes online.
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm and have no music, only the voice and quiet effects (`films/quiet.mjs`).

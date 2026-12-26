@@ -125,6 +125,8 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 | Movement | An even rhythm and smooth curves. Nothing trembles. No quick flashes one after the other |
 | Files | 1280 × 720, with captions (`.vtt`) and a first picture (`.jpg`), about 3 to 5 MB |
 
+**Where they go:** the finished films (`.mp4`, `.jpg`, `.vtt`) belong into the repository [playxplore/film](https://github.com/playxplore/film), not into this one. It lies in the folder `film/`, see the [README](README.md). Push the films first, then the course.
+
 **Before you make all of them:** make one, show it, and wait for a yes. Look at a strip of pictures from each film, and check it for single white or wrong pictures. How to make films with each of our tools is in the [README](README.md#the-films).
 
 ## 6. The look
@@ -178,6 +180,8 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 8. Run `node tools/check_course.mjs <course> --pages --voice` until there's nothing left to repair.
 9. Read every page like somebody who has never heard of the subject. Watch every film with sound. No tool can do that for you.
 10. Open a pull request. When Raunak has said yes, merge it and look at the live site once more.
+
+**Its place on the home page:** the courses stand in the best order to learn them, one after the other. A new course goes where everything it needs has already been learned, in `js/courses.js`. The order now: Python basics; Python, part 2; SQL; machine learning; Transformer; APIs and MCP; Python & TypeScript; RAG; AI agents; context engineering; LangChain & LangGraph; evals; the cloud.
 
 ## 10. Working together
 
