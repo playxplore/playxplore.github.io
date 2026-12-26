@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:05.150
+A class that only holds data is boring to write.
+
+00:00:05.150 --> 00:00:07.112
+Every name comes three times.
+
+00:00:07.872 --> 00:00:09.822
+Data class is a decorator.
+
+00:00:09.822 --> 00:00:13.918
+You list the fields, each with its type, and Python writes the rest.
+
+00:00:14.658 --> 00:00:18.188
+Init fills the fields, and repr shows the object.
+
+00:00:18.188 --> 00:00:21.199
+And equal objects are objects with equal values.
+
+00:00:21.929 --> 00:00:26.809
+A list as a default value isn’t allowed, because all objects would share it.
+
+00:00:26.809 --> 00:00:28.362
+Use a default factory.
+
+00:00:29.072 --> 00:00:32.329
+With frozen, nobody can change an object any more.
+
+00:00:33.029 --> 00:00:34.759
+But the types are only hints.
+
+00:00:34.759 --> 00:00:36.359
+Python doesn’t check them.

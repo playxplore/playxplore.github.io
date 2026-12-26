@@ -52,9 +52,12 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/py.js`, `vendor/pyodide/` | Real Python 3.14 for this course (Pyodide), in the visitor's browser. `worker.js` keeps it in a thread of its own, so a program that never ends can't freeze the page. `runner.js` watches every line and hands back Python's own error messages |
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
+| `js/python2/` | The course "Python, part 2", for people who know the basics, in an old Indian stepwell. `stations.js` is its plan, `well.js` the course page (the way down the stairs, one lamp for each level), `kit.js` what every level is made of, and `places.js` says where things stand in the pictures. The programs run in the same real Python as in part 1 |
+| `js/python2/boss/` | Its final boss: the log of a made-up web shop that stopped at 12:07. `log.js` writes the log, `rooms.js` has the six steps |
+| `js/home/serpent.js` | The python on the posters of both Python courses |
 | `js/cloud/` | The course "How AWS, Azure and Google Cloud work", at a container harbour in the evening. `stations.js` is its plan, `dock.js` the course page (a ship with one box for each level), `kit.js` what every level is made of (the switch between the three clouds, the commands, the drawings), `practice.js` the practice cloud: a simulation of a terminal and a bill that creates nothing real. `whichcloud/map.js` has the names of 55 services on all three clouds |
 | `js/cloud/boss/` | Its final boss: put a bakery's shop online in five steps, and get it through the busiest day. `day.js` computes that day in steps of 5 minutes |
-| `tools/light/` | Computes the pictures of the harbour, `art/cloud/*.webp`, by following rays of light (`trace.js`). `cloud.js` describes the harbour, the crane, the ship and the servers. `.venv/bin/python tools/light/make.py` says what there is |
+| `tools/light/` | Computes the pictures of the stepwell, `art/python2/*.webp`, and of the harbour, `art/cloud/*.webp`, by following rays of light (`trace.js`). `scenes.js` describes the stairs, the stone and the water, `films.js` what's behind the films of part 2, and `cloud.js` the harbour, the crane, the ship and the servers. `.venv/bin/python tools/light/make.py` says what there is |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
@@ -209,6 +212,9 @@ node films/render.mjs python hello
 ```
 
 In between, copy the times of the words from `films/assets/voice/times.json` (`python-hello`) to `films/python/times.json` (`hello`). To look at a film without its sound, open `films/python/index.html?film=hello&t=0`.
+
+The films of "Python, part 2" (`python2-…`) are made in the same way, with `SET=python2` and `films/render.mjs python2`. A board of slate in the wall of the stepwell shows everything: `films/python2/kit.js` has the letters, stones, frames and arrows, and
+`scenes.js`, `data.js`, `functions.js`, `classes.js` and `projects.js` say what happens in each film.
 
 The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in the same way, with `SET=cloud` and `films/render.mjs cloud`. The scenes are in `films/cloud/`, one file for each part of the course, and `kit.js` there has the crane, the servers, the signs and the cables.
 
