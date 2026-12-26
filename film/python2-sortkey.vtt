@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:02.100 --> 00:00:03.750
+Here are five words.
+
+00:00:03.750 --> 00:00:06.273
+Sorted puts them in the order of the alphabet.
+
+00:00:06.973 --> 00:00:09.193
+But what if you want the shortest one first?
+
+00:00:09.193 --> 00:00:10.751
+Then sorted needs a key.
+
+00:00:11.461 --> 00:00:13.141
+The key is a function.
+
+00:00:13.141 --> 00:00:17.128
+Python calls it once for every item, and compares the results.
+
+00:00:17.868 --> 00:00:20.517
+With key equals len, it compares the lengths.
+
+00:00:21.257 --> 00:00:23.907
+For small keys, you can write a lambda.
+
+00:00:23.907 --> 00:00:26.568
+That’s a function without a name, in one line.
+
+00:00:27.308 --> 00:00:30.508
+This lambda takes a pair, and gives back the price.
+
+00:00:30.508 --> 00:00:32.446
+So the cheapest thing comes first.
+
+00:00:33.146 --> 00:00:34.946
+The items stay the same.
+
+00:00:34.946 --> 00:00:37.145
+Only the key decides about their order.

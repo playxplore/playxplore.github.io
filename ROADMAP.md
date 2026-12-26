@@ -313,3 +313,15 @@ The films came after these tests. Every program in them was run in real Python. 
 `tools/check_course.mjs` finds nothing in the words, the pages with their films, and the voice.
 
 **Still open:** somebody who listens to the films, a real phone, Firefox, and a yes from Raunak to the whole course.
+
+# Course: Python, part 2
+
+Status (26 December 2026): all 18 levels, the practice interview, the final boss, the poster and all 17 films are built. Its address is `#python2`.
+Look: an old Indian stepwell in the evening sun, chosen by Ghanshyam from three pictures. Files: `js/python2/`, `css/python2.css`, `art/python2/`, `films/python2/`, `film/python2-*`,
+`tools/light/` (computes the pictures), and the plan with all levels in `plans/python2.md`. The desk, the editor and Python itself come from part 1 (`js/python/`).
+
+**Goal:** someone who has finished "Python basics" can read other people's Python, write a program of several files, test it, and answer the questions that come after the basics in an interview.
+
+**What is real in it:** everything Python says, as in part 1. The terminals in "Projects and packages" and in "Debugging and logging" were recorded on a real computer. The names, the prices and the web shop in the final boss are made up, and the pages say so.
+
+**Still open:** somebody who listens to the films, a real phone, and Firefox.

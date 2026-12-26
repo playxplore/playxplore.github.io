@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.070 --> 00:00:04.920
+Open a file, write into it, and close it.
+
+00:00:04.920 --> 00:00:06.842
+But what if there’s an error in the middle?
+
+00:00:07.582 --> 00:00:10.774
+Then the program jumps out, and the file stays open.
+
+00:00:11.484 --> 00:00:13.434
+The with statement takes care of it.
+
+00:00:13.434 --> 00:00:16.666
+Whatever happens in the block, the file is closed.
+
+00:00:17.366 --> 00:00:19.786
+Behind it is a context manager.
+
+00:00:19.786 --> 00:00:24.260
+Enter runs before the block, and exit runs after it, in any case.
+
+00:00:24.980 --> 00:00:27.180
+You can write your own as a function.
+
+00:00:27.180 --> 00:00:31.159
+What’s above the yield runs before, and what’s below it runs after.
+
+00:00:31.879 --> 00:00:35.631
+Put the yield into try and finally, and nothing is left open.

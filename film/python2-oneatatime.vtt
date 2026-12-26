@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:04.360
+This file has a million lines.
+
+00:00:04.360 --> 00:00:07.100
+A list would need all of them in the memory at once.
+
+00:00:07.830 --> 00:00:10.780
+A generator hands out one value at a time.
+
+00:00:10.780 --> 00:00:13.357
+It’s a function with yield instead of return.
+
+00:00:14.067 --> 00:00:17.036
+At yield, it gives you a value, and then it pauses.
+
+00:00:17.746 --> 00:00:20.748
+When you ask for the next one, it goes on right there.
+
+00:00:21.478 --> 00:00:23.458
+A for loop does the asking for you.
+
+00:00:23.458 --> 00:00:26.558
+It calls next, until a stop iteration says:
+
+00:00:26.558 --> 00:00:27.360
+that’s all.
+
+00:00:28.130 --> 00:00:31.400
+So a small memory is enough for a very long file.
+
+00:00:31.400 --> 00:00:33.319
+But you can only go through it once.
