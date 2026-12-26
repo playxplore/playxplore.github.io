@@ -47,7 +47,7 @@ export async function fight({ from = null } = {}) {
   document.body.append(box); document.documentElement.classList.add('cn-lock'); box.showModal(); const off = () => box.close(); addEventListener('hashchange', off);
   box.addEventListener('close', () => { gone = true; removeEventListener('hashchange', off); ro.disconnect(); stop(); T?.free(); box.remove(); document.documentElement.classList.remove('cn-lock'); document.querySelector('.boss-gate .btn')?.focus({ preventScroll: true }); });
   // the stage keeps clear of the panel
-  const inset = () => { if (!T) return; const wide = innerWidth > 900 && innerWidth > innerHeight * 0.9; T.inset(wide ? { r: panel.offsetWidth + 24, b: 60 } : { b: innerHeight - stage.clientHeight > 4 ? 0 : 0 }); }, ro = new ResizeObserver(inset); ro.observe(panel);
+  const inset = () => { if (!T) return; T.inset(getComputedStyle(panel).position === 'absolute' ? { r: panel.offsetWidth + 24, b: innerHeight > 560 ? 60 : 0 } : {}); }, ro = new ResizeObserver(inset); ro.observe(panel);
   try { T = theatre(stage, { calm: calm() }); await T.ready; } catch (e) { box.close(); throw e; } if (gone) return; inset();
   if (['localhost', '127.0.0.1'].includes(location.hostname)) window.night = { T, S, st, act: (i) => act(i), finale: () => finale(), box };      // only on your own computer: for testing
 
