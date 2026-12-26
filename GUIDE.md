@@ -148,6 +148,7 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 | Python basics | A real python in a red desert, from morning to night |
 | Python, part 2 | An old Indian stepwell in the evening sun |
 | How AWS, Azure and Google Cloud work | A container harbour in the evening |
+| Build and ship an AI app | An airship in its hangar, from the first ribs to the flight |
 
 - **Quality:** detailed, with light, shadow and real materials. Simple shapes with even outlines look cheap. Show a first picture early.
 - Text is always easy to read. Nothing important lies on a busy picture.
@@ -181,7 +182,7 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 9. Read every page like somebody who has never heard of the subject. Watch every film with sound. No tool can do that for you.
 10. Open a pull request. When Raunak has said yes, merge it and look at the live site once more.
 
-**Its place on the home page:** the courses stand in the best order to learn them, one after the other. A new course goes where everything it needs has already been learned, in `js/courses.js`. The order now: Python basics; Python, part 2; SQL; machine learning; Transformer; APIs and MCP; Python & TypeScript; RAG; AI agents; context engineering; LangChain & LangGraph; evals; the cloud.
+**Its place on the home page:** the courses stand in the best order to learn them, one after the other. A new course goes where everything it needs has already been learned, in `js/courses.js`. The order now: Python basics; Python, part 2; SQL; machine learning; Transformer; APIs and MCP; Python & TypeScript; RAG; AI agents; context engineering; LangChain & LangGraph; evals; build and ship an AI app; the cloud.
 
 ## 10. Working together
 

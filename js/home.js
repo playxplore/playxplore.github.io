@@ -47,7 +47,7 @@ export async function lively() {
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
   try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
   // the course pages wait in the background, so that they are there at once
-  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js', './rail/line.js', './agents/route.js', './evals/track.js', './python/way.js', './python2/well.js']) import(f).catch(() => {}); });
+  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js', './rail/line.js', './agents/route.js', './evals/track.js', './python/way.js', './python2/well.js', ...(shown().some((c) => c.hangar) ? ['./ship/hangar.js'] : [])]) import(f).catch(() => {}); });
 }
 // Called before the page changes. From a course back to the selection, the drawing takes over, and says when the page may change. In a station it is put away
 export function passage(from, to, deep) {
@@ -83,6 +83,7 @@ async function path(c, crumbs) {
   if (c.snake) return (await import('./python/way.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.well) return (await import('./python2/well.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.dock) return (await import('./cloud/dock.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.hangar) return (await import('./ship/hangar.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   let at = 0; const boss = bossOf(c);

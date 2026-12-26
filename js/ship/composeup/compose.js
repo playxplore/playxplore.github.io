@@ -1,0 +1,30 @@
+// A small copy of "docker compose up": it reads a compose.yaml, starts the services on a clock, and lets them find each other by name, or not
+const value = (t) => { t = t.trim(); if (/^\[.*\]$/.test(t)) return t.slice(1, -1).split(',').map((x) => value(x)).filter((x) => x !== ''); return t.replace(/^(["'])(.*)\1$/, '$2'); };
+// the part of YAML that such a file needs: maps, lists and texts, by indentation
+export function yaml(text) {
+  const rows = text.split('\n').map((t, i) => ({ n: i + 1, deep: t.search(/\S/), t: t.replace(/\s+#.*$/, '').trim() })).filter((r) => r.t && !r.t.startsWith('#')), oops = (n, says) => { throw Object.assign(new Error(says), { line: n }); }; let at = 0;
+  const node = (deep) => {
+    const list = rows[at].t.startsWith('- '), out = list ? [] : {};
+    while (at < rows.length && rows[at].deep >= deep) {
+      const r = rows[at]; if (r.deep > deep) oops(r.n, `yaml: line ${r.n}: mapping values are not allowed in this context`); if (r.t.startsWith('- ') !== list) oops(r.n, `yaml: line ${r.n}: did not find expected ${list ? "'-' indicator" : 'key'}`);
+      if (list) { const x = r.t.slice(2); if (/^[\w.-]+:(\s|$)/.test(x)) { r.deep += 2; r.t = x; out.push(node(r.deep)); } else { out.push(value(x)); at++; } continue; } const m = r.t.match(/^([\w.-]+):(?:\s+(.*))?$/); if (!m) oops(r.n, `yaml: line ${r.n}: could not find expected ':'`); if (m[1] in out) oops(r.n, `yaml: line ${r.n}: mapping key "${m[1]}" already defined`); at++;
+      if (m[2] !== undefined && m[2] !== '') out[m[1]] = value(m[2]); else if (at < rows.length && (rows[at].deep > deep || (rows[at].deep === deep && rows[at].t.startsWith('- ')))) out[m[1]] = node(rows[at].deep); else out[m[1]] = null;
+    } return out;
+  };
+  return rows.length ? node(rows[0].deep) : {};
+}
+const env = (s) => (Array.isArray(s?.environment) ? Object.fromEntries(s.environment.map((x) => { const [k, ...v] = x.split('='); return [k, v.join('=')]; })) : s?.environment || {});
+// disk: what the named volumes keep, from one start to the next. Returns { error, line } or { events: [[second, service, text, state]], up: {service: true}, open: port outside or null, db }
+export function up(text, disk = {}) {
+  let file; try { file = yaml(text); } catch (e) { return { error: e.message, line: e.line }; } const all = file.services; if (!all || typeof all !== 'object') return { error: 'no service selected: the file needs "services:"', line: 1 };
+  const names = Object.keys(all); for (const n of names) { const s = all[n]; if (!s || (!s.image && !s.build)) return { error: `service "${n}" has neither an image nor a build context specified: invalid compose project` }; const d = s.depends_on, on = Array.isArray(d) ? d : Object.keys(d || {}); for (const x of on) if (!names.includes(x)) return { error: `service "${n}" depends on undefined service "${x}": invalid compose project` }; for (const v of s.volumes || []) { const [name] = v.split(':'); if (!/[./]/.test(name[0]) && !(file.volumes && name in file.volumes)) return { error: `service "${n}" refers to undefined volume ${name}: invalid compose project` }; } }
+  const isDb = (n) => /^postgres/.test(all[n]?.image || ''), events = [], begins = {}, ready = {}, dead = {}, db = names.find(isDb), pass = db && env(all[db]).POSTGRES_PASSWORD, keeps = db && (all[db].volumes || []).map((v) => v.split(':')).find(([, p]) => p === '/var/lib/postgresql/data')?.[0];
+  if (db && !pass) { dead[db] = 1; events.push([0.4, db, 'Error: Database is uninitialized and superuser password is not specified.', 'no']); }
+  const order = (n, seen = []) => { if (n in begins) return begins[n]; if (seen.includes(n)) return 0; const d = all[n].depends_on, list = Array.isArray(d) ? d.map((x) => [x, 'service_started']) : Object.entries(d || {}).map(([k, v]) => [k, v?.condition || 'service_started']); let t = 0; for (const [x, c] of list) { const b = order(x, [...seen, n]); if (dead[x] || b === null) return (begins[n] = null); if (c === 'service_healthy') { if (!all[x].healthcheck) { events.push([b + 0.3, n, `dependency failed to start: container ${x} has no healthcheck configured`, 'no']); return (begins[n] = null); } t = Math.max(t, ready[x] + 0.6); } else t = Math.max(t, b + 0.3); } begins[n] = t; ready[n] = t + (isDb(n) ? 3.2 : /^redis/.test(all[n].image || '') ? 0.4 : 0.9); return t; };
+  for (const n of names) order(n);
+  for (const n of names) { const t = begins[n]; if (t === null || dead[n]) continue; events.push([t, n, 'started', '']); if (isDb(n)) { events.push([ready[n], n, 'database system is ready to accept connections', 'yes']); continue; } if (/^redis/.test(all[n].image || '')) { events.push([ready[n], n, 'Ready to accept connections', 'yes']); continue; }
+    const bad = (says) => { dead[n] = 1; events.push([t + 0.7, n, says, 'no']); }, url = env(all[n]).DATABASE_URL; if (!url) { bad("KeyError: 'DATABASE_URL'"); continue; } const m = url.match(/^postgresql:\/\/([^:]+):([^@]*)@([^:/]+):?(\d*)\/(\w+)/); if (!m) { bad('could not parse the DATABASE_URL'); continue; } const [, , pw, host, port] = m;
+    if (host === 'localhost' || host === '127.0.0.1') bad(`connection to "${host}", port ${port || 5432} failed: Connection refused`); else if (!names.includes(host)) bad(`could not translate host name "${host}" to address: Name or service not known`); else if (!isDb(host) || begins[host] === null || dead[host] || ready[host] > t + 0.7 || (port && port !== '5432')) bad(`connection to "${host}", port ${port || 5432} failed: Connection refused`); else if (pw !== pass) bad(`FATAL: password authentication failed for user "${m[1]}"`); else events.push([ready[n], n, 'Application startup complete.', 'yes']); }
+  events.sort((a, b) => a[0] - b[0]); const app = names.find((n) => all[n].build), out = app && (all[app].ports || []).map(String).find((p) => p.split(':').at(-1) === '8000'), open = app && !dead[app] && begins[app] !== null && out?.includes(':') ? out.split(':').at(-2) : null;
+  return { events, up: Object.fromEntries(names.map((n) => [n, !dead[n] && begins[n] !== null])), open, keeps, chats: (keeps && disk[keeps]) || [], file };
+}

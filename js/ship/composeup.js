@@ -1,0 +1,3 @@
+export const ready = true;
+export const opening = true;
+export const build = async (root) => (await import('./composeup/page.js')).build(root);

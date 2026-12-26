@@ -53,6 +53,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/` | The course "Python basics", for people who have never programmed, in a red desert with a real python. `stations.js` is its plan, `way.js` the course page (one long python between the stones), `kit.js` what every level is made of, and `desk.js` the place where visitors write and run programs. `snake.js` and `gl.js` draw the python, `stage.js` puts it into the desert, `threads.js` ties names to values. A browser without WebGL shows coloured fields instead of the python |
 | `js/python/py.js`, `vendor/pyodide/` | Real Python 3.14 for this course (Pyodide), in the visitor's browser. `worker.js` keeps it in a thread of its own, so a program that never ends can't freeze the page. `runner.js` watches every line and hands back Python's own error messages |
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
+| `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
+| `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
 | `js/python2/` | The course "Python, part 2", for people who know the basics, in an old Indian stepwell. `stations.js` is its plan, `well.js` the course page (the way down the stairs, one lamp for each level), `kit.js` what every level is made of, and `places.js` says where things stand in the pictures. The programs run in the same real Python as in part 1 |
 | `js/python2/boss/` | Its final boss: the log of a made-up web shop that stopped at 12:07. `log.js` writes the log, `rooms.js` has the six steps |
@@ -229,6 +231,8 @@ The films of "Python, part 2" (`python2-…`) are made in the same way, with `SE
 `scenes.js`, `data.js`, `functions.js`, `classes.js` and `projects.js` say what happens in each film.
 
 The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in the same way, with `SET=cloud` and `films/render.mjs cloud`. The scenes are in `films/cloud/`, one file for each part of the course, and `kit.js` there has the crane, the servers, the signs and the cables.
+
+The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
 
 ## Work together
 

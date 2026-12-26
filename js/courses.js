@@ -13,6 +13,7 @@ import { STATIONS as CONTEXT } from './context/stations.js';
 import { STATIONS as SNAKE } from './python/stations.js';
 import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
+import { STATIONS as SHIP } from './ship/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -168,6 +169,18 @@ export const COURSES = [
     sections: [['Find the mistakes', 4], ['Build a test', 4], ['Test every change', 4], ['Fast, cheap, good', 3], ['After the release', 3]],
     stations: RING,
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
+  },
+  {
+    id: 'ship', clear: true, css: 'css/ship.css', hangar: true, hidden: 'here',      // hangar: its course page is js/ship/hangar.js. hidden: until Raunak says yes ('here': your own computer shows it)
+    name: 'How to build and ship an AI app',
+    line: 'Build one complete app and put it online.',
+    time: 385,
+    question: 'How does an AI app get to its users?',
+    intro: 'Build one complete AI app: a chat page, a backend, a database, a login, and answers from your own documents. Then put it online and keep it running.',
+    folder: 'ship',
+    sections: [['Plan and prepare', 3], ['Build the app', 5], ['Data and users', 6], ['Make it solid', 4], ['Ship it', 6]],
+    stations: SHIP,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Launch day: thousands of visitors come, and things go wrong one after the other. Keep the app online.', owner: 'Ghanshyam', games: ['Launch day'], key: 'ship-boss', won: 'shiptalk-boss' },
   },
   {
     id: 'cloud', clear: true, css: 'css/cloud.css', dock: true, hidden: 'here',      // dock: its course page is js/cloud/dock.js. hidden: until Raunak says yes ('here': your own computer shows it)

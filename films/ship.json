@@ -1,0 +1,861 @@
+{
+ "appshape": {
+  "n": 1,
+  "title": "The parts of an AI app",
+  "terms": [
+   [
+    "Frontend",
+    0,
+    0
+   ],
+   [
+    "Backend",
+    0,
+    0
+   ],
+   [
+    "Database",
+    0,
+    0
+   ],
+   [
+    "Model",
+    0,
+    0
+   ],
+   [
+    "API key",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Somebody types a question. What has to happen before the answer is there?",
+   "The page in the browser is the frontend. It shows things, but it can’t keep a secret.",
+   "So it sends the question to the backend, your own program on a server.",
+   "The backend checks who’s asking, and loads the conversation from the database.",
+   "Then it calls the model. Only here, the API key is needed.",
+   "The backend saves the answer, and the page shows it.",
+   "Four parts. And the key never leaves the backend."
+  ]
+ },
+ "gitflow": {
+  "n": 2,
+  "title": "Git and GitHub",
+  "terms": [
+   [
+    "Commit",
+    0,
+    0
+   ],
+   [
+    "Staging area",
+    0,
+    0
+   ],
+   [
+    "Branch",
+    0,
+    0
+   ],
+   [
+    "Pull request",
+    0,
+    0
+   ],
+   [
+    "Merge conflict",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "With Git, you save the state of your project as a commit.",
+   "You choose the files first. They go into the staging area, and then into the commit.",
+   "For something new, you open a branch. The main branch stays as it is.",
+   "Meanwhile, somebody else changes main. Nobody has to wait.",
+   "When you’re done, you open a pull request on GitHub. A colleague reads it, and the tests run.",
+   "If both of you changed the same line, that’s a merge conflict. You decide which text is right.",
+   "After that, your branch is merged into main."
+  ]
+ },
+ "envsettings": {
+  "n": 3,
+  "title": "Settings and secrets",
+  "terms": [
+   [
+    "Environment variable",
+    0,
+    0
+   ],
+   [
+    ".env",
+    0,
+    0
+   ],
+   [
+    "Secret",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "The same app runs on your laptop, in a test, and on a server.",
+   "Each one needs another database, and another API key.",
+   "If they stand in the code, you have to change it every time. And everybody who sees the code sees the secret.",
+   "So the code only asks for a name. The value comes from an environment variable.",
+   "On your laptop, a file called dot env holds the values. Git ignores it.",
+   "On the server, they come from the hosting.",
+   "One code, three computers, and no secret in Git."
+  ]
+ },
+ "firstroute": {
+  "n": 4,
+  "title": "FastAPI: your first endpoint",
+  "terms": [
+   [
+    "Request",
+    0,
+    3.4
+   ],
+   [
+    "Method",
+    1,
+    1
+   ],
+   [
+    "Path",
+    1,
+    2.6
+   ],
+   [
+    "Decorator",
+    2,
+    1
+   ],
+   [
+    "Endpoint",
+    3,
+    0.6
+   ],
+   [
+    "JSON",
+    3,
+    3.6
+   ],
+   [
+    "Path parameter",
+    4,
+    1.6
+   ],
+   [
+    "Type hint",
+    4,
+    3
+   ],
+   [
+    "422",
+    5,
+    2.4
+   ],
+   [
+    "/docs",
+    6,
+    0.6
+   ]
+  ],
+  "lines": [
+   "A chat page wants to know whether your server is running. So it sends a request.",
+   "Every request has a method, such as GET, and a path, such as slash health.",
+   "In FastAPI, a decorator connects the two with a Python function.",
+   "That's an endpoint. The function runs, and its dictionary goes back as JSON.",
+   "A path can also have a gap, a path parameter. The type hint says that only a whole number fits.",
+   "If somebody sends a word, FastAPI answers with status four twenty-two, and your function never runs.",
+   "And FastAPI writes the documentation itself, out of your code."
+  ]
+ },
+ "bodymodels": {
+  "n": 5,
+  "title": "Request and response models",
+  "terms": [
+   [
+    "Pydantic model",
+    0,
+    0
+   ],
+   [
+    "Request model",
+    0,
+    0
+   ],
+   [
+    "422",
+    0,
+    0
+   ],
+   [
+    "Response model",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "A request brings JSON. But is it what your function needs?",
+   "A Pydantic model describes it: which fields there are, their types, and their limits.",
+   "FastAPI checks every request against this request model, before your function runs.",
+   "This one is empty, so it breaks a limit. The answer is four twenty-two, with the reason.",
+   "This one fits, and your function gets a finished object.",
+   "On the way out, a response model decides which fields may leave.",
+   "So the password hash stays on the server."
+  ]
+ },
+ "askmodel": {
+  "n": 6,
+  "title": "Calling the model",
+  "terms": [
+   [
+    "Provider",
+    0,
+    0
+   ],
+   [
+    "Timeout",
+    0,
+    0
+   ],
+   [
+    "Retry",
+    0,
+    0
+   ],
+   [
+    "Fallback",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Your app asks a model at a provider. And sometimes, the provider is slow, or says no.",
+   "So all of it goes through one function of your own.",
+   "First, it has a timeout. When the time is up, it stops waiting.",
+   "If the error can pass, it tries again. That’s a retry, and each pause is longer than the last.",
+   "If that doesn’t help, there’s a fallback. A second model answers.",
+   "The rest of your app notices nothing. It only knows this one function."
+  ]
+ },
+ "livestream": {
+  "n": 7,
+  "title": "Streaming the answer",
+  "terms": [
+   [
+    "Streaming",
+    0,
+    0
+   ],
+   [
+    "Event",
+    0,
+    0
+   ],
+   [
+    "Buffer",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "A long answer takes ten seconds. If the page stays empty, that feels like forever.",
+   "But the model writes it piece by piece. So pass on every piece at once. That’s streaming.",
+   "The response stays open, and each piece is an event: a line that begins with data, and an empty line.",
+   "On the way, the pieces can be cut anywhere. So the page collects them in a buffer.",
+   "Only when an event is complete, it goes into the answer.",
+   "A last event says that the answer is finished.",
+   "It takes just as long, but you can start reading at once."
+  ]
+ },
+ "chatpage": {
+  "n": 8,
+  "title": "The chat page",
+  "terms": [
+   [
+    "State",
+    0,
+    0
+   ],
+   [
+    "Empty",
+    0,
+    0
+   ],
+   [
+    "Waiting",
+    0,
+    0
+   ],
+   [
+    "Streaming",
+    0,
+    0
+   ],
+   [
+    "Stopped",
+    0,
+    0
+   ],
+   [
+    "Failed",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "A chat page is always in exactly one state.",
+   "At first it’s empty, and shows what you could ask.",
+   "After a question, it’s waiting. Then the answer arrives, and it’s streaming.",
+   "Now there’s a stop button. What’s already there stays.",
+   "And if the connection breaks, the state is failed. The question is still there, with a button to try again.",
+   "One value holds the state, so the page never shows two things at once.",
+   "And the text of the model is shown as text, never as code."
+  ]
+ },
+ "savechat": {
+  "n": 9,
+  "title": "Saving conversations",
+  "terms": [
+   [
+    "Database",
+    0,
+    0
+   ],
+   [
+    "Table",
+    0,
+    0
+   ],
+   [
+    "Row",
+    0,
+    0
+   ],
+   [
+    "Role",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "A model remembers nothing. It only sees what you send with the question.",
+   "So your app saves the conversation in a database.",
+   "Each message becomes a row in a table, with the number of its chat and its role: user or assistant.",
+   "When the next question comes, the app loads the newest messages of this chat.",
+   "It sends them to the model, together with the question.",
+   "Now the model knows what the little word it means.",
+   "And after a restart, everything is still there."
+  ]
+ },
+ "migrations": {
+  "n": 10,
+  "title": "Database migrations",
+  "terms": [
+   [
+    "Migration",
+    0,
+    0
+   ],
+   [
+    "Version",
+    0,
+    0
+   ],
+   [
+    "Column",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Your app is running, and its table is full of data. Now you need a new column.",
+   "You don’t change it by hand. You write a migration, a small program for one step.",
+   "The migrations have numbers, and the database remembers the last one. So it only runs what’s missing.",
+   "For a while, the old and the new version of the app run side by side. The table has to fit both.",
+   "So first, add the column, and let it be empty.",
+   "Then fill it, and switch the app over.",
+   "Only at the end, remove the old column. No row is lost."
+  ]
+ },
+ "signin": {
+  "n": 11,
+  "title": "Login",
+  "terms": [
+   [
+    "Hash",
+    0,
+    0
+   ],
+   [
+    "Salt",
+    0,
+    0
+   ],
+   [
+    "Cookie",
+    0,
+    0
+   ],
+   [
+    "Session token",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "How does an app know that it’s you?",
+   "When you sign up, it doesn’t save your password. It saves a hash, and nobody can turn that back.",
+   "Each user also gets a random salt. So the same password gives two different hashes.",
+   "When you log in, the app makes the hash again, and compares the two.",
+   "If they match, your browser gets a cookie with a random session token.",
+   "It comes along with every request, so the server knows who’s asking.",
+   "And the hash is slow on purpose. That makes guessing very expensive."
+  ]
+ },
+ "whosedata": {
+  "n": 12,
+  "title": "Who may see what?",
+  "terms": [
+   [
+    "Authorization",
+    0,
+    0
+   ],
+   [
+    "Owner",
+    0,
+    0
+   ],
+   [
+    "Session",
+    0,
+    0
+   ],
+   [
+    "404",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "You’re logged in, and you open your chat, number seven.",
+   "Now you change the number in the address to eight. That’s somebody else’s chat.",
+   "The login only says who you are. Whether you may see this chat is a second question: authorization.",
+   "Without this check, you’d read a stranger’s messages.",
+   "So the query asks for two things: the number, and the owner.",
+   "The owner comes from the session, never from the request.",
+   "Nothing is found. The answer is four oh four, as if the chat didn’t exist."
+  ]
+ },
+ "uploadjobs": {
+  "n": 13,
+  "title": "Uploads and background jobs",
+  "terms": [
+   [
+    "Queue",
+    0,
+    0
+   ],
+   [
+    "Job",
+    0,
+    0
+   ],
+   [
+    "202",
+    0,
+    0
+   ],
+   [
+    "Worker",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Somebody uploads a document with three hundred pages. Reading it takes a minute.",
+   "If the request waits for that, the page stands still.",
+   "So the server only saves the file, and puts a job into a queue.",
+   "It answers at once, with status two oh two: accepted.",
+   "A worker takes one job after the other, in the background.",
+   "The page asks from time to time how far it is.",
+   "If many files come, the queue gets longer. But the app stays quick."
+  ]
+ },
+ "owndocs": {
+  "n": 14,
+  "title": "Answers from your documents",
+  "terms": [
+   [
+    "Chunk",
+    0,
+    0
+   ],
+   [
+    "Embedding",
+    0,
+    0
+   ],
+   [
+    "Owner",
+    0,
+    0
+   ],
+   [
+    "Source",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "The assistant should answer from your own documents.",
+   "Each file is cut into chunks. Each chunk gets an embedding, a list of numbers for its meaning.",
+   "They’re saved in the database, together with their owner.",
+   "The question becomes an embedding, too. The search finds the nearest chunks.",
+   "But only among those that belong to this user.",
+   "The model gets these chunks and the question, and answers with the source.",
+   "If nothing fits, it says so."
+  ]
+ },
+ "spendcap": {
+  "n": 15,
+  "title": "Limits and costs for each user",
+  "terms": [
+   [
+    "Token",
+    0,
+    0
+   ],
+   [
+    "Rate limit",
+    0,
+    0
+   ],
+   [
+    "Quota",
+    0,
+    0
+   ],
+   [
+    "Budget",
+    0,
+    0
+   ],
+   [
+    "429",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Every answer costs money, because the provider counts tokens.",
+   "One user with a small script can send ten thousand questions in a night.",
+   "So there are limits. A rate limit per minute, a quota for each user and day, and a budget for the whole app.",
+   "Before the model is asked, the app reserves the tokens.",
+   "Afterwards, it gives back what wasn’t used.",
+   "If a limit is reached, the answer is four twenty-nine, and it says when to come back.",
+   "The model isn’t even asked. And the other users notice nothing."
+  ]
+ },
+ "answercache": {
+  "n": 16,
+  "title": "Caching",
+  "terms": [
+   [
+    "Cache",
+    0,
+    0
+   ],
+   [
+    "Key",
+    0,
+    0
+   ],
+   [
+    "Version",
+    0,
+    0
+   ],
+   [
+    "TTL",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Twenty people ask the same question: when do you open?",
+   "The first time, the model writes the answer. That takes time, and costs money.",
+   "The app keeps it in a cache. The next one gets it at once, for free.",
+   "The key says what the answer depends on: the question, the prompt, the model, and the version of the data.",
+   "If the opening hours change, the version changes, too. The old entry no longer fits.",
+   "An answer from your own data needs your user in the key. Otherwise, somebody else could get it.",
+   "And after some time, every entry goes away. That’s the time to live."
+  ]
+ },
+ "apptests": {
+  "n": 17,
+  "title": "Testing an AI app",
+  "terms": [
+   [
+    "Test",
+    0,
+    0
+   ],
+   [
+    "assert",
+    0,
+    0
+   ],
+   [
+    "Fake model",
+    0,
+    0
+   ],
+   [
+    "Eval",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "You change one line. Does the rest of your app still work?",
+   "A test finds out. It sends a request, and checks the answer with assert.",
+   "But a real model is slow, costs money, and answers differently each time.",
+   "So the test puts a fake model in its place. It always says the same.",
+   "Now all the tests run in seconds, with every change.",
+   "How good the real answers are is another question. For that, there’s an eval.",
+   "It asks the real model many questions, and counts the good answers."
+  ]
+ },
+ "requestlog": {
+  "n": 18,
+  "title": "Logs and traces",
+  "terms": [
+   [
+    "Log",
+    0,
+    0
+   ],
+   [
+    "Request ID",
+    0,
+    0
+   ],
+   [
+    "Trace",
+    0,
+    0
+   ],
+   [
+    "Span",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "A user writes: at ten past two, it was slow. What happened?",
+   "Your app writes a log, line after line. But many requests are mixed up in it.",
+   "So each request gets a request ID, and every line carries it.",
+   "Now you can pick out the lines of this one request.",
+   "Drawn over time, they’re a trace. Each step is a span.",
+   "Here, the search took most of the time, not the model.",
+   "Write down times, tokens and costs. But never passwords, keys, or private texts."
+  ]
+ },
+ "dockerfile": {
+  "n": 19,
+  "title": "The Dockerfile",
+  "terms": [
+   [
+    "Image",
+    0,
+    0
+   ],
+   [
+    "Dockerfile",
+    0,
+    0
+   ],
+   [
+    "Layer",
+    0,
+    0
+   ],
+   [
+    "Cache",
+    0,
+    0
+   ],
+   [
+    "Container",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "On your laptop, the app runs. On the server, the right Python is missing.",
+   "Docker packs everything together: Linux, Python, the packages, and your code. That’s an image.",
+   "A Dockerfile says how it’s built. Each step becomes a layer.",
+   "If you change only your code, the layers before it come from the cache.",
+   "So the packages come first, and your code comes last.",
+   "A running image is called a container. It gets its key when it starts, not before.",
+   "And it runs the same everywhere."
+  ]
+ },
+ "composeup": {
+  "n": 20,
+  "title": "Docker Compose",
+  "terms": [
+   [
+    "Docker Compose",
+    0,
+    0
+   ],
+   [
+    "Service",
+    0,
+    0
+   ],
+   [
+    "Health check",
+    0,
+    0
+   ],
+   [
+    "Volume",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Your app needs a database, a queue, and a worker. That’s four containers.",
+   "Docker Compose describes all of them in one file.",
+   "Each one is a service with a name. In their network, the name is the address.",
+   "So the app finds the database under its name, not at localhost.",
+   "A health check tells when the database is ready. Only then, the app starts.",
+   "The data lies in a volume. It’s still there when the container is gone.",
+   "And one command starts everything."
+  ]
+ },
+ "shipline": {
+  "n": 21,
+  "title": "The CI/CD pipeline",
+  "terms": [
+   [
+    "Pipeline",
+    0,
+    0
+   ],
+   [
+    "Runner",
+    0,
+    0
+   ],
+   [
+    "Tests",
+    0,
+    0
+   ],
+   [
+    "Image",
+    0,
+    0
+   ],
+   [
+    "Workflow",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Between your change and your users, there’s a lot to check. Nobody does that by hand every time.",
+   "A pipeline does it, for every change.",
+   "A fresh computer, the runner, gets your code.",
+   "It checks the style, runs the tests, and builds the image.",
+   "If one step fails, everything after it stops. Nothing goes online.",
+   "If all is green and the change is merged, the image goes online by itself.",
+   "The workflow stands in a file, right next to your code."
+  ]
+ },
+ "goonline": {
+  "n": 22,
+  "title": "Going online",
+  "terms": [
+   [
+    "Host",
+    0,
+    0
+   ],
+   [
+    "HTTPS",
+    0,
+    0
+   ],
+   [
+    "Load balancer",
+    0,
+    0
+   ],
+   [
+    "Instance",
+    0,
+    0
+   ],
+   [
+    "Health check",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Your image runs on your laptop. Now it moves to a host, a computer that’s always on.",
+   "It gets its own address, and a safe connection, HTTPS.",
+   "Two instances run behind a load balancer. It shares out the visitors.",
+   "Now version two comes. A new instance starts, and at first, it gets nobody.",
+   "As soon as its health check says two hundred, visitors come in.",
+   "The old one finishes its open answers, and stops. Then the next one is replaced.",
+   "The version has changed, and nobody has noticed."
+  ]
+ },
+ "safechange": {
+  "n": 23,
+  "title": "Changing prompts and models safely",
+  "terms": [
+   [
+    "Eval",
+    0,
+    0
+   ],
+   [
+    "Version",
+    0,
+    0
+   ],
+   [
+    "Canary",
+    0,
+    0
+   ],
+   [
+    "Feature flag",
+    0,
+    0
+   ]
+  ],
+  "lines": [
+   "Your new prompt asks for short answers, and three tries look fine. Is that enough?",
+   "An eval asks both versions the same sixteen questions, and counts the good answers.",
+   "With simple facts, they’re equal. But when an answer needs steps, the new one gets only one of five right.",
+   "So you repair it first. Every version gets a number.",
+   "When the numbers are good, a few users get it. That’s the canary.",
+   "If they’re fine, everybody gets it.",
+   "If not, a feature flag brings back the old version at once, without a new release."
+  ]
+ }
+}

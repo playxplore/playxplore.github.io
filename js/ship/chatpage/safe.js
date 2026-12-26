@@ -1,0 +1,13 @@
+// Shows text of a model in a closed box: an <iframe> with a sandbox. In there, bad text can really do its worst, and it can't get at this page. A link with a program inside gets "tapped" by us: browsers only run it for a real tap.
+import { h } from '../../lib/ui.js';
+// small versions of what libraries such as marked and DOMPurify do. Good enough for this page, not for a real app
+const LIB = `const esc=(t)=>t.replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const markdown=(t)=>t.split(/(\`[^\`]+\`)/).map((x,i)=>i%2?'<code>'+esc(x.slice(1,-1))+'</code>':x.replace(/\\*\\*(.+?)\\*\\*/g,'<b>$1</b>').replace(/\\[(.+?)\\]\\((\\S+)\\)/g,'<a href="$2">$1</a>')).join('');
+const sanitize=(html)=>{const d=new DOMParser().parseFromString(html,'text/html');const ok={B:[],I:[],CODE:[],P:[],BR:[],A:['href'],UL:[],LI:[]};for(const e of [...d.body.querySelectorAll('*')]){if(!(e.tagName in ok)){e.remove();continue}for(const a of [...e.attributes])if(!ok[e.tagName].includes(a.name)||!/^https?:/i.test(a.value))e.removeAttribute(a.name)}return d.body.innerHTML};`;
+export function sandbox(text, way) {
+  const id = Math.random().toString(36).slice(2), src = `<!doctype html><meta charset="utf-8"><style>body{margin:14px 16px;font:18px/1.5 system-ui,sans-serif;color:#241508;background:#f7ecd6}code{background:#241508;color:#ffe2b0;padding:1px 6px;border-radius:2px}.stolen{background:#a92f16;color:#fff;padding:8px 12px;margin:10px 0 0;font-weight:700;border-radius:2px}</style><div id="bubble"></div><script>const session='session=8f2c…';let stolen=false;window.steal=()=>{stolen=true;const d=document.createElement('p');d.className='stolen';d.textContent='This ran as code. It could now read what this page knows, for example '+session;document.body.append(d)};${LIB}
+const bubble=document.getElementById('bubble'),text=${JSON.stringify(text).replace(/</g, '\\u003c')};${way};
+setTimeout(()=>{const a=bubble.querySelector('a');if(a&&/^javascript:/i.test(a.getAttribute('href')||''))(0,eval)(a.getAttribute('href').slice(11));setTimeout(()=>parent.postMessage({id:'${id}',stolen,bold:!!bubble.querySelector('b'),code:!!bubble.querySelector('code'),text:bubble.textContent,tall:document.body.offsetHeight+28},'*'),250)},300)<\/script>`;
+  const el = h('iframe', { class: 'sh-frame', sandbox: 'allow-scripts', title: 'The answer, shown in a closed box', srcdoc: src }), result = new Promise((ok) => { const on = (e) => { if (e.data?.id !== id) return; removeEventListener('message', on); el.style.height = `${Math.min(320, e.data.tall + 4)}px`; ok(e.data); }; addEventListener('message', on); setTimeout(() => { removeEventListener('message', on); ok({ lost: true }); }, 6000); });
+  return { el, result };
+}
