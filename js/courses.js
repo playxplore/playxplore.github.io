@@ -81,7 +81,7 @@ export const COURSES = [
     // the course page shows the stations as a path in sections: [name, how many stations]
     sections: [['Words become numbers', 4], ['Inside the machine', 4], ['The answer, and how it was learned', 4]],
     stations: STATIONS,
-    boss: { id: 'boss', name: 'The final boss', teaches: 'Build a working Transformer from everything you learned.', key: 'boss', won: 'interview-boss' },
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Three rounds in space: tokens, attention and training.', key: 'boss', won: 'interview-boss' },
   },
   {
     id: 'apis', clear: true, time: 145, css: 'css/rail.css', rail: true,      // rail: its course page is js/rail/line.js
