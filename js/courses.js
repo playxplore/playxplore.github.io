@@ -14,6 +14,7 @@ import { STATIONS as SNAKE } from './python/stations.js';
 import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
 import { STATIONS as SHIP } from './ship/stations.js';
+import { STATIONS as RAIN } from './rain/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -69,6 +70,18 @@ export const COURSES = [
     sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'data', clear: true, css: 'css/rain.css', rain: true, hidden: true,      // rain: its course page is js/rain/street.js. hidden: it's still being built
+    name: 'Data collection & preparation',
+    line: 'Turn a messy pile into a clean table.',
+    time: 440,
+    question: 'Where does good data come from?',
+    intro: 'Find the right data, collect it, and turn a messy pile into a clean table that a model can learn from. You work with real pandas, right on the page.',
+    folder: 'rain',
+    sections: [['Plan and collect', 7], ['Store and look', 5], ['Clean', 6], ['Prepare for a model', 5], ['Labels, text and pictures', 6], ['Keep it running', 5]],
+    stations: RAIN,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'A flood of raw data hits the city. Slow down time, read each row, and let through only what’s right.', owner: 'Raunak', games: ['Clean the data while running'], key: 'data-boss', won: 'datatalk-boss' },
   },
   {
     id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station

@@ -83,6 +83,7 @@ async function path(c, crumbs) {
   if (c.snake) return (await import('./python/way.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.well) return (await import('./python2/well.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.dock) return (await import('./cloud/dock.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.rain) return (await import('./rain/street.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.hangar) return (await import('./ship/hangar.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });

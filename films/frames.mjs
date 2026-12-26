@@ -4,13 +4,13 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const BIN = process.env.CHROMIUM || `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1140/chrome-mac/Chromium.app/Contents/MacOS/Chromium`, opened = [];
+const WIN = process.platform === 'win32', BIN = process.env.CHROMIUM || (WIN ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1140/chrome-mac/Chromium.app/Contents/MacOS/Chromium`), opened = [];
 export const SITE = process.env.SITE || 'http://localhost:8771';
 // every worker has a browser of its own: tabs in one browser wait for each other. The old headless mode of Chromium 130, together with the graphics chip,
 // is about six times faster than the new one, and the pictures are the same
-const CHIP = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--disable-gpu'];
+const CHIP = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : WIN ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--disable-gpu'];
 async function browse() {
-  const dir = mkdtempSync(join(tmpdir(), 'film-')), browser = spawn(BIN, ['--headless=old', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', ...CHIP, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const dir = mkdtempSync(join(tmpdir(), 'film-')), browser = spawn(BIN, [WIN ? '--headless=new' : '--headless=old', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', ...CHIP, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   opened.push([browser, dir]);
   return new Promise((ok, no) => { let s = ''; setTimeout(() => no(new Error(`no browser: ${s}`)), 20000).unref(); browser.stderr.on('data', (d) => { s += d; const m = s.match(/ws:\/\/[^:]+:(\d+)/); if (m) ok(m[1]); }); });
 }

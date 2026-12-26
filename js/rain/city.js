@@ -8,7 +8,7 @@ const rnd = (() => { let s = 20261226; return (a = 1, b = 0) => { s = (s * 16807
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 function signs() {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), n = 96; c.width = 16 * n; c.height = 8 * n; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${n * 0.98}px Code, monospace`;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), n = 96; c.width = 16 * n; c.height = 8 * n; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${n * 0.98}px "Rain Mono", monospace`;
   for (let i = 0; i < 128; i++) { const x = (i % 16 + 0.5) * n, y = (Math.floor(i / 16) + 0.54) * n; g.save(); g.beginPath(); g.rect(x - n / 2, y - n * 0.54, n, n); g.clip(); g.translate(x, y); g.scale(1.42, 0.98); g.fillText(SIGNS[i % SIGNS.length], 0, 0); g.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; return t;
 }
@@ -22,7 +22,7 @@ vec3 ink(vec2 r,float k){return (mix(LOW,MID,smoothstep(.05,.75,r.x))*r.x*1.15+T
 vec3 haze(vec3 dir,vec3 away){float a=max(0.,dot(normalize(dir),normalize(away)));return vec3(.0008,.0065,.0035)+vec3(.02,.17,.075)*pow(a,60.)+vec3(.004,.040,.018)*pow(a,8.);}
 `;
 
-export function city(box, { width, height, dpr = 1, phone = false } = {}) {
+export function city(box, { width, height, dpr = 1, phone = false, light = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setClearColor(0x000201, 1); box.append(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(phone ? 47 : 35, width / height, 0.1, 260), wet = mirror(0), u = { atlas: { value: signs() }, time: { value: 40 }, away: { value: V(0.02, 0.055, -1) } };
   if (phone) { camera.position.set(-0.25, 1.62, 6.3); camera.lookAt(0.1, 1.92, 0); } else { camera.position.set(-0.2, 1.22, 6.1); camera.lookAt(-1.02, 1.42, 0); }
@@ -57,14 +57,14 @@ export function city(box, { width, height, dpr = 1, phone = false } = {}) {
   const sheet = (w, h, n, { mess = 0, size = 0.62, head = true } = {}) => {
     const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h; g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const rh = h / (n + 1), at = [0.035, 0.36, 0.60, 0.965]; g.textBaseline = 'middle';
     const put = (t, k, y, color, a = 1) => { g.globalAlpha = a; g.fillStyle = color; g.textAlign = k < 1 ? 'left' : 'right'; g.fillText(t, (k < 1 ? at[k] : [0, 0.47, 0.70, 0.965][k]) * w, y); };
-    rows(n).forEach((r, i) => { const y = (i + 1.5) * rh, far = mess ? Math.max(0, (mess - i) / mess) : 0; g.font = `600 ${rh * size}px Code, monospace`; r.forEach((t, k) => { const bad = mess && rnd() < far * 0.42; if (bad && far < 0.12 && i > 3) t = 'NaN'; else if (bad) t = [['LISBON ', 'krakow', 'Prto', '?'], ['21', '2091', '', 'NaN'], ['NaN', '12.5k', '-1', ''], ['1,200.-', '£ 380', 'call me', '1']][k][Math.floor(rnd(4))]; put(t, k, y + (bad ? rnd(rh * 0.3, -rh * 0.3) * far : 0), bad ? '#ff0' : '#0f0', 1); }); g.globalAlpha = 0.42; g.fillStyle = '#0f0'; g.fillRect(0.02 * w, (i + 2) * rh - 1.5, 0.96 * w, 3); });
-    if (head) { g.font = `700 ${rh * size}px Code, monospace`; HEAD.forEach((t, k) => put(t, k, rh * 0.5, '#0ff')); g.globalAlpha = 1; g.fillStyle = '#0ff'; g.fillRect(0.02 * w, rh - 4, 0.96 * w, 6); } g.globalAlpha = 1;
+    rows(n).forEach((r, i) => { const y = (i + 1.5) * rh, far = mess ? Math.max(0, (mess - i) / mess) : 0; g.font = `600 ${rh * size}px "Rain Mono", monospace`; r.forEach((t, k) => { const bad = mess && rnd() < far * 0.42; if (bad && far < 0.12 && i > 3) t = 'NaN'; else if (bad) t = [['LISBON ', 'krakow', 'Prto', '?'], ['21', '2091', '', 'NaN'], ['NaN', '12.5k', '-1', ''], ['1,200.-', '£ 380', 'call me', '1']][k][Math.floor(rnd(4))]; put(t, k, y + (bad ? rnd(rh * 0.3, -rh * 0.3) * far : 0), bad ? '#ff0' : '#0f0', 1); }); g.globalAlpha = 0.42; g.fillStyle = '#0f0'; g.fillRect(0.02 * w, (i + 2) * rh - 1.5, 0.96 * w, 3); });
+    if (head) { g.font = `700 ${rh * size}px "Rain Mono", monospace`; HEAD.forEach((t, k) => put(t, k, rh * 0.5, '#0ff')); g.globalAlpha = 1; g.fillStyle = '#0ff'; g.fillRect(0.02 * w, rh - 4, 0.96 * w, 6); } g.globalAlpha = 1;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
   };
   const tower = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 32), new THREE.ShaderMaterial({ uniforms: { ...u, map: { value: sheet(1024, 2048, 17, { size: 0.47 }) } }, vertexShader: 'varying vec2 v;varying vec3 w;void main(){v=uv;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec2 v;varying vec3 w;uniform sampler2D map;uniform vec3 away;${RAIN}void main(){vec3 t=texture2D(map,v).rgb;vec3 o=mix(MID,TOP,t.b)*t.g*1.5+vec3(.002,.03,.013);gl_FragColor=vec4(mix(o,haze(w-cameraPosition,away)*1.25,.22),1.);}` })); tower.position.set(0, 16, -92); scene.add(tower);
 
   /* ---------- the street: wet, and the rain becomes rows on it ---------- */
-  const N = 30, floorMap = sheet(2048, 4096, N, { mess: 20, size: 0.72, head: false }); wet.size(Math.round(width * dpr * 0.75), Math.round(height * dpr * 0.75));
+  const N = 30, floorMap = sheet(2048, 4096, N, { mess: 20, size: 0.72, head: false }); wet.size(Math.round(width * dpr * (light ? 0.42 : 0.75)), Math.round(height * dpr * (light ? 0.42 : 0.75)));
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 150).rotateX(-Math.PI / 2).translate(0, 0, -60), new THREE.ShaderMaterial({ uniforms: { ...u, map: { value: floorMap }, mir: { value: wet.texture }, mm: { value: wet.matrix }, lampAt: { value: V(0, 0, 0) }, lampTo: { value: V(0, 0, 1) } }, vertexShader: 'uniform mat4 mm;varying vec3 w;varying vec4 m;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;m=mm*p;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;varying vec4 m;uniform sampler2D map,mir;uniform vec3 away,lampAt,lampTo;${RAIN}
     void main(){float d=distance(w,cameraPosition),n=fb(w.xz*vec2(.55,.38)),fine=vn(w.xz*38.)*.6+vn(w.xz*91.)*.4,pud=smoothstep(.40,.62,n);vec2 bump=(vec2(vn(w.xz*7.),vn(w.xz*7.+31.))-.5)*mix(.030,.004,pud)+(vec2(vn(w.xz*45.),vn(w.xz*45.+9.))-.5)*mix(.016,.0,pud);
     vec2 q=m.xy/m.w+bump*vec2(1.,2.2)/max(1.,d*.22);float fres=mix(.16,1.,pow(1.-clamp((cameraPosition.y)/d,0.,1.),3.));vec3 re=vec3(0.);for(int i=0;i<5;i++)re+=texture2D(mir,q+vec2(0.,(float(i)-2.)*mix(.012,.0018,pud)),mix(3.2,.8,pud)).rgb;re/=5.;
@@ -113,9 +113,12 @@ export function city(box, { width, height, dpr = 1, phone = false } = {}) {
   bike.scale.setScalar(phone ? 1.2 : 1.34); bike.rotation.y = phone ? 0.42 : 0.36; bike.position.set(phone ? 0.12 : 0.40, 0, phone ? 0.4 : 0.70); scene.add(bike); bike.updateMatrixWorld(true);
   floor.material.uniforms.lampAt.value.copy(V(-0.51, 0, 0).applyMatrix4(bike.matrixWorld)); floor.material.uniforms.lampTo.value.copy(V(-1, 0, 0).transformDirection(bike.matrixWorld));
 
-  const shot = film(renderer, { samples: 4, exposure: 1.18, lens: { at: 5.0, wide: 0.10 } }); shot.look.edge.value = 0.95;
+  const shot = film(renderer, { samples: light ? 2 : 4, exposure: 1.18, lens: { at: 5.0, wide: 0.10 } }); shot.look.edge.value = 0.95;
   const w = Math.round(width * dpr), h = Math.round(height * dpr); renderer.setSize(w, h, false); renderer.domElement.style.cssText = `width:${width}px;height:${height}px;display:block`; shot.size(w, h);
   const draw = (t) => { u.time.value = 40 + t; wet.draw(renderer, scene, camera, [floor]); shot.draw(scene, camera, t); };
   const spot = (x, y, z) => { const p = V(x, y, z).applyMatrix4(bike.matrixWorld).project(camera); return [(p.x + 1) / 2 * width, (1 - p.y) / 2 * height]; };
-  return { draw, spot, renderer, scene, camera, u };
+  // for slow devices: one thing less each time, false when there's nothing left to save
+  const fewer = [() => { strip.instanceCount = Math.round(M * 0.5); }, () => { shot.size(Math.round(w * 0.7), Math.round(h * 0.7)); renderer.setSize(Math.round(w * 0.7), Math.round(h * 0.7), false); }, () => { wet.size(Math.round(w * 0.25), Math.round(h * 0.25)); }], less = () => { const f = fewer.shift(); f?.(); return !!f; };
+  const free = () => { scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); for (const t of [u.atlas.value, floorMap, tower.material.uniforms.map.value]) t.dispose(); wet.free(); shot.free(); renderer.dispose(); renderer.forceContextLoss?.(); renderer.domElement.remove(); };
+  return { draw, spot, less, free, renderer, scene, camera, u, bike };
 }

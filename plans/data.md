@@ -1,6 +1,6 @@
 # Plan: Data collection and preparation
 
-Name: **Data collection and preparation**. Status (26 December 2026): only this plan. Nothing is built.
+Name: **Data collection and preparation**. Status (26 December 2026): Raunak said yes to this plan and to the look. Built so far: the course page, and level 16, "Missing values", with its game and film. The course is hidden (`js/courses.js`).
 Theme, chosen by Raunak: **Matrix style**, so green code rain on black.
 
 ## Goal

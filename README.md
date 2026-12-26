@@ -55,6 +55,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
 | `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
 | `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
+| `js/rain/` | The course "Data collection and preparation", in a night city made of falling data. `stations.js` is its plan, `street.js` the course page, and `city.js` the moving city (three.js, no picture files). `kit.js` has what every level is made of, `wall.js` the wall of bikes. `lab.js`, `worker.js` and `lab.py.js` run real pandas in the visitor's browser (`vendor/pyodide/packages/`) |
+| `tools/make_bikes.py` | Makes the used bikes of this course, `data/rain/*.csv`. They're made up, so we know the truth behind every gap |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
 | `js/python2/` | The course "Python, part 2", for people who know the basics, in an old Indian stepwell. `stations.js` is its plan, `well.js` the course page (the way down the stairs, one lamp for each level), `kit.js` what every level is made of, and `places.js` says where things stand in the pictures. The programs run in the same real Python as in part 1 |
 | `js/python2/boss/` | Its final boss: the log of a made-up web shop that stopped at 12:07. `log.js` writes the log, `rooms.js` has the six steps |
@@ -233,6 +235,8 @@ The films of "Python, part 2" (`python2-…`) are made in the same way, with `SE
 The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in the same way, with `SET=cloud` and `films/render.mjs cloud`. The scenes are in `films/cloud/`, one file for each part of the course, and `kit.js` there has the crane, the servers, the signs and the cables.
 
 The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
+
+The films of "Data collection and preparation" (`rain-…`) are made in the same way, with `SET=rain` and `node films/render.mjs rain …`: `films/rain.json` has the words, `films/rain/kit.js` the code rain, tables and walls, and `films/rain/scenes.js` says what happens. On Windows, set `PYTHON=python`.
 
 ## Work together
 

@@ -1,0 +1,16 @@
+{
+ "missing": {
+  "n": 16,
+  "title": "Missing values",
+  "terms": [["Missing value", 0, 0], ["NaN", 0, 0], ["Missing completely at random", 0, 0], ["Missing at random", 0, 0], ["Missing not at random", 0, 0]],
+  "lines": [
+   "Somebody sells a used bike, but forgets to write down the kilometres.",
+   "That’s called a missing value. In pandas, you see NaN.",
+   "Before you repair it, ask why it’s missing.",
+   "Was it pure chance? Does it depend on another column, such as the type? Or on the value itself?",
+   "Then you decide. Leave the gap, drop the row, or fill it.",
+   "The usual mistake: every gap gets the average. It looks tidy, but the numbers are invented.",
+   "So find the reason first. And mark what you’ve filled in."
+  ]
+ }
+}
