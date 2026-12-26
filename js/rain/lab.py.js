@@ -59,7 +59,7 @@ def run(raw):
             if v is not None: display(v)
         for w in job.get('want') or []:
             try:
-                v = eval(w, space); r['want'].append(json.loads(v.to_json(orient='split', double_precision=6)) if isinstance(v, (pd.DataFrame, pd.Series)) else v.item() if isinstance(v, np.generic) else v if isinstance(v, (int, float, str, bool, list, dict)) else str(v))
+                v = eval(w, space); r['want'].append(None if v is None else json.loads(v.to_json(orient='split', double_precision=6)) if isinstance(v, (pd.DataFrame, pd.Series)) else v.item() if isinstance(v, np.generic) else v if isinstance(v, (int, float, str, bool, list, dict)) else str(v))
             except Exception: r['want'].append(None)
     except Halt as h: r['halt'] = h.args[0]
     except SystemExit: pass

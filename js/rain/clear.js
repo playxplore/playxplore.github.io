@@ -3,6 +3,90 @@ export const CLEAR = {
   theme: ['rain', 'code city', 'code rain'],      // the words of the story. They must not be needed in here: tools/check_course.mjs
   names: true, into: '.rn-intro',
   titles: ['What is it?', 'Why does it matter?', 'How do you deal with it?'],
+  //datawork
+  datawork: {
+    what: 'A **data set** is a table with a clear meaning that somebody can rely on. **Raw data** is what comes in: from several places, with mistakes, gaps and different spellings.',
+    why: 'A model or a report is only as good as its data. Most of the work in data projects goes into this way from raw to ready.',
+    how: 'The steps are nearly always the same: **collect, look, clean, prepare, check, document**. You write them as code, so you can repeat them.',
+    asked: [{ q: 'What do you do between raw data and a model?', a: ['I collect the data and keep the original. Then I look at real rows, types and gaps before I change anything. I clean types, units, spellings, duplicates and impossible values, prepare the columns for the model, check the result with rules, and document where it comes from.', 'In practice, I often go back a step, because looking at the cleaned data shows new problems. All steps are code in one pipeline, so I can run everything again when new data arrives or when I find a mistake.'], words: ['raw data', 'exploratory analysis', 'cleaning', 'pipeline', 'reproducible'] }],
+  },
+  //askfirst
+  askfirst: {
+    what: 'Before the data comes the question. It decides what **one row** stands for, what the **target** is, and which columns are allowed.',
+    why: 'The same events can become three different tables. If you begin without a question, you collect the wrong things, or build a model that nobody can use.',
+    how: 'Ask three things: which decision should get better? What is one row? What’s known **at the moment of the prediction**? Everything that comes later stays out.',
+    asked: [{ q: 'How do you start a data project?', a: ['With the decision that somebody wants to make, and what a better answer would be worth. Then I define what one row is, what the target is, and at which moment the prediction is needed.', 'For every column, I check if it’s already known at that moment. Columns that are only filled in later stay out, even if they look very useful in the old data. I also write down how we’ll measure success, before I look at any data.'], words: ['unit of observation', 'target', 'moment of prediction', 'leakage', 'success metric'] }],
+  },
+  //datasources
+  datasources: {
+    what: 'A **data source** is the place your data comes from: your own systems, open data, an API, a website, sensors, a survey, or a company that sells data.',
+    why: 'Each source shows only a part of the world, and has its own mistakes, price and rules. The choice decides what you can find out later.',
+    how: 'Compare sources by five things: does it **fit** the question, how good and complete is it, how **fresh**, what does it **cost**, and **may** you use it? Then test a small sample.',
+    asked: [{ q: 'How do you choose a data source?', a: ['I compare how well it fits the question, its quality and coverage, how fresh it is, its price including my own time, and whether I may use it. Rights come first, because everything else is worth nothing without them.', 'Our own data usually fits best, but it only shows our own customers. For the rest, I look for open data or an API before I think about scraping or buying. I always test a small sample, and I keep a column that says where each row comes from.'], words: ['first-party data', 'coverage', 'freshness', 'licence', 'sample'] }],
+  },
+  //sampling
+  sampling: {
+    what: 'A **sample** is the part of the world that you really look at. The **population** is what you want to talk about. **Selection bias** means that the sample differs from the population because of how it was chosen.',
+    why: 'You can hardly ever ask everybody. A small random sample gives a good answer. A huge sample from the wrong place gives a wrong one, and looks very sure.',
+    how: 'Choose at **random** from a complete list. If small groups matter, use a **stratified** sample: ask in each group, and weight the answers by the real size of the group.',
+    asked: [{ q: 'What is selection bias, and what can you do about it?', a: ['My sample differs from the group I want to talk about, because of the way it was collected. A survey among active users doesn’t hear the ones who left. More data of the same kind doesn’t help, it only makes me surer of a wrong result.', 'I first describe who’s missing. Then I collect in the missing groups, or I weight the answers so that each group counts as much as in reality. That only works for groups that are in the sample at all. If I can’t repair it, I say clearly whom the result speaks for.'], words: ['population', 'random sample', 'stratified sampling', 'weighting', 'non-response'] }],
+  },
+  //pullapi
+  pullapi: {
+    what: 'An **API** hands out data in pages. Collecting means asking for one page after the other, until there’s no next one. That’s called **pagination**.',
+    why: 'The API limits how often you may ask, connections break, and data changes while you read. A simple loop loses rows, or gets you blocked.',
+    how: 'Pause between requests, wait when you get **429**, save each raw answer and your position. Next time, fetch only what has changed, and **upsert** by the id.',
+    asked: [{ q: 'How do you collect a lot of data from an API?', a: ['Page by page, with a pause that keeps the rate limit. For errors that can pass, such as 429 or a lost connection, I wait and try again, a bit longer each time. I save every raw answer and the cursor, so I can go on after a break without starting again.', 'For updates, I only ask for what has changed since the last run, and write it with an upsert by the id. So I can run the job twice without doubling anything. At the end, I compare the number of rows with what the API says.'], words: ['pagination', 'rate limit', 'backoff', 'cursor', 'incremental', 'idempotent'] }],
+  },
+  //scraping
+  scraping: {
+    what: '**Web scraping** means that a program reads web pages and takes data out of their **HTML**, for example with **Beautiful Soup**.',
+    why: 'Some data only exists on web pages, without an API or a download. But pages are made for people: they change without telling you, and not everything is allowed.',
+    how: 'First check for an API, the terms and `robots.txt`. Then point at the parts with **CSS selectors**, go slowly, say who you are, and check the number of rows after each run.',
+    asked: [{ q: 'When would you scrape a website, and what do you look out for?', a: ['Only if there’s no API or export, and if I may do it. I read the terms and robots.txt. robots.txt is a request to crawlers, not a permission and not a lock. I go slowly, identify my program, and leave out personal data.', 'Technically, I use selectors that say what a part means, not where it stands. Pages change, and a selector that finds nothing isn’t an error. So I check the number of rows and the share of empty fields after every run, and stop with an alert if they look wrong.'], words: ['CSS selector', 'robots.txt', 'terms of use', 'rate', 'monitoring'] }],
+  },
+  //lawfuldata
+  lawfuldata: {
+    what: '**Personal data** is everything that says something about a certain person. A **licence** says what you may do with somebody else’s data.',
+    why: 'That you can read something doesn’t mean that you may use it. And a table without names can still show who somebody is.',
+    how: 'Take only what you need. For personal data, you need a **legal basis**, such as consent, a purpose, and a date for deleting it. For everything else, read the licence.',
+    asked: [{ q: 'What do you check before you use personal data?', a: ['First, whether I need it at all. Often the question can be answered without names or exact birthdays. If I need it, I check the purpose, the legal basis, for example consent or a contract, who may see it, and how long we keep it.', 'Removing the names isn’t enough. Postcode, birthday and sex together often point to one person. So I make columns coarser, check the size of the smallest group, and I don’t call data anonymous if it’s only pseudonymous. In doubt, I ask our data protection officer.'], words: ['legal basis', 'data minimisation', 'pseudonymous', 'k-anonymity', 'GDPR'] }],
+  },
+  //fileformats
+  fileformats: {
+    what: 'A file format says how a table is written to the disk. **CSV** is simple text, **JSON** can hold lists inside of rows, **Parquet** stores columns together with their types.',
+    why: 'The wrong format loses types, needs ten times the space, or makes every analysis slow. A postcode can lose its zero just by saving it.',
+    how: 'For exchange and small files: CSV. For nested data from an API: JSON. For large tables that you analyse often: Parquet. When you read a CSV file, tell pandas the **types**.',
+    asked: [{ q: 'CSV or Parquet: when do you use which?', a: ['CSV for small files and for exchange, because everything can open it. But it has no types, so I set them when reading, for example for postcodes, which would lose their leading zero.', 'Parquet for large tables that I analyse. It stores the values column by column, so a query only reads the columns it needs. It keeps the types and compresses well. The price: people can’t read it without a tool, and single rows are slow to change.'], words: ['schema', 'column-oriented', 'compression', 'dtype'] }],
+  },
+  //rawlayer
+  rawlayer: {
+    what: 'The **raw data** is kept exactly as it came. A program makes the **cleaned** data from it, and another one the tables that are **ready** to use.',
+    why: 'Your cleaning can be wrong. If the original is untouched, you repair the code and run it again. If you’ve written into the original, the truth is gone.',
+    how: 'Three separate places: raw, cleaned, ready. Every step reads from one place and writes to the next, so it’s **idempotent**. Raw files get the date in their name, and nobody may change them.',
+    asked: [{ q: 'Why do you keep the raw data?', a: ['Because my cleaning can be wrong, or somebody has a new question later. If the raw data is untouched, I repair the code and make everything again. I keep raw, cleaned and ready data apart, and every step is a program that can run twice without doing harm.', 'It costs storage, but that’s cheap compared with lost data. The exception is privacy: if somebody’s data has to be deleted, that counts for the raw data and the backups, too.'], words: ['immutable', 'layers', 'idempotent', 'reproducible', 'right to erasure'] }],
+  },
+  //explore
+  explore: {
+    what: '**Exploratory data analysis**, or EDA, means getting to know a data set: its rows, types, gaps, ranges and frequent values, before you change anything.',
+    why: 'You can only repair what you’ve seen. Most wrong results come from something that one look would have shown.',
+    how: 'Look at **random rows**, then `info()`, `isna().sum()`, `describe()` for numbers and `value_counts()` for words. Write down what’s strange, and ask somebody who knows the data.',
+    asked: [{ q: 'What’s the first thing you do with a new data set?', a: ['I look at some random rows, then at the number of rows, the types, the missing values, and the smallest, largest and most common values of each column. For categories, I count all values, for ids, I look for duplicates.', 'Then I draw the distributions and compare groups, for example the sources. I make a list of strange things and ask somebody who knows the subject. I don’t clean anything before that, because otherwise I repair things that I don’t understand.'], words: ['EDA', 'distribution', 'outliers', 'missing values', 'domain expert'] }],
+  },
+  //tidy
+  tidy: {
+    what: 'A table is **tidy** if one row is one observation, one column is one variable, and one cell is one value.',
+    why: 'Then filtering, grouping, drawing and training all work in the same way. In other shapes, every question needs its own trick.',
+    how: '`melt` turns columns into rows and makes a wide table **long**. `pivot` does the opposite. If two values stand in one cell, split them.',
+    asked: [{ q: 'What is tidy data?', a: ['Each variable is a column, each observation is a row, and each cell holds one value. A table with one column for each month isn’t tidy, because the month is a value. I make it long with melt, and then I can group by month.', 'It’s a shape for working, not for showing. For a report, a wide table is often easier to read, so I pivot it at the end. And for many models, I need one row for each observation anyway.'], words: ['variable', 'observation', 'long format', 'melt', 'pivot'] }],
+  },
+  //merging
+  merging: {
+    what: 'Combining means putting tables **below** each other (`concat`), or **beside** each other with the help of a **key** (`merge`, also called a join).',
+    why: 'Joins fail silently. If a key is there twice, rows multiply and sums get too high. If keys are written differently, rows disappear.',
+    how: 'Bring the key to one form, check that it’s **unique**, choose the join (`left` is the most common one), and compare the number of rows **before and after**. `validate` does it for you.',
+    asked: [{ q: 'What can go wrong when you join two data sets?', a: ['Two things. If the key isn’t unique on one side, rows multiply, and every sum is too high. If the keys are written differently, or have different types, rows find no partner and disappear in an inner join.', 'So I clean the key on both sides, check that it’s unique, and use validate in pandas. I count the rows before and after, and look at the ones without a partner, for example with indicator=True. A sudden rise of unmatched rows is also a good alarm in a pipeline.'], words: ['key', 'left join', 'one-to-many', 'validate', 'unmatched rows'] }],
+  },
   //missing
   missing: {
     what: 'A **missing value** is a field that should have a value, but is empty. pandas shows it as `NaN`, “not a number”.',

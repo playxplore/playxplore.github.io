@@ -19,7 +19,10 @@ const start = Promise.race([lost, (async () => {
   const [{ loadPyodide }, { LAB }] = await Promise.all([import(`${HOME}pyodide.mjs`), import('./lab.py.js'), import(`${HOME}pyodide.asm.mjs`)]);
   const py = await loadPyodide({ indexURL: HOME, lockFileContents: none, packageBaseUrl: HOME }), site = py.runPython('import site; site.getsitepackages()[0]');
   for (const f of await files) py.unpackArchive(f, 'wheel', { extractDir: site });
-  py.runPython(LAB); return py.globals.get('run');
+  py.runPython(LAB); const run = py.globals.get('run');
+  // Beautiful Soup is small, and only one level needs it. So it comes when somebody imports it
+  let soup = null; const extra = () => (soup ||= Promise.all(['beautifulsoup4-4.14.3-py3-none-any', 'soupsieve-2.8.3-py3-none-any', 'typing_extensions-4.15.0-py3-none-any'].map(async (w) => { const a = await load(`${HOME}packages/${w}.whl`); if (!a.ok) throw new Error(`${w}: ${a.status}`); py.unpackArchive(await a.arrayBuffer(), 'wheel', { extractDir: site }); })).catch((e) => { soup = null; throw e; }));
+  return async (job) => { if (/\bbs4\b/.test(job.code)) await extra(); return run(JSON.stringify(job)); };
 })()]);
 start.then(() => postMessage({ up: true }), (e) => postMessage({ down: String(e?.message || e) }));
-onmessage = async ({ data: { id, job } }) => { try { const run = await start; postMessage({ id, begun: true }); postMessage({ id, result: JSON.parse(run(JSON.stringify(job))) }); } catch (e) { postMessage({ id, broken: String(e?.message || e) }); } };
+onmessage = async ({ data: { id, job } }) => { try { const run = await start; postMessage({ id, begun: true }); postMessage({ id, result: JSON.parse(await run(job)) }); } catch (e) { postMessage({ id, broken: String(e?.message || e) }); } };

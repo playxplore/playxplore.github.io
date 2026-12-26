@@ -1,0 +1,1 @@
+{"rows": 1000000, "columns": 7, "mb": {"csv": 48.4, "json": 120.4, "parquet": 9.9}, "all": {"csv": 0.637, "json": 3.776, "parquet": 0.181}, "one": {"csv": 0.351, "json": 3.925, "parquet": 0.01}, "pandas": "2.3.3"}

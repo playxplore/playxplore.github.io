@@ -31,6 +31,7 @@ export function reasons() {
       const go = btn('Run the repair', () => mend(), 'go'); go.disabled = true;
       f.show(h('div', { class: 'rn-tools no-voice' }, h('span', { text: 'Sort by' }), sorts), w.el, h('div', { class: 'rn-tools' }, phone, h('small', { class: 'soft', text: 'or tap on a gap' })), heard, h('h3', { class: 'rn-sub', text: 'Your repair' }), h('div', { class: 'rn-cards no-voice' }, cards.map((c) => c.box)), code, h('div', { class: 'row' }, go));
 
+      f.solve(() => { if (s.key) { choose.value = s.key; key = s.key; } pick(s.why === 'chance' ? 'drop' : s.why === 'column' ? 'group' : 'mark'); mend(); });
       async function mend() {
         if (busy || !how) return; busy = true; go.disabled = true; const open = gaps.filter((b) => !b.told); f.say('pandas is working …');
         const r = await run(`import pandas as pd\nbikes = pd.read_csv("bikes.csv")\n${CODE[how](key)}`, { files: { 'bikes.csv': csv(s.list) }, want: ['bikes["id"].tolist()', '[None if x != x else x for x in bikes["km"]]', 'bikes["km"].mean()'] }); if (!w || !f.stage.isConnected) return; busy = false;
