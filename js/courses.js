@@ -141,7 +141,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole context for one long evening.', key: 'context-boss', won: 'finalrole-boss' },
   },
   {
-    id: 'python', clear: true, css: 'css/python.css', snake: true, hidden: true,      // snake: its course page is js/python/way.js. hidden: until it's finished
+    id: 'python', clear: true, css: 'css/python.css', snake: true,      // snake: its course page is js/python/way.js
     name: 'Python basics',
     line: 'Write your first programs.',
     time: 320,

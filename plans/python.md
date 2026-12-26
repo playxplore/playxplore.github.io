@@ -1,7 +1,7 @@
 # Plan: Python basics
 
 Status (25 December 2026): all 16 levels, the final boss, the poster and all 15 films are built, and the levels work with real Python in the browser.
-The course is hidden (`hidden: true` in `js/courses.js`) until Raunak has said yes. What was tested stands in [ROADMAP.md](../ROADMAP.md).
+The course is on the home page since 26 December 2026. What was tested stands in [ROADMAP.md](../ROADMAP.md).
 
 ## Goal
 
