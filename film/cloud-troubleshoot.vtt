@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.060 --> 00:00:03.560
+The page doesn't open.
+
+00:00:03.560 --> 00:00:05.539
+Don't guess, read the message.
+
+00:00:06.269 --> 00:00:08.542
+A timeout means that nobody answers.
+
+00:00:09.332 --> 00:00:10.632
+So look at the network:
+
+00:00:10.632 --> 00:00:12.238
+the route and the firewall.
+
+00:00:12.968 --> 00:00:17.218
+Refused means that the machine is there, but no program is listening.
+
+00:00:17.918 --> 00:00:21.150
+And with access denied, the role is missing a right.
+
+00:00:21.860 --> 00:00:24.760
+If the list is empty, look at the region first.
+
+00:00:25.500 --> 00:00:28.113
+Then change only one thing, and try again.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:05.033
+A virtual machine is a computer that you rent.
+
+00:00:05.783 --> 00:00:09.818
+One big server in the data center is divided into many of them.
+
+00:00:10.558 --> 00:00:14.598
+You choose an image with the operating system, a size, and a disk.
+
+00:00:15.338 --> 00:00:18.816
+After about a minute, it's running, and you pay by the second.
+
+00:00:19.526 --> 00:00:23.397
+With SSH, you open a terminal on it, from wherever you are.
+
+00:00:24.107 --> 00:00:26.957
+When you stop it, the machine costs nothing more.
+
+00:00:26.957 --> 00:00:28.269
+But its disk does.
+
+00:00:28.979 --> 00:00:31.412
+If you don't need it any more, delete both.

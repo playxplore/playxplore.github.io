@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:05.105
+In the cloud, everything is forbidden at the beginning.
+
+00:00:05.835 --> 00:00:07.805
+A policy opens one door:
+
+00:00:07.805 --> 00:00:09.640
+this action, on this resource.
+
+00:00:10.370 --> 00:00:12.550
+A star opens all doors at once.
+
+00:00:12.550 --> 00:00:14.179
+That's quick, and dangerous.
+
+00:00:14.939 --> 00:00:16.919
+So give only what the job needs.
+
+00:00:16.919 --> 00:00:18.591
+That's called least privilege.
+
+00:00:19.301 --> 00:00:21.880
+If somebody breaks in, they don't get far.
+
+00:00:22.580 --> 00:00:26.491
+And a rule that denies always wins, even if others allow it.
+
+00:00:27.191 --> 00:00:29.641
+Begin with nothing, and add what's missing.

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:04.650
+Your app tells you how it is, with numbers.
+
+00:00:04.650 --> 00:00:05.802
+Those are metrics.
+
+00:00:06.512 --> 00:00:09.595
+At ten past two, the answers suddenly get slow.
+
+00:00:10.315 --> 00:00:13.668
+An alert wakes you, but only if it lasts for some minutes.
+
+00:00:14.398 --> 00:00:17.348
+A trace shows where the time goes in one request.
+
+00:00:18.058 --> 00:00:19.308
+It's the database.
+
+00:00:19.308 --> 00:00:20.971
+And its logs tell you why.
+
+00:00:21.671 --> 00:00:24.758
+The audit log shows who changed something at that moment.
+
+00:00:25.528 --> 00:00:28.645
+Now you know what to repair, and it took you five minutes.

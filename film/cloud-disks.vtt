@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:04.498
+Block storage is a disk for one machine.
+
+00:00:05.228 --> 00:00:09.489
+A database can change small parts of it, thousands of times a second.
+
+00:00:10.259 --> 00:00:13.184
+File storage is a folder that many machines share.
+
+00:00:13.914 --> 00:00:16.496
+All of them see the same files at the same time.
+
+00:00:17.226 --> 00:00:20.171
+A snapshot is a copy of the disk at one moment.
+
+00:00:20.881 --> 00:00:24.102
+If the disk breaks, you make a new one from the snapshot.
+
+00:00:24.852 --> 00:00:27.127
+Then you lose hours, and not everything.

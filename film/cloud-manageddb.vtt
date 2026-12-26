@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:05.787
+In a managed database, the cloud makes backups and updates.
+
+00:00:06.517 --> 00:00:10.040
+A standby in another zone always has the same data.
+
+00:00:10.740 --> 00:00:14.290
+If the main database fails, the standby takes over.
+
+00:00:14.290 --> 00:00:15.461
+That's a failover.
+
+00:00:16.161 --> 00:00:18.331
+But it doesn't make anything faster.
+
+00:00:18.331 --> 00:00:19.495
+It only waits.
+
+00:00:20.225 --> 00:00:24.085
+A read replica answers questions, and may be a moment behind.
+
+00:00:24.795 --> 00:00:27.851
+If somebody deletes a table, it's gone in all three.
+
+00:00:28.591 --> 00:00:30.371
+Then only the backup helps.
+
+00:00:30.371 --> 00:00:32.402
+It goes back to one minute before.
