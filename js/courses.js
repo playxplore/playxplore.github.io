@@ -9,6 +9,7 @@ import { STATIONS as RAIL } from './rail/stations.js';
 import { STATIONS as ICE } from './agents/stations.js';
 import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
+import { STATIONS as CONTEXT } from './context/stations.js';
 import { STATIONS as SNAKE } from './python/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
@@ -126,6 +127,18 @@ export const COURSES = [
     sections: [['LangChain: ready-made parts', 6], ['LangGraph: your app as steps', 6], ['Save, wait and recover', 5], ['Bigger apps', 5]],
     stations: NEWS,
     boss: { id: 'boss', name: 'Build the whole app', teaches: 'Eight tasks, one for each big idea. Then the real LangGraph runs what you’ve built.', owner: 'Raunak', games: ['Eight tasks, and one night to solve them'], key: 'news-boss', won: 'presscard-boss' },
+  },
+  {
+    id: 'context', clear: true, time: 330, css: 'css/context.css', stage: true,      // stage: its course page is js/context/house.js
+    name: 'Context engineering',
+    line: 'Give AI what it needs, and no more.',
+    question: 'What should a model get to read?',
+    ask: 'Can I move my tickets, and what does it cost?',      // this question travels through the course
+    intro: 'A language model only knows its training and the text in front of it. Context engineering means choosing that text: instructions, facts, memory and history. Too little, and the model guesses. Too much, and it gets things mixed up.',
+    folder: 'context',
+    sections: [['What the model sees', 4], ['Instructions', 4], ['Dynamic filters', 4], ['Memory', 4], ['Making room', 4], ['In real operation', 4]],
+    stations: CONTEXT,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole context for one long evening.', key: 'context-boss', won: 'finalrole-boss' },
   },
   {
     id: 'python', clear: true, css: 'css/python.css', snake: true, hidden: true,      // snake: its course page is js/python/way.js. hidden: until it's finished

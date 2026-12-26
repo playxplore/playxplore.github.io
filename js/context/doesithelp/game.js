@@ -1,0 +1,49 @@
+// The game of level 23: leave out one part at a time and measure. Every combination was run with eight test questions and two models (tools/context_real.py: parts, other). Part 2 is a simulation of chance.
+import { h, btn, game, frame, loading, mark, play, calm } from '../parts.js';
+
+export const NAME = { date: 'Today’s date', rules: 'Rules and prices', form: 'Length of the answer', praise: 'Praise for the model', worry: 'Pressure', story: 'History of the house', sample: 'One example' };
+export const key = (d, on) => d.parts.map(([k]) => k).filter((k) => on.has(k)).join('+');
+export const result = (d, m, on) => { const r = d.runs[m][key(d, on)]; return r && { texts: r[0].map((i) => d.texts[i]), marks: r[1], score: [...r[1]].filter((x) => x === 'r').length }; };
+export const tokens = (d, on) => d.parts.reduce((s, [k, , n]) => s + (on.has(k) ? n : 0), 0);
+// the eight test questions with what the model answered, and what has changed since the last run
+export function testboard(d) {
+  const list = h('ul', { class: 'ce-tests asked no-voice' }), el = h('div', {}, list); let last = null;
+  el.show = (r) => { list.replaceChildren(...d.tests.map((q, i) => h('li', { class: `${r.marks[i] === 'r' ? 'good' : 'bad'} ${last && last[i] !== r.marks[i] ? 'flip' : ''}` }, h('span', {}, h('b', { text: q }), h('small', { text: r.texts[i] })), mark(r.marks[i])))); last = r.marks; };
+  return el;
+}
+
+// part 2: three changes. [name, how often it's right without and with the change, the first 20 tests of both (they mislead), what's right, why]
+const CHANGES = [['A new example with a price', 0.8, 0.8, [14, 18], 0, 'After 20 tests, it looked much better. That was chance: both are right in 80 of 100 cases. So it only costs tokens.'], ['A table instead of a long text', 0.74, 0.88, [16, 16], 1, 'At the beginning, you saw no difference. With more tests, it became clear: it’s right 14 times more often in 100 cases.'], ['A second page with rules', 0.86, 0.72, [16, 17], 0, 'It looked good at first, but it does harm: 14 more mistakes in 100 cases.']];
+const BATCH = 20, MOST = 30, SEED = [7931, 8128, 7233];      // sequences in which the measured value really comes close to the true one
+const dice = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+export const spread = (k, n) => { const z = 1.96, p = k / n, c = (p + (z * z) / (2 * n)) / (1 + (z * z) / n), w = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n); return [c - w, c + w]; };
+
+export const play23 = () => game({
+  id: 'doesithelp-ablation', title: 'Take out what doesn’t help',
+  how: 'A system prompt has seven parts. Some of them help, and others only cost tokens. **Leave out one part, run the tests, and compare.** Then the next one.',
+  async start(api) {
+    const d = await loading(api.body, 'doesithelp'); if (!d) return; const F = frame(api, 3), { left, side } = F, all = new Set(d.parts.map(([k]) => k));
+    const cut = (part, m, next) => {
+      const on = new Set(all), first = result(d, m, on), G = d.goal[m]; let solved = false, runs = 0, before = null;
+      F.part(part, part === 1 ? `With all parts, **${first.score} of 8** answers are right, for ${tokens(d, on)} tokens. Find a context with at least **${G.score} right answers** and at most **${G.tokens} tokens**.` : `The company changes to **another model**. With all parts, it gets **${first.score} of 8**. Don’t believe your old results, measure again: at least **${G.score} right answers** with at most **${G.tokens} tokens**.`);
+      const head = h('p', { class: 'ce-room', role: 'status' }), board = testboard(d), log = h('ul', { class: 'ce-past log no-voice' }); left.append(h('div', { class: 'ce-board' }, h('h3', { text: part === 1 ? 'Eight test questions, Llama 3.1' : 'Eight test questions, Qwen 2.5 Coder' }), head, board));
+      const show = (r) => { head.textContent = `${r.score} of 8 right, ${tokens(d, on)} tokens`; board.show(r); before = r.score; }; show(first);
+      const sum = h('p', { class: 'ce-factline', role: 'status' }), count = () => { sum.textContent = `Now in the context: ${tokens(d, on)} tokens`; }, cards = d.parts.map(([k, t, n]) => { const b = h('button', { type: 'button', class: 'ce-card', 'data-k': k, 'aria-pressed': 'true', onclick: () => { if (solved) return; on.has(k) ? on.delete(k) : on.add(k); play('tap'); b.setAttribute('aria-pressed', String(on.has(k))); count(); } }, h('span', {}, h('small', { text: NAME[k] }), h('span', { class: 'what', text: t })), h('em', { text: String(n) })); return b; }); count();
+      const go = () => { if (solved) return; F.tried(); play('tap'); F.clear(); const was = before, r = result(d, m, on), t = tokens(d, on), out = d.parts.filter(([k]) => !on.has(k)).map(([k]) => NAME[k]); if (!r) { head.textContent = 'Without the rules, it makes everything up'; head.className = 'ce-room bad'; F.result(F.why(0, 'It needs the rules.', 'No price and no opening hours are in the context anymore. The answers sound good, and they’re made up. Put the rules back in.')); return; }
+        show(r); runs++; const ok = r.score >= G.score && t <= G.tokens; solved = ok; run.disabled = ok; head.className = `ce-room ${ok ? '' : 'bad'}`; log.prepend(h('li', { class: r.score >= G.score ? 'good' : 'bad' }, h('span', { text: out.length ? `Without: ${out.join(', ')}` : 'All parts' }), h('b', { text: `${r.score} of 8, ${t} tokens` }))); if (log.children.length > 5) log.lastChild.remove();
+        F.result(ok ? F.why(1, part === 1 ? 'Shorter, and just as good.' : 'Measured again.', ...(part === 1 ? d.says.llama : d.says.qwen)) : r.score < was ? F.why(0, 'That one was needed.', 'Fewer answers are right than before. Look at the marked questions: what do they need? Put the last part back in.') : r.score < G.score ? F.why(0, 'Not enough right answers yet.', 'Look at the wrong answers. Which part do they need, or which part leads them astray?') : F.why(0, 'Good enough, but still too long.', 'Nothing got worse, so the part that you left out didn’t help. Go on with the next one.'), ok && h('div', { class: 'row fin' }, btn(next[0], next[1], 'go'))); };
+      const run = btn('Run the eight tests', go, 'go'); side.append(sum, h('div', { class: 'ce-cards slim takeout no-voice' }, cards), h('div', { class: 'row' }, run), log);
+    };
+    /* part 2: real, or only chance? */
+    const chance = () => {
+      F.part(2, `Three ideas to improve the prompt. Is a difference real, or only **chance**? You can run **${MOST * BATCH} tests** in all, in steps of ${BATCH}. Then decide for each idea: take it, or leave it out?`); const D = CHANGES.map((c, i) => ({ c, n: BATCH, a: c[3][0], b: c[3][1], r: dice(SEED[i]), at: null })); let rest = MOST; const head = h('p', { class: 'ce-room', role: 'status' }), rows = D.map(() => h('div', { class: 'ce-range' })); left.append(h('div', { class: 'ce-board' }, h('h3', { text: 'How often is the answer right?' }), head, rows, h('p', { class: 'small', text: 'The dot is what you measured. The bar shows where the true value most likely is (95 percent). It gets narrower with more tests. This part is a simulation.' })));
+      const line = (t, k, n, c) => { const [lo, hi] = spread(k, n), x = (v) => Math.max(0, Math.min(100, (v - 0.4) / 0.6 * 100)); return h('div', { class: `line ${c}` }, h('small', { text: t }), h('div', { class: 'track' }, h('i', { style: `left:${x(lo)}%;width:${x(hi) - x(lo)}%` }), h('u', { style: `left:${x(k / n)}%` })), h('b', { text: `${Math.round((k / n) * 100)}%` })); };
+      const draw = () => { head.textContent = `${rest * BATCH} tests left`; D.forEach((x, i) => { rows[i].replaceChildren(h('p', {}, h('b', { text: x.c[0] }), h('small', { text: `${x.n} tests each` })), line('Without', x.a, x.n, 'old'), line('With', x.b, x.n, 'new')); }); more.forEach((b) => { b.disabled = !rest; }); };
+      const more = D.map((x, i) => btn(`${BATCH} more tests`, () => { if (!rest) return; rest--; for (let k = 0; k < BATCH; k++) { x.a += x.r() < x.c[1]; x.b += x.r() < x.c[2]; } x.n += BATCH; play('tap'); draw(); }, 'quiet'));
+      const cards = D.map((x, i) => { const keys = ['Leave it out', 'Take it'].map((t, k) => h('button', { type: 'button', 'aria-pressed': 'false', text: t, onclick: () => { x.at = k; keys.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); el.classList.remove('off'); play('tap'); done.disabled = D.some((y) => y.at === null); } })), el = h('div', { class: 'ce-bit measure' }, h('p', { text: x.c[0] }), h('div', { class: 'row' }, more[i]), h('div', { class: 'ce-three-keys two' }, keys)); return el; });
+      const go = () => { F.tried(); play('tap'); F.clear(); const off = D.findIndex((x) => x.at !== x.c[4]), ok = off < 0; cards.forEach((c, i) => c.classList.toggle('off', i === off)); F.result(ok ? F.why(1, 'All three are right.', ...CHANGES.map((c) => `**${c[0]}:** ${c[5]}`)) : F.why(0, `“${CHANGES[off][0]}”: look again.`, D[off].n < 160 ? 'The two bars still overlap a lot. Run more tests with this one, then decide.' : 'Compare the two bars. Is the one with the change clearly further right? If not, the change only costs tokens.'), ok && h('div', { class: 'row fin' }, btn('Go on', () => cut(3, 'qwen', ['Finish', () => F.end(9, 18, 'You measured what helps', 'I have a fixed set of test cases. I run it with and without a part, several times, and compare quality, cost and time. That’s called an ablation. If nothing gets worse, the part goes. With only a few tests, a difference can be chance, so I run more before I decide. And after a change of model, I measure again, because another model needs other things.')]), 'go'))); if (!ok && !rest) { rest = 10; draw(); } }, done = btn('Decide', go, 'go'); done.disabled = true;
+      side.append(h('div', { class: 'ce-bits no-voice' }, cards), h('div', { class: 'row' }, done)); draw();
+    };
+    cut(1, 'llama', ['Go on', chance]);
+  },
+});

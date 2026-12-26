@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.280 --> 00:00:06.250
+You chat with an AI model, and it seems to remember everything.
+
+00:00:06.250 --> 00:00:07.120
+It doesn’t.
+
+00:00:07.880 --> 00:00:09.480
+A model is stateless.
+
+00:00:09.480 --> 00:00:13.417
+With each question, the program sends the whole conversation again.
+
+00:00:14.177 --> 00:00:16.127
+That gets longer and longer.
+
+00:00:16.127 --> 00:00:19.147
+So many programs only send the last messages:
+
+00:00:19.147 --> 00:00:20.367
+a sliding window.
+
+00:00:21.097 --> 00:00:23.597
+But the guest’s name was in the first message.
+
+00:00:23.597 --> 00:00:26.540
+Of four questions, the model got none right.
+
+00:00:27.310 --> 00:00:31.028
+A summary kept the topics, but it lost the name and the budget.
+
+00:00:31.778 --> 00:00:37.067
+With a short sheet of facts and the last messages, all four were right, for half the tokens.
+
+00:00:37.867 --> 00:00:40.646
+So keep what must not get lost outside the window.

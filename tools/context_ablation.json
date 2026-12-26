@@ -1,0 +1,8 @@
+{
+  "goal": { "llama": { "score": 8, "tokens": 130 }, "qwen": { "score": 6, "tokens": 130 } },
+  "says": {
+    "llama": ["Praise, pressure and the history of the house didn’t change one single result. Without them, the prompt is 101 tokens shorter, and still 8 of 8 answers are right."],
+    "qwen": ["This model stays at 6 of 8, whatever you leave out. Two facts were in the context, and it still used them wrongly. So here, the model is to blame, and not the context.", "And look at single answers, not only at the total: without the date, it says “yes, it’s open” by luck, and can’t tell you tomorrow’s date anymore. One mistake goes, another one comes, and the total stays the same."],
+    "page": ["For Llama, the date, the rule about the length and the example helped. Praise, pressure and the history of the house changed nothing. Without all three, it’s still 8 of 8, with 123 instead of 224 tokens. We didn’t count the runs without the rules, because then the model makes everything up.", "Qwen also gets 6 of 8 without the date. That looks as if it didn’t need it. But one mistake went, and another one came: it said by luck that the box office is open, and couldn’t tell tomorrow’s date anymore. So **never look only at the total**."]
+  }
+}
