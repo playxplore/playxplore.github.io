@@ -1,0 +1,21 @@
+// A place to try a workflow: the file, three things that can happen in the repository, and what the pipeline makes of them
+import { h, btn, calm } from '../../lib/ui.js';
+import { play } from '../../lib/sound.js';
+import { editor, T } from '../kit.js';
+import { run } from './runner.js';
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm() ? 0 : ms)), HASH = ['b07e', 'c93d', 'd5f2', 'e8a1', 'f260', '1b9c', '27da', '3e55', '4c08', '5af7'];
+export function bench({ code, quests, fin }) {
+  let at = 0, k = 0, last = null, busy = false; let online = { id: 'a41c', bug: false }; const ed = editor({ code, label: 'ship.yml', signs: '-:/"[]{}$@', go: () => fire('pull_request', !!last?.bug), change: () => ed.clean() }), log = h('ol', { class: 'sh-build no-voice sh-ci', 'aria-live': 'polite' }, h('li', { class: 'soft', text: 'Nothing has happened in the repository yet.' })), web = h('div', { class: 'sh-mini' });
+  const pr = btn('Pull request', () => fire('pull_request', false), 'go'), bug = btn('… with a mistake', () => fire('pull_request', true), 'quiet'), merge = btn('Merge it', () => fire('push', !!last?.bug), 'quiet'); merge.disabled = true;
+  const cards = [...quests.map((q, i) => h('div', {}, h('small', { text: `Try this: ${i + 1} of ${quests.length}` }), T(q.say), q.put && h('button', { type: 'button', class: 'py-put', text: 'Write it for me', onclick: () => { if (busy) return; ed.code = q.put; play('tap'); fire(q.with[0], q.with[1]); } }))), h('div', {}, h('small', { text: 'Well done' }), T(fin))], task = h('div', { class: 'py-quest', 'aria-live': 'polite' }, cards), tell = () => cards.forEach((c, i) => c.classList.toggle('on', i === at)); tell();
+  const site = () => web.replaceChildren(h('p', {}, h('b', { text: 'Your users see: ' }), `version ${online.id}. `, h('span', { class: online.bug ? 'bad' : 'fine', text: online.bug ? 'Error 500 at every question!' : 'It works.' }))); site();
+  async function fire(type, faulty) {
+    if (busy) return; busy = true; [pr, bug, merge].forEach((b) => { b.disabled = true; }); ed.clean(); log.replaceChildren(); if (type === 'pull_request') last = { bug: faulty, id: HASH[k++ % HASH.length] }; else last ||= { bug: faulty, id: HASH[k++ % HASH.length] }; last.bug = faulty; const now = last, r = run(ed.code, { type, bug: faulty }), out = (cls, ...t) => { log.append(h('li', { class: cls }, t)); log.scrollTop = log.scrollHeight; };
+    out('head', h('b', { text: type === 'push' ? 'main' : 'PR' }), h('code', { text: type === 'push' ? `${now.id} was merged into main` : `a pull request with version ${now.id}` })); const end = () => { busy = false; pr.disabled = bug.disabled = false; merge.disabled = type === 'push'; };
+    if (r.error) { out('no', h('b', { text: '!' }), h('code', { text: r.error })); if (r.line) ed.oops(r.line); play('bad'); return end(); } if (r.quiet) { out('soft', `The workflow doesn’t listen to “${type}”. Nobody checks anything.`); return end(); }
+    const all = r.jobs.flatMap((j) => j.steps.map((s) => ({ ...s, job: j.name }))).sort((a, b) => a.at - b.at); let t = 0; for (const s of all) { await wait((s.at - t) * 55); t = s.at; if (!log.isConnected) return; out(s.ok ? 'yes' : 'no', h('b', { text: s.job }), h('code', { text: s.ok ? `${s.text}${s.says ? `  →  ${s.says}` : ''}` : `${s.text}  →  ${s.says}` }), h('small', { text: `${s.sec} s` })); if (s.ok && s.says === 'online') { online = { id: now.id, bug: now.bug }; site(); } }
+    for (const j of r.jobs.filter((x) => x.state === 'skipped')) out('skip', h('b', { text: j.name }), h('code', { text: 'skipped' })); const red = r.jobs.some((j) => j.state === 'bad'); out(red ? 'no sum' : 'yes sum', h('b', { text: red ? '✕' : '✓' }), h('code', { text: red ? 'Checks have failed' : 'All checks have passed' })); play(red ? 'bad' : 'good'); end();
+    if (at < quests.length && quests[at].ok({ type, bug: faulty, r, online, red, text: ed.code })) { at++; tell(); task.classList.remove('new'); void task.offsetWidth; task.classList.add('new'); }
+  }
+  return h('div', { class: 'sh-desk' }, task, h('div', { class: 'sh-file' }, h('b', { text: '.github/workflows/ship.yml' })), h('div', { class: 'sh-sheetlet' }, ed.el), ed.keys, h('div', { class: 'sh-web sh-dock' }, h('div', { class: 'row' }, pr, bug, merge), log, web));
+}

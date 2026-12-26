@@ -1,11 +1,11 @@
-// Render the films that a page draws: pictures, voice, small sounds, captions and the picture on the player. The first word is the folder: forest, rail, ice or python.
+// Render the films that a page draws: pictures, voice, small sounds, captions and the picture on the player. The first word is the folder: forest, rail, ice, python or ship.
 // The site must be running (python3 -m http.server 8771), and the voice must have been made: python films/voice.py <Kokoro folder> rail-api …      Python needs numpy (PYTHON=… chooses another one).
 // KEEP=1 films only the pictures again and keeps the sound of the finished film, for new words on a sign.
 // node films/render.mjs rail api request …      (MANY=2 opens fewer browsers, for a computer with little memory)      or, for single pictures: node films/render.mjs rail --stills out.jpg api 3 9 15
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, statSync, copyFileSync } from 'node:fs';
 import { open, ffmpeg, record, stills, close, COLOURS } from './frames.mjs';
-const [SET, ...args] = process.argv.slice(2), PRE = { forest: 'learn', rail: 'rail', ice: 'ice', python: 'python' }[SET]; if (!PRE) throw new Error('first the folder: forest, rail, ice or python');
+const [SET, ...args] = process.argv.slice(2), PRE = { forest: 'learn', rail: 'rail', ice: 'ice', python: 'python', ship: 'ship' }[SET]; if (!PRE) throw new Error('first the folder: forest, rail, ice, python or ship');
 // one steady gain for the whole film. ffmpeg's loudnorm would turn up every pause
 const steady = (wav) => { const is = +spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', wav, '-vn', '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.match(/I:\s+(-[\d.]+) LUFS/g).pop().match(/-[\d.]+/)[0]; return `volume=${(-16 - is).toFixed(2)}dB,alimiter=limit=0.79:level=disabled,aresample=48000`; };
 const PAGE = `films/${SET}/index.html`, MANY = +(process.env.MANY || 4), WORK = `films/assets/${SET}`, stamp = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(3).padStart(6, '0')}`;

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en" data-course="ship"><meta charset="utf-8"><title>Films: How to build and ship an AI app</title><base href="../../">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/ship.css">
+<style>
+* { animation: none !important; transition: none !important; } html, body { margin: 0; overflow: hidden; background: #130c06 !important; } #film { width: 1280px; height: 720px; overflow: hidden; }
+</style><div id="film"></div>
+<script type="module">
+import { ready, film, stage, draw } from './films/ship/kit.js';
+import * as plans from './films/ship/scenes.js';
+const [scripts, times] = await Promise.all(['films/ship.json', 'films/ship/times.json'].map(async (f) => (await fetch(f)).json())), box = document.getElementById('film'), made = {}; await ready();
+const make = (name) => (made[name] ||= film(name, plans[name], scripts[name], times[name])); let on = '';
+window.frame = (name, t) => { if (on !== name) { stage(box, make(name)); on = name; } draw(t); return true; };
+window.info = (name) => { const { length, voice, sounds, cues, poster, under } = make(name); return { length, voice, sounds, cues, poster, under }; };
+window.films = Object.keys(plans);
+const p = new URLSearchParams(location.search); if (p.get('film')) { const from = performance.now() - 1000 * (+p.get('t') || 0), go = () => { frame(p.get('film'), ((performance.now() - from) / 1000) % info(p.get('film')).length); requestAnimationFrame(go); }; go(); }
+</script></html>

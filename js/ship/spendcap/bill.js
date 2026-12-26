@@ -1,0 +1,16 @@
+// What a chat costs, and what that makes in a month. The prices are made up, the sums aren't
+import { h } from '../../lib/ui.js';
+import { T } from '../kit.js';
+const money = (x) => (x >= 100 ? `$${Math.round(x).toLocaleString('en-US')}` : x >= 1 ? `$${x.toFixed(2)}` : `$${x.toFixed(4)}`), PRICES = [['Large model', 3, 15], ['Small model', 0.3, 1.5]];
+export function bill() {
+  const range = (name, list, at, unit = '') => { const out = h('output', {}), i = h('input', { type: 'range', min: 0, max: list.length - 1, step: 1, value: at, 'aria-label': name }), show = () => { out.textContent = `${list[i.value].toLocaleString('en-US')}${unit}`; i.setAttribute('aria-valuetext', out.textContent); }; i.addEventListener('input', () => { show(); draw(); }); show(); return { el: h('label', { class: 'sh-range' }, h('span', { text: name }), out, i), get value() { return list[i.value]; } }; };
+  const users = range('Users, one chat a day each', [10, 50, 100, 500, 1000, 5000, 10000], 4), n = range('Questions in one chat', [1, 2, 3, 5, 8, 10, 15, 20, 30], 5), len = range('Length of an answer', [50, 100, 200, 300, 500, 1000], 3, ' tokens'), model = h('select', { class: 'sh-slot', 'aria-label': 'Model', onchange: () => draw() }, PRICES.map(([t, a, b], i) => h('option', { value: i, text: `${t}: $${a} in, $${b} out` }))), cut = h('input', { type: 'checkbox', onchange: () => draw() });
+  const bars = h('div', { class: 'sh-bars', role: 'img' }), one = h('b', {}), month = h('b', {}), says = h('p', { class: 'sh-says', 'aria-live': 'polite' });
+  function draw() {
+    const [, pin, pout] = PRICES[model.value], rows = Array.from({ length: n.value }, (_, k) => ({ in: 550 + (cut.checked ? Math.min(k, 3) : k) * (50 + len.value), out: len.value })), cost = rows.map((r) => (r.in * pin + r.out * pout) / 1e6), sum = cost.reduce((a, b) => a + b, 0), top = Math.max(...rows.map((r) => r.in + r.out)), last = rows.at(-1);
+    bars.replaceChildren(...rows.map((r) => h('i', {}, h('u', { style: `height:${(132 * r.out) / top}px` }), h('s', { style: `height:${(132 * r.in) / top}px` })))); bars.setAttribute('aria-label', `The first question sends ${rows[0].in} tokens, and the last one ${last.in}`); one.textContent = money(sum); month.textContent = money(sum * users.value * 30); month.className = sum * users.value * 30 > 1000 ? 'bad' : 'fine';
+    says.textContent = rows.length < 2 ? 'With only one question, there’s no history yet.' : cut.checked ? `The model only gets the last three questions with their answers. So the price of a question stops growing at ${last.in.toLocaleString('en-US')} tokens.` : `Question 1 sends ${rows[0].in.toLocaleString('en-US')} tokens to the model. Question ${rows.length} sends ${last.in.toLocaleString('en-US')}, because the whole history goes along each time.`;
+  }
+  draw(); return h('div', {}, h('div', { class: 'sh-bill no-voice' }, h('div', {}, users.el, n.el, len.el, h('label', { class: 'sh-range' }, h('span', { text: 'Price for a million tokens' }), model), h('label', { class: 'sh-tick' }, cut, ' Only send the last three questions along')), h('div', {}, h('p', { class: 'sh-key' }, h('i', { class: 'in' }), 'input ', h('i', { class: 'out' }), 'output, for each question of the chat'), bars, h('div', { class: 'sh-meters' }, h('p', {}, 'One chat ', one), h('p', {}, 'A month ', month)))), says);
+}
+export { T };

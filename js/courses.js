@@ -11,6 +11,7 @@ import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
 import { STATIONS as CONTEXT } from './context/stations.js';
 import { STATIONS as SNAKE } from './python/stations.js';
+import { STATIONS as SHIP } from './ship/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -152,5 +153,17 @@ export const COURSES = [
     sections: [['Values and text', 4], ['Decide and repeat', 4], ['Functions and collections', 4], ['Real programs', 4]],
     stations: SNAKE,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Write one program that needs everything you learned.', owner: 'Ghanshyam', games: ['A whole program of your own, built in six steps'], key: 'python-boss', won: 'jobtalk-boss' },
+  },
+  {
+    id: 'ship', clear: true, css: 'css/ship.css', hangar: true, hidden: true,      // hangar: its course page is js/ship/hangar.js. hidden: until it's finished
+    name: 'How to build and ship an AI app',
+    line: 'Build one complete app and put it online.',
+    time: 385,
+    question: 'How does an AI app get to its users?',
+    intro: 'Build one complete AI app: a chat page, a backend, a database, a login, and answers from your own documents. Then put it online and keep it running.',
+    folder: 'ship',
+    sections: [['Plan and prepare', 3], ['Build the app', 5], ['Data and users', 6], ['Make it solid', 4], ['Ship it', 6]],
+    stations: SHIP,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Launch day: thousands of visitors come, and things go wrong one after the other. Keep the app online.', owner: 'Ghanshyam', games: ['Launch day'], key: 'ship-boss', won: 'shiptalk-boss' },
   },
 ];

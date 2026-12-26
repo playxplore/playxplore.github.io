@@ -51,6 +51,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/` | The course "Python basics", for people who have never programmed, in a red desert with a real python. `stations.js` is its plan, `way.js` the course page (one long python between the stones), `kit.js` what every level is made of, and `desk.js` the place where visitors write and run programs. `snake.js` and `gl.js` draw the python, `stage.js` puts it into the desert, `threads.js` ties names to values. A browser without WebGL shows coloured fields instead of the python |
 | `js/python/py.js`, `vendor/pyodide/` | Real Python 3.14 for this course (Pyodide), in the visitor's browser. `worker.js` keeps it in a thread of its own, so a program that never ends can't freeze the page. `runner.js` watches every line and hands back Python's own error messages |
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
+| `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
+| `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
@@ -206,6 +208,8 @@ node films/render.mjs python hello
 ```
 
 In between, copy the times of the words from `films/assets/voice/times.json` (`python-hello`) to `films/python/times.json` (`hello`). To look at a film without its sound, open `films/python/index.html?film=hello&t=0`.
+
+The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
 
 ## Work together
 
