@@ -252,6 +252,42 @@
   "It works with words, too. Cover the next word, guess it, and look.",
   "GPT-2 did that with about eight million web pages. That's how it learned to write."
  ] },
+ "learn-descent": { "look": "forest", "ground": "#072420", "lines": [
+  "A line has learned to fit the flowers. But how did it know where to move?",
+  "Here is the error, for every slope that the line could have. It's a valley.",
+  "The machine can't see the valley. It only feels the slope under its feet. That's gradient descent.",
+  "Go a step downhill, and measure again. Where it's steep, the step is big.",
+  "The learning rate says how big the steps are. Too small, and it takes forever.",
+  "Too big, and it jumps right over the valley, higher and higher.",
+  "With a good learning rate, it reaches the bottom. That's the line with the smallest error."
+ ] },
+ "learn-logistic": { "look": "forest", "ground": "#072420", "lines": [
+  "Is this flower a virginica, yes or no? You only know how wide its petal is.",
+  "A straight line doesn't help. It goes on forever, far above one hundred percent.",
+  "So logistic regression bends it into an S. That's the sigmoid function.",
+  "Now every flower gets a probability, between zero and one.",
+  "In the training, the curve moves until the sure answers are also the right ones.",
+  "At fifty percent, there's the border. On the right, the answer is yes.",
+  "So it's called regression, but it sorts things into two classes."
+ ] },
+ "learn-precision": { "look": "forest", "ground": "#072420", "lines": [
+  "A machine looks for one kind of flower. It's right most of the time. Is that enough?",
+  "It can be wrong in two ways. It can take a wrong flower, or it can miss a right one.",
+  "Precision looks at what it took: how many of them are right?",
+  "Recall looks at what it should find: how many of them did it get?",
+  "Now it takes more flowers. Recall goes up, and precision goes down.",
+  "Which one matters more? That depends on which mistake is worse for you.",
+  "If both are equally bad, there's one number for both: the F1 score."
+ ] },
+ "learn-whichkind": { "look": "forest", "ground": "#072420", "lines": [
+  "You have a problem, and you want a machine to learn it. Which kind of learning do you need?",
+  "Don't begin with the method. Begin with your data.",
+  "Do your examples have the right answer? Then it's supervised learning.",
+  "Is the answer a number? That's regression. Is it a name? That's classification.",
+  "No answers, only data? Then unsupervised learning finds groups, or fewer columns.",
+  "And if it has to act, and gets a reward? That's reinforcement learning.",
+  "So ask first: what can it learn from? The rest follows."
+ ] },
  "rail-api": { "look": "rail", "ground": "#fbf1dc", "lines": [
   "You want to know if the 21:40 train is late. You don't call anybody. You open an app.",
   "But the app doesn't know it either. It's only a program on your phone.",

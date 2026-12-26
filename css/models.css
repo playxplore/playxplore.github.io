@@ -1,7 +1,7 @@
 /* The course "Machine learning, part 2": the inside of a watch. Silver with Geneva stripes, gold and rose gears, blued steel, rubies. Its own classes start with wm-.
    Program listings come from js/python/desk.js, so their shapes are in python.css. */
 @import url(python.css);
-@font-face { font-family: 'EB Garamond'; font-weight: 500 700; font-display: swap; src: url(../fonts/ebgaramond-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-weight: 500 700; font-display: swap; src: url(../fonts/ebgaramond-latin-700-normal.woff2) format('woff2'); }
 html[data-course=models] {
   --cloth: #eceff2; --ink: #14213a; --soft: #46536b; --line: #c9d1da; --paper: #fff; --panel: #fff; --deep: #dde3ea; --blue: #1c3f9e; --red: #b0123c; --ruby: #b0123c; --gold: #84601a; --green: #1f7a55; --light: #fff; --night: #14213a;
   --head: Didot, 'Bodoni 72', 'EB Garamond', Georgia, serif; --code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --brief-paper: #fff; --brief-ink: #14213a; --brief-mark: #1c3f9e; color-scheme: light; background: var(--cloth); overflow-x: clip;
