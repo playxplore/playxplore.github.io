@@ -61,7 +61,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the tables, and only your own queries.', key: 'hotel-boss', won: 'frontdesk-boss' },
   },
   {
-    id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
+    id: 'learning', clear: true, time: 180, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
     name: 'Machine learning, part 1',
     line: 'Supervised and unsupervised learning.',
     question: 'How does a machine learn from examples?',

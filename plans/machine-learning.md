@@ -59,9 +59,9 @@ The look stays the rainforest, and all new levels use the same 150 real flowers.
 
 ## Part 2: 20 levels
 
-**The job that goes through the course:** you build the models of a small, made-up coffee roastery. It has every job that a real company has: predict how good a roast will be, find the rare bad sacks, recommend a coffee, plan next week, notice a broken sensor. The data is made up by a program (`js/models/beans.js`), and the pages say so. **Every training is real** and runs in the page, in plain JavaScript (`js/models/ml.js`).
+**The job that goes through the course:** you build the models of a small, made-up watch company. It has every job that a real company has: predict how many hours a watch will run, find the rare watches that come back, recommend a watch, plan the next weeks, notice a strange lathe. The data is made up by a program (`js/models/watches.js` and its neighbours), and the pages say so. **Every training is real** and runs in the page, in plain JavaScript (`js/models/ml.js`).
 
-**The look:** a coffee roastery at sunrise. Petrol-green tiles, a brass and steel drum, sacks and beans, rendered in Blender.
+**The look:** a watchmaker's workshop. A pale cloth, night blue, ruby and gold, and headings like on an old dial. The course page is the movement of a watch: every level is a gear, and a gear only turns when the ones before it are in place. The gears are rendered with our own small path tracer. (The first idea was a coffee roastery. Ghanshyam didn't like it, so it was dropped before anything was built.)
 
 | # | id | Level | The concept in one sentence | Game |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ The look stays the rainforest, and all new levels use the same 150 real flowers.
 | | | **Measure it properly** | | |
 | 4 | crossval | Cross-validation | Every example is in the test once, and you see how much the score moves | Which of two models is really better? |
 | 5 | rocauc | Thresholds, ROC and AUC | A model gives a score, and the threshold turns it into a decision | Set the threshold for three jobs with different costs |
-| 6 | rarecases | Rare cases | With 1 bad case in 100, accuracy says nearly nothing | Catch the bad sacks |
+| 6 | rarecases | Rare cases | With 1 bad case in 100, accuracy says nearly nothing | Catch the watches that come back |
 | | | **Get better results** | | |
 | 7 | ridge | Regularization | A penalty on big weights keeps a model calm | Turn the penalty until new data fits |
 | 8 | forest | Random forests | Many different trees vote, and their mistakes cancel out | Grow a forest |
@@ -87,19 +87,19 @@ The look stays the rainforest, and all new levels use the same 150 real flowers.
 | | | **Typical jobs** | | |
 | 15 | recommend | Recommendations | People who liked the same things help to guess what you'll like | Fill the shelf for five customers |
 | 16 | forecast | Forecasts | Tomorrow is guessed from yesterday, the trend and the weekday, and never tested on the past | Plan the week |
-| 17 | anomaly | Finding unusual cases | Learn what's normal, and report what's far away from it | Watch the roaster |
+| 17 | anomaly | Finding unusual cases | Learn what's normal, and report what's far away from it | Watch the lathe |
 | | | **Use it** | | |
 | 18 | serve | Put a model to work | A model is saved with its preparation, and answers behind an API | Bring the model online |
 | 19 | driftml | Notice when it gets worse | The world changes, and the model doesn't | Watch six months, and train again at the right time |
 | 20 | mltalk | The interview | All of it, as in a real interview | New questions every time |
-| | boss | The final boss | A real-time game: the whole roastery runs on your models | |
+| | boss | The final boss | A real-time game, "The big order": one day in the workshop, and all of your models at work | |
 
 ## What's real, and what isn't
 
 | Part | In the page |
 |---|---|
 | Trainings, scores and curves | Real, computed while you watch |
-| The roastery, its customers and its numbers | Made up by a program, and labelled |
+| The watch company, its customers and its numbers | Made up by a program, and labelled |
 | Code with scikit-learn | The usual way to do it at work. It doesn't run in the page, and the page says so |
 
-scikit-learn isn't installed on the computer where the course was made, so its code was compared with the official documentation, but not run. To do: run every listing once.
+scikit-learn isn't installed on the computer where the course was made, so its code has not been run yet. To do: run every listing once.
