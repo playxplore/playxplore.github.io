@@ -275,7 +275,7 @@ Not tested: Firefox, a real phone, and the voice.
 # Course: Python basics
 
 Status (25 December 2026): all 16 levels, the practice interview, the final boss, the poster and all 15 films are built.
-The course is hidden (`hidden: true` in `js/courses.js`) until there is a yes to publish it, and its address is `#python`.
+The course is on the home page since 26 December 2026. Its address is `#python`.
 Look: a real python in a red desert, from morning to night, chosen by Ghanshyam from three pictures. Files: `js/python/`, `css/python.css`, `art/python/`, `films/python/`,
 `film/python-*`, `vendor/pyodide/`, and the plan in `plans/python.md`.
 
