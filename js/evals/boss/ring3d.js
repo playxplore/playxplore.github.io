@@ -10,7 +10,7 @@ const PAINT = { black: 0x0b0612, red: 0xc8102a, blue: 0x0f4fd0, yellow: 0xf0a010
 
 /* ---------- the models: a line of JSON, then the numbers ---------- */
 async function models() {
-  const b = await fetch('art/evals/boss/world.bin').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), n = new DataView(b).getUint32(0, true), d = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); let at = 4 + n;
+  const b = await fetch('art/evals/boss/world.mesh').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), n = new DataView(b).getUint32(0, true), d = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); let at = 4 + n;
   for (const m of d.meshes) { m.all = new Float32Array(b, at, m.v * 4); m.nor = new Int8Array(b, at, m.v * 16); at += m.v * 16; m.idx = new Uint32Array(b, at, m.i); at += m.i * 4; } return d;
 }
 const matrix = (a) => new THREE.Matrix4().set(a[0], a[3], a[6], a[9], a[1], a[4], a[7], a[10], a[2], a[5], a[8], a[11], 0, 0, 0, 1);
