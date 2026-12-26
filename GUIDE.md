@@ -61,7 +61,7 @@ From top to bottom, 10 to 15 minutes in all:
 10. **Three quick questions** with pictures.
 11. **One line that says what's real and what's made up.**
 
-The last level is a practice interview. After it comes the final boss, where people need everything they've learned.
+The last level is a practice interview. After it comes the final boss, where people need everything they've learned. **The boss is a real game, not a questionnaire:** something to do with skill and timing, quick feedback, a goal such as a best time, and something new in every run. What people know decides which action is the right one. People who can't play fast games, or have no 3D, get a calm version. An example is race night (`js/evals/boss/race.js`).
 
 There's no limit on levels. All important topics of the subject belong in the course.
 
