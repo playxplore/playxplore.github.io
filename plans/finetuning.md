@@ -27,7 +27,7 @@ The whole course trains **one small model for one job**: it reads messages to th
 | Part | In the page |
 |---|---|
 | Training in the page | Real, with a tiny model made for this course. The page trains it while you watch, and every loss on the screen is the real one |
-| Results of a bigger model | Recorded from real training runs of an open model on a computer of ours, saved in `data/`, with the model's name and all settings |
+| Answers of a bigger model | Real answers of Qwen 2.5 7B, recorded on a computer of ours and saved in `data/`. We only asked it, we never trained it. Training a real open model is still to do |
 | Training code | Real code for the free libraries `transformers`, `peft` and `trl`. It doesn't run in the page, and the page says so |
 | Reinforcement fine-tuning, RLHF | Shown with the tiny model. In reality it needs much more computing time, and the page says so |
 | The shop, its customers and their messages | Made up, and labelled |
@@ -43,7 +43,7 @@ The whole course trains **one small model for one job**: it reads messages to th
 
 One step took 13 to 47 milliseconds. So LoRA works at this size, and forgetting is real and easy to show.
 
-**Not tried out yet:** the same training inside a browser. Plain JavaScript does 0.66 billion multiply-adds a second on this computer. By that estimate, 300 steps take about two and a half minutes, which is too long. It needs smaller batches, shorter texts or WebAssembly to get to about half a minute. That's the first thing to build. If it stays too slow, the page shows a recorded run and says so.
+**Before it was built** (the result is further below: 6 to 10 seconds), this was the estimate for the same training inside a browser. Plain JavaScript does 0.66 billion multiply-adds a second on this computer. By that estimate, 300 steps take about two and a half minutes, which is too long. It needs smaller batches, shorter texts or WebAssembly to get to about half a minute. That's the first thing to build. If it stays too slow, the page shows a recorded run and says so.
 
 **For the bigger model,** something has to be downloaded first, and that needs a yes: for example SmolLM2-135M-Instruct (269 MB) or SmolLM2-360M-Instruct (724 MB), both with the free licence Apache 2.0, and the training libraries. This computer has 8 GB of memory, so whether the bigger one fits has to be tried.
 
