@@ -137,6 +137,6 @@ export const COURSES = [
     folder: 'context',
     sections: [['What the model sees', 4], ['Instructions', 4], ['Dynamic filters', 4], ['Memory', 4], ['Making room', 4], ['In real operation', 4]],
     stations: CONTEXT,
-    boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole context for one long evening.', soon: true, key: 'context-boss', won: 'finalrole-boss' },
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole context for one long evening.', key: 'context-boss', won: 'finalrole-boss' },
   },
 ];

@@ -393,5 +393,24 @@
       "So these three can go. They only cost tokens.",
       "But with few tests, a difference can be chance. And after a change of model, measure again."
     ]
+  },
+  "finalrole": {
+    "n": 24,
+    "title": "The interview",
+    "terms": [
+      "System prompt",
+      "Filters",
+      "Memory",
+      "Test set"
+    ],
+    "lines": [
+      "The last task in an interview is often a large one. Design the context for a support assistant.",
+      "Don’t start with the model. Start with the question: what does it need to know at this moment?",
+      "Stable things come first: a short system prompt, and only the tools that this job needs.",
+      "Then the filters: only valid facts, for this customer. And a small memory, with date and source.",
+      "When the window fills up, clear first, then compact. What must stay is saved outside.",
+      "And say how you’d prove it: with a fixed test set.",
+      "What is it, why does it help, and what does it cost? Then you can explain everything."
+    ]
   }
 }

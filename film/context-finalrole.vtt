@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:02.270 --> 00:00:05.940
+The last task in an interview is often a large one.
+
+00:00:05.940 --> 00:00:08.424
+Design the context for a support assistant.
+
+00:00:09.214 --> 00:00:10.744
+Don’t start with the model.
+
+00:00:10.744 --> 00:00:12.244
+Start with the question:
+
+00:00:12.244 --> 00:00:14.264
+what does it need to know at this moment?
+
+00:00:15.054 --> 00:00:16.954
+Stable things come first:
+
+00:00:16.954 --> 00:00:20.764
+a short system prompt, and only the tools that this job needs.
+
+00:00:21.534 --> 00:00:22.784
+Then the filters:
+
+00:00:22.784 --> 00:00:25.234
+only valid facts, for this customer.
+
+00:00:25.234 --> 00:00:27.773
+And a small memory, with date and source.
+
+00:00:28.513 --> 00:00:31.913
+When the window fills up, clear first, then compact.
+
+00:00:31.913 --> 00:00:33.934
+What must stay is saved outside.
+
+00:00:34.684 --> 00:00:36.184
+And say how you’d prove it:
+
+00:00:36.184 --> 00:00:37.520
+with a fixed test set.
+
+00:00:38.280 --> 00:00:41.210
+What is it, why does it help, and what does it cost?
+
+00:00:41.210 --> 00:00:43.069
+Then you can explain everything.

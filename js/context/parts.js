@@ -14,7 +14,7 @@ export const load = (level) => ((load.kept ||= {})[level] ||= fetch(`data/contex
 
 /* ---------- the page ---------- */
 // the top of a level: its name on a playbill, and next to it something to try
-export const top = (id, { lede, inside }) => { const i = STATIONS.findIndex((s) => s.id === id); return h('section', { class: 'ce-top' }, h('div', { class: 'ce-bill' }, h('span', { class: 'ce-no', text: `Level ${i + 1}` }), h('h1', { text: STATIONS[i].name }), P(lede, 'lede')), h('div', { class: 'ce-try' }, inside)); };
+export const top = (id, { lede, inside, name, label }) => { const i = STATIONS.findIndex((s) => s.id === id); return h('section', { class: 'ce-top' }, h('div', { class: 'ce-bill' }, h('span', { class: 'ce-no', text: label || `Level ${i + 1}` }), h('h1', { text: name || STATIONS[i].name }), P(lede, 'lede')), h('div', { class: 'ce-try' }, inside)); };
 export const sheet = (...parts) => h('div', { class: 'ce-sheet' }, parts);
 export const newWords = (...list) => h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one: ' }), list.map((w) => term(w)));
 export const block = (title, lead, ...kids) => h('section', { class: 'block' }, h('h2', { text: title }), lead && [lead].flat().map((t) => P(t)), ...kids);

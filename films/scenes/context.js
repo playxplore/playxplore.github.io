@@ -379,4 +379,23 @@ export default {
     },
     sfx: (T) => [...[0, 1, 2, 3, 4, 5, 6].map((i) => ['whoosh-short', T.L(0) - 0.3 + i * 0.62, 0.11]), ['whoosh-short', T.W(1, 'ablation') - 0.8, 0.26], ['chime', T.W(2, 'right'), 0.2], ['error', T.W(3, 'date') + 0.1, 0.2], ['error', T.W(3, 'length') + 0.1, 0.22], ...['praise', 'pressure', 'history'].map((w) => ['whoosh-short', T.W(4, w) - 0.1, 0.18]), ['chime', T.W(4, 'still'), 0.24], ['click-soft', T.W(6, 'chance'), 0.22], ['chime', T.E(6) + 0.2, 0.2]],
   },
+  finalrole: {
+    time: { lead: 2.2, gap: 0.9, tail: 2.4 },
+    draw(t, k) {
+      const { T, camera, inside, room, machine, note, term, meter, score, go, drop, mix } = k, L = T.L, W = T.W, E = T.E;
+      camera([[0, 960, 540, 1], [0.7, 985, 545, 1.42, 3.6], [L(2) - 0.4, 1000, 540, 1.46, 2.4], [L(4) - 0.5, 985, 495, 1.34, 2.4], [L(5) - 0.5, 1000, 540, 1.46, 2.4], [L(6) - 0.5, 985, 520, 1.3, 2.6]], t);
+      const down = 92 * (go(t, L(4) - 0.5, 1) - go(t, L(5) - 0.6, 1));
+      inside(() => { room(); note('script', 'A large task', 1110, 474, t, W(0, 'large') - 0.7, { size: 31, h: 128, k: 0, b: L(1) - 0.5 }); note('seal', 'What does it need?', 1110, 474, t, W(1, 'question') - 0.6, { size: 31, h: 118, k: 1, b: L(2) - 0.5 });
+        note('sheet', 'System prompt', 930, 472, t, W(2, 'system') - 0.7, { size: 28, h: 104, k: 2, b: L(3) - 0.5 }); note('desk', 'Tools', 1250, 472, t, W(2, 'tools') - 0.7, { size: 28, h: 112, k: 3, b: L(3) - 0.45 });
+        note('book', 'Valid facts', 930, 472, t, W(3, 'valid') - 0.7, { size: 28, h: 114, k: 4, b: L(4) - 0.5 }); note('drawer', 'Memory', 1250, 472, t, W(3, 'memory') - 0.7, { size: 28, h: 114, k: 5, b: L(4) - 0.45 });
+        note('bigbook', 'Old results', 890, 472 + down, t, L(4) - 0.4, { size: 27, h: 108, k: 6, b: W(4, 'compact') + 0.2, off: W(4, 'clear') + 0.2 }); note('sheet', 'Summary', 1110, 472 + down, t, W(4, 'compact') - 0.3, { size: 27, h: 88, k: 7, b: L(5) - 0.5 }); note('oldscroll', 'Notes outside', 1320, 472 + down, t, W(4, 'saved') - 0.7, { size: 27, h: 106, k: 8, b: L(5) - 0.45 });
+        [['seal', 'What', 860], ['book', 'Why', 1020], ['bigbook', 'Example', 1190], ['drawer', 'Cost', 1360]].forEach(([p, n, x], i) => note(p, n, x, 472, t, [W(6, 'what') - 0.6, W(6, 'help') - 0.8, W(6, 'cost') - 1.4, W(6, 'cost') - 0.7][i], { size: 29, h: 112, k: 10 + i }));
+        machine([[0, 'stand'], [W(0, 'large'), 'puzzled'], [L(1), 'read'], [L(2), 'speak'], [L(3), 'read'], [L(4), 'puzzled'], [W(4, 'clear'), 'stand'], [L(5), 'speak'], [L(6), 'read'], [W(6, 'explain'), 'speak']], t, { x: 606, y: 752, h: 432 }); });
+      term('Design the context', 'For a support assistant', t, W(0, 'design') - 0.4, { b: L(1) - 0.4, x: 1260, y: 710, size: 82, low: true }); term('Stable things first', '', t, W(2, 'stable') - 0.3, { b: L(3) - 0.4, x: 1260, y: 750, size: 80, low: true }); term('Filter and memory', 'With date and source', t, W(3, 'filters') - 0.3, { b: L(4) - 0.4, x: 1260, y: 710, size: 84, low: true });
+      const f = mix(mix(0.94, 0.6, go(t, W(4, 'clear') + 0.2, 0.7)), 0.3, go(t, W(4, 'compact') + 0.2, 0.7)); meter('Context window', [[f, f > 0.8 ? '#a02a22' : '#1c6a4a', f > 0.8 ? 'Nearly full' : 'Room again']], { y: 46, d: drop(t, L(4) - 0.4, L(5) - 0.5), alarm: f > 0.8 ? 1 : 0 });
+      score('The same questions, before and after', Math.round(8 * go(t, W(5, 'prove') - 0.2, 1.2)), 8, { x: 1270, y: 730, o: go(t, W(5, 'prove') - 0.5, 0.4) * (1 - go(t, L(6) - 0.4, 0.4)), shown: 8 * go(t, W(5, 'prove') - 0.2, 1.2), per: 8, size: 48 });
+      term('Then you can explain it', 'Without any theatre', t, W(6, 'then') - 0.3, { x: 1250, y: 715, size: 80, low: true });
+    },
+    sfx: (T) => [['whoosh-short', T.W(0, 'large') - 0.4, 0.24], ['click-soft', T.W(1, 'question'), 0.22], ['click-soft', T.W(2, 'system'), 0.22], ['click-soft', T.W(2, 'tools'), 0.22], ['click-soft', T.W(3, 'valid'), 0.22], ['click-soft', T.W(3, 'memory'), 0.22], ['error', T.L(4), 0.16], ['whoosh-short', T.W(4, 'clear') + 0.2, 0.24], ['whoosh-short', T.W(4, 'compact'), 0.22], ['chime', T.W(5, 'prove') + 0.9, 0.22], ...['what', 'help', 'cost'].map((w) => ['pop', T.W(6, w), 0.18]), ['chime', T.E(6) + 0.2, 0.22]],
+  },
 };
