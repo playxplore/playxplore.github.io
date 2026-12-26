@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.300 --> 00:00:05.150
+How do you explain something that’s hard to explain?
+
+00:00:05.150 --> 00:00:06.440
+You show an example.
+
+00:00:07.210 --> 00:00:10.908
+A few finished examples in the prompt are called few-shot prompting.
+
+00:00:11.638 --> 00:00:15.038
+We let a model sort twelve messages into four boxes.
+
+00:00:15.038 --> 00:00:17.401
+Without examples, six were right.
+
+00:00:18.141 --> 00:00:21.371
+With three easy examples, it was about seven.
+
+00:00:21.371 --> 00:00:23.526
+The model knew those cases already.
+
+00:00:24.266 --> 00:00:26.646
+With three tricky ones, it was nine.
+
+00:00:26.646 --> 00:00:29.724
+A lost ticket, for example, or a lost medicine.
+
+00:00:30.534 --> 00:00:34.714
+So choose examples that are right, typical, and different from each other.
+
+00:00:35.444 --> 00:00:39.839
+And don’t take too many, because each one costs tokens in every call.

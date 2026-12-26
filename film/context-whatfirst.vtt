@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:02.270 --> 00:00:05.070
+Does it matter where a fact stands in a long text?
+
+00:00:05.070 --> 00:00:05.928
+We tried it.
+
+00:00:06.668 --> 00:00:09.998
+The same twenty questions, the same long text.
+
+00:00:09.998 --> 00:00:12.181
+Only the place of the right note changed.
+
+00:00:12.921 --> 00:00:17.283
+With nothing similar around it, the model found the note in every place.
+
+00:00:18.043 --> 00:00:20.423
+Then we added four similar notes.
+
+00:00:20.423 --> 00:00:23.223
+At the beginning, nineteen of twenty were right.
+
+00:00:23.223 --> 00:00:25.787
+In the middle ten, at the end only nine.
+
+00:00:26.547 --> 00:00:31.047
+In a study from 2023, other models did worst in the middle.
+
+00:00:31.047 --> 00:00:32.799
+That’s called lost in the middle.
+
+00:00:33.589 --> 00:00:36.089
+So no place is best for every model.
+
+00:00:36.089 --> 00:00:37.539
+A good start is:
+
+00:00:37.539 --> 00:00:41.315
+rules first, then long documents, and the question last.
+
+00:00:42.055 --> 00:00:43.978
+And then test it with your own model.

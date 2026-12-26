@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:02.280 --> 00:00:05.180
+An AI answers the messages of a theatre.
+
+00:00:05.180 --> 00:00:06.896
+What should its instructions say?
+
+00:00:07.666 --> 00:00:10.486
+These instructions are called the system prompt.
+
+00:00:10.486 --> 00:00:13.410
+The model reads them before every conversation.
+
+00:00:14.170 --> 00:00:15.250
+First try:
+
+00:00:15.250 --> 00:00:17.520
+a fixed answer for every case.
+
+00:00:17.520 --> 00:00:21.642
+Somebody asks for the opening hours, and gets sent to the box office.
+
+00:00:22.452 --> 00:00:23.572
+Second try:
+
+00:00:23.572 --> 00:00:25.752
+do whatever makes the guest happy.
+
+00:00:25.752 --> 00:00:28.677
+Now the model invents a hotel that doesn’t exist.
+
+00:00:29.417 --> 00:00:31.297
+The right height is in between:
+
+00:00:31.297 --> 00:00:34.820
+the goal, the limits, and the form, in a few clear sentences.
+
+00:00:35.580 --> 00:00:38.876
+In our test, all eight guests got a good answer with that.
+
+00:00:39.666 --> 00:00:44.842
+So start short, read real answers, and add one sentence for each kind of mistake.

@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:02.280 --> 00:00:03.900
+Every prompt grows.
+
+00:00:03.900 --> 00:00:07.535
+Somebody adds a sentence, and nobody dares to take one out.
+
+00:00:08.345 --> 00:00:11.645
+So leave out one part, and run the same tests again.
+
+00:00:11.645 --> 00:00:13.202
+This is called an ablation.
+
+00:00:13.962 --> 00:00:17.817
+Our prompt had seven parts, and all eight test answers were right.
+
+00:00:18.557 --> 00:00:20.507
+Without the date, two were wrong.
+
+00:00:20.507 --> 00:00:22.552
+Without the rule about the length, four.
+
+00:00:23.292 --> 00:00:27.562
+Without the praise, without the pressure, without the long history of the house:
+
+00:00:27.562 --> 00:00:28.684
+still all right.
+
+00:00:29.474 --> 00:00:30.874
+So these three can go.
+
+00:00:30.874 --> 00:00:32.478
+They only cost tokens.
+
+00:00:33.208 --> 00:00:36.158
+But with few tests, a difference can be chance.
+
+00:00:36.158 --> 00:00:38.644
+And after a change of model, measure again.
