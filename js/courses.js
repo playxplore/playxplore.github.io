@@ -14,6 +14,7 @@ import { STATIONS as SNAKE } from './python/stations.js';
 import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
 import { STATIONS as SHIP } from './ship/stations.js';
+import { STATIONS as TUNE } from './tune/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -169,6 +170,18 @@ export const COURSES = [
     sections: [['Find the mistakes', 4], ['Build a test', 4], ['Test every change', 4], ['Fast, cheap, good', 3], ['After the release', 3]],
     stations: RING,
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
+  },
+  {
+    id: 'tune', hidden: 'here', clear: true, css: 'css/tune.css', garden: true,      // garden: its course page is js/tune/garden.js
+    name: 'How fine-tuning works',
+    line: 'Teach a finished model a new job.',
+    time: 290,
+    question: 'How do you change what a model does?',
+    intro: 'A finished model can learn your job, your style or your format. Prepare the examples, train it with LoRA, and test whether it’s really better.',
+    folder: 'tune',
+    sections: [['Do you need it?', 3], ['The training data', 4], ['The training', 7], ['Learning from feedback', 4], ['Into real life', 6]],
+    stations: TUNE,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Bring a real training through a storm.', owner: 'Ghanshyam', games: ['The storm'], key: 'tune-boss', won: 'fttalk-boss' },
   },
   {
     id: 'ship', clear: true, css: 'css/ship.css', hangar: true,      // hangar: its course page is js/ship/hangar.js
