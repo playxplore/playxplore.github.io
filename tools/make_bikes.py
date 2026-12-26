@@ -13,7 +13,7 @@ def bikes(n, seed):
     r = np.random.default_rng(seed); names = list(TYPES); kind = r.choice(names, n, p=[TYPES[t][2] for t in names]); age = r.integers(1, 11, n)
     ride = np.array([TYPES[t][0] for t in kind]) * r.lognormal(-0.06, 0.42, n); km = np.round(ride * age / 10) * 10
     new = np.array([TYPES[t][1] for t in kind]) * r.lognormal(0, 0.10, n); price = np.round(new * np.exp(-0.075 * age - 0.036 * km / 1000) / 5) * 5
-    return [dict(id=1000 + i, type=str(kind[i]), city=str(r.choice(TOWNS)), year=int(NOW - age[i]), km=int(km[i]), price_eur=int(price[i])) for i in range(n)]
+    return [dict(id=1000 + i, type=str(kind[i]), km=int(km[i]), city=str(r.choice(TOWNS)), year=int(NOW - age[i]), price_eur=int(price[i])) for i in range(n)]
 
 def csv(rows, gaps=()):
     keys = list(rows[0]); return '\n'.join([','.join(keys)] + [','.join('' if k == 'km' and x['id'] in gaps else str(x[k]) for k in keys) for x in rows]) + '\n'
