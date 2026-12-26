@@ -87,7 +87,7 @@ export const sortkey = (T) => {
         label(inCode(LX, 17.5, 33), 196, 'Key', P(6, 'key'), { size: 40, to: [inCode(LX, 17.5, 33), 128] });
       });
     },
-    cam: calm(T, [[T.L(1) - 0.3, 640, 322, 1.12], [T.L(4) - 0.5, 640, 312, 1.12], [T.L(5) - 0.5, 636, 312, 1.12]]), licks: [1.1, T.E(1) + 0.2, T.E(3) + 0.3, T.E(6) + 0.8], poster: T.E(3) + 0.45,
+    cam: calm(T, [[T.L(1) - 0.3, 640, 322, 1.12], [T.L(4) - 0.5, 640, 312, 1.12], [T.L(5) - 0.5, 636, 312, 1.12]]), licks: [1.1, T.E(1) + 0.2, T.E(3) + 0.3, T.E(6) + 0.8], poster: 16.84,
     sounds: [...stones([0, 1, 2, 3, 4].map((i) => T.S(0, 'five') + 0.13 * i)), keys(T.S(0, 'sorted'), 13), slide(T.S(0, 'puts'), 1), keys(T.S(1, 'key'), 8), ...stones([0, 1, 2, 3, 4].map((i) => calls(i) + 0.05), 0.55), keys(T.S(3, 'len') - 0.1, 5), slide(T.S(3, 'compares'), 1), keys(T.L(4) - 0.35, 30), slide(T.S(4, 'lambda') - 0.2, 0.7), keys(T.L(5) - 0.4, 20), ...stones([T.L(5) - 0.2, T.L(5) - 0.05], 0.4), slide(T.S(5, 'cheapest') - 0.15, 0.8), ...stones([T.S(5, 'cheapest') + 0.35], 0.5), keys(T.S(6, 'key') - 0.1, 4), slide(T.S(6, 'decides'), 0.8), ...stones([T.S(6, 'decides') + 0.5], 0.5)],
   };
 };

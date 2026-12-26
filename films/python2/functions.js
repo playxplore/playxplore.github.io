@@ -125,7 +125,7 @@ export const wrapper = (T) => {
         dial(948, 262, 104, 0, 42 * run, { k: go(t, T.L(5) - 0.3, 0.4) }); ring(948, 262, 113, 0.9 * go(t, S(5, 'time') - 0.1, 0.3));
       });
     },
-    cam: calm(T, [[T.L(1) - 0.4, 640, 312, 1.12]]), licks: [1.1, T.E(0) + 0.3, T.E(2) + 0.2, T.E(4) + 0.3, T.E(5) + 0.8], poster: T.E(2) + 0.05,
+    cam: calm(T, [[T.L(1) - 0.4, 640, 312, 1.12]]), licks: [1.1, T.E(0) + 0.3, T.E(2) + 0.2, T.E(4) + 0.3, T.E(5) + 0.8], poster: 18.95,
     sounds: [...stones([0, 1, 2, 3].map((i) => T.L(0) - 0.3 + 0.08 * i), 0.4), ...stones(begin, 0.55), ...stones([T.S(1, 'one')], 0.7), ...stones([0, 1, 2, 3].map(wrapped), 0.5), slide(T.S(2, 'takes'), 0.7), slide(T.S(2, 'builds'), 0.8), ...stones([T.S(2, 'builds') + 0.6], 0.6), keys(T.L(3) - 0.35, 60), ...stones([R1 + 0.3, R2 + 0.05, R3 + 0.3], 0.5), keys(T.S(4, 'timer') - 0.25, 6), slide(T.S(4, 'belongs') - 0.15, 0.7), ...stones([T.S(4, 'belongs') + 0.4], 0.6), keys(T.S(5, 'call') - 0.1, 12), ...stones([T.S(5, 'time') - 0.2], 0.55)],
   };
 };
