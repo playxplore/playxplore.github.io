@@ -29,7 +29,7 @@ const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 /* ---------- the home page: choose a course, nothing else ---------- */
 
 // hidden: not public yet, but its address already works. hidden: 'here' = it has its poster, so the home page shows it on your own computer, and only there
-const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), shown = () => COURSES.filter((c) => !c.hidden || (HERE && c.hidden === 'here'));
+const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), shown = () => COURSES.filter((c) => !c.hidden || (HERE && c.hidden === 'here')).map((c) => (c.poster ? { ...c, name: c.poster } : c));
 export function home() {
   const list = shown();
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
