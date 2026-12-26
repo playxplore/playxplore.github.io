@@ -1,4 +1,4 @@
-"""The sound of a rainforest or railway film: the voice, and small sounds made from nothing but numbers.
+"""The sound of a film that a page draws (rainforest, railway, ice, python): the voice, and small sounds made from nothing but numbers.
 
     python films/forest/sound.py <plan.json> <out.wav>          the plan is written by films/render.mjs
 """
@@ -50,7 +50,16 @@ def motor(d=3.0):      # the engine of the rover, while it drives. d: how long
 def breeze(d=20.0): x = t(d); return 0.3 * band(rng.standard_normal(len(x)), 160, 720) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * x + 1) * np.sin(2 * np.pi * 0.047 * x)) * np.minimum(1, np.minimum(x, d - x) / 1.2)
 def radio(d=0.9): x = t(d); return 0.32 * np.sin(2 * np.pi * 980 * x) * ((x % 0.3) < 0.13) * np.minimum(1, (d - x) / 0.05) + 0.05 * band(rng.standard_normal(len(x)), 900, 3800)
 
+def press(): return after((0, bar("C3", 0.2, 0.7)), (0.0, 0.5 * band(rng.standard_normal(int(0.03 * SR)), 300, 2600) * np.hanning(int(0.03 * SR))), (0.13, 0.25 * band(rng.standard_normal(int(0.02 * SR)), 500, 3000) * np.hanning(int(0.02 * SR))))      # a button goes down, and comes up again
+def brush(d=0.6): x = t(d); return band(rng.standard_normal(len(x)), 500, 3400) * np.sin(np.pi * x / d) ** 1.3 * (0.72 + 0.28 * np.sin(2 * np.pi * 21 * x))      # a colour runs over scales
+def slide(d=1.0): x = t(d); return band(rng.standard_normal(len(x)), 220, 1200) * np.sin(np.pi * x / d) ** 1.6      # something heavy moves over stone
+def keys(d=1.0, n=8):      # somebody types
+    a = np.zeros(int((d + 0.1) * SR))
+    for k in range(int(n)): m = int(0.02 * SR); i = int((k + rng.uniform(0.1, 0.6)) * d / n * SR); a[i:i + m] += band(rng.standard_normal(m) * np.exp(-np.arange(m) / (0.004 * SR)), 700, 4200) * rng.uniform(0.6, 1)
+    return a
+
 MADE = {
+    "press": press, "brush": brush, "slide": slide, "keys": keys,
     "motor": motor, "breeze": breeze, "radio": radio,
     "tick": lambda: bar("C5", 0.25, 0.8), "pop": lambda: glide(430, 760, 0.05, 0.22), "drop": lambda: glide(620, 1250, 0.045, 0.16), "leaves": lambda: leaves(1.1),
     "good": lambda: after((0, bar("G4")), (0.1, bar("C5"))), "low": lambda: after((0, bar("E3")), (0.15, bar("C3"))), "win": lambda: after(*[(i * 0.1, bar(n, 1.6)) for i, n in enumerate(("C4", "E4", "G4", "C5"))]),
@@ -61,10 +70,16 @@ MADE = {
 
 plan = json.load(open(sys.argv[1])); n = round(plan["length"] * SR); say, play = np.zeros(n), np.zeros(n)
 for path, at in plan["voice"]: a = read(path); i = round(at * SR); say[i:i + len(a)] += a[: n - i]
+# under: how many dB the small sounds stay below the voice, each one measured as the ear hears it (GUIDE.md: about 18)
+def heard(a):
+    f = np.fft.rfftfreq(len(a) + SR, 1 / SR); b = np.fft.irfft(np.fft.rfft(a, len(a) + SR) * f ** 2 / (f ** 2 + 60 ** 2) * (1 + 0.58 * f ** 2 / (f ** 2 + 1700 ** 2)), len(a) + SR); m = int(0.4 * SR); return np.sqrt(np.convolve(b ** 2, np.ones(m) / m).max())
+under = plan.get("under"); level = 10 ** (-under / 20) * np.median([heard(read(p)) for p, _ in plan["voice"]]) if under else 0
 for name, at, v, *more in plan["sounds"]:
     if name not in MADE: raise SystemExit(f"no sound {name}")
-    a = MADE[name](*more) * v; i = max(0, round(at * SR)); play[i:i + len(a)] += a[: max(0, n - i)]
+    a = MADE[name](*more) * v
+    if under: a = a / max(1e-9, heard(a)) * level * v
+    i = max(0, round(at * SR)); play[i:i + len(a)] += a[: max(0, n - i)]
 x = t(1.3); room = band(rng.standard_normal(len(x)), 250, 4200) * np.exp(-x / 0.26); room /= np.sqrt((room ** 2).sum()); m = 1 << int(np.ceil(np.log2(n + len(room)))); wet = np.fft.irfft(np.fft.rfft(play, m) * np.fft.rfft(room, m), m)[:n]
 # the small sounds stay well under the voice, and step back while it speaks
-loud = np.sqrt(np.convolve(say ** 2, np.ones(4800) / 4800, "same")); mix = say / np.abs(say).max() * 0.8 + (play + 0.35 * wet) * 0.34 * (1 - 0.45 * np.clip(loud / 0.05, 0, 1)); mix /= max(1, np.abs(mix).max() / 0.95)
+loud = np.sqrt(np.convolve(say ** 2, np.ones(4800) / 4800, "same")); mix = say + play + 0.35 * wet if under else say / np.abs(say).max() * 0.8 + (play + 0.35 * wet) * 0.34 * (1 - 0.45 * np.clip(loud / 0.05, 0, 1)); mix /= max(1, np.abs(mix).max() / 0.95)
 with wave.open(sys.argv[2], "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())

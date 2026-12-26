@@ -271,3 +271,45 @@ the tests in level 12, on the page and in its film. Outside facts have their sou
 Not tested: Firefox, a real phone, and the voice.
 
 **Still open:** Ghanshyam's opinion on the look, and someone who watches and listens to all the films.
+
+# Course: Python basics
+
+Status (25 December 2026): all 16 levels, the practice interview, the final boss, the poster and all 15 films are built.
+The course is on the home page since 26 December 2026. Its address is `#python`.
+Look: a real python in a red desert, from morning to night, chosen by Ghanshyam from three pictures. Files: `js/python/`, `css/python.css`, `art/python/`, `films/python/`,
+`film/python-*`, `vendor/pyodide/`, and the plan in `plans/python.md`.
+
+**Goal:** someone who has never written a line of code can write small programs, find their own mistakes, and explain the basics of Python in an interview.
+
+**How it fits with the others:** this is the place to start. "Python & TypeScript basics" is for people who already write code, and goes on with async, type hints, timeouts and retries.
+
+| # | Level | What it teaches | Game |
+|---|---|---|---|
+| 1 | Your first program | Statements, `print()`, from top to bottom, SyntaxError. | Put the program in order |
+| 2 | Variables | A name refers to a value. Assignment, and doing it again. | Be Python |
+| 3 | Strings and numbers | Types, and what an operator does with them. `int()` and `str()`. | Hit the target |
+| 4 | input() and f-strings | `input()` gives a string. Values in a text. | One line for every guest |
+| 5 | if, elif and else | Conditions, comparisons, blocks. | Who may come in? |
+| 6 | Lists | Index, changing, adding and taking out. | One line changes the list |
+| 7 | for loops | One block for every item, and `range()`. | The same pattern, with fewer lines |
+| 8 | while loops | As long as a condition is True, `break`, infinite loops. | Stop the runaway loops |
+| 9 | Functions | Parameters, arguments, `return`, local variables. | Pass every test |
+| 10 | Dictionaries | A value by its key, `get()`, counting. | The price board |
+| 11 | Tuples and sets | Mutable and immutable, no duplicates, copies. | Pack it the right way |
+| 12 | List comprehensions | A new list from an old one, in one line. | One list into another |
+| 13 | Errors and exceptions | Reading a traceback, `try` and `except`. | Ten broken programs |
+| 14 | Files and modules | `with open()`, `import`, `csv`. | A year in a café |
+| 15 | Classes and objects | Attributes, methods, `self`, inheritance. | Build an account |
+| 16 | The interview | Everything above, tested. | New questions every time |
+| 17 | The final boss | One program in six steps: the class, bad data, sets, dictionaries, reports, and a conversation. | Where does the money go? |
+
+**What is real in it:** everything Python says. Real Python 3.14 runs in the visitor's browser, on every page, in every game and in the interview, and its error messages are its own.
+`band()` and `paint()` are our own two functions, and level 1 says so. The names, prices, the year in the café and the month in the final boss are made up, and the pages say so.
+
+**Tested on 25 December in Chrome and in Safari's engine (WebKit on a Mac):** every game to the end, with right and with wrong answers, all pages at 1280 and 360 or 375 px, also at 768 and up to 3440 px, with reduced motion,
+without WebGL, and two games with keys only. Not tested: Firefox, a real phone, and the voice.
+
+The films came after these tests. Every program in them was run in real Python. Their loudness, pauses and jumps were measured, and so was the place of every frame and every pointer on the screen.
+`tools/check_course.mjs` finds nothing in the words, the pages with their films, and the voice.
+
+**Still open:** somebody who listens to the films, a real phone, Firefox, and a yes from Raunak to the whole course.

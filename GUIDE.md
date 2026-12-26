@@ -61,7 +61,7 @@ From top to bottom, 10 to 15 minutes in all:
 10. **Three quick questions** with pictures.
 11. **One line that says what's real and what's made up.**
 
-The last level is a practice interview. After it comes the final boss, where people need everything they've learned.
+The last level is a practice interview. After it comes the final boss, where people need everything they've learned. **The boss is a real game, not a questionnaire:** something to do with skill and timing, quick feedback, a goal such as a best time, and something new in every run. What people know decides which action is the right one. People who can't play fast games, or have no 3D, get a calm version. An example is race night (`js/evals/boss/race.js`).
 
 There's no limit on levels. All important topics of the subject belong in the course.
 
@@ -143,6 +143,7 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 | Evals | A miniature race track, built in Blender |
 | LangChain & LangGraph | A newspaper, glued from paper scraps in stop motion |
 | Context engineering | A baroque theatre by candlelight, with wooden stage machinery |
+| Python basics | A real python in a red desert, from morning to night |
 
 - **Quality:** detailed, with light, shadow and real materials. Simple shapes with even outlines look cheap. Show a first picture early.
 - Text is always easy to read. Nothing important lies on a busy picture.

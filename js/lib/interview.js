@@ -1,5 +1,7 @@
 // A practice interview: eight questions, from easy to hard, and new ones every time. Courses bring their own questions.
 // interview({ bank, stations, course, id, boss, gate }) is a game (js/lib/game.js). See js/stations/interview/raunak.js for how to write questions.
+// A question with options can have a show, too: something that stands above the options. own(answer) is a task of your own kind: it returns what to put on the page, and calls answer(true or false) when it's done.
+// told(ok, n) hears about every answer, and told(null, 0) about a new round.
 import { h, P, btn, shuffle } from './ui.js';
 import { game } from './game.js';
 import { progress } from './progress.js';
@@ -14,19 +16,21 @@ export function choose(bank) {
     used.add(q); seen[q.from] = (seen[q.from] || 0) + 1; return q;
   });
 }
-export const interview = ({ bank, stations, course, id, boss }) => { const nameOf = (x) => stations.find((s) => s.id === x).name, stop = COURSES.find((c) => c.id === course)?.stop || 'level'; return game({
+export const interview = ({ bank, stations, course, id, boss, told = () => {} }) => { const nameOf = (x) => stations.find((s) => s.id === x).name, stop = COURSES.find((c) => c.id === course)?.stop || 'level'; return game({
   id, title: 'Take a seat',
   how: 'Think first, then answer. You get one try for each question, like in a real interview.',
   start({ body, finish, right, wrong }) {
-    const list = choose(bank); let at = 0, hits = 0; const again = new Set();
+    const list = choose(bank); let at = 0, hits = 0; const again = new Set(); told(null, 0);
     const ask = () => {
       const base = list[at], q = base.make ? { ...base, ...base.make() } : base, out = h('div', { class: 'after', role: 'status' }), space = h('div');
       const answer = (ok, truth) => {
-        if (ok) hits++; else again.add(q.from); (ok ? right : wrong)(); at++;
+        if (ok) hits++; else again.add(q.from); (ok ? right : wrong)(); told(ok, at); at++;
         const next = btn(at < list.length ? 'Next question' : 'Hear the result', () => (at < list.length ? ask() : end()), 'go');
         out.replaceChildren(P(`**${ok ? 'Correct.' : 'Not quite.'}** ${!ok && truth ? `${truth} ` : ''}${q.why}`), h('p', { class: 'small' }, `From the ${stop} `, h('a', { href: `#${course}/${q.from}`, text: nameOf(q.from) })), next); next.focus({ preventScroll: true });
       };
-      if (q.o) {
+      if (q.show) space.append(typeof q.show === 'function' ? q.show() : q.show);
+      if (q.own) space.append(q.own(answer));
+      else if (q.o) {
         const right0 = q.o[q.a], opts = shuffle(q.o).map((t) => h('button', { type: 'button', class: 'opt', text: t, onclick: (e) => { opts.forEach((b) => { b.disabled = true; if (b.textContent === right0) b.classList.add('right'); }); const ok = t === right0; if (!ok) e.currentTarget.classList.add('wrong'); answer(ok); } }));
         space.append(h('div', { class: 'opts' }, opts));
       } else if (q.order) {
@@ -36,7 +40,7 @@ export const interview = ({ bank, stations, course, id, boss }) => { const nameO
       } else {
         const input = h('input', { type: 'text', inputmode: 'numeric', id: 'iv-number', maxlength: 4, autocomplete: 'off' }), note = h('p', { class: 'small', role: 'status' });
         const form = h('form', { class: 'ask', onsubmit: (e) => { e.preventDefault(); const v = input.value.trim(); if (!v) { note.textContent = 'Type a number first.'; return; } form.remove(); note.remove(); answer(Number(v) === q.answer, `You said ${v}.`); } }, h('label', { for: 'iv-number', text: 'Your answer' }), input, h('button', { type: 'submit', class: 'btn go', text: 'Answer' }));
-        space.append(q.show, form, note);
+        space.append(form, note);
       }
       body.replaceChildren(h('p', { class: 'hud', text: `Question ${at + 1} of ${list.length} · ${LEVEL[q.level]}` }), h('h3', { class: 'big-q', text: q.q, tabindex: -1 }), space, out); if (at) body.querySelector('.big-q').focus({ preventScroll: true });
     };
