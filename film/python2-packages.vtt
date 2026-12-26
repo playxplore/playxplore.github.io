@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.100 --> 00:00:04.550
+One file with three thousand lines:
+
+00:00:04.550 --> 00:00:06.435
+nobody finds anything in there.
+
+00:00:07.195 --> 00:00:09.045
+So you cut it into modules.
+
+00:00:09.045 --> 00:00:13.079
+A module is a file, and a package is a folder with modules.
+
+00:00:13.789 --> 00:00:17.309
+With import, one file uses what another one has.
+
+00:00:17.309 --> 00:00:19.542
+The dots show the way through the folders.
+
+00:00:20.262 --> 00:00:22.912
+Packages from other people come with pip.
+
+00:00:22.912 --> 00:00:25.470
+But two projects may need different versions.
+
+00:00:26.210 --> 00:00:29.495
+That’s why every project gets its own virtual environment.
+
+00:00:30.195 --> 00:00:35.332
+And the file requirements lists all its packages, so that it runs on every computer.

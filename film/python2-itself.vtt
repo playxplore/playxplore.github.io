@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.090 --> 00:00:04.070
+How many files are in this folder?
+
+00:00:04.070 --> 00:00:06.819
+There are folders in it, and folders in those.
+
+00:00:07.579 --> 00:00:11.409
+So count the files, and for every folder, do the same again.
+
+00:00:11.409 --> 00:00:13.079
+The function calls itself.
+
+00:00:13.079 --> 00:00:14.220
+That’s recursion.
+
+00:00:14.950 --> 00:00:18.420
+Every call waits until the call inside it is finished.
+
+00:00:18.420 --> 00:00:20.449
+The open calls are the call stack.
+
+00:00:21.179 --> 00:00:23.909
+A folder without folders is the base case.
+
+00:00:23.909 --> 00:00:26.951
+Here, the function doesn’t call itself any more.
+
+00:00:27.681 --> 00:00:31.216
+Then the results come back up, one by one, and they’re added.
+
+00:00:31.926 --> 00:00:36.910
+Without a base case, it would never end, and Python stops with a recursion error.

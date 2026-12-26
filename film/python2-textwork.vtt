@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.130 --> 00:00:04.130
+Somebody typed this name in a hurry.
+
+00:00:04.130 --> 00:00:07.310
+For Python, every space is a character, too.
+
+00:00:08.030 --> 00:00:09.590
+A string has methods.
+
+00:00:09.590 --> 00:00:12.017
+Strip removes the spaces at both ends.
+
+00:00:12.737 --> 00:00:15.381
+And title gives every word a capital letter.
+
+00:00:16.081 --> 00:00:17.981
+But the old string is still there.
+
+00:00:17.981 --> 00:00:19.651
+Strings are immutable:
+
+00:00:19.651 --> 00:00:21.950
+a method always gives you a new one.
+
+00:00:22.720 --> 00:00:26.589
+Split cuts a string at every separator, and makes a list out of it.
+
+00:00:27.359 --> 00:00:31.537
+Join puts the list together again, with a separator between the items.
+
+00:00:32.297 --> 00:00:36.700
+So keep what a method gives back, because the string itself never changes.
