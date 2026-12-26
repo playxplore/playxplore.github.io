@@ -52,6 +52,9 @@ def radio(d=0.9): x = t(d); return 0.32 * np.sin(2 * np.pi * 980 * x) * ((x % 0.
 
 def press(): return after((0, bar("C3", 0.2, 0.7)), (0.0, 0.5 * band(rng.standard_normal(int(0.03 * SR)), 300, 2600) * np.hanning(int(0.03 * SR))), (0.13, 0.25 * band(rng.standard_normal(int(0.02 * SR)), 500, 3000) * np.hanning(int(0.02 * SR))))      # a button goes down, and comes up again
 def brush(d=0.6): x = t(d); return band(rng.standard_normal(len(x)), 500, 3400) * np.sin(np.pi * x / d) ** 1.3 * (0.72 + 0.28 * np.sin(2 * np.pi * 21 * x))      # a colour runs over scales
+def stone(d=0.3):      # a small tile of stone is set down on slate
+    x = t(d); a = sum(v * np.sin(2 * np.pi * f * x + p) * np.exp(-x / k) for f, v, k, p in ((1240, 0.5, 0.026, 0.3), (2130, 0.3, 0.016, 1.1), (3370, 0.14, 0.009, 2.0), (390, 0.5, 0.038, 0.0))); m = int(0.006 * SR)
+    a[:m] += 0.4 * band(rng.standard_normal(m) * np.exp(-np.arange(m) / (0.002 * SR)), 900, 6000); return a
 def slide(d=1.0): x = t(d); return band(rng.standard_normal(len(x)), 220, 1200) * np.sin(np.pi * x / d) ** 1.6      # something heavy moves over stone
 def keys(d=1.0, n=8):      # somebody types
     a = np.zeros(int((d + 0.1) * SR))
@@ -59,7 +62,7 @@ def keys(d=1.0, n=8):      # somebody types
     return a
 
 MADE = {
-    "press": press, "brush": brush, "slide": slide, "keys": keys,
+    "press": press, "brush": brush, "slide": slide, "keys": keys, "stone": stone,
     "motor": motor, "breeze": breeze, "radio": radio,
     "tick": lambda: bar("C5", 0.25, 0.8), "pop": lambda: glide(430, 760, 0.05, 0.22), "drop": lambda: glide(620, 1250, 0.045, 0.16), "leaves": lambda: leaves(1.1),
     "good": lambda: after((0, bar("G4")), (0.1, bar("C5"))), "low": lambda: after((0, bar("E3")), (0.15, bar("C3"))), "win": lambda: after(*[(i * 0.1, bar(n, 1.6)) for i, n in enumerate(("C4", "E4", "G4", "C5"))]),

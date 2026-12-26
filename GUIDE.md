@@ -144,6 +144,7 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 | LangChain & LangGraph | A newspaper, glued from paper scraps in stop motion |
 | Context engineering | A baroque theatre by candlelight, with wooden stage machinery |
 | Python basics | A real python in a red desert, from morning to night |
+| How AWS, Azure and Google Cloud work | A container harbour in the evening |
 
 - **Quality:** detailed, with light, shadow and real materials. Simple shapes with even outlines look cheap. Show a first picture early.
 - Text is always easy to read. Nothing important lies on a busy picture.

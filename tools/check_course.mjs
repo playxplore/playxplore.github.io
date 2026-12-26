@@ -39,7 +39,7 @@ async function words(c) {
 const sec = (t) => t.split(':').reduce((a, x) => a * 60 + +x, 0), ff = (...a) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...a], { encoding: 'utf8' });
 // what stands in the pictures of a film: the "terms" in films/*.json and films/terms.js, and the words in the code that draws it
 const CLEARS = {}, sources = [], signs = (id) => {
-  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice', 'films/python']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
+  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice', 'films/python', 'films/cloud']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
   const part = short(id), out = []; for (const [f, t] of sources) { if (f === `${id}.js`) out.push(t); for (const m of t.matchAll(new RegExp(`(?:export (?:const|function) ${part}\\b[\\s\\S]*?(?=\\nexport |$)|["']?\\b${part}["']?: ?(?:\\{[\\s\\S]*?"lines"|\\[\\[.*))`, 'g'))) out.push(m[0]); } return out.join(' ');
 };
 const short = (f) => f.replace(/^[a-z]+-/, '');

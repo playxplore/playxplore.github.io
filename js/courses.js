@@ -11,6 +11,7 @@ import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
 import { STATIONS as CONTEXT } from './context/stations.js';
 import { STATIONS as SNAKE } from './python/stations.js';
+import { STATIONS as DOCK } from './cloud/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -152,5 +153,17 @@ export const COURSES = [
     sections: [['Values and text', 4], ['Decide and repeat', 4], ['Functions and collections', 4], ['Real programs', 4]],
     stations: SNAKE,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Write one program that needs everything you learned.', owner: 'Ghanshyam', games: ['A whole program of your own, built in six steps'], key: 'python-boss', won: 'jobtalk-boss' },
+  },
+  {
+    id: 'cloud', clear: true, css: 'css/cloud.css', dock: true, hidden: 'here',      // dock: its course page is js/cloud/dock.js. hidden: until Raunak says yes ('here': your own computer shows it)
+    name: 'How AWS, Azure and Google Cloud work',
+    line: 'Rent computers, and run your app.',
+    time: 492,
+    question: 'What is the cloud?',
+    intro: 'The cloud is a huge number of computers that you can rent over the internet. Here you learn how it works from zero: how to run an app, store data, keep it safe, and pay less. You learn every concept once, and see it on all three clouds.',
+    folder: 'cloud',
+    sections: [['Start safely', 6], ['Who may do what', 3], ['Run your programs', 6], ['Networks', 4], ['Data', 6], ['Connect services', 2], ['Keep it running', 5], ['Safe and affordable', 5], ['Choose and explain', 3]],
+    stations: DOCK,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Put a web shop online in five steps. Then comes the busiest day of the year.', owner: 'Ghanshyam', games: ['A web shop, from the empty account to the busiest day'], key: 'cloud-boss', won: 'cloudtalk-boss' },
   },
 ];
