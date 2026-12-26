@@ -1,6 +1,6 @@
 # Plan: How to build and ship an AI app
 
-Name: **How to build and ship an AI app**. Status (26 December 2026): all 24 levels, their games and films, the practice interview, the final boss and the poster are built, in the look **A, the airship**. The course is still `hidden` in `js/courses.js`. Before it goes live, one of us does the "Now for real" steps once, and somebody listens to the films.
+Name: **How to build and ship an AI app**. Status (26 December 2026): all 24 levels, their games and films, the practice interview, the final boss and the poster are built, in the look **A, the airship**. Raunak said yes the same day, so the home page shows it. Still to do by a human: the "Now for real" steps once, and listening to the films.
 
 ## Goal
 

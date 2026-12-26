@@ -171,7 +171,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
   },
   {
-    id: 'ship', clear: true, css: 'css/ship.css', hangar: true, hidden: 'here',      // hangar: its course page is js/ship/hangar.js. hidden: until Raunak says yes ('here': your own computer shows it)
+    id: 'ship', clear: true, css: 'css/ship.css', hangar: true,      // hangar: its course page is js/ship/hangar.js
     name: 'How to build and ship an AI app',
     line: 'Build one complete app and put it online.',
     time: 385,
@@ -183,7 +183,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Launch day: thousands of visitors come, and things go wrong one after the other. Keep the app online.', owner: 'Ghanshyam', games: ['Launch day'], key: 'ship-boss', won: 'shiptalk-boss' },
   },
   {
-    id: 'cloud', clear: true, css: 'css/cloud.css', dock: true, hidden: 'here',      // dock: its course page is js/cloud/dock.js. hidden: until Raunak says yes ('here': your own computer shows it)
+    id: 'cloud', clear: true, css: 'css/cloud.css', dock: true,      // dock: its course page is js/cloud/dock.js
     name: 'How AWS, Azure and Google Cloud work',
     line: 'Rent computers, and run your app.',
     time: 492,
