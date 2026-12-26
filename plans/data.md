@@ -176,3 +176,42 @@ At the end, the page shows what your data set did to the price model, on bikes i
 3. Try out pandas in the page, and make the adverts with their hidden truth.
 4. One complete level with its game and film, probably level 16, "Missing values".
 5. The others, the interview, the boss, the films and the poster.
+
+## The games, one by one
+
+Every game has three parts, new numbers each time, and something to do with your hands. `f.solve` in each game knows one good way: it helps after three misses, and the test uses it.
+
+| Level | What you do |
+|---|---|
+| datawork | Put the cleaning steps in order. Real pandas runs them in your order |
+| askfirst | Set the moment of the prediction on a timeline, and keep only columns that are known by then |
+| datasources | Buy sources until the wall is covered, with a budget and a deadline |
+| sampling | Ask people on a map, then the whole city is uncovered |
+| pullapi | Set up the fetcher, and watch 20 pages come in through a rate limit and a broken line |
+| scraping | Tap on parts of a page until the selector catches all adverts, also after a redesign |
+| lawfuldata | Make columns coarser until nobody stands alone in the table |
+| fileformats | Load blocks from a disk: once stored by rows, once by columns |
+| rawlayer | Run again what is out of date, in the right order |
+| explore | Find hidden problems with a limited number of looks |
+| tidy | Melt, split and pivot a real table into its good form |
+| merging | Clean the key, choose the join, and count the rows |
+| datatypes | Build the rules while prices keep falling in |
+| sameword | Bring spellings together with a slider and by hand |
+| twins | Set the limit between "same bike" and "another bike" |
+| outliers | Repair, keep or remove strange points, and the line follows |
+| datavalid | Set the rules, then ten deliveries come in |
+| encodecats | Put words onto a number line, and see what the model believes |
+| rescale | Stretch the axes until the nearest bikes are really similar |
+| newfeatures | Build new columns from old ones. The real model decides |
+| imbalance | Set the limit: catch thieves without stopping honest people |
+| leakage | Pull the plugs of suspicious columns until the result is honest |
+| labelling | Label bikes, compare with two others, and sharpen the guidelines |
+| cleantext | Set the filters for a stream of web pages |
+| nearsame | Tune the fingerprints until the copies are found with few comparisons |
+| redact | Switch on patterns, and find what still slips through |
+| pictures | Choose the changes that make a real little classifier better |
+| synthetic | Make missing bikes, and test them on real ones |
+| datapipe | A night at the pipeline, in real time |
+| dataversion | Find the step where two runs differ, with few looks |
+| driftwatch | Weeks go by: press the alarm when it is a real change |
+| datacard | Fill in the sheet, then three people use your data |

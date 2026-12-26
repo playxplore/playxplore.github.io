@@ -2,13 +2,13 @@
 const s = (id, name, teaches, ...games) => ({ id, name, owner: 'Raunak', teaches, games, soon: true });
 const built = (x) => ({ ...x, soon: false });
 export const STATIONS = [
-  s('datawork', 'From raw data to a data set', 'Collect, look, clean, prepare, check, document: the same steps each time.', 'Send the raw adverts through the steps in different orders'),
-  s('askfirst', 'Start with the question', 'What is one row, what do you want to predict, and what do you know at that moment?', 'Build the empty table for three different questions'),
-  s('datasources', 'Data sources', 'Your own data, open data, APIs, logs, surveys and bought data.', 'A budget and a deadline: cover the table'),
-  s('sampling', 'Sampling and selection bias', 'A sample only speaks for the group it was really taken from.', 'Draw samples from a city you can’t see'),
-  s('pullapi', 'Collecting data from an API', 'Page by page, within the rate limit, and next time only what’s new.', 'Fetch 1,000 adverts while the API breaks off'),
-  s('scraping', 'Web scraping', 'A program reads the HTML of a page, politely, and only where it’s allowed.', 'Find every advert, then the page changes its design'),
-  s('lawfuldata', 'Privacy, consent and licences', 'That you can read something doesn’t mean that you may use it.', 'Take it, leave it, or ask first'),
+  built(s('datawork', 'From raw data to a data set', 'Collect, look, clean, prepare, check, document: the same steps each time.', 'Send the raw adverts through the steps in different orders')),
+  built(s('askfirst', 'Start with the question', 'What is one row, what do you want to predict, and what do you know at that moment?', 'Build the empty table for three different questions')),
+  built(s('datasources', 'Data sources', 'Your own data, open data, APIs, logs, surveys and bought data.', 'A budget and a deadline: cover the table')),
+  built(s('sampling', 'Sampling and selection bias', 'A sample only speaks for the group it was really taken from.', 'Draw samples from a city you can’t see')),
+  built(s('pullapi', 'Collecting data from an API', 'Page by page, within the rate limit, and next time only what’s new.', 'Fetch 1,000 adverts while the API breaks off')),
+  built(s('scraping', 'Web scraping', 'A program reads the HTML of a page, politely, and only where it’s allowed.', 'Find every advert, then the page changes its design')),
+  built(s('lawfuldata', 'Privacy, consent and licences', 'That you can read something doesn’t mean that you may use it.', 'Take it, leave it, or ask first')),
   s('fileformats', 'CSV, JSON and Parquet', 'What each format keeps, and what it loses.', 'Save the same table three ways'),
   s('rawlayer', 'Keep the raw data', 'Never change the original: raw, cleaned and ready stay apart.', 'A mistake three steps back: get everything right again'),
   s('explore', 'Exploratory data analysis', 'Look at real rows, types, ranges and gaps before you change anything.', 'Six hidden problems, and only a few looks'),
