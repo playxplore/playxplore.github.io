@@ -6,7 +6,7 @@ import { svg, sign, robot, thing } from '../draw.js';
 export async function build(root) {
   const d = await load('clearing'), sum = (w) => d.trace[w].reduce((s, [, m]) => s + [...m].filter((x) => x === 'r').length, 0), ids = Object.keys(d.results), good = (k) => [...d.a[k][2]].filter((x) => x === 'r').length, small = 'rules+seats+staff+mail';
   root.append(top('clearing', { lede: 'You’ve read the timetable and written down your train. Now you can throw the timetable away.', inside: tryit(d) }), sheet(
-    movie('clearing', 'Clearing old tool results', 45),
+    movie('clearing', 'Clearing old tool results', 44),
     newWords('result clearing', 'cleared note', 'cache break', 'tool result'),
     block('What fills an agent’s context', ['An agent calls tools: it lists orders, reads files, searches the web. Every **tool result** stays in the context, and after 30 steps, most of the context is raw text that was needed once. **Tool result clearing** takes the old results out. No model has to write anything for that, so it’s fast, cheap and safe.']),
     block('What goes, and what stays', null, table(['Part', 'Clear it?'], [

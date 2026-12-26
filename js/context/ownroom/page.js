@@ -1,12 +1,12 @@
 // Context engineering, level 20: subagents. Our own test: tools/context_room.py (side, main). The 1,000 to 2,000 tokens: "Effective context engineering for AI agents"; four and fifteen times as many tokens, and the parts of a task: "How we built our multi-agent research system". Both Anthropic, 2025.
-import { h, P, top, sheet, newWords, movie, block, props, table, code, questions, source, stage, meter, load } from '../parts.js';
+import { h, P, top, sheet, newWords, movie, block, props, table, code, questions, source, stage, meter, plain, load } from '../parts.js';
 import { play20 } from './game.js';
 import { svg, sign, robot, thing } from '../draw.js';
 
 export async function build(root) {
   const d = await load('ownroom'), r = (k) => [...d.a[k][3]].filter((x) => x === 'r').length, line = (name, k) => [name, d.a[k][0].toLocaleString('en'), `${r(k)} of 2`];
   root.append(top('ownroom', { lede: 'You don’t read all 60 letters yourself. You ask somebody to do it, and get half a page back.', inside: tryit(d) }), sheet(
-    movie('ownroom', 'Subagents', 45),
+    movie('ownroom', 'Subagents', 46),
     newWords('subagent room', 'orchestrator agent', 'delegation task', 'context window'),
     block('A context of its own', ['A **subagent** is a second run of a model, with its own empty context window. It gets one task, reads as much as it needs, and returns only its **result**. Everything it read on the way is thrown away. The **main agent** (or orchestrator) sees only the result, so its context stays small.', 'According to Anthropic, a subagent may read tens of thousands of tokens, and often returns only 1,000 to 2,000.']),
     block('What a good task has in it', null, table(['Part', 'Question', 'Example'], [
@@ -15,7 +15,7 @@ export async function build(root) {
       ['**Form**', 'What should come back, and how long?', 'One line, in this order'],
       ['**Limits**', 'What if something is missing? What’s not part of it?', 'Write “not found” instead of guessing'],
     ]), P('The subagent knows nothing about your conversation. What isn’t in its task, it can’t know.')),
-    block('What we measured', [`Four reports with ${d.docs.toLocaleString('en')} tokens together, and a question that needs all four. Llama 3.1 (8B) was the helpers and the main agent:`], table(['The task for the helpers', 'Tokens sent back', 'Right answers'], [line('Only “read this document”', ''), line('With the goal', 'goal'), line('What to look for', 'want'), line('What to look for, and the form', 'want+form'), line('All four parts', Object.keys(d.brief).join('+'))]), P(`For comparison: when one agent read all four reports itself, ${d.one} of 6 answers were right.`)),
+    block('What we measured', [`Four reports with ${d.docs.toLocaleString('en')} tokens together, and a question that needs all four. Llama 3.1 (8B) was the helpers and the main agent:`], table(['The task for the helpers', 'Tokens sent back', 'Right answers'], [line('Only “read this document”', ''), line('With the goal', 'goal'), line('What to look for', 'want'), line('Goal, what to look for, and form', 'goal+want+form'), line('The same, and “write ‘not found’ instead of guessing”', Object.keys(d.brief).join('+'))]), P(`For comparison: one agent read all four reports itself. It always found the right play, but in ${6 - d.one} of 6 runs, it took the complaint from another report.`), P('And a surprise: the sentence about “not found” made it worse. The helpers wrote “not found” although the number was in the text. Small models sometimes take such a sentence as an invitation. So test every sentence of a task.')),
     block('When it’s worth it, and when not', null, table(['Good for subagents', 'Better in one context'], [
       ['A lot to read, and a short result', 'Little to read'],
       ['Tasks that don’t depend on each other, and can run side by side', 'Each step needs the details of the one before'],
@@ -33,16 +33,15 @@ export async function build(root) {
 
 /* something to try at once: one agent reads everything, or four helpers do */
 function tryit(d) {
-  const S = stage({ sign: 'Main context' }), M = meter(3000, 'A window of 3,000 tokens'), list = h('div', { class: 'ce-reports small' }), says = h('p', { class: 'ce-hint', role: 'status' }), best = 'want+form', WAYS = [['one', 'It reads everything itself'], ['', 'Helpers without a clear task'], [best, 'Helpers with a clear task']];
+  const S = stage({ sign: 'Main context' }), M = meter(3000, 'A window of 3,000 tokens'), list = h('div', { class: 'ce-reports small' }), says = h('p', { class: 'ce-hint', role: 'status' }), best = 'goal+want+form', WAYS = [['one', 'It reads everything itself'], ['', 'Helpers without a clear task'], [best, 'Helpers with a clear task']];
   const tabs = WAYS.map(([, t], i) => h('button', { type: 'button', class: 'ce-way', text: t, onclick: () => show(i) }));
-  const show = (i) => { const [w] = WAYS[i], one = w === 'one', t = one ? d.docs : d.a[w][0]; tabs.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); [0, 1, 2, 3].forEach((j) => { S.put(`b${j}`, one, { pic: 'bigbook', name: `Report ${j + 1}`, place: [0, 1, 3, 4][j] }); S.put(`s${j}`, !one, { pic: 'sheet', name: `Helper ${j + 1}`, place: [0, 1, 3, 4][j] }); }); S.pose(one ? 'puzzled' : 'read'); S.count(`${t.toLocaleString('en')} tokens`); M.set([['data', one ? 'Four whole reports' : 'What the helpers sent back', t]]); const rep = one ? null : Object.entries(d.a[w][1])[2]; list.replaceChildren(h('div', { class: 'ce-report' }, h('code', { text: one ? 'report-paper-moon.md' : `Helper 3, about ${rep[0]}` }), h('p', { text: one ? d.sample : rep[1] }))); says.textContent = one ? `${d.one} of 6 answers were right. The numbers are somewhere between curtains, soup and light bulbs.` : `${[...d.a[w][3]].filter((x) => x === 'r').length} of 2 answers were right.`; };
+  const show = (i) => { const [w] = WAYS[i], one = w === 'one', t = one ? d.docs : d.a[w][0]; tabs.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); [0, 1, 2, 3].forEach((j) => { S.put(`b${j}`, one, { pic: 'bigbook', name: `Report ${j + 1}`, place: [0, 1, 3, 4][j] }); S.put(`s${j}`, !one, { pic: 'sheet', name: `Helper ${j + 1}`, place: [0, 1, 3, 4][j] }); }); S.pose(one ? 'puzzled' : 'read'); S.count(`${t.toLocaleString('en')} tokens`); M.set([['data', one ? 'Four whole reports' : 'What the helpers sent back', t]]); const rep = one ? null : Object.entries(d.a[w][1])[2]; list.replaceChildren(h('div', { class: 'ce-report' }, h('code', { text: one ? 'report-paper-moon.md' : `Helper 3, about ${rep[0]}` }), h('p', { text: one ? d.sample : plain(rep[1]) }))); says.textContent = one ? `${d.one} of 6 answers were right. The numbers are somewhere between curtains, soup and light bulbs, and the complaints get mixed up.` : `${[...d.a[w][3]].filter((x) => x === 'r').length} of 2 answers were right.`; };
   show(0); return [S, h('div', { class: 'ce-panel' }, h('div', { class: 'ce-letter' }, h('small', { text: 'The question' }), h('p', { text: d.goal })), h('div', { class: 'ce-ways no-voice' }, h('small', { text: 'Who reads the four reports?' }), h('div', {}, tabs)), list, M, says)];
 }
 
 const PY = `TASK = """Goal: we want to compare four plays.
 Find: the number of evenings, the number of tickets, the most common complaint.
-Answer in one line: play; evenings; tickets; complaint.
-If something isn't in the text, write "not found" instead of guessing."""
+Answer in one line: play; evenings; tickets; complaint. Nothing else."""
 
 async def read_one(name):
     # a new context for each helper: only the task and one document
@@ -56,8 +55,7 @@ async def compare(names):
                            + "\\n".join(results))`;
 const TS = `const TASK = \`Goal: we want to compare four plays.
 Find: the number of evenings, the number of tickets, the most common complaint.
-Answer in one line: play; evenings; tickets; complaint.
-If something isn't in the text, write "not found" instead of guessing.\`;
+Answer in one line: play; evenings; tickets; complaint. Nothing else.\`;
 
 // a new context for each helper: only the task and one document
 const readOne = async (name) =>

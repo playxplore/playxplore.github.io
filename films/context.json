@@ -289,5 +289,56 @@
       "And clear a lot at once. Each time, the prompt cache breaks, and that costs money.",
       "It’s the lightest way to make room, because no model has to write anything."
     ]
+  },
+  "rightmoment": {
+    "n": 19,
+    "title": "When to compact",
+    "terms": [
+      "Threshold",
+      "Lossy"
+    ],
+    "lines": [
+      "An agent works for hours. Its context fills up, and it’s compacted again and again.",
+      "Each time, a new summary is made from the last summary.",
+      "We tried it. After the first one, five of ten facts were left. After the fifth, only one or two.",
+      "It still sounded complete, but it wasn’t true anymore.",
+      "With a careful instruction, more than five facts survived all five rounds.",
+      "So don’t compact too often. And don’t wait too long, because the summary itself needs room.",
+      "The best moment is a break, when a task has just been finished."
+    ]
+  },
+  "ownroom": {
+    "n": 20,
+    "title": "Subagents",
+    "terms": [
+      "Subagent",
+      "Task description"
+    ],
+    "lines": [
+      "Four long reports, and one question that needs them all. Should one agent read everything?",
+      "It can send out subagents instead. Each one reads in a context of its own, and returns only the result.",
+      "But a subagent knows nothing except its task. We only said: read this document.",
+      "It told us about the curtain and the light bulbs, and left out the numbers we needed.",
+      "So tell it what the work is for, what to look for, and in which form the answer should come.",
+      "Now one short line comes back, and the main context stays clean. But all together, it costs more tokens.",
+      "So give away the reading, and keep the deciding."
+    ]
+  },
+  "compaction": {
+    "n": 18,
+    "title": "Compaction",
+    "terms": [
+      "Compaction",
+      "Recall, then precision"
+    ],
+    "lines": [
+      "An agent has worked for a long time, and its history no longer fits into the window.",
+      "In a compaction, the model writes a summary. A fresh context begins with it, and the old messages are gone.",
+      "From now on, that’s all the agent knows. This summary sounds complete, but the wheelchair space is missing.",
+      "So say what has to stay: exact values, decisions with their reasons, and what’s still open.",
+      "With a plain instruction, eight of fifteen answers were right. With a careful one, eleven.",
+      "First make it complete, and only then make it short.",
+      "And test it. Ask questions about the time before the compaction."
+    ]
   }
 }

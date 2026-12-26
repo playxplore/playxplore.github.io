@@ -77,6 +77,8 @@ export function replies(title, asked, note) {
 }
 // one line with a choice of two or three
 export const choice = (id, text, options, value, change, mono) => { const row = h('div', { class: 'ce-bit', 'data-i': id }, h('p', { class: mono ? 'mono' : '', text }), h('div', { class: `ce-three-keys ${options.length === 2 ? 'two' : ''}` }, options.map((t, k) => h('button', { type: 'button', 'data-s': k, 'aria-pressed': String(value === k), text: t, onclick: (e) => { for (const b of e.currentTarget.parentElement.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); row.classList.remove('off'); play('tap'); change(k); } })))); return row; };
+// a model likes to write **bold** and * lists: here they're only in the way
+export const plain = (t) => t.replaceAll('**', '').replace(/(^|\s)\*\s/g, '$1• ');
 // what the answer of most runs looks like
 export const usual = (texts, marks) => { const m = [...marks].sort((a, b) => [...marks].filter((x) => x === b).length - [...marks].filter((x) => x === a).length)[0]; return texts[marks.indexOf(m)]; };
 // a slider with its value next to it
