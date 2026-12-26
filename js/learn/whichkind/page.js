@@ -23,7 +23,7 @@ export const ENDS = {
 const ask = (x, t) => `<rect class="gh-cover" x="${x}" y="60" width="96" height="52" rx="6"/><text class="gh-ask" x="${x + 48}" y="94" text-anchor="middle">${t}</text>`;
 export function build(root) {
   root.append(start(), sheet(
-    cinema('whichkind', 'Which kind do I need?', 40),
+    cinema('whichkind', 'Which kind do I need?', 39),
     words('supervised', 'unsupervised', 'reinforcement', 'self-supervised', 'label'),
     block('Start with the data, not with the method', 'People often ask first: which algorithm? Ask something else first: what do I have to learn from? The answer nearly always decides the kind of learning.',
       flow('The way to a method in three pictures', [['What do I have?', pic('A question leads to labels', ask(40, 'data?') + arrow(146, 86) + tag(252, 86, 'labels', 92))], ['What do I want to know?', pic('A question leads to a number', ask(40, 'goal?') + arrow(146, 86) + tag(256, 86, 'a number', 100))], ['That’s the kind', pic('Both lead to regression', tag(64, 86, 'labels', 84) + arrow(116, 86) + tag(238, 86, 'regression', 116))]])),

@@ -13,7 +13,7 @@ export async function build(root) {
   const { flowers } = await load('iris'), c = flowers[120], dots = [[70, 128], [104, 112], [138, 104], [176, 78], [214, 66], [252, 40]].map(([x, y]) => `<circle class="gh-stopper" cx="${x}" cy="${y}" r="6"/>`).join('');
   const line = '<path class="gh-cut" d="M46 142L286 24"/>', axis = '<path class="gh-axis-line" d="M34 14V152H306"/>', gaps = '<path class="gh-gap" d="M70 128V130M104 112V113.500M138 104V97M176 78V78.500M214 66V59.500M252 40V41"/>';
   root.append(start(flowers), sheet(
-    cinema('regress', 'How big will it be?', 41),
+    cinema('regress', 'How big will it be?', 43),
     words('supervised', 'regression', 'error', 'outlier'),
     block('When the answer is a number', 'Every flower in our list comes with the right answer: how wide its petal really is. Learning from such examples is called [[supervised|supervised learning]]. When the answer is a number, it’s [[regression]].',
       flow('How a line learns in three pictures', [['Start with any line', pic('Dots and a flat line', axis + '<path class="gh-cut" d="M46 92H286"/>' + dots)], ['Measure how far it misses', pic('Gaps between the dots and the line', axis + '<path class="gh-cut" d="M46 92H286"/><path class="gh-gap" d="M70 92V128M104 92V112M138 92V104M176 92V78M214 92V66M252 92V40"/>' + dots)], ['Move it a little, and repeat', pic('The line now fits the dots', axis + line + gaps + dots)]])),

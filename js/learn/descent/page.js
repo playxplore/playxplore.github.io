@@ -15,7 +15,7 @@ export function errorOf(flowers) { const L = flowers.map((f) => f[2]), W = flowe
 export async function build(root) {
   const { flowers } = await load('iris'), bowl = 'M36 30C74 150 120 150 160 146S250 150 288 30', ball = (x, y) => `<circle class="gh-now" cx="${x}" cy="${y}" r="10"/>`, hop = (d) => `<path class="gh-draw" d="${d}"/>`;
   root.append(start(errorOf(flowers)), sheet(
-    cinema('descent', 'Gradient descent', 40),
+    cinema('descent', 'Gradient descent', 41),
     words('ml gradient', 'ml learning rate', 'error', 'ml loss'),
     block('How a machine finds the way down', 'In the level before, a line learned to fit the flowers. This is how it knew where to move. It can’t see the whole valley. It only knows its error, and in which direction the error gets smaller.',
       flow('One step of gradient descent in three pictures', [['Measure the slope where you are', pic('A ball on the side of a valley, with a line that shows the slope', `<path class="gh-axis-line" d="${bowl}"/><path class="gh-cut" d="M44 74L88 146"/>` + ball(74, 96))], ['Take a step downhill', pic('The ball moves down', `<path class="gh-axis-line" d="${bowl}"/>` + hop('M74 86Q104 84 116 122m-13 -7l13 7l4 -15') + ball(74, 96))], ['Repeat, until it’s flat', pic('The ball lies at the bottom', `<path class="gh-axis-line" d="${bowl}"/>` + ball(162, 136))]])),

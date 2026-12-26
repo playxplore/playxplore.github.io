@@ -12,7 +12,7 @@ export async function build(root) {
   const { flowers } = await load('iris'), test = trial(flowers), dots = (list) => list.map(([x, y, on]) => `${ring(on)} cx="${x}" cy="${y}"/>`).join(''), pts = [[70, 50, 1], [104, 92, 1], [140, 58, 1], [150, 116, 0], [206, 70, 1], [246, 112, 0], [270, 52, 0], [212, 140, 0]];
   const loop = (x, y, w, t) => `<rect class="gh-draw" x="${x}" y="${y}" width="${w}" height="${t}" rx="26"/>`;
   root.append(start(test), sheet(
-    cinema('precision', 'Precision and recall', 41),
+    cinema('precision', 'Precision and recall', 39),
     words('confusion matrix', 'precision', 'recall', 'f1', 'accuracy'),
     block('Two different mistakes', 'Accuracy counts how many answers are right. It doesn’t say which mistakes the machine makes. But a false alarm and a miss aren’t the same: one costs a moment, and the other one can cost a life.',
       flow('Precision and recall in three pictures', [
