@@ -15,6 +15,7 @@ import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
 import { STATIONS as SHIP } from './ship/stations.js';
 import { STATIONS as TUNE } from './tune/stations.js';
+import { STATIONS as MODELS } from './models/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -70,6 +71,18 @@ export const COURSES = [
     sections: [['First steps', 2], ['Predict something', 5], ['Is it any good?', 3], ['Learning without answers', 2], ['Other ways to learn', 4]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'models', hidden: 'here', clear: true, css: 'css/models.css', gears: true,      // gears: its course page is js/models/train.js
+    name: 'Machine learning, part 2',
+    line: 'Build models for real jobs.',
+    time: 240,
+    question: 'How do you build a model that works in a real job?',
+    intro: 'You know how a machine learns. Now build models like in a real company: prepare the data, measure honestly, make them better, and keep them running.',
+    folder: 'models',
+    sections: [['Set up the project', 3], ['Measure it properly', 3], ['Get better results', 4], ['Neural networks', 2], ['Can you trust it?', 2], ['Typical jobs', 3], ['Use it', 3]],
+    stations: MODELS,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'One day, one workshop, and all of your models at work.', owner: 'Ghanshyam', games: ['The big order'], key: 'models-boss', won: 'mltalk-boss' },
   },
   {
     id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station
