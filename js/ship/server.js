@@ -1,19 +1,27 @@
 // A server inside the page. start(key, code) runs a program that makes a FastAPI app, ask(key, method, path, body) sends it a request, and the real FastAPI answers.
 // What's missing is the network: there's no Uvicorn and no port, because a page can't open one. js/ship/worker.js does the work in a thread of its own.
 import { straight } from '../python/py.js';
+import { hold } from '../lib/voice.js';
 
 const LONGEST = 7000;      // so long the thread may be silent. A program that waits still lets it say "alive", a loop that never ends doesn't
 let worker = null, up = null, count = 0; const jobs = new Map(), late = new Map(), waiting = new Set();
 export const server = { ready: false, broken: false };
 export const onReady = (fn) => { if (server.ready) fn(); else waiting.add(fn); };
+// how much of Python and FastAPI has arrived, from 0 to 1
+let part = 0; const watching = new Set(), came = (n) => { part = n; for (const f of watching) f(n); };
+export const onPart = (fn) => { watching.add(fn); fn(part); return () => watching.delete(fn); };
 
 export function wake() {
-  return (up ||= new Promise((ok) => {
+  if (up) return up;
+  hold(true, 'server'); came(0);      // the server gets the whole line: the read-aloud voice is bigger, and it waits
+  return (up = new Promise((done) => {
+    const ok = (v) => { hold(false, 'server'); done(v); };
     worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
     const lost = (e) => { console.error('server', e); server.broken = true; ok(false); };
     worker.onerror = (e) => lost(e.message || e);
     worker.onmessage = ({ data }) => {
       if (data.alive) { for (const j of jobs.values()) if (j.clock) { clearTimeout(j.clock); j.clock = setTimeout(stop, LONGEST); } return; }
+      if (data.part != null) return came(data.part);
       if (data.up) { server.ready = true; server.broken = false; for (const f of waiting) f(); waiting.clear(); return ok(true); }
       if (data.down) return lost(data.down);
       const job = jobs.get(data.id) || late.get(data.id); if (!job) return; if (data.live) return job.tell(data.live);

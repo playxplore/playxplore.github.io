@@ -4,7 +4,7 @@ import { h, P, btn, calm, term } from '../lib/ui.js';
 import { film } from '../lib/film.js';
 import { play } from '../lib/sound.js';
 import { editor, colours, T, py, listing, why } from '../python/desk.js';
-import { start, ask, look, wake, onReady, server, REASON } from './server.js';
+import { start, ask, look, wake, onReady, onPart, server, REASON } from './server.js';
 import { ART } from './hangar.js';
 export { editor, colours, T, py, listing, start, ask, look, wake, onReady, server, REASON, ART };
 
@@ -31,6 +31,8 @@ export function json(text) {
 const MORE = [[/^KeyError: '[A-Z][A-Z_]+'/, 'Nobody has set an environment variable with this name on this computer.'], [/name 'app' is not defined/, 'The decorator needs an app. Make it first, with `app = FastAPI()`.'], [/unexpected EOF|expected an indented block|expected a function/, 'A decorator stands right above a function, and the function needs a body.'], [/name 'HTTPException' is not defined/, 'Import it first: `from fastapi import FastAPI, HTTPException`.']];
 export const trouble = (r) => r.halt === 'time' ? ['The server is stuck.', 'Something in the program never comes to an end, so we stopped it after seven seconds.'] : r.halt === 'down' ? ['The server didn’t start.', 'It’s a big file, and the connection may have been lost. Please reload the page.'] : r.noapp ? ['There’s no app in main.py.', 'Somewhere there has to be `app = FastAPI()`.'] : r.error ? [`${r.error.line ? `Line ${r.error.line}: ` : ''}${r.error.says}`, MORE.find(([x]) => x.test(r.error.says))?.[1] || why(r.error.says)] : null;
 const STARTING = 'The server is starting. The first time takes a few seconds …';
+// the same sentence with a bar that shows how much has arrived. It goes away by itself when the server is running
+const starting = () => { const bar = h('progress', { max: 1, value: 0, 'aria-hidden': 'true' }), el = h('div', { class: 'soft sh-starting' }, STARTING, bar), end = onPart((n) => { if (n < 1) bar.value = n; else bar.removeAttribute('value'); }); onReady(() => { end(); el.remove(); }); return el; };
 
 /* ---------- the desk: main.py, the server that runs it, and a browser that asks it ---------- */
 // quests: small tasks, one after the other: { say, ok({ r, req, app, code, tab }), put }. put: code that a button can write for you
@@ -61,13 +63,13 @@ export function desk({ code, first = '/', quests = [], fin = '', keep = 0, signs
   // runs main.py again when it has changed, just like "fastapi dev" does when you save the file
   async function load() {
     clearTimeout(clock); if (loaded === ed.code && !busy) return state.app; if (busy) await busy; const text = ed.code; if (loaded === text) return state.app;
-    let done; busy = new Promise((ok) => { done = ok; }); if (!server.ready) print(STARTING, 'soft'); else if (loaded !== null) print('main.py has changed. Reloading …', 'soft');
+    let done; busy = new Promise((ok) => { done = ok; }); if (!server.ready) print(starting()); else if (loaded !== null) print('main.py has changed. Reloading …', 'soft');
     const own = typeof more === 'function' ? more() : more, r = await start(key, text, knob ? { ...own, ...dial.list[knob.value][1] } : own), bad = trouble(r); loaded = r.halt ? null : text; state.app = bad ? null : r; lamp(bad ? 'bad' : 'on'); if (r.out) print(r.out.trimEnd());
     if (bad) { print(bad[0], 'bad'); if (bad[1]) log.append(h('div', { class: 'plain' }, T(bad[1]))); log.scrollTop = log.scrollHeight; if (r.error?.line) ed.oops(r.error.line); } else print('Application startup complete.', 'fine');
     if (state.tab === 'docs') view.replaceChildren(...docs()); busy = null; done(); check(); if (ed.code !== text) load(); return state.app;
   }
   async function send() {
-    if (go.disabled) return; go.disabled = true; if (state.tab === 'docs') tab('answer'); if (!server.ready) show(h('p', { class: 'soft', text: STARTING })); const app = await load(); if (!path.value.startsWith('/')) path.value = `/${path.value}`; const req = { method: how.value, path: path.value.trim(), body: WITH.includes(how.value) ? body.value : null, user: who ? users[who.value].name : null }; state.req = req;
+    if (go.disabled) return; go.disabled = true; if (state.tab === 'docs') tab('answer'); if (!server.ready) show(starting()); const app = await load(); if (!path.value.startsWith('/')) path.value = `/${path.value}`; const req = { method: how.value, path: path.value.trim(), body: WITH.includes(how.value) ? body.value : null, user: who ? users[who.value].name : null }; state.req = req;
     if (!app) { go.disabled = false; play('bad'); show(h('p', { class: 'sh-gone' }, h('b', { text: 'This site can’t be reached.' }), ' The server isn’t running. Look at what it prints, and repair main.py.')); return; }
     let live = null; const tell = (m) => { if (m.late !== undefined) { const t = m.late.slice(state.said || 0).trimEnd(); if (t) print(t); if (m.error) print(m.error.says, 'bad'); return; } if (!live) { live = h('pre', { class: 'sh-json sh-live', tabindex: 0, 'aria-label': 'The body of the response, piece by piece' }); show(h('p', { class: 'sh-status' }, badge(m.status)), live); } live.append(h('span', {}, m.part[1])); view.scrollTop = view.scrollHeight; };
     const r = await ask(key, req.method, req.path.replace(/ /g, '%20'), req.body, { headers: { ...(who ? users[who.value].headers : {}), ...(jar && Object.keys(cookies).length ? { cookie: Object.entries(cookies).map((c) => c.join('=')).join('; ') } : {}) } }, tell), flow = (r.head?.['content-type'] || '').includes('event-stream'); state.said = r.out?.length || 0; go.disabled = false; state.r = r; if (r.halt) { loaded = null; lamp('bad'); const t = trouble(r); print(t[0], 'bad'); show(h('p', { class: 'sh-gone' }, h('b', { text: t[0] }), ` ${t[1]}`)); return; }
@@ -76,7 +78,8 @@ export function desk({ code, first = '/', quests = [], fin = '', keep = 0, signs
     show(h('p', { class: 'sh-status' }, badge(r.status), r.fn && h('span', {}, 'from ', h('code', { text: `${r.fn}()` })), r.ms > 400 && h('span', { text: flow && r.parts.length > 1 ? `first piece after ${secs(r.parts[0][0])}, last after ${secs(r.ms)}` : `after ${secs(r.ms)}` })), flow ? live : r.body && h('pre', { class: 'sh-json', tabindex: 0, 'aria-label': 'The body of the response' }, json(r.body)), got && h('p', { class: 'sh-cookie' }, h('b', { text: 'Set-Cookie: ' }), h('code', { text: got }), Object.keys(cookies).length ? ' Your browser keeps it, and sends it along from now on.' : ' Your browser throws the cookie away.'), r.head?.location && T(`FastAPI sends you on to \`${r.head.location.replace('http://127.0.0.1:8000', '')}\`.`)); check();
   }
   const el = h('div', { class: 'sh-desk' }, quests.length ? task : null, h('div', { class: 'sh-file' }, h('b', { text: file }), light, reset), knob && h('label', { class: 'sh-dial' }, h('b', { text: dial.name }), knob), h('div', { class: 'sh-sheetlet' }, ed.el), ed.keys, log, h('div', { class: 'sh-web' }, chips, bar, pack, h('div', { class: 'sh-tabs' }, tabs), view));
-  if (!navigator.connection?.saveData) setTimeout(() => { if (el.isConnected) load(); }, 700); return el;
+  // The page may need a moment until the desk is on it. After ten seconds, the visitor has gone somewhere else
+  if (!navigator.connection?.saveData) { const till = performance.now() + 10000, look = () => { if (el.isConnected) load(); else if (performance.now() < till) setTimeout(look, 200); }; setTimeout(look, 300); } return el;
 }
 
 /* ---------- a list of requests that travel to the server, one after the other, and come back with their answers ---------- */
@@ -100,7 +103,7 @@ export function frame({ body, right, wrong, finish }, parts) {
   return {
     stage, say,
     part(n, t) { hud.textContent = `Part ${n} of ${parts}`; task.replaceChildren(...T(t).childNodes); say(''); tries = 0; rescue = null; stage.replaceChildren(); row.replaceChildren(); task.focus({ preventScroll: true }); },
-    async wake() { if (server.ready) return; say(STARTING); await wake(); say(''); },
+    async wake() { if (server.ready) return; say(STARTING); hint.append(starting().lastChild); await wake(); say(''); },
     show: (...k) => stage.replaceChildren(...k.filter(Boolean)), next: (t, fn) => { const b = btn(t, fn, 'go'); row.replaceChildren(b); b.focus({ preventScroll: true }); see(); },
     win(t) { right(); points += tries ? 0.5 : 1; say(t, 'yes'); }, lose(t) { tries++; wrong(); if (tries >= 3 && rescue) row.replaceChildren(btn('Show me one way', () => { const go = rescue; rescue = null; row.replaceChildren(); go(); say('This is one good way to do it. Read it first, and then send the requests.'); })); say(t, 'no'); },
     help: (fn) => { rescue = fn; },      // after three misses, a button shows one good way
