@@ -87,6 +87,27 @@ export const CLEAR = {
     how: 'Bring the key to one form, check that it’s **unique**, choose the join (`left` is the most common one), and compare the number of rows **before and after**. `validate` does it for you.',
     asked: [{ q: 'What can go wrong when you join two data sets?', a: ['Two things. If the key isn’t unique on one side, rows multiply, and every sum is too high. If the keys are written differently, or have different types, rows find no partner and disappear in an inner join.', 'So I clean the key on both sides, check that it’s unique, and use validate in pandas. I count the rows before and after, and look at the ones without a partner, for example with indicator=True. A sudden rise of unmatched rows is also a good alarm in a pipeline.'], words: ['key', 'left join', 'one-to-many', 'validate', 'unmatched rows'] }],
   },
+  //datatypes
+  datatypes: {
+    what: 'Every column has a **data type**: text, number, date, yes or no. **Parsing** means turning a text such as “1.200,50 €” into a number.',
+    why: 'You can’t calculate with text. And if the computer guesses, “1.200” quietly becomes 1.2. A wrong number that looks right is worse than an error.',
+    how: 'Say how each source writes its values: decimal sign, thousands, currency, date format. What doesn’t fit becomes a gap (`errors="coerce"`), and you **count** the gaps.',
+    asked: [{ q: 'How do you deal with a number column that arrives as text?', a: ['I look at which formats occur, and from which source they come. Then I convert with clear rules for the currency, the thousands and the decimal sign. What doesn’t fit becomes missing and gets counted, instead of being guessed.', 'For dates, I always give the format, because 03/04 is March or April, depending on the country. Codes such as postcodes stay text. And I write small tests with real examples, because these rules break easily when a source changes.'], words: ['dtype', 'parsing', 'locale', 'coerce', 'ISO 8601'] }],
+  },
+  //sameword
+  sameword: {
+    what: 'Values are **inconsistent** if the same thing is written in different ways: “Porto”, “porto ”, “Oporto”. The same happens with units, codes and words for “unknown”.',
+    why: 'For a program, each spelling is a value of its own. Counts and averages for each city are then wrong, and nobody sees it.',
+    how: 'First simple rules: remove spaces, use small letters. Then a **mapping table** with your decisions. **Fuzzy matching** helps to find candidates. Unknown new values get reported.',
+    asked: [{ q: 'How do you clean categories with many spellings?', a: ['I count all values first. Then I remove spaces and differences in capital letters, which solves a large part. The rest goes through a mapping table that people can read and change. Fuzzy matching suggests candidates, but I don’t join automatically, because Ghent and Genk are two cities.', 'The table is part of the pipeline. If a new spelling appears, it’s reported instead of being dropped in silence. For units, I convert to one unit and put it into the name of the column.'], words: ['normalisation', 'mapping table', 'fuzzy matching', 'edit distance', 'units'] }],
+  },
+  //twins
+  twins: {
+    what: 'A **duplicate** is the same thing twice. **Record linkage** finds rows that mean the same, although they aren’t written the same.',
+    why: 'Doubles count twice in every sum. And if the same bike is in the training and in the test data, your model looks better than it is.',
+    how: 'Bring the fields to one form, compare **several** fields, and calculate a similarity. Above a **threshold**, it’s the same. In the middle, a person decides. **Blocking** saves comparisons.',
+    asked: [{ q: 'How do you find duplicates without a common id?', a: ['I normalise the fields, and compare only candidates that share something, such as the postcode. That’s blocking. For each pair, I calculate a similarity from several fields, and rare agreements count more than common ones.', 'Clear pairs are joined automatically, unclear ones go to a person. Where the thresholds lie depends on the costs: joining two different customers is usually worse than leaving a double. I measure both errors on a labelled sample.'], words: ['record linkage', 'blocking', 'similarity', 'threshold', 'precision and recall'] }],
+  },
   //missing
   missing: {
     what: 'A **missing value** is a field that should have a value, but is empty. pandas shows it as `NaN`, “not a number”.',
@@ -97,5 +118,19 @@ export const CLEAR = {
       { q: 'What’s wrong with filling every gap with the average?', a: ['It’s only a guess, and it’s the same guess for everybody. The spread gets too small, the connection to other columns gets weaker, and if the gaps have a pattern, the average itself is already wrong.', 'It can still be good enough as a first simple version, if only a few values are missing. I compare it with other ways on data the model hasn’t seen. And I learn the fill value only from the training data, otherwise information from the test data leaks into the training.'], words: ['spread', 'bias', 'training data', 'data leakage'] },
     ],
   },
-  ///missing
+  //outliers
+  outliers: {
+    what: 'An **outlier** is a value that lies far away from the others. It can be an error, a rare truth, or exactly what you’re looking for.',
+    why: 'A few extreme values can ruin an average or a model. But if you delete them blindly, you may throw away the most important rows.',
+    how: 'Find them with fixed limits, with the **IQR** rule, or with a picture. Then look at the rows. Repair errors, keep the truth, and use something **robust** such as the median.',
+    asked: [{ q: 'Would you remove outliers?', a: ['Not automatically. First I find out what they are: a typing error, another unit, a placeholder such as 999999, or a rare but true case. Errors I repair or turn into gaps. True values stay, and I may use a median, a logarithm, or a model that isn’t sensitive to them.', 'In fraud detection or maintenance, the outliers are the goal, so removing them would destroy the task. Whatever I remove, I write down how many rows and why, and I check if the result depends on it.'], words: ['IQR', 'robust statistics', 'winsorizing', 'log transform', 'anomaly detection'] }],
+  },
+  //datavalid
+  datavalid: {
+    what: '**Validation** checks every new delivery of data with rules, before anybody uses it.',
+    why: 'Data changes without telling you: a column disappears, a unit changes, a file comes twice. Without checks, you hear about it from an angry customer.',
+    how: 'Check types, required fields, ranges, **unique** ids, number of rows and **freshness**. Take the limits from the past. Stop for big problems, put single bad rows into **quarantine**.',
+    asked: [{ q: 'How do you make sure that data stays good?', a: ['With automatic checks on each delivery: schema, required fields, allowed ranges, unique keys, number of rows and freshness. Serious problems stop the pipeline. Single bad rows go into quarantine, and smaller changes only raise a note.', 'I set the limits from past data, and I watch the number of false alarms, because a check that always rings gets ignored. With the team that delivers the data, I agree on a data contract, so changes are announced before they break something.'], words: ['schema', 'uniqueness', 'freshness', 'quarantine', 'data contract'] }],
+  },
+  ///last
 };
