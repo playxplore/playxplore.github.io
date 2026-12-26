@@ -190,7 +190,7 @@
  ] },
  "learn-regress": { "look": "forest", "ground": "#072420", "lines": [
   "This petal is five centimetres long. How wide is it?",
-  "Now the answer isn't a name. It's a number.",
+  "The answer is a number. So this is called regression.",
   "The machine starts with a flat line. The red lines show how far it misses: nine millimetres, on average.",
   "So it turns the line a little, and misses by less. And again. And again.",
   "After sixty small steps, it misses by less than two millimetres. And our petal? One point seven centimetres wide.",
