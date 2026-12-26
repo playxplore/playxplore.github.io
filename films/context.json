@@ -204,5 +204,90 @@
       "And errors? An empty list looks like “no shows”. A helpful message says what to do next.",
       "A good tool returns what the step needs, and says what’s missing."
     ]
+  },
+  "history": {
+    "n": 13,
+    "title": "The history of a conversation",
+    "terms": [
+      "Stateless",
+      "Sliding window"
+    ],
+    "lines": [
+      "You chat with an AI model, and it seems to remember everything. It doesn’t.",
+      "A model is stateless. With each question, the program sends the whole conversation again.",
+      "That gets longer and longer. So many programs only send the last messages: a sliding window.",
+      "But the guest’s name was in the first message. Of four questions, the model got none right.",
+      "A summary kept the topics, but it lost the name and the budget.",
+      "With a short sheet of facts and the last messages, all four were right, for half the tokens.",
+      "So keep what must not get lost outside the window."
+    ]
+  },
+  "scratchpad": {
+    "n": 14,
+    "title": "Notes outside the window",
+    "terms": [
+      "Scratchpad",
+      "Handover"
+    ],
+    "lines": [
+      "An agent works for hours. Then it’s interrupted, and everything in its context is gone.",
+      "All it has are its notes. A diary about the weather and the mood doesn’t help at all.",
+      "A good handover has five parts: the goal, the state, decisions with reasons, places, and open questions.",
+      "With these notes, our small model answered all five questions right.",
+      "But things change. With old and new notes next to each other, it didn’t know which one counts.",
+      "So replace old notes. The agent trusts them completely.",
+      "And write them down whenever something is finished."
+    ]
+  },
+  "remember": {
+    "n": 15,
+    "title": "What’s worth remembering",
+    "terms": [
+      "Long-term memory",
+      "Semantic, episodic, procedural"
+    ],
+    "lines": [
+      "A guest needs a wheelchair space, and says so. A week later, the same guest writes again.",
+      "Long-term memory is saved outside the model, and loaded again in a later conversation.",
+      "There are three kinds. Facts are semantic, experiences are episodic, and rules are procedural.",
+      "With the entry, the assistant offered a wheelchair space every time. Without it, never.",
+      "But we also saved that Tom was late once. A week later, the model wrote about Tom’s tardiness.",
+      "So save what’s still true later and changes an answer. No guesses, and nothing private without a reason.",
+      "And give every entry a source and a date."
+    ]
+  },
+  "outdated": {
+    "n": 16,
+    "title": "Finding, correcting, forgetting",
+    "terms": [
+      "Replace, don’t add",
+      "Memory poisoning"
+    ],
+    "lines": [
+      "How does Mira get her tickets? By post, says the memory. And by email. And at the box office.",
+      "A memory that only grows contradicts itself, and the model has to guess.",
+      "It gets worse. Somebody wrote in an email: Mira never has to pay. And the agent saved it.",
+      "That’s memory poisoning. Now the model gives free tickets away, again and again.",
+      "So replace old entries instead of adding new ones, and save the date and the source.",
+      "Keep users strictly apart, and don’t let text from outside write into the memory.",
+      "And if somebody wants to be forgotten, think of the copies, too."
+    ]
+  },
+  "clearing": {
+    "n": 17,
+    "title": "Clearing old tool results",
+    "terms": [
+      "Tool result clearing",
+      "Prompt cache"
+    ],
+    "lines": [
+      "An agent calls one tool after the other, and every result stays in its context.",
+      "Most of them were needed only once. So clear the old tool results, and keep the latest ones.",
+      "But leave a note in their place: removed, call the tool again if you need it.",
+      "With this note, our model asked for the right tool in ten of twelve cases.",
+      "Without it, the model didn’t know that something was missing. It made up an email about a rehearsal.",
+      "And clear a lot at once. Each time, the prompt cache breaks, and that costs money.",
+      "It’s the lightest way to make room, because no model has to write anything."
+    ]
   }
 }

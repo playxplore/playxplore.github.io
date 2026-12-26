@@ -68,6 +68,17 @@ export function frame({ body, right, wrong, finish }, parts) {
   return f;
 }
 export const loading = async (body, level) => { body.replaceChildren(h('p', { text: 'Loading the answers …' })); try { return await load(level); } catch (e) { console.warn('answers', e); body.replaceChildren(h('p', { text: 'The answers didn’t load. Please reload the page.' })); return null; } };
+// questions and what a real model answered: for each one the text, and a mark for each run. show([[text, 'rrw'], …])
+export function replies(title, asked, note) {
+  const head = h('p', { class: 'ce-room', role: 'status', text: 'Not tried yet.' }), rows = asked.map((q) => h('div', { class: 'ce-reply' }, h('b', { text: q }), h('p', { class: 'ce-says' }), h('span', { class: 'ce-three-marks' }))), el = h('div', { class: 'ce-board' }, h('h3', { text: title }), head, rows, note && h('p', { class: 'small', text: note }));
+  el.head = (t, bad) => { head.textContent = t; head.className = `ce-room ${bad ? 'bad' : ''}`; };
+  el.show = async (list) => { for (const r of rows) { r.className = 'ce-reply'; r.children[1].textContent = ''; r.children[2].replaceChildren(); } for (const [i, [text, marks]] of list.entries()) { if (!el.isConnected) return false; const k = [...marks].filter((m) => m === 'r').length; rows[i].className = `ce-reply ${k * 2 > marks.length ? 'good' : 'bad'}`; rows[i].children[1].textContent = text; rows[i].children[2].replaceChildren(...[...marks].map(mark), ...(marks.length > 1 ? [h('i', { class: 'n', text: `${k} of ${marks.length} runs` })] : [])); if (!calm()) await new Promise((r) => setTimeout(r, 200)); } return el.isConnected; };
+  return el;
+}
+// one line with a choice of two or three
+export const choice = (id, text, options, value, change, mono) => { const row = h('div', { class: 'ce-bit', 'data-i': id }, h('p', { class: mono ? 'mono' : '', text }), h('div', { class: `ce-three-keys ${options.length === 2 ? 'two' : ''}` }, options.map((t, k) => h('button', { type: 'button', 'data-s': k, 'aria-pressed': String(value === k), text: t, onclick: (e) => { for (const b of e.currentTarget.parentElement.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); row.classList.remove('off'); play('tap'); change(k); } })))); return row; };
+// what the answer of most runs looks like
+export const usual = (texts, marks) => { const m = [...marks].sort((a, b) => [...marks].filter((x) => x === b).length - [...marks].filter((x) => x === a).length)[0]; return texts[marks.indexOf(m)]; };
 // a slider with its value next to it
 export function slider(label, min, max, step, value, show, change) { const out = h('output', { text: show(value) }), input = h('input', { type: 'range', min, max, step, value, 'aria-label': label, 'aria-valuetext': show(value), oninput: () => { const v = +input.value; out.textContent = show(v); input.setAttribute('aria-valuetext', show(v)); change(v); } }), el = h('label', { class: 'ce-slide no-voice' }, h('span', {}, h('b', { text: label }), out), input); el.set = (v) => { input.value = v; out.textContent = show(+input.value); }; el.input = input; return el; }
 

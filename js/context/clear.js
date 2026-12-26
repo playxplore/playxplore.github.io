@@ -110,4 +110,76 @@ export const CLEAR = {
       { q: 'How do you write a good error message for a tool that a model uses?', a: ['It says what was wrong with this call and what to do next, for example the names that are allowed, or an example of the right date format. An error code or an empty list doesn’t help: an empty list even looks like a real answer.', 'Then the model can correct its call by itself. I also limit how often it may try, so that it doesn’t repeat the same mistake forever.'], words: ['actionable error', 'retry', 'validation', 'parameters', 'empty result'] },
     ],
   },
+  history: {
+    what: 'A language model is **stateless**: it remembers nothing between two calls. The application stores the **message history** and sends it again each time.',
+    why: 'The history grows with every message. It costs more each time, fills the context window, and at some point has to be shortened. Then early details can get lost.',
+    how: 'Send the last messages word for word (**sliding window**), replace older ones with a **summary**, and keep facts such as names, numbers and limits on a separate sheet that always goes along.',
+    asked: [
+      { q: 'How does a chatbot remember what I said before?', a: ['The model itself doesn’t. The application sends the previous messages again with every call. When it gets long, I can drop the oldest messages, which is called a sliding window, or summarise them.', 'A sliding window is simple and predictable, but it can lose an important early message, so I keep such facts separately.'], words: ['stateless', 'message history', 'sliding window', 'summary', 'token cost'] },
+      { q: 'After 30 messages, your bot asks for the order number again. How do you fix that?', a: ['The number was in an early message that’s no longer sent. I extract facts like this when they come up, save them in the state of the conversation, and add them to the system prompt of each call.', 'Then I test with long conversations: I ask at the end about details from the beginning, and count how often the answer is right.'], words: ['conversation state', 'extraction', 'sliding window', 'regression test'] },
+    ],
+  },
+  scratchpad: {
+    what: '**Notes** (a scratchpad) are a text outside the context in which an agent keeps its goal, its progress and its decisions. It reads them again after an interruption.',
+    why: 'Long tasks don’t fit into one context window. When the context is shortened or the program starts again, everything is gone that wasn’t written down.',
+    how: 'The agent gets a tool to write a file. The notes have five parts: **goal, state, decisions with reasons, places, open questions**. Old entries are replaced, not added to. At a new start, the notes are read first.',
+    asked: [
+      { q: 'How does an agent stay on course over hundreds of steps?', a: ['It keeps structured notes outside the context: the goal, what’s done, what’s open, and decisions. It reads them again after a new start or a compaction. A to-do list that’s updated regularly also brings the goal back to the end of the context.', 'The notes have to be short and kept up to date, because wrong notes mislead the agent as well.'], words: ['scratchpad', 'to-do list', 'checkpoint', 'compaction', 'handover'] },
+      { q: 'Your agent starts again after a crash and repeats finished work. What’s missing?', a: ['The state isn’t saved outside the process. I let the agent write its progress after each finished part, and at the start it reads this first and checks it against the real files or the database.', 'I also make steps repeatable without harm, so that doing one twice changes nothing.'], words: ['persistence', 'checkpoint', 'idempotent', 'state', 'resume'] },
+    ],
+  },
+  remember: {
+    what: '**Long-term memory** keeps information beyond one conversation, in a store outside the model. There are three kinds: facts (**semantic**), experiences (**episodic**) and ways of working (**procedural**).',
+    why: 'Without it, users have to explain everything again. But if you save everything, guesses, passing details and private data come back at the wrong moment.',
+    how: 'Save what’s still true later and changes an answer. Add the source, the date and whom it’s about. In the next conversation, load only the entries that fit.',
+    asked: [
+      { q: 'What would you store in long-term memory?', a: ['Things that are still true and useful later: stable facts and preferences, results of earlier tasks, and rules for how to work. They’re often called semantic, episodic and procedural memory.', 'I don’t store guesses, passing details or sensitive data without a reason and permission. Every entry gets its source and date, so that I can check it later.'], words: ['semantic memory', 'episodic memory', 'procedural memory', 'consent', 'provenance'] },
+      { q: 'What’s the difference between long-term memory and RAG?', a: ['Technically, they’re similar: both search a store and load the hits into the context. RAG usually reads documents that already exist. Memory is written by the system itself, from conversations and tasks.', 'So memory needs rules for writing: what’s saved, how contradictions are solved, when something expires, and how it’s deleted.'], words: ['retrieval', 'write policy', 'documents', 'user-specific', 'expiry'] },
+    ],
+  },
+  outdated: {
+    what: '**Maintaining a memory** means finding the right entries, replacing outdated ones, keeping users apart, and deleting what has to go.',
+    why: 'A memory that only grows contradicts itself. Somebody else’s entries, or planted ones (**memory poisoning**), lead to wrong answers in every later conversation.',
+    how: 'Before saving, search for entries about the same topic, and **replace** them. Save the date and the source. Separate users with a filter in code. Text from outside may not write into the memory unchecked.',
+    asked: [
+      { q: 'What goes wrong with long-term memory?', a: ['Outdated or contradicting entries, irrelevant ones that get loaded anyway, and one user’s data ending up with another. So I replace entries instead of only adding new ones, store dates and sources, separate users strictly, and delete what’s expired or what a user wants removed.', 'Entries from untrusted text need special care, because a planted instruction would come back every time.'], words: ['stale data', 'conflict', 'user isolation', 'memory poisoning', 'expiry'] },
+      { q: 'A user wants everything about them deleted. What do you have to think of?', a: ['Every entry needs an owner, so that I can find them all. Then I think of copies: the search index with the embeddings, caches, logs, notes of the agent, entries about other people that mention the user, and backups.', 'I test it: after the deletion, I search for the user again, and ask the assistant about them.'], words: ['right to erasure', 'vector index', 'backup', 'retention', 'data ownership'] },
+    ],
+  },
+  clearing: {
+    what: '**Tool result clearing** removes old tool results from the context. The calls stay visible, and a short note says that the result was removed.',
+    why: 'In a long run, most of the context is raw text from tools that was needed once. It costs tokens in every step and makes the important parts harder to find.',
+    how: 'From a threshold on, clear the old results and keep the latest ones. Leave a **note** in their place, so that the model knows it can call the tool again. Clear a lot at once, because each time breaks the **prompt cache**.',
+    asked: [
+      { q: 'What’s the safest first step when the context gets full?', a: ['Clearing old tool results. Once a result has been used, the raw text is rarely needed again. I keep the most recent ones and the record of the calls, and the data can be fetched again. It needs no extra model call.', 'But it changes an earlier part of the prompt, so everything after it has to be cached again. That’s why I clear a lot at once instead of a little each time.'], words: ['tool result clearing', 'placeholder', 'threshold', 'prompt cache', 'recent results'] },
+      { q: 'After clearing, your agent suddenly makes things up. What happened?', a: ['Probably the results disappeared without a trace, so the model doesn’t know that something is missing, and fills the gap. I leave the call and a note in place: “removed, call the tool again if you need it”.', 'Results that can’t be fetched again are saved in the notes first, or their tool is excluded from clearing.'], words: ['hallucination', 'placeholder', 're-fetch', 'exclude tools', 'notes'] },
+    ],
+  },
+  compaction: {
+    what: '**Compaction** replaces the history so far with a summary. A fresh context begins with it, and the work goes on from there.',
+    why: 'Long work doesn’t fit into one context window. And a very full context makes answers worse. But what’s missing in the summary, the agent no longer knows.',
+    how: 'Tell the model what has to stay: the goal, **decisions with reasons**, the state, **exact values**, open problems and the next step. First make it complete (**recall**), then short (**precision**). Test it with questions about the time before.',
+    asked: [
+      { q: 'What has to stay in a compaction?', a: ['The goal and its limits, decisions with their reasons, the current state, open problems, exact values such as ids and paths, and the next steps. Raw output and repetitions can go.', 'I first make sure that nothing important is missing, and only then make it shorter. The danger is that something gets lost without anybody noticing, so I test with questions about the time before the compaction.'], words: ['summary', 'recall', 'precision', 'decisions', 'exact identifiers'] },
+      { q: 'What’s the difference between clearing tool results and compaction?', a: ['Clearing removes raw text by a rule. It’s cheap, needs no model call, and the data can be fetched again. Compaction rewrites the whole history as a summary. It makes much more room, but it costs a model call and can lose details for good.', 'So I clear first, and compact only when that isn’t enough.'], words: ['rule-based', 'lossy', 'model call', 'threshold', 'order of measures'] },
+    ],
+  },
+  rightmoment: {
+    what: 'The **threshold** decides when a compaction happens: at a number of tokens, or when your program asks for it, for example at a break between two tasks.',
+    why: 'Too early and too often loses details, because a summary is made from a summary. Too late leaves no room for the summary and the next step.',
+    how: 'Set the threshold well **below the limit**. Keep the latest messages **word for word** and summarise only the older part. Prefer a **natural break**, and save important facts outside first.',
+    asked: [
+      { q: 'When and how do you trigger a compaction?', a: ['At a token threshold well below the limit, so that there’s room for the summary and the next step, or at a natural break between two tasks. I keep the latest messages word for word and summarise only the older part.', 'Important facts are saved outside first, and I keep the original record so that things can be looked up. Every further summary of a summary loses more, so I don’t do it too often.'], words: ['threshold', 'natural break', 'recent messages', 'lossy', 'original record'] },
+      { q: 'After three hours, your agent has forgotten a rule from the beginning. Why?', a: ['It was probably lost in one of the compactions, because each summary was made from the last one. I check the summaries in the logs and look for the one in which it disappeared.', 'Rules that always count belong in the system prompt, and facts of the task in notes outside the context. Both are loaded again after each compaction, so no summary can lose them.'], words: ['repeated summarisation', 'system prompt', 'notes', 'tracing', 'drift'] },
+    ],
+  },
+  ownroom: {
+    what: 'A **subagent** is a second run of a model with a context window of its own. It gets one task, and only its **result** comes back to the main agent.',
+    why: 'Reading and searching fill a context with text that’s needed only once. In a context of its own, this text doesn’t get in the way of the main work, and several subagents can work at the same time.',
+    how: 'Give each subagent a clear task: the **goal**, **what to look for**, the **form** of the result, and the **limits**. It knows nothing else. The main agent puts the short results together.',
+    asked: [
+      { q: 'How do subagents help with context?', a: ['Each one works in its own context window. It can read a lot, and returns only a short result, so the main agent’s context stays clean. That suits research that can run side by side.', 'The price: more tokens in total, and details that aren’t in the result are lost. If the steps depend heavily on each other, one agent is often better.'], words: ['isolation', 'parallel', 'condensed result', 'token cost', 'dependencies'] },
+      { q: 'What belongs in the task for a subagent?', a: ['The goal and what it’s for, exactly what to look for, the form and length of the result, and the limits: which sources and tools, what isn’t part of it, and what to do if something is missing. The subagent doesn’t know the conversation.', 'With a vague task, several subagents do the same thing twice, or bring back a nice text without the facts I need.'], words: ['objective', 'output format', 'boundaries', 'sources', 'duplicate work'] },
+    ],
+  },
 };
