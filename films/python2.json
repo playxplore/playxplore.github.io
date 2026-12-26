@@ -1,0 +1,719 @@
+{
+ "textwork": {
+  "n": 1,
+  "title": "Working with text",
+  "terms": [
+   [
+    "String",
+    1,
+    0.3
+   ],
+   [
+    "Method",
+    1,
+    0.8
+   ],
+   [
+    "strip()",
+    1,
+    1.4
+   ],
+   [
+    "title()",
+    2,
+    0.4
+   ],
+   [
+    "Immutable",
+    3,
+    2.4
+   ],
+   [
+    "split()",
+    4,
+    0.2
+   ],
+   [
+    "Separator",
+    4,
+    1.8
+   ],
+   [
+    "List",
+    4,
+    3
+   ],
+   [
+    "join()",
+    5,
+    0.2
+   ]
+  ],
+  "lines": [
+   "Somebody typed this name in a hurry. For Python, every space is a character, too.",
+   "A string has methods. Strip removes the spaces at both ends.",
+   "And title gives every word a capital letter.",
+   "But the old string is still there. Strings are immutable: a method always gives you a new one.",
+   "Split cuts a string at every separator, and makes a list out of it.",
+   "Join puts the list together again, with a separator between the items.",
+   "So keep what a method gives back, because the string itself never changes."
+  ]
+ },
+ "nested": {
+  "n": 2,
+  "title": "Nested data and JSON",
+  "terms": [
+   [
+    "Dictionary",
+    1,
+    0.4
+   ],
+   [
+    "List",
+    0,
+    3.5
+   ],
+   [
+    "Nested data",
+    1,
+    4.8
+   ],
+   [
+    "Index",
+    2,
+    3.5
+   ],
+   [
+    "JSON",
+    3,
+    5.8
+   ],
+   [
+    "json.dumps()",
+    4,
+    0.1
+   ],
+   [
+    "json.loads()",
+    5,
+    0.2
+   ]
+  ],
+  "lines": [
+   "An order is more than one value. There’s a customer, and a list of things to buy.",
+   "So a dictionary can hold a list, and this list holds dictionaries again. That’s nested data.",
+   "To get to one price, you follow the path: items, then index one, then price.",
+   "Another program can’t read a Python object. It needs text, and the usual format is JSON.",
+   "Dumps turns your data into a JSON string.",
+   "And loads turns such a string back into data.",
+   "Nearly every program on the internet talks like this."
+  ]
+ },
+ "sortkey": {
+  "n": 3,
+  "title": "Sorting and lambda",
+  "terms": [
+   [
+    "sorted()",
+    0,
+    1.8
+   ],
+   [
+    "key",
+    1,
+    3.2
+   ],
+   [
+    "Function",
+    2,
+    0.7
+   ],
+   [
+    "len",
+    3,
+    0.9
+   ],
+   [
+    "lambda",
+    4,
+    1.8
+   ]
+  ],
+  "lines": [
+   "Here are five words. Sorted puts them in the order of the alphabet.",
+   "But what if you want the shortest one first? Then sorted needs a key.",
+   "The key is a function. Python calls it once for every item, and compares the results.",
+   "With key equals len, it compares the lengths.",
+   "For small keys, you can write a lambda. That’s a function without a name, in one line.",
+   "This lambda takes a pair, and gives back the price. So the cheapest thing comes first.",
+   "The items stay the same. Only the key decides about their order."
+  ]
+ },
+ "calendar": {
+  "n": 4,
+  "title": "Dates and times",
+  "terms": [
+   [
+    "Date",
+    0,
+    1.9
+   ],
+   [
+    "timedelta",
+    1,
+    2.5
+   ],
+   [
+    "strftime()",
+    3,
+    0.1
+   ],
+   [
+    "strptime()",
+    3,
+    3.6
+   ],
+   [
+    "Time zone",
+    5,
+    1.3
+   ],
+   [
+    "UTC",
+    5,
+    2.7
+   ]
+  ],
+  "lines": [
+   "How many days are there between these two dates? You don’t have to count. Python knows the calendar.",
+   "Subtract one date from the other, and you get a timedelta.",
+   "Add a timedelta to a date, and you get a new date. Leap years are no problem.",
+   "Strftime turns a date into text, and strptime reads a date from text.",
+   "Now it’s noon in London. In Delhi, it’s half past five in the afternoon, but it’s the same moment.",
+   "So a time needs a time zone. Save it in UTC, and convert it when you show it."
+  ]
+ },
+ "patterns": {
+  "n": 5,
+  "title": "Regular expressions",
+  "terms": [
+   [
+    "Pattern",
+    1,
+    2.4
+   ],
+   [
+    "Regular expression",
+    1,
+    3.4
+   ],
+   [
+    "\\d",
+    2,
+    0.1
+   ],
+   [
+    "findall()",
+    4,
+    0.1
+   ],
+   [
+    "Group",
+    5,
+    1.4
+   ]
+  ],
+  "lines": [
+   "Somewhere in this text, there are two phone numbers. How do you find them?",
+   "You describe what they look like. Such a pattern is called a regular expression.",
+   "Backslash d stands for any digit. Three in curly brackets means: three of them.",
+   "Then comes a hyphen, and then four more digits.",
+   "Findall goes through the text, and gives you everything that fits.",
+   "With round brackets, you make groups, and you get each part on its own.",
+   "A pattern doesn’t say where something is. It says what it looks like."
+  ]
+ },
+ "anynumber": {
+  "n": 6,
+  "title": "*args and **kwargs",
+  "terms": [
+   [
+    "TypeError",
+    0,
+    4.2
+   ],
+   [
+    "Parameter",
+    1,
+    1.2
+   ],
+   [
+    "*args",
+    1,
+    0.3
+   ],
+   [
+    "Tuple",
+    1,
+    4.2
+   ],
+   [
+    "**kwargs",
+    0,
+    1.1
+   ],
+   [
+    "Dictionary",
+    3,
+    3.3
+   ],
+   [
+    "Unpack",
+    5,
+    2.7
+   ]
+  ],
+  "lines": [
+   "This function takes two numbers. With three numbers, it stops with a type error.",
+   "Put a star in front of the parameter. Now it collects all the arguments in a tuple.",
+   "So the function takes two numbers, or five, or none at all.",
+   "And two stars collect everything that has a name. You get a dictionary.",
+   "By habit, they’re called args and kwargs. But only the stars matter.",
+   "In a call, the star does the opposite. It unpacks a list into single arguments."
+  ]
+ },
+ "itself": {
+  "n": 7,
+  "title": "Recursion",
+  "terms": [
+   [
+    "Recursion",
+    1,
+    5.9
+   ],
+   [
+    "Call stack",
+    2,
+    4.9
+   ],
+   [
+    "Base case",
+    3,
+    1.7
+   ],
+   [
+    "RecursionError",
+    5,
+    4.4
+   ]
+  ],
+  "lines": [
+   "How many files are in this folder? There are folders in it, and folders in those.",
+   "So count the files, and for every folder, do the same again. The function calls itself. That’s recursion.",
+   "Every call waits until the call inside it is finished. The open calls are the call stack.",
+   "A folder without folders is the base case. Here, the function doesn’t call itself any more.",
+   "Then the results come back up, one by one, and they’re added.",
+   "Without a base case, it would never end, and Python stops with a recursion error."
+  ]
+ },
+ "wrapper": {
+  "n": 8,
+  "title": "Decorators",
+  "terms": [
+   [
+    "Function",
+    0,
+    1.3
+   ],
+   [
+    "Decorator",
+    1,
+    3.8
+   ],
+   [
+    "@timer",
+    4,
+    0.2
+   ]
+  ],
+  "lines": [
+   "You want to know how long this function takes. And that one, and all the others.",
+   "Don’t change all of them. Write one function that wraps them: a decorator.",
+   "It takes a function, and it builds a new one around it.",
+   "The new one starts the clock, calls the old function, and stops the clock.",
+   "At timer, above a function, means: from now on, this name belongs to the new one.",
+   "You call it as before. But now, the time is printed as well."
+  ]
+ },
+ "oneatatime": {
+  "n": 9,
+  "title": "Iterators and generators",
+  "terms": [
+   [
+    "Generator",
+    1,
+    0.2
+   ],
+   [
+    "yield",
+    1,
+    4.0
+   ],
+   [
+    "next()",
+    3,
+    0.9
+   ],
+   [
+    "StopIteration",
+    4,
+    3.8
+   ]
+  ],
+  "lines": [
+   "This file has a million lines. A list would need all of them in the memory at once.",
+   "A generator hands out one value at a time. It’s a function with yield instead of return.",
+   "At yield, it gives you a value, and then it pauses.",
+   "When you ask for the next one, it goes on right there.",
+   "A for loop does the asking for you. It calls next, until a stop iteration says: that’s all.",
+   "So a small memory is enough for a very long file. But you can only go through it once."
+  ]
+ },
+ "special": {
+  "n": 10,
+  "title": "Properties and special methods",
+  "terms": [
+   [
+    "Class",
+    0,
+    0.6
+   ],
+   [
+    "Special method",
+    1,
+    1.0
+   ],
+   [
+    "__add__",
+    1,
+    3.0
+   ],
+   [
+    "__eq__",
+    2,
+    1.9
+   ],
+   [
+    "__lt__",
+    2,
+    3.7
+   ],
+   [
+    "Operator overloading",
+    3,
+    4.5
+   ],
+   [
+    "@property",
+    4,
+    0.2
+   ]
+  ],
+  "lines": [
+   "You’ve written a class for money. Five euros plus seven euros: Python doesn’t know how.",
+   "So give the class a special method. Python calls add as soon as it sees a plus.",
+   "Another one says when two objects are equal, and one says which is smaller.",
+   "Python sees the operator, and calls your method. That’s called operator overloading.",
+   "A property looks like an attribute, but behind it, a method works out the value.",
+   "So your own objects feel like the ones that came with Python."
+  ]
+ },
+ "dataclass": {
+  "n": 11,
+  "title": "Data classes",
+  "terms": [
+   [
+    "Class",
+    0,
+    0.2
+   ],
+   [
+    "@dataclass",
+    0,
+    1.4
+   ],
+   [
+    "Type hint",
+    1,
+    3.8
+   ],
+   [
+    "__init__",
+    2,
+    0.1
+   ],
+   [
+    "__repr__",
+    2,
+    1.8
+   ],
+   [
+    "__eq__",
+    2,
+    3.8
+   ],
+   [
+    "default_factory",
+    3,
+    5.7
+   ],
+   [
+    "frozen",
+    4,
+    0.3
+   ]
+  ],
+  "lines": [
+   "A class that only holds data is boring to write. Every name comes three times.",
+   "Data class is a decorator. You list the fields, each with its type, and Python writes the rest.",
+   "Init fills the fields, and repr shows the object. And equal objects are objects with equal values.",
+   "A list as a default value isn’t allowed, because all objects would share it. Use a default factory.",
+   "With frozen, nobody can change an object any more.",
+   "But the types are only hints. Python doesn’t check them."
+  ]
+ },
+ "isorhas": {
+  "n": 12,
+  "title": "Inheritance or composition",
+  "terms": [
+   [
+    "Class",
+    0,
+    0.5
+   ],
+   [
+    "Inheritance",
+    1,
+    2.6
+   ],
+   [
+    "Composition",
+    2,
+    3.4
+   ],
+   [
+    "Object",
+    2,
+    4.9
+   ]
+  ],
+  "lines": [
+   "How do classes belong together? There are two ways.",
+   "A savings account is an account. That’s inheritance: it gets everything from the class above.",
+   "A car isn’t an engine. It has an engine. That’s composition: one object holds another one.",
+   "Be careful with inheritance. A penguin is a bird. But if every bird can fly, your code is wrong.",
+   "With composition, you can exchange a part, and the rest stays as it is.",
+   "So ask yourself: is it one, or does it have one?"
+  ]
+ },
+ "ownwith": {
+  "n": 13,
+  "title": "Context managers",
+  "terms": [
+   [
+    "with",
+    2,
+    0.2
+   ],
+   [
+    "Context manager",
+    3,
+    0.9
+   ],
+   [
+    "__enter__",
+    3,
+    2.5
+   ],
+   [
+    "__exit__",
+    3,
+    4.4
+   ],
+   [
+    "yield",
+    4,
+    2.9
+   ],
+   [
+    "finally",
+    5,
+    1.4
+   ]
+  ],
+  "lines": [
+   "Open a file, write into it, and close it. But what if there’s an error in the middle?",
+   "Then the program jumps out, and the file stays open.",
+   "The with statement takes care of it. Whatever happens in the block, the file is closed.",
+   "Behind it is a context manager. Enter runs before the block, and exit runs after it, in any case.",
+   "You can write your own as a function. What’s above the yield runs before, and what’s below it runs after.",
+   "Put the yield into try and finally, and nothing is left open."
+  ]
+ },
+ "testing": {
+  "n": 14,
+  "title": "Testing",
+  "terms": [
+   [
+    "Test",
+    0,
+    4.9
+   ],
+   [
+    "assert",
+    1,
+    0.1
+   ],
+   [
+    "Edge case",
+    2,
+    1.3
+   ],
+   [
+    "pytest",
+    4,
+    0.3
+   ],
+   [
+    "Regression test",
+    5,
+    1.7
+   ]
+  ],
+  "lines": [
+   "Does this function work? You could try it by hand, after every change. Or you write a test.",
+   "Assert says: this has to be true. If it is, nothing happens. If not, the test fails.",
+   "Most mistakes hide at the edges. From eighteen on, you may come in. So test seventeen, and eighteen.",
+   "There it is: greater than, instead of greater or equal.",
+   "With pytest, you write one function for each test, and run all of them with one command.",
+   "And for every bug, you write a regression test, so that it never comes back."
+  ]
+ },
+ "debugging": {
+  "n": 15,
+  "title": "Debugging and logging",
+  "terms": [
+   [
+    "Breakpoint",
+    1,
+    0.4
+   ],
+   [
+    "Debugger",
+    1,
+    1.6
+   ],
+   [
+    "Log",
+    4,
+    3.5
+   ],
+   [
+    "Log level",
+    5,
+    1.1
+   ]
+  ],
+  "lines": [
+   "No error message, and still the result is wrong. Now you have to look inside.",
+   "Set a breakpoint. The debugger stops the program there, and you see all its values.",
+   "Two prices are done, so the total should be thirteen. But it’s nine.",
+   "So the line before is wrong: it replaces the total, and doesn’t add to it.",
+   "On a server, nobody is watching. So the program writes a log.",
+   "Every message has a level, from debug to critical. You choose from which level on you want to read."
+  ]
+ },
+ "packages": {
+  "n": 16,
+  "title": "Projects and packages",
+  "terms": [
+   [
+    "Module",
+    1,
+    0.9
+   ],
+   [
+    "Package",
+    1,
+    3.7
+   ],
+   [
+    "import",
+    2,
+    0.3
+   ],
+   [
+    "pip",
+    3,
+    1.9
+   ],
+   [
+    "Virtual environment",
+    4,
+    2.1
+   ],
+   [
+    "requirements.txt",
+    5,
+    0.7
+   ]
+  ],
+  "lines": [
+   "One file with three thousand lines: nobody finds anything in there.",
+   "So you cut it into modules. A module is a file, and a package is a folder with modules.",
+   "With import, one file uses what another one has. The dots show the way through the folders.",
+   "Packages from other people come with pip. But two projects may need different versions.",
+   "That’s why every project gets its own virtual environment.",
+   "And the file requirements lists all its packages, so that it runs on every computer."
+  ]
+ },
+ "howfast": {
+  "n": 17,
+  "title": "How fast is it?",
+  "terms": [
+   [
+    "Big O",
+    1,
+    0.1
+   ],
+   [
+    "O(n)",
+    2,
+    0.3
+   ],
+   [
+    "O(n²)",
+    3,
+    4.6
+   ],
+   [
+    "Hash",
+    4,
+    4.2
+   ],
+   [
+    "O(1)",
+    0,
+    3.9
+   ]
+  ],
+  "lines": [
+   "Two programs, and both are right. But with a million entries, one takes a second, and the other one takes a day.",
+   "Big O says how the work grows when the data grows.",
+   "One loop: twice the data, twice the work. That’s O of n.",
+   "A loop inside a loop: twice the data, four times the work. That’s O of n squared.",
+   "In a list, Python looks at one entry after the other. In a set, the hash says where to look. That’s O of one.",
+   "So the right container often helps more than a faster computer."
+  ]
+ }
+}

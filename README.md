@@ -32,6 +32,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/rag/*/` small games | Besides its main game, a RAG station can have a short second one about a point that is hard to grasp: `vectors/votes.js`, `index/shifts.js`, `search/follow.js`, `augment/customs.js`, `answer/tip.js` and `checks/room.js`. Their numbers and answers come from `tools/rag_more.py`. |
 | `js/learn/` | The third course, "How supervised and unsupervised learning work", finished, films included. `stations.js` is its plan, `words.js` its new words, `stem.js` the course page (a rainforest: every level is a monstera leaf on one liana), `trail.js` the forest behind a lesson, with the liana that holds its headings and its game, `liana.js` draws lianas and twigs for both, `jungle.js` draws the forest and the jaguar, `monstera.js` the leaf of a level, `flower.js` draws an iris from its measurements, and `kit.js` has the parts that levels share (maps, handles, dials, the frame of a game). The machines are real and learn in the browser: `line.js`, `near.js` (nearest neighbours), `fit.js` (lines), `branch.js` (trees), `halves.js` (old and new flowers), `groups.js` (k-means), `shadow.js` (PCA) and `bee.js` (rewards). Its look is `css/learn.css`, and its 150 flowers are `data/iris.json` (made by `tools/make_iris.py`) |
 | `js/kitchen/boss/` | The final boss of course 4: one Saturday night. `night.js` is the evening from start to end, `hours.js` the seven small games, `midnight.js` the last one, `stage.js` the canvas they're drawn on. To try it on your own computer: `?boss=1#kitchen/boss`, or `?boss=5` for the fifth hour. The program you build is `js/kitchen/code/night.py` and `night.ts` |
+| `js/transformer/space/` | The final boss of "How a Transformer works": a space shooter above the moon. `rules.js` has the three rounds (no graphics, so a test player can play them in node), `scene.js` draws them, `game.js` holds everything together. The real GPT-2 splits and chances, and the real training run, come from `tools/make_shooter.py` (`data/boss-space.json`). The calm version is `js/boss/` |
+| `js/hotel/pinball/` | The final boss of "SQL basics": a pinball table that builds real SQL queries. `ball.js` moves the ball and computes the line of light (no graphics, so it can be tested in node), `table.js` draws the table, `steps.js` has the questions, `game.js` the three rounds. The calm version is `js/hotel/boss/` |
 | `js/hotel/` | The fifth course, "SQL basics", in a grand hotel in 1928. `stations.js` is its plan, `lobby.js` the course page (the key rack), `parts.js` what every level is made of, `desk.js` the front desk: answers as tables, questions made of tiles, and a place to type SQL. `wall.js` shows all 72 rooms, `ribbons.js` two tables with ribbons between matching rows, `draw.js` has the small drawings |
 | `js/hotel/db.js`, `db-worker.js` | The hotel's books: a real SQLite database (`vendor/sqljs/`) that runs in the visitor's browser. `main` is read only, `sand` is a copy that may be changed. The data is `data/hotel.sql`, made by `tools/make_hotel.py`. Everybody in it is made up |
 | `js/hotel/boss/` | The final boss of course 5: the case of suite 312. `case.js` has the ten steps, `night.js` runs them, `serenade.js` plays the ending. To try it on your own computer: `?boss=1#sql/boss`, or `?boss=5` for the fifth step |
@@ -54,6 +56,12 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
 | `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
+| `js/python2/` | The course "Python, part 2", for people who know the basics, in an old Indian stepwell. `stations.js` is its plan, `well.js` the course page (the way down the stairs, one lamp for each level), `kit.js` what every level is made of, and `places.js` says where things stand in the pictures. The programs run in the same real Python as in part 1 |
+| `js/python2/boss/` | Its final boss: the log of a made-up web shop that stopped at 12:07. `log.js` writes the log, `rooms.js` has the six steps |
+| `js/home/serpent.js` | The python on the posters of both Python courses |
+| `js/cloud/` | The course "How AWS, Azure and Google Cloud work", at a container harbour in the evening. `stations.js` is its plan, `dock.js` the course page (a ship with one box for each level), `kit.js` what every level is made of (the switch between the three clouds, the commands, the drawings), `practice.js` the practice cloud: a simulation of a terminal and a bill that creates nothing real. `whichcloud/map.js` has the names of 55 services on all three clouds |
+| `js/cloud/boss/` | Its final boss: put a bakery's shop online in five steps, and get it through the busiest day. `day.js` computes that day in steps of 5 minutes |
+| `tools/light/` | Computes the pictures of the stepwell, `art/python2/*.webp`, and of the harbour, `art/cloud/*.webp`, by following rays of light (`trace.js`). `scenes.js` describes the stairs, the stone and the water, `films.js` what's behind the films of part 2, and `cloud.js` the harbour, the crane, the ship and the servers. `.venv/bin/python tools/light/make.py` says what there is |
 | `tools/collage.py`, `tools/make_news.py` | They glue the pictures of the newspaper course together from print. The paintings below them are on Raunak's computer |
 | `tools/ring.py`, `tools/make_evals.py` | The made-up club: its handbook, 60 messages, 30 secret ones, and what a good answer must do. `make_evals.py` lets real language models answer them on your own computer, times them, lets other models judge them, and writes `data/evals.json`. `ring_labels.json` says which of 180 answers are bad and why: Claude read them all |
 | `tools/blender/` | The race track in Blender. `kit.py` is the box of parts, `map.py` the course page, `scenes.py` the pictures of the levels, `cars.py` the cars from 48 sides, `film.py` the films. `tools/pack_ring.py` makes the web versions in `art/evals/` |
@@ -72,7 +80,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_inside.py` | Looks inside GPT-2 small and writes `position.json`, `attention.json`, `heads.json` and `block.json` |
 | `tools/make_rag.py` | Asks Llama 3.1 and a small meaning model everything the RAG course needs (with `rag_parts.py`), and writes `data/rag*.json` and `data/recipe.json`. The made-up handbook is `tools/handbook.json` |
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
-| `films/`, `film/` | The code of the films, and the finished videos |
+| `films/` | The code of the films |
+| `film/` | The finished videos, with their pictures and captions. They aren't in this repository, but in [playxplore/film](https://github.com/playxplore/film): see "The films" |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); EB Garamond (OFL); Pyodide 314.0.8 (MPL 2.0) with Python 3.14 (PSF licence) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
@@ -95,6 +104,15 @@ For the interview, add your questions to `js/stations/interview/ghanshyam.js` or
 Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary.js`.
 
 ## The films
+
+**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same.
+On your own computer, get them once, into the folder `film/` of this repository (git ignores it here):
+
+```
+git clone https://github.com/playxplore/film.git film
+```
+
+New films are written into the same folder. Commit and push them **there**: `cd film`, then `git add`, `git commit`, `git push`. Do that before the course goes online.
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm and have no music, only the voice and quiet effects (`films/quiet.mjs`).
@@ -208,6 +226,11 @@ node films/render.mjs python hello
 ```
 
 In between, copy the times of the words from `films/assets/voice/times.json` (`python-hello`) to `films/python/times.json` (`hello`). To look at a film without its sound, open `films/python/index.html?film=hello&t=0`.
+
+The films of "Python, part 2" (`python2-…`) are made in the same way, with `SET=python2` and `films/render.mjs python2`. A board of slate in the wall of the stepwell shows everything: `films/python2/kit.js` has the letters, stones, frames and arrows, and
+`scenes.js`, `data.js`, `functions.js`, `classes.js` and `projects.js` say what happens in each film.
+
+The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in the same way, with `SET=cloud` and `films/render.mjs cloud`. The scenes are in `films/cloud/`, one file for each part of the course, and `kit.js` there has the crane, the servers, the signs and the cables.
 
 The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
 

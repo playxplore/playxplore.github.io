@@ -2,7 +2,7 @@
 // paint() and band() aren't part of Python. They're the two commands of this course that give the python on the page its colours.
 export const COLOURS = ['gold', 'yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'turquoise', 'green', 'olive', 'brown', 'sand', 'cream', 'white', 'silver', 'gray', 'black'];
 export const RUNNER = String.raw`
-import ast, builtins, importlib, io, json, linecache, os, random, sys, time, traceback, types
+import ast, builtins, importlib, io, json, linecache, os, random, shutil, sys, time, traceback, types
 sys.dont_write_bytecode = True      # a visitor's own modules change all the time
 if '' not in sys.path: sys.path.insert(0, '')
 
@@ -122,7 +122,9 @@ def run(raw):
     random.seed(job.get('seed')); files = job.get('files') or {}
     for f in os.listdir('.'):
         if os.path.isfile(f): os.remove(f)
+        else: shutil.rmtree(f)      # only the page's own small disk, which lives in the memory of the browser
     for name, text in files.items():
+        if '/' in name: os.makedirs(os.path.dirname(name), exist_ok=True)      # a package is a folder with files
         with open(name, 'w', encoding='utf8') as f: f.write(text)
     try:
         tree = ast.parse(code, FILE)
@@ -141,10 +143,11 @@ def run(raw):
     except BaseException as e: r['error'] = oops(e)
     finally:
         sys.settrace(None); sys.stdout, sys.stderr, time.sleep = old
-        for name in [n for n, m in sys.modules.items() if os.path.dirname(os.path.abspath(getattr(m, '__file__', None) or '/x/x')) == os.getcwd()]: del sys.modules[name]      # next time, they're read again
+        home = os.getcwd() + '/'
+        for name in [n for n, m in sys.modules.items() if any(os.path.abspath(str(f)).startswith(home) for f in [getattr(m, '__file__', None) or '/x', *(getattr(m, '__path__', None) or [])])]: del sys.modules[name]      # next time, they're read again
         importlib.invalidate_caches()
-    for f in os.listdir('.'):
-        if os.path.isfile(f):
+    for f in [os.path.relpath(os.path.join(d, n)) for d, _, names in os.walk('.') for n in names]:
+        if '__pycache__' not in f:
             try: text = open(f, encoding='utf8').read()
             except Exception: continue
             if files.get(f) != text: r['files'][f] = text

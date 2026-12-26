@@ -7,8 +7,7 @@ import { valley } from './scene.js';
 export const ready = true;
 const own = true; export { own as opening };      // this page has its own title
 export function build(root) {
-  const place = h('div', { hidden: true }), rooms = () => import('../rail/boss/rooms.js'), land = valley(['Your app', 'Norrholm'], { sky: 'night' });      // written this way so that tools/loads.py doesn't load the game early
-  const boss = async () => { const { fight } = await rooms(); return { fight: async () => { fight(place); place.hidden = false; door.hidden = true; place.scrollIntoView({ block: 'start' }); } }; };
-  const door = gate({ course: 'apis', interview: 'talk', id: 'talk-boss', key: 'rail-boss', img: 'film/rail-boss.jpg', text: 'Six signals are red, and only you can turn them green.', boss });
-  root.append(opening({ title: 'The final boss', lede: 'It’s 21:28. You ask your new AI app: “Is my train late? If so, tell Mira.” But nothing is connected yet. Six signals are red. Turn them green, one after the other, before the 21:40 comes in.', scene: land }), sheet(h('div', { class: 'block' }, door, place)));
+  const game = () => import('../rail/train/game.js'), land = valley(['Your app', 'Norrholm'], { sky: 'night' });      // written this way so that tools/loads.py doesn't load the game early
+  const door = gate({ course: 'apis', interview: 'talk', id: 'talk-boss', key: 'rail-boss', img: 'art/rail/night-train.webp', text: 'Three drives through the night. You’re the request, you’re the client, and at the end you’re the guard.', boss: game });
+  root.append(opening({ title: 'The night train', lede: 'You ask your AI app: “Is my train late? If so, tell Mira.” Now drive everything that has to happen for it.', scene: land }), sheet(h('div', { class: 'block' }, door)));
 }

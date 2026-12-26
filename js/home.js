@@ -28,7 +28,8 @@ const press = ([to, text]) => h('a', { class: 'f-press', href: to }, text);
 
 /* ---------- the home page: choose a course, nothing else ---------- */
 
-const shown = () => COURSES.filter((c) => !c.hidden);      // hidden: not finished yet, but its address already works
+// hidden: not public yet, but its address already works. hidden: 'here' = it has its poster, so the home page shows it on your own computer, and only there
+const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), shown = () => COURSES.filter((c) => !c.hidden || (HERE && c.hidden === 'here')).map((c) => (c.poster ? { ...c, name: c.poster } : c));
 export function home() {
   const list = shown();
   return [h('section', { class: 'hm' }, h('h1', {}, 'Choose a course'),
@@ -46,7 +47,7 @@ export async function lively() {
   const stills = async () => { await Promise.all([...root.querySelectorAll('.hm-screen img')].map((i) => i.decode().catch(() => {}))); if (!root.classList.contains('hm-live')) root.classList.add('hm-still'); }, late = setTimeout(stills, 450);
   try { art = await import('./home/stage.js'); if (root.isConnected) await art.stage(root, shown(), stills, lay); } catch (e) { stills(); throw e; } finally { clearTimeout(late); }
   // the course pages wait in the background, so that they are there at once
-  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js', './rail/line.js', './agents/route.js', './evals/track.js', './python/way.js', ...(shown().some((c) => c.hangar) ? ['./ship/hangar.js'] : [])]) import(f).catch(() => {}); });
+  (globalThis.requestIdleCallback || setTimeout)(() => { for (const c of shown()) if (c.css) document.head.append(h('link', { rel: 'preload', as: 'style', href: c.css })); for (const f of ['./transformer/map.js', './rag/chart.js', './rag/map/map.js', './kitchen/street.js', './hotel/lobby.js', './rail/line.js', './agents/route.js', './evals/track.js', './python/way.js', './python2/well.js', ...(shown().some((c) => c.hangar) ? ['./ship/hangar.js'] : [])]) import(f).catch(() => {}); });
 }
 // Called before the page changes. From a course back to the selection, the drawing takes over, and says when the page may change. In a station it is put away
 export function passage(from, to, deep) {
@@ -80,6 +81,8 @@ async function path(c, crumbs) {
   if (c.rack) return (await import('./hotel/lobby.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.ice) return (await import('./agents/route.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.snake) return (await import('./python/way.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.well) return (await import('./python2/well.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
+  if (c.dock) return (await import('./cloud/dock.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.hangar) return (await import('./ship/hangar.js')).chart({ c, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.rail) return (await import('./rail/line.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });
   if (c.stem) return (await import('./learn/stem.js')).chart({ c, h, crumbs, seen, next, opened, boss: bossOf(c), days, goOn });

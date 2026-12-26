@@ -1,0 +1,61 @@
+// How AWS, Azure and Google Cloud work, level 2: IaaS, PaaS and SaaS, and the shared responsibility model
+import '../words.js';
+import { h, P, btn, play, page, block, panel, say, choice, names, table, cards, clouds, onCloud, cloud, game, frame, facts, run, pic, at, text, server, person, house, CLOUDS } from '../kit.js';
+
+/* ---------- the layers: who takes care of what ---------- */
+const LAYERS = ['Your data and who may see it', 'The app', 'Runtime (such as Python or Java)', 'Operating system', 'Virtual machines', 'Servers, disks and network', 'The building, power and guards'];
+const MODELS = [
+  ['Your own servers', 7, 'Everything is your job, from the building up to the data.', null],
+  ['IaaS', 4, '**Infrastructure as a Service.** You rent the machine. What’s installed on it is your job, also the updates of the operating system.', ['Amazon EC2', 'Azure Virtual Machines', 'Compute Engine']],
+  ['PaaS', 2, '**Platform as a Service.** You bring your app. The provider takes care of everything below it.', ['Elastic Beanstalk', 'Azure App Service', 'App Engine']],
+  ['SaaS', 1, '**Software as a Service.** You open a finished program in the browser. Your data and your users stay your job.', ['Amazon Connect', 'Microsoft 365', 'Google Workspace']],
+];
+function stack() {
+  const tell = say(), list = h('ol', { class: 'cl-layers' }, LAYERS.map((t) => h('li', {}, h('span', { text: t }), h('b', {})))), service = h('div', { class: 'cl-eg' });
+  let on = 1; const show = (i) => { on = i; const [, mine, t, eg] = MODELS[i]; [...list.children].forEach((li, k) => { const me = k < mine; li.className = me ? 'you' : 'them'; li.lastChild.textContent = me ? 'You' : 'Provider'; }); tell.put(t); service.replaceChildren(eg ? P(`An example on ${CLOUDS[cloud()].name}: **${eg[Object.keys(CLOUDS).indexOf(cloud())]}**`) : ''); };
+  const pick = choice('How do you run your app?', MODELS.map(([t], i) => [t, i]), show, 1), el = panel('Who takes care of what?', '', clouds(), pick, list, service, tell); show(1); return onCloud(el, () => show(on));
+}
+
+/* ---------- the game ---------- */
+// what breaks, which layer it is, and what the repair is called
+const TROUBLE = [['A disk in the data center breaks', 5, 'replace the disk'], ['The operating system has a security hole', 3, 'install the update'], ['The app crashes when somebody orders 0 shoes', 1, 'repair the code'], ['The runtime is too old and isn’t safe any more', 2, 'move to a new version'], ['Somebody shared the customer list with everybody', 0, 'close the access'], ['The power fails in the building', 6, 'start the generators']];
+const APPS = [
+  ['Mail for the office', 'Fifty people need mail and calendars. Nothing special.', [null, 9, 5, 1], 'Mail is a finished product. Nobody has to program it.'],
+  ['The web shop', 'Your own code in Python. It’s changed every week.', [null, 8, 3, null], 'SaaS can’t run your own code.'],
+  ['The old measuring program', 'It needs its own driver in the operating system.', [null, 6, null, null], 'It needs a driver, and only IaaS lets you touch the operating system.'],
+];
+const repair = () => game({ id: 'servicemodels-repair', title: 'Something breaks. Who repairs it?', how: 'You run an app, and things go wrong. Send every problem to the right place. Whoever isn’t responsible does nothing, and the app stays broken. At the end, you choose a model for three programs, and your team has only ten hours a week.', start(api) {
+  const f = frame(api, 3);
+  const alarms = (part, model, text_, then) => {
+    f.part(part, text_); const mine = MODELS[model][1], left = TROUBLE.map((t, i) => [t, i]).sort((a, b) => ((a[1] * 5 + part) % 6) - ((b[1] * 5 + part) % 6)).map(([t]) => t); let i = 0, hours = 0, slips = 0;
+    const alarm = h('div', { class: 'cl-alarm', role: 'status' }), log = h('ul', { class: 'cl-list no-voice' }), sum = h('div', { class: 'cl-out no-voice' }), me = btn('My team repairs it', () => send(true)), them = btn('The provider repairs it', () => send(false)), layers = h('ol', { class: 'cl-layers small no-voice', 'aria-hidden': 'true' }, LAYERS.map((t) => h('li', {}, h('span', { text: t }), h('b', {}))));
+    const next = () => { const t = left[i]; sum.replaceChildren(facts(['Repaired', `${i} of ${left.length}`], ['The app was down', `${hours} hours`, slips > 0])); [...layers.children].forEach((li) => { li.className = ''; li.lastChild.textContent = ''; }); if (!t) { me.disabled = them.disabled = true; if (slips > 2) { f.lose(`Too much time was lost: ${hours} hours. Look at the layers once more. With ${MODELS[model][0]}, you’re responsible for the upper ${mine}.`); return f.next('Try it again', () => alarms(part, model, text_, then)); } f.win(slips ? `Everything runs again. ${slips === 1 ? 'One problem' : 'Two problems'} waited in the wrong place first.` : 'Everything runs again, and nothing waited in the wrong place.'); return then(); } alarm.replaceChildren(h('b', { text: t[0] }), h('span', { text: `Model: ${MODELS[model][0]}` })); };
+    const send = (my) => { const t = left[i], isMine = t[1] < mine; const li = layers.children[t[1]]; li.className = isMine ? 'you' : 'them'; li.lastChild.textContent = isMine ? 'You' : 'Provider'; if (my === isMine) { play('good'); hours += 1; log.prepend(h('li', { class: 'ok' }, `${isMine ? 'Your team' : 'The provider'} can ${t[2]}. It runs again.`)); i++; me.disabled = them.disabled = true; setTimeout(() => { if (!alarm.isConnected) return; me.disabled = them.disabled = false; next(); }, 900); } else { play('bad'); hours += 6; slips++; sum.replaceChildren(facts(['Repaired', `${i} of ${left.length}`], ['The app was down', `${hours} hours`, true])); log.prepend(h('li', { class: 'no' }, isMine ? `The provider answers: “The layer ‘${LAYERS[t[1]]}’ is yours.” Six hours are gone.` : `Your team can’t ${t[2]}. That layer belongs to the provider. Six hours are gone.`)); } };
+    f.show(h('div', { class: 'cl-two' }, h('div', {}, alarm, h('div', { class: 'row' }, me, them), sum), layers), log); next();
+  };
+  const plan = () => {
+    f.part(3, 'Now you choose. Your team has **ten hours a week** for all three programs together. Every program has to run, and nobody may work longer.'); const got = APPS.map(() => 1), out = h('div', { class: 'cl-out' });
+    const rows = APPS.map(([name, t], i) => h('div', { class: 'cl-plan' }, h('div', {}, h('b', { text: name }), h('span', { text: t })), choice(`A model for: ${name}`, [1, 2, 3].map((m) => [MODELS[m][0], m]), (m) => { got[i] = m; show(); }, 0))), press = btn('Run it for a week', () => {
+      const bad = APPS.findIndex(([, , need], i) => need[got[i]] === null), sum = APPS.reduce((a, [, , need], i) => a + (need[got[i]] || 0), 0); if (bad >= 0) return f.lose(`“${APPS[bad][0]}” doesn’t run. ${APPS[bad][3]}`); if (sum > 10) return f.lose(`Everything runs, but your team needs ${sum} hours a week. Where could the provider do more?`);
+      press.disabled = true; f.win(`Everything runs with ${sum} hours a week. You took as much help as possible, and only as much control as each program really needs.`); f.next('See what you’ve learned', () => f.end('You know who has to repair it', 'IaaS gives you a machine, PaaS a place for your app, and SaaS a finished program. The more the provider does, the less you can change. Your data and its access are always your job. That’s the shared responsibility model.')); }, 'go');
+    const show = () => { const h_ = APPS.map(([, , need], i) => need[got[i]]); out.replaceChildren(facts(...APPS.map(([n], i) => [n, h_[i] === null ? 'doesn’t fit' : `${h_[i]} ${h_[i] === 1 ? "hour" : "hours"}`, h_[i] === null]), ['Together', `${h_.reduce((a, b) => a + (b || 0), 0)} of 10 hours`, h_.reduce((a, b) => a + (b || 0), 0) > 10])); };
+    f.show(...rows, out, h('div', { class: 'row' }, press)); show();
+  };
+  alarms(1, 1, 'Your app runs on a rented machine: **IaaS**. Six things go wrong. Who has to repair them?', () => f.next('Move the app to PaaS', () => alarms(2, 2, 'The same app now runs on **PaaS**. The same things go wrong. What has changed?', () => f.next('Choose for yourself', plan))));
+} });
+
+const box = (y, c, t, dark) => `<rect x="60" y="${y}" width="200" height="24" rx="3" fill="${c}"/>${text(160, y + 17.5, t, { size: 15, fill: dark ? '#17203a' : '#fff' })}`, layers3 = (n) => ['Data', 'App', 'Runtime', 'System', 'Machine'].map((t, i) => box(20 + i * 29, i < n ? '#e8641b' : '#2f4b73', t, i < n)).join('');
+export const build = (root) => page(root, {
+  id: 'servicemodels', title: 'IaaS, PaaS and SaaS', lede: 'You can rent an empty machine, a place for your app, or a finished program. The question is always the same: who takes care of what?', side: stack(),
+  words: ['iaas', 'paas', 'saas', 'shared responsibility', 'managed service'], film: ['IaaS, PaaS and SaaS', 33],
+  blocks: [
+    block('Three ways to rent', 'With every step, the provider does more, and you can change less. None of them is “better”. It depends on the program.', table(['', 'You bring', 'You can change', 'Good for'], [['IaaS', 'Operating system, runtime, app, data', 'Nearly everything on the machine', 'Special software, old programs, full control'], ['PaaS', 'App and data', 'Your app and its settings', 'Web apps, when the team wants to write code and not look after servers'], ['SaaS', 'Your data and your users', 'Only settings', 'Mail, office programs, customer lists: things that everybody needs']])),
+    block('Some jobs are always yours', 'The **shared responsibility model** says who protects what. The provider protects the cloud itself: buildings, hardware and the services. You’re responsible for what you do in it. Even with SaaS, three things stay with you.', cards(
+      ['Your data', 'What do you save, and what must never get lost? The provider doesn’t know which file matters.', pic('A stack of layers. Only the top one is yours', layers3(1))], ['Your users', 'Who gets a login, and who still has one after leaving the company?', pic('Three people, one of them marked', at(80, 104, person('#2f4b73'), 1.5) + at(160, 104, person('#2f4b73'), 1.5) + at(240, 104, person('#e8641b'), 1.5))], ['Your settings', 'Is a file open to everybody? Is a second login step switched on? Many data leaks begin with a wrong setting.', pic('Three switches, one of them is on', [0, 1, 2].map((i) => `<rect x="110" y="${32 + i * 42}" width="100" height="32" rx="16" fill="${i === 1 ? '#e8641b' : '#2f4b73'}"/><circle cx="${i === 1 ? 194 : 126}" cy="${48 + i * 42}" r="12" fill="#fff"/>`).join(''))])),
+    block('What’s a managed service?', 'You’ll often hear “managed”: a managed database, managed Kubernetes. It means that the provider runs it for you: installing, updating, repairing and making backups. You use it, and configure it. It lies between IaaS and PaaS, and it’s often the best choice for a small team.', names(['Amazon RDS (database)', 'Azure SQL Database', 'Cloud SQL (database)'])),
+  ], game: repair(),
+  quick: [
+    { q: 'Your app runs on a rented virtual machine. Who installs the updates of the operating system?', a: 1, pic: pic('A server cabinet', at(156, 102, server(true), 0.88)), o: ['The provider', 'You', 'Nobody, it happens by itself'], why: 'A virtual machine is IaaS. Everything on the machine is your job, and the operating system is on it.' },
+    { q: 'A small team wants to put its Python web app online, and not look after servers. What fits best?', a: 2, pic: pic('A stack of layers. Data and app are yours', layers3(2)), o: ['IaaS', 'SaaS', 'PaaS'], why: 'With PaaS, the team brings the app, and the provider takes care of everything below.' },
+    { q: 'An employee shares a secret file with the whole internet in an online office program. Whose responsibility is it?', a: 0, pic: pic('A person next to a data center', at(210, 84, house(), 1.05) + at(70, 96, person('#e8641b'), 1.6)), o: ['The company that uses the program', 'The provider of the program', 'The data center'], why: 'Data and access always stay with the customer, also with SaaS.' },
+  ], note: 'The hours, the programs and the troubles in the game are made up. Who’s responsible for what follows the shared responsibility models of AWS, Microsoft and Google. For single services, the line can be a little different, so look it up in the documentation of the service.' });

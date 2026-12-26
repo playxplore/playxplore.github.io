@@ -1,0 +1,77 @@
+// Building parts for "The night train": noise, shapes, signs you can rewrite, and a bend that makes the straight line run through curves and over hills.
+import * as THREE from 'three';
+import { HASH } from '../../lib/cine.js';
+
+let seed = 7; export const reseed = (n) => { seed = n; }; export const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (seed / 2147483647) * (a - b); };
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+export const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
+export const fb = (x, y, n = 5) => { let a = 0.5, s = 0; for (let i = 0; i < n; i++) { s += a * vn(x, y); x = x * 2.03 + 17; y = y * 2.03 + 17; a *= 0.5; } return s; };
+export const ridge = (x, y, n = 6) => { let a = 0.5, s = 0, w = 1; for (let i = 0; i < n; i++) { let r = 1 - Math.abs(2 * vn(x, y) - 1); r *= r * w; w = Math.min(1, r * 2); s += a * r; x = x * 2.07 + 11.3; y = y * 2.07 + 5.1; a *= 0.5; } return s; };
+export const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+
+/* ---------- the bend: far things move aside and up or down, so the line seems to curve. Every material here gets it ---------- */
+export const BEND = { value: new THREE.Vector2() };
+// small lamps that only light what's dull: three.js' own point lights took 15 of 25 ms on a laptop
+const AT = { value: Array.from({ length: 4 }, () => new THREE.Vector3(0, -999, 0)) }, TINT = { value: Array.from({ length: 4 }, () => new THREE.Vector3()) };
+export const lamp = (i, color, k = 0) => ({ position: new THREE.Vector3(0, -999, 0), color: new THREE.Color(color), intensity: k, tell(camera) { AT.value[i].copy(this.position).applyMatrix4(camera.matrixWorldInverse); TINT.value[i].set(this.color.r, this.color.g, this.color.b).multiplyScalar(this.intensity); } });
+// near: [from, to] in metres: closer than that, the thing dissolves, so that the camera never flies into it
+export function bent(m, near = null) {
+  if (m.userData.bent) return m; m.userData.bent = true; const was = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.onBeforeCompile = (s, r) => { was?.call(m, s, r); s.uniforms.uBend = BEND; if (m.isMeshStandardMaterial) { s.uniforms.lampAt = AT; s.uniforms.lampTint = TINT; s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 lampAt[4],lampTint[4];void main() {').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nfor(int i=0;i<4;i++){vec3 l=lampAt[i]+vViewPosition;float d=dot(l,l);reflectedLight.directDiffuse+=lampTint[i]*diffuseColor.rgb*max(0.,dot(normal,l)*inversesqrt(d))/(1.+d)*.32*(1.-smoothstep(150.,520.,d));}'); } s.vertexShader = s.vertexShader.replace('void main() {', 'uniform vec2 uBend;void main() {').replace('#include <project_vertex>', '#include <project_vertex>\nmvPosition.xy+=uBend*mvPosition.z*mvPosition.z;gl_Position=projectionMatrix*mvPosition;'); if (near) { s.vertexShader = s.vertexShader.replace('void main() {', 'varying float vFar;void main() {').replace('gl_Position=projectionMatrix*mvPosition;', 'gl_Position=projectionMatrix*mvPosition;vFar=-mvPosition.z;'); s.fragmentShader = s.fragmentShader.replace('void main() {', `varying float vFar;void main() {if(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(${near[0].toFixed(1)},${near[1].toFixed(1)},vFar))discard;`); } };
+  m.customProgramCacheKey = () => `bend${near || ''}${key ? key.call(m) : ''}`; return m;
+}
+
+/* ---------- shapes ---------- */
+export const box = (w, h, d, r = 0.05) => { const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r; s.moveTo(-a, -h / 2); s.lineTo(a, -h / 2); s.absarc(a, -b, r, -Math.PI / 2, 0); s.absarc(a, b, r, 0, Math.PI / 2); s.absarc(-a, b, r, Math.PI / 2, Math.PI); s.absarc(-a, -b, r, Math.PI, Math.PI * 1.5); const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * r, bevelSize: r * 0.6, bevelThickness: r, bevelSegments: 2, curveSegments: 4 }); g.translate(0, 0, -(d - 2 * r) / 2); return g; };
+export const cyl = (r, h, n = 32, r2 = r) => new THREE.CylinderGeometry(r2, r, h, n);
+// a group of parts that becomes one mesh for each material: few things to draw
+export function built(make, { cast = true } = {}) {
+  const by = new Map(), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  make((geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, k = 1) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M.compose(new THREE.Vector3(x, y, z), q.setFromEuler(e.set(rx, ry, rz)), new THREE.Vector3(k, k, k))); if (!by.has(mat)) by.set(mat, []); by.get(mat).push(g); });
+  const out = new THREE.Group(); for (const [mat, list] of by) { const m = new THREE.Mesh(joined(list), mat); m.castShadow = cast && !mat.isMeshBasicMaterial; m.receiveShadow = true; m.frustumCulled = false; out.add(m); } return out;
+}
+export function joined(list) { const g = new THREE.BufferGeometry(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) { const all = new Float32Array(list.reduce((s, x) => s + x.attributes.position.count, 0) * n); let at = 0; for (const x of list) { all.set(x.attributes[k].array, at); at += x.attributes.position.count * n; } g.setAttribute(k, new THREE.BufferAttribute(all, n)); } list.forEach((x) => x.dispose()); return g; }
+export const many = (geo, mat, list) => { const o = new THREE.InstancedMesh(geo, mat, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); list.forEach(([x, y, z, k = 1, ry = 0, rx = 0, rz = 0], i) => { e.set(rx, ry, rz); const s = typeof k === 'number' ? [k, k, k] : k; o.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), q.setFromEuler(e), new THREE.Vector3(...s))); }); o.receiveShadow = true; o.frustumCulled = false; return o; };
+// a strip of land with rows at the given x: close together where one looks
+export function strip(xs, z0, z1, nz, height, tone, mat) {
+  const nx = xs.length, pos = new Float32Array(nx * (nz + 1) * 3), nor = new Float32Array(pos.length), uv = new Float32Array(nx * (nz + 1) * 2), col = new Float32Array(pos.length), ix = [], c = new THREE.Color(), n = new THREE.Vector3(); let i = 0;
+  for (let j = 0; j <= nz; j++) { const z = mix(z0, z1, j / nz); for (const x of xs) { const y = height(x, z), d = 0.25; n.set(height(x - d, z) - height(x + d, z), 2 * d, height(x, z - d) - height(x, z + d)).normalize(); pos.set([x, y, z], i * 3); nor.set([n.x, n.y, n.z], i * 3); uv.set([x / 3, z / 3], i * 2); tone(c, y, n.y, x, z); col.set([c.r, c.g, c.b], i * 3); i++; } }
+  for (let j = 0; j < nz; j++) for (let k = 0; k < nx - 1; k++) { const a = j * nx + k, b = a + 1, d = a + nx, e = d + 1; ix.push(a, b, d, b, e, d); }      // z falls from row to row
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(ix); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.frustumCulled = false; return m;
+}
+// a spruce: rings of hanging branches with snow on them. rows: how fine it is
+export function spruce(k = 0, rows = 13, thick = 1) {
+  reseed(31 + k * 97); const pos = [], col = [], add = (a, b, c, ca, cb, cc) => { pos.push(...a, ...b, ...c); col.push(...ca, ...cb, ...cc); }, G = [0.018, 0.045, 0.04], D = [0.008, 0.02, 0.022], S = [0.62, 0.72, 0.9];
+  for (let r = 0; r < rows; r++) { const t = r / rows, y = 0.9 + 7.4 * t, R = 2.15 * Math.pow(1 - t, 0.82) + 0.12, n = Math.round((14 - 6 * t) * thick); for (let i = 0; i < n; i++) { const a = (i + rnd(0.7)) / n * 6.283 + r, l = R * rnd(1.12, 0.72), dr = 0.32 * l + 0.1, w = (0.34 + 0.16 * l) / thick, ca = Math.cos(a), sa = Math.sin(a), at = (q, s, h) => [ca * l * q - sa * s, y + h, sa * l * q + ca * s], tip = at(1, 0, -dr), le = at(0.62, w * 0.55, -dr * 0.62), ri = at(0.62, -w * 0.55, -dr * 0.62), top = at(0.02, 0, 0.36), mid = at(0.62, 0, -dr * 0.26), sn = rnd() < 0.72 ? S : G, mm = rnd() < 0.8 ? S : G; add(top, le, mid, G, D, mm); add(top, mid, ri, G, mm, D); add(mid, le, tip, mm, D, sn); add(mid, tip, ri, mm, sn, D); } }
+  add([-0.16, 0, 0], [0.16, 0, 0], [0, 2, 0], D, D, D); add([0, 0, -0.16], [0, 0, 0.16], [0, 2, 0], D, D, D); add([0, 8.0, 0.12], [0.12, 8.0, -0.08], [0, 9.0, 0], G, G, S); add([-0.12, 8.0, -0.06], [0, 8.0, 0.12], [0, 9.0, 0], G, G, S);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+}
+
+/* ---------- signs that can be rewritten while the train is running. One is drawn per picture, so nothing jerks ---------- */
+const waiting = []; export const drawSigns = () => { waiting.shift()?.(); }, signsLeft = () => waiting.length;
+export function sign(w, h, px = 200, o = {}, near = null) {
+  const c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px); const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = bent(new THREE.MeshStandardMaterial({ map: t, roughness: 0.4, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.5, ...o }), near), mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.frustumCulled = false;
+  const paint = (draw) => { g.setTransform(px, 0, 0, px, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true; };
+  return { mesh, m, now: paint, draw: (f) => waiting.push(() => paint(f)), free() { t.dispose(); m.dispose(); mesh.geometry.dispose(); } };
+}
+export const plate = (q, W, H, edge, inner) => { q.fillStyle = edge; q.beginPath(); q.roundRect(0, 0, W, H, 0.12); q.fill(); q.fillStyle = inner; q.beginPath(); q.roundRect(0.07, 0.07, W - 0.14, H - 0.14, 0.08); q.fill(); q.textBaseline = 'middle'; q.textAlign = 'center'; };
+// writes text as big as it fits
+export const fit = (q, text, x, y, wide, size, weight = 800) => { q.font = `${weight} ${size}px Barlow, sans-serif`; const w = q.measureText(text).width; if (w > wide) q.font = `${weight} ${size * wide / w}px Barlow, sans-serif`; q.fillText(text, x, y); };
+
+/* ---------- soft things in the air: steam and flying snow ---------- */
+const puffs = () => { const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), d = g.createImageData(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n - 0.5, v = y / n - 0.5, f = fb(u * 6 + 9, v * 6 + 4, 4), k = smooth(1, 0.12, Math.hypot(u, v) * 2 + (f - 0.48) * 1.1), i = (y * n + x) * 4; d.data[i] = d.data[i + 1] = d.data[i + 2] = 255 * Math.min(1, 0.45 + 0.75 * f); d.data[i + 3] = 255 * k * (0.55 + 0.6 * f); } g.putImageData(d, 0, 0); return new THREE.CanvasTexture(c); };
+export function cloud(n, tint, H) {
+  const pos = new Float32Array(n * 3), so = new Float32Array(n * 3), g = new THREE.BufferGeometry(), life = Array.from({ length: n }, () => null); let at = 0; for (let i = 0; i < n; i++) so[i * 3 + 2] = Math.random();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('so', new THREE.BufferAttribute(so, 3));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { H, uBend: BEND, m: { value: puffs() }, tint: { value: new THREE.Color(...tint) }, lamp: { value: new THREE.Vector3(0, -99, 0) } }, vertexShader: 'attribute vec3 so;uniform float H;uniform vec2 uBend;uniform vec3 lamp;varying float O,R,L;void main(){vec4 m=modelViewMatrix*vec4(position,1.);O=so.y*smoothstep(1.5,5.,-m.z);R=so.z;L=exp(-distance(position,lamp)*.55);m.xy+=uBend*m.z*m.z;gl_PointSize=min(420.,so.x*H*projectionMatrix[1][1]*.5/-m.z);gl_Position=projectionMatrix*m;if(O<.004)gl_Position=vec4(9.);}', fragmentShader: 'uniform vec3 tint;uniform sampler2D m;varying float O,R,L;void main(){vec2 p=gl_PointCoord-.5;float a=R*6.28,c=cos(a),s=sin(a);vec4 t=texture2D(m,vec2(c*p.x-s*p.y,s*p.x+c*p.y)*.99+.5);gl_FragColor=vec4(tint*(.4+.6*smoothstep(.3,-.4,p.y)+.6*t.r)+vec3(1.4,.55,.16)*L,t.a*O);}' });
+  const o = new THREE.Points(g, m); o.frustumCulled = false; o.renderOrder = 5;
+  return { o, m, add(x, y, z, vx, vy, vz, size, grow, alpha, secs) { life[at] = { x, y, z, vx, vy, vz, size, grow, alpha, secs, t: 0 }; at = (at + 1) % n; },
+    step(dt) { for (let i = 0; i < n; i++) { const p = life[i]; if (!p) continue; p.t += dt; const k = p.t / p.secs; if (k >= 1) { life[i] = null; so[i * 3 + 1] = 0; continue; } const slow = Math.exp(-p.t * 1.1); p.x += p.vx * dt * (0.4 + 0.6 * slow); p.y += p.vy * dt * slow; p.z += p.vz * dt * slow; pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z; so[i * 3] = p.size + p.grow * Math.sqrt(k); so[i * 3 + 1] = p.alpha * Math.min(1, p.t * 9) * Math.pow(1 - k, 1.4); } g.attributes.position.needsUpdate = g.attributes.so.needsUpdate = true; } };
+}
+// falling snow in a box that travels with the camera
+export function snowfall(n, H) {
+  const p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) p[i] = Math.random(); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const u = { H, uBend: BEND, eye: { value: new THREE.Vector3() }, time: { value: 0 }, fast: { value: 0 } };
+  const o = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u, vertexShader: 'uniform float H,time,fast;uniform vec3 eye;uniform vec2 uBend;varying float A;void main(){vec3 b=vec3(46.,17.,64.);vec3 q=position*b;q.y-=time*(1.1+position.x*.9);q.x+=sin(time*.7+position.z*30.)*.5;vec3 lo=vec3(eye.x-23.,-1.,eye.z-60.);q=mod(q-lo,b)+lo;vec4 m=viewMatrix*vec4(q,1.);A=smoothstep(1.5,5.,-m.z)*smoothstep(62.,30.,-m.z)*(.35+.65*position.y);m.xy+=uBend*m.z*m.z;gl_PointSize=max(1.4,.05*(.5+position.y)*(1.+fast*.4)*H*projectionMatrix[1][1]*.5/-m.z);gl_Position=projectionMatrix*m;}', fragmentShader: 'varying float A;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.8,.88,1.,smoothstep(1.,.2,d)*A*.75);}' })); o.frustumCulled = false; o.renderOrder = 6; return { o, u };
+}
+export const sky = () => new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `${HASH}varying vec3 d;float star(vec3 v,float k){vec2 p=vec2(atan(v.z,v.x),asin(v.y))*k;vec2 i=floor(p),f=fract(p)-.5;float r=h1(i);vec2 o=(h2(i+3.)-.5)*.7;return step(.965,r)*smoothstep(.09,.0,length(f-o))*(.4+2.*fract(r*77.));}void main(){vec3 v=normalize(d);float y=v.y;vec3 z=vec3(.010,.016,.060),m=vec3(.052,.050,.150),h=vec3(.30,.17,.24);float side=smoothstep(-.9,.6,-v.x*.5-v.z*.6);vec3 col=mix(mix(h*(.35+.9*side),m,smoothstep(-.02,.16,y)),z,smoothstep(.10,.55,y));float c=fb(vec2(v.x/(y+.16),v.z/(y+.16))*1.2);col+=vec3(.12,.075,.115)*smoothstep(.5,.78,c)*smoothstep(.0,.1,y)*smoothstep(.62,.12,y)*(.3+side);col+=vec3(.9,.95,1.1)*star(v,95.)*smoothstep(.12,.34,y)*(1.-smoothstep(.5,.75,c));gl_FragColor=vec4(col,1.);}` }));
