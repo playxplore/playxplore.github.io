@@ -1,7 +1,7 @@
 // The desk: a place to write Python, run it, and read what came back. The program really runs (js/python/py.js).
 import { h, P, btn, calm } from '../lib/ui.js';
 import { play } from '../lib/sound.js';
-import { run, wake, python, onReady, printed, skinOf, straight } from './py.js';
+import { run, wake, soon, python, onReady, onPart, printed, skinOf, straight } from './py.js';
 
 /* ---------- Python with colours ---------- */
 const PARTS = /(#[^\n]*)|((?:\b[fFrRbB]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|\b(\d[\d_]*(?:\.\d+)?)\b|\b(if|else|elif|for|while|in|def|return|and|or|not|import|from|as|try|except|finally|with|break|continue|pass|True|False|None|raise|is|lambda|yield|class|assert|del|global|nonlocal)\b|([A-Za-z_]\w*)(?=\s*\()/g;
@@ -59,6 +59,11 @@ const HALT = { lines: ['This program goes on and on.', 'It had run $n lines, so 
 export const errorBox = (r) => (r.error ? h('div', { class: 'py-err', role: 'status' }, h('b', { text: r.error.line ? `Line ${r.error.line}` : 'Error' }), h('code', { text: r.error.says }), why(r.error.says) && h('p', { text: why(r.error.says) }), r.error.text.includes('\n') && h('details', {}, h('summary', { text: 'Everything Python said' }), h('pre', { tabindex: 0, text: r.error.text }))) : HALT[r.halt] ? h('div', { class: 'py-err', role: 'status' }, h('b', { text: HALT[r.halt][0] }), h('p', { text: HALT[r.halt][1].replace('$n', (r.lines || 0).toLocaleString('en')) })) : null);
 export const wait = (ms) => new Promise((ok) => setTimeout(ok, calm() ? 0 : ms));
 
+// while Python is on its way: how much has arrived. After that it needs a moment to start
+export function arriving() {
+  const says = h('span', { text: 'Python is loading. Your program runs as soon as it’s there.' }), much = h('b', { 'aria-hidden': 'true' }), fill = h('i'), bar = h('div', { class: 'py-bar', role: 'progressbar', 'aria-label': 'How much of Python has loaded', 'aria-valuemin': 0, 'aria-valuemax': 100 }, fill), el = h('div', { class: 'py-line soft py-load' }, h('div', {}, says, much), bar);
+  const off = onPart((p) => { const n = Math.floor(p * 100); fill.style.transform = `scaleX(${p})`; bar.setAttribute('aria-valuenow', n); much.textContent = `${n}%`; if (p >= 1) says.textContent = 'Python is here and starts now.'; }); onReady(off); return el;
+}
 // a program with a Run button. skin: the python that shows the colours (js/python/kit.js). after(r, code): called when it has run
 // quests: small tasks for this desk, one after the other: { say, ok(r, code, files), put, files }. put: longer code that a button can write for you, files: what it writes into the files beside the program. keep: how many lines the place for the code is high at least
 // files: { name: text }. They lie beside the program, each with a tab. The visitor can change them, and the program can write new ones
@@ -74,7 +79,7 @@ export function desk({ code, label, skin = null, steps = true, files, quiet, not
   const busy = (on) => { go.disabled = on; if (slow) slow.disabled = on; }, colourful = (r) => r.events.some((e) => e.k === 'band' || e.k === 'paint');
   // Python is asked again from the start each time the program wants to know something. The answers from before are kept
   async function full(more) { const seed = 1 + Math.floor(Math.random() * 1e9); let r, shown = 0; for (;;) { r = await run(ed.code, { inputs: given, files: quiet ? { ...quiet, ...pages?.texts } : pages?.texts, seed, ...more }); if (r.halt !== 'input') return { r, shown }; for (; shown < r.events.length - 1; shown++) await show(r.events[shown], [], 0); const mine = turn, v = await ask(r.ask); if (mine !== turn) return { r, shown, gone: true }; given.push(v); } }
-  const begin = async () => { const mine = ++turn; given = []; ed.clean(); ed.lock(false); out.replaceChildren(); names.replaceChildren(); el.classList.remove('knows'); busy(true); if (!python.ready) { const w = h('div', { class: 'py-line soft', text: 'Python is waking up. The first time takes a few seconds …' }); out.append(w); await wake(); w.remove(); } return mine; };
+  const begin = async () => { const mine = ++turn; given = []; ed.clean(); ed.lock(false); out.replaceChildren(); names.replaceChildren(); el.classList.remove('knows'); busy(true); if (!python.ready) { const w = arriving(); out.append(w); await wake(); w.remove(); } return mine; };
   async function start() {
     const mine = await begin(); if (mine !== turn) return; const { r, shown, gone } = await full(); if (gone || mine !== turn) return; const bands = [], many = r.events.length, ms = Math.max(16, Math.min(230, 3000 / Math.max(1, many))); if (many) await skin?.shed(colourful(r));
     if (many > 160) { let paint = null; for (const e of r.events.slice(shown)) if (e.k === 'out' || e.k === 'in') { if (out.childElementCount < 400) line(e.k === 'out' ? e.t : `${e.t}${e.v}\n`); } else if (e.k === 'paint') { paint = e.c; bands.length = 0; } else if (e.k === 'band') bands.push([e.c, e.w]); if (colourful(r)) skin?.now(paint, bands.slice(0, 400)); return finish(r); }      // too many to show them one by one
@@ -89,7 +94,7 @@ export function desk({ code, label, skin = null, steps = true, files, quiet, not
     const see = async (k) => { i = k; const s = steps[i], until = s ? s.e : r.events.length; out.replaceChildren(); const bands = []; let paint = null; for (const e of r.events.slice(0, until)) { if (e.k === 'out') line(e.t); else if (e.k === 'in') line(`${e.t}${e.v}\n`); else if (e.k === 'paint') { paint = e.c; bands.length = 0; } else if (e.k === 'band') bands.push([e.c, e.w]); } skin?.now(paint, bands); ed.now(s ? s.l : 0); const box = boxes(s ? s.v : r.vars, s?.i, s?.f); names.replaceChildren(...(box ? [box] : [])); el.classList.toggle('knows', !!box); count.textContent = s ? `Next: line ${s.l}` : 'That was the last line'; back.disabled = i <= 0; next.disabled = i >= last; if (!s) finish(r), busy(true); };
     const back = btn('Back', () => see(i - 1), 'quiet'), next = btn('Do this line', () => { play('tap'); see(i + 1); }, 'py-run'), end = btn('Close', () => { leave(); ed.clean(); names.replaceChildren(); el.classList.remove('knows'); busy(false); }, 'quiet'), bar = h('div', { class: 'py-row' }, next, back, end, count); leave = () => { bar.remove(); row.hidden = false; ed.lock(false); leave = () => {}; }; row.hidden = true; row.after(bar); await see(0); next.focus({ preventScroll: true });
   }
-  const row = h('div', { class: 'py-row' }, go, slow, reset); setTimeout(() => { if (row.isConnected && !navigator.connection?.saveData) wake(); }, 900);
+  const row = h('div', { class: 'py-row' }, go, slow, reset); soon(() => row.isConnected);
   const el = h('div', { class: `py-desk ${cls}` }, task, title && h('b', { class: 'py-title', text: title }), pages?.tabs, h('div', { class: 'py-sheetlet' }, pages ? pages.el : ed.el), ed.keys, row, h('div', { class: 'py-below' }, out, names), note && T(note, 'py-note')); return Object.assign(el, { ed, start, walk, out, files: pages?.texts, fresh: (more) => pages?.fresh(more) });
 }
 // a program and the files beside it, as tabs. open(name): show one of them. fresh(files): what a program has written
@@ -103,4 +108,4 @@ function folder(files, program, change) {
 }
 // the variables right now: a name on a tag, and its value
 export function boxes(list, inside, cmd) { const one = ([name, kind, text, parts]) => h('li', { class: `v-${kind}` }, h('b', { text: name }), kind === 'function' ? h('span', { text: 'a function' }) : kind === 'module' ? h('span', { text: 'a module' }) : kind === 'class' ? h('span', { text: 'a class' }) : kind === 'object' ? h('span', { class: 'py-parts dict' }, h('em', { text: `${text} object` }), parts.map(([k, v]) => h('i', {}, h('small', { text: k }), colours(v)))) : parts && kind !== 'dict' ? h('span', { class: 'py-parts' }, parts.map((p, i) => h('i', {}, h('small', { text: String(i) }), colours(p)))) : parts ? h('span', { class: 'py-parts dict' }, parts.map(([k, v]) => h('i', {}, h('small', {}, colours(k)), colours(v)))) : h('span', {}, colours(text))); return h('div', {}, cmd && h('div', { class: 'py-frame' }, h('small', { text: `Inside ${cmd}()` }), h('ul', {}, inside.map(one))), list.length ? h('ul', {}, list.map(one)) : null); }
-export { run, wake, python, onReady, printed, skinOf };
+export { run, wake, soon, python, onReady, printed, skinOf };

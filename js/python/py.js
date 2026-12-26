@@ -1,16 +1,27 @@
 // Runs programs of the visitors in real Python. run(code, { inputs, files, given, trace, tests, seed, most }) says what happened: events (what was printed or painted, and in which line), steps, vars, error, halt.
 // halt: 'input' (the program waits for an answer, ask is its question), 'lines' (it went on and on), 'much' (too much output), 'time' (one single line took too long), 'down' (Python couldn't start)
+import { hold } from '../lib/voice.js';
+
 const LONGEST = 7000;
 let worker = null, up = null, count = 0; const jobs = new Map(), waiting = new Set();
-export const python = { ready: false, broken: false };
+// part: how much of Python has arrived, from 0 to 1
+export const python = { ready: false, broken: false, part: 0 };
 export const onReady = (fn) => { if (python.ready) fn(); else waiting.add(fn); };
+const watching = new Set(), came = (part) => { python.part = part; for (const f of watching) f(part); };
+export const onPart = (fn) => { watching.add(fn); fn(python.part); return () => watching.delete(fn); };
+// Python gets the whole line: the voice is bigger, and it waits until Python is there
+// wanted() says whether its place is on the page yet. Some pages need a moment for that. After five seconds, the visitor has gone somewhere else
+export const soon = (wanted, ms = 300) => { if (up || navigator.connection?.saveData) return; hold(true, 'python'); const till = performance.now() + ms + 5000, look = () => { if (up) return; if (wanted()) wake(); else if (performance.now() < till) setTimeout(look, 200); else hold(false, 'python'); }; setTimeout(look, ms); };
 
 export function wake() {
   if (up) return up;
-  return (up = new Promise((ok) => {
+  hold(true, 'python'); came(0);
+  return (up = new Promise((done) => {
+    const ok = (v) => { hold(false, 'python'); done(v); };
     worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
     worker.onerror = (e) => { console.error('python', e.message || e); python.broken = true; ok(false); };
     worker.onmessage = ({ data }) => {
+      if (data.part != null) return came(data.part);
       if (data.up) { python.ready = true; python.broken = false; for (const f of waiting) f(); waiting.clear(); return ok(true); }
       if (data.down) { console.error('python', data.down); python.broken = true; return ok(false); }
       const job = jobs.get(data.id); if (!job) return;

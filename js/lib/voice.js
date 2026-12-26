@@ -33,8 +33,9 @@ const make = (text, gb) => { const k = `${gb ? 'gb' : 'us'} ${text}`; if (kept.h
   const v = new Promise((ok) => { const job = { id: ++count, text, gb }; asked.set(job.id, { ok, job }); try { if (!falls || maker) worker().postMessage(job); } catch { give(); } }).then((r) => { if (r.error) { console.warn('voice', r.error); kept.delete(k); return null; } return r.wav ? { url: URL.createObjectURL(new Blob([r.wav], { type: 'audio/wav' })), times: r.times } : { times: [] }; }); kept.set(k, v); if (kept.size > 48) { const [old, x] = kept.entries().next().value; kept.delete(old); x.then((y) => y?.url && setTimeout(() => URL.revokeObjectURL(y.url), 60000)); } return v; };
 // gets the voice ready while the page loads, with the words of this course, so that it answers at once
 export const warm = () => { make('Ready.', british()); };
-// A film goes first: while one is loading, the download of the voice waits. But not when somebody is waiting for the voice
-let held = false; const hold = (yes) => { if (yes === held || (yes && (loaded >= 1 || now))) return; held = yes; maker?.postMessage({ hold: yes }); };
+// A film goes first, and so does Python (js/python/py.js): while one of them is loading, the download of the voice waits. When somebody is waiting for the voice, a film no longer holds it up. Python still goes first: it's smaller, and the voice is ready at the same time either way
+let held = false; const holds = new Set(), tellHold = () => { const yes = holds.size > 0; if (yes === held) return; held = yes; maker?.postMessage({ hold: yes }); };
+export const hold = (yes, who = 'film') => { if (yes) { if (loaded >= 1 || (now && who === 'film')) return; holds.add(who); } else holds.delete(who); tellHold(); };
 const film = (e) => { const v = e.target.closest?.('video'); if (!v) return; const b = v.buffered, all = b.length && v.duration && b.end(b.length - 1) >= v.duration - 0.5; if (e.type === 'play') stop(); if (/^(play|waiting)$/.test(e.type)) hold(!all); else if (e.type !== 'progress' || all) hold(false); };
 const player = globalThis.Audio ? new Audio() : {}; player.preload = 'auto'; let unlocked = false;
 // a phone only lets a page speak after a tap: the first tap opens the one player that everything uses

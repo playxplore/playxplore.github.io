@@ -2,7 +2,7 @@
 import { python, skin, mine } from './snake.js';
 import { stage, grass, picture } from './stage.js';
 import { stone } from './stone.js';
-import { editor, errorBox, run, wake, python as state } from './desk.js';
+import { editor, errorBox, arriving, run, soon, python as state } from './desk.js';
 import { play } from '../lib/sound.js';
 import { h } from '../lib/ui.js';
 
@@ -19,7 +19,7 @@ export async function chart({ c, crumbs, seen, next, opened, boss, days, goOn })
   // one line of real Python, right at the start
   const ed = editor({ code: 'paint("gold", "black")', label: 'One line of Python', one: true, go: () => go(), change: () => said.replaceChildren() }), said = h('div', { class: 'py-said', 'aria-live': 'polite' }), press = h('button', { type: 'button', class: 'btn py-run', onclick: () => go() }, 'Run');
   const go = async () => {
-    if (press.disabled) return; press.disabled = true; said.replaceChildren(); if (!state.ready) said.append(h('p', {}, 'Python is waking up. The first time takes a few seconds …')); const r = await run(ed.code); said.replaceChildren(); press.disabled = false; if (!said.isConnected) return;
+    if (press.disabled) return; press.disabled = true; said.replaceChildren(); if (!state.ready) said.append(arriving()); const r = await run(ed.code); said.replaceChildren(); press.disabled = false; if (!said.isConnected) return;
     const text = r.events.filter((e) => e.k === 'out').map((e) => e.t).join('').trim(), paint = r.events.findLast((e) => e.k === 'paint'), bands = r.events.filter((e) => e.k === 'band').map((e) => [e.c, e.w]), bad = r.halt === 'input' ? h('p', {}, 'input() works in the levels. Here there’s no place to answer.') : errorBox(r);
     if (text) said.append(h('p', {}, h('b', {}, 'Python says: '), text.slice(0, 200))); if (bad) { said.append(bad); play('bad'); } else play('tap'); if (paint || bands.length) { const s = bands.length ? skin(bands) : skin(paint.c, true); mine.set(s); await land?.paint(land.snakes[0], s, { ms: 1900, to: land.reach }); land?.done(); } else if (!text && !bad) said.append(h('p', {}, 'Done. It didn’t paint or print anything.'));
   };
@@ -29,7 +29,7 @@ export async function chart({ c, crumbs, seen, next, opened, boss, days, goOn })
     if (!way.isConnected) { if (been) { land?.stop(); watch.disconnect(); } return; } been = true; const W = document.documentElement.clientWidth, H = document.body.scrollHeight, size = [W, way.offsetHeight, Math.round(way.getBoundingClientRect().top + scrollY)].join(); if (!way.offsetWidth || size === old) return; old = size; land?.stop();
     for (const [a, pic, i] of stones) stone(pic, a.offsetWidth, a.offsetHeight, i + 1); land = lay({ W, H, parts, way, back });
   };
-  const watch = new ResizeObserver(draw); watch.observe(way); watch.observe(document.documentElement); document.fonts?.ready.then(() => { if (way.isConnected) draw(); }); if (!navigator.connection?.saveData) setTimeout(() => { if (way.isConnected) wake(); }, 1600);
+  const watch = new ResizeObserver(draw); watch.observe(way); watch.observe(document.documentElement); document.fonts?.ready.then(() => { if (way.isConnected) draw(); }); soon(() => way.isConnected, 1600);
   return [back, crumbs, head, way];
 }
 
