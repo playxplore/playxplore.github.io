@@ -32,7 +32,7 @@ function desk() {
 }
 export function build(root) {
   const nine = (pts) => slab(70, 20, 180, '', '#fff', C.ink, 140) + pts.map(([x, y]) => dot(70 + x * 180, 20 + y * 140, C.blue, 8)).join(''), G = [0.17, 0.5, 0.83].flatMap((x) => [0.17, 0.5, 0.83].map((y) => [x, y])), R = [[0.08, 0.6], [0.2, 0.2], [0.3, 0.86], [0.42, 0.42], [0.52, 0.1], [0.6, 0.7], [0.73, 0.32], [0.84, 0.88], [0.93, 0.5]];
-  level(root, { id: 'tuneup', title: 'Tuning the settings', lede: 'How deep should the trees be? How big are the steps? The model can’t learn that by itself. You have to try it, but in a fair way.', desk: desk(), words: ['hyper', 'grid', 'random'], film: ['Finding good settings', 40],
+  level(root, { id: 'tuneup', title: 'Tuning the settings', lede: 'How deep should the trees be? How big are the steps? The model can’t learn that by itself. You have to try it, but in a fair way.', desk: desk(), words: ['hyper', 'grid', 'random'], film: ['Finding good settings', 34],
     quick: [
       ['Which of these is a hyperparameter?', ['The weight of a feature', 'The depth of a tree', 'The error on the test'], 1, 'You choose it before the training. The weights are learned.', 'A knob', `<circle cx="160" cy="90" r="50" fill="${C.ink}"/>` + path('M160 90L190 54', C.gold, 7)],
       ['Four settings with five values each. How many tries does a grid need?', ['20', '625', '9'], 1, '5 × 5 × 5 × 5 = 625, and each of them several times for cross-validation.', 'Nine dots in a grid', nine(G)],
