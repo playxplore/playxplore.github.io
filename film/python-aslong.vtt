@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:03.480
+You’re saving for a trip.
+
+00:00:03.480 --> 00:00:04.980
+How many weeks will it take?
+
+00:00:04.980 --> 00:00:06.221
+You don’t know yet.
+
+00:00:06.971 --> 00:00:09.471
+For that, Python has the while loop.
+
+00:00:09.471 --> 00:00:12.521
+It repeats its block as long as a condition is true.
+
+00:00:13.221 --> 00:00:15.691
+Before every round, Python checks:
+
+00:00:15.691 --> 00:00:17.341
+is there still too little money?
+
+00:00:17.341 --> 00:00:18.820
+Then it saves once more.
+
+00:00:19.550 --> 00:00:22.537
+As soon as the condition is false, the loop ends.
+
+00:00:23.237 --> 00:00:27.157
+But if nothing changes in the block, the condition stays true.
+
+00:00:27.157 --> 00:00:29.822
+That’s an infinite loop, and it never stops.
+
+00:00:30.592 --> 00:00:35.368
+So use while when you don’t know the number of rounds, and make sure that something changes.

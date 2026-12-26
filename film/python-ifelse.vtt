@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:02.080 --> 00:00:03.660
+A ticket costs nine.
+
+00:00:03.660 --> 00:00:05.280
+But children pay less.
+
+00:00:05.280 --> 00:00:07.084
+So the program has to decide.
+
+00:00:07.834 --> 00:00:09.654
+That’s what an if statement is for.
+
+00:00:09.654 --> 00:00:11.036
+It checks a condition.
+
+00:00:11.766 --> 00:00:14.296
+A condition is either true or false.
+
+00:00:14.296 --> 00:00:17.390
+If it’s true, Python runs the block below it.
+
+00:00:18.100 --> 00:00:22.900
+If it’s false, Python skips the block and goes to elif, and then to else.
+
+00:00:22.900 --> 00:00:24.549
+Only one block runs.
+
+00:00:25.249 --> 00:00:27.549
+The indentation is important.
+
+00:00:27.549 --> 00:00:30.783
+The four spaces show which lines belong to the block.
+
+00:00:31.563 --> 00:00:36.531
+So if, elif and else let a program choose, and the first condition that’s true wins.

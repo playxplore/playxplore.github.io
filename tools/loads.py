@@ -35,7 +35,7 @@ first = needs('js/main.js')
 if 'js/loads.js' not in first:
     first.append('js/loads.js')
 loads = {}
-for stub in sorted([*ROOT.glob('js/stations/*.js'), *ROOT.glob('js/rag/*.js'), *ROOT.glob('js/learn/*.js'), *ROOT.glob('js/kitchen/*.js'), *ROOT.glob('js/hotel/*.js'), *ROOT.glob('js/rail/*.js'), *ROOT.glob('js/agents/*.js'), *ROOT.glob('js/evals/*.js'), *ROOT.glob('js/news/*.js'), *ROOT.glob('js/context/*.js')]):
+for stub in sorted([*ROOT.glob('js/stations/*.js'), *ROOT.glob('js/rag/*.js'), *ROOT.glob('js/learn/*.js'), *ROOT.glob('js/kitchen/*.js'), *ROOT.glob('js/hotel/*.js'), *ROOT.glob('js/rail/*.js'), *ROOT.glob('js/agents/*.js'), *ROOT.glob('js/evals/*.js'), *ROOT.glob('js/news/*.js'), *ROOT.glob('js/context/*.js'), *ROOT.glob('js/python/*.js')]):
     f = stub.relative_to(ROOT).as_posix()
     files = [x for x in needs(f, own=True) if x not in first]
     if not files:

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en" data-course="python"><meta charset="utf-8"><title>Python films</title><base href="../../">
+<link rel="stylesheet" href="css/site.css">
+<style>
+* { animation: none !important; transition: none !important; } html, body { margin: 0; overflow: hidden; background: #2a1126 !important; }
+#film { position: relative; width: 1280px; height: 720px; overflow: hidden; } #film canvas, #film img { max-width: none; } .art { position: absolute; inset: 0; font-family: Barlow, sans-serif; text-rendering: geometricPrecision; }
+</style><div id="film"></div>
+<script type="module">
+import { ready, film, stage, draw, load } from './films/python/kit.js';
+import * as plans from './films/python/scenes.js';
+const [scripts, times] = await Promise.all(['films/python.json', 'films/python/times.json'].map(async (f) => (await fetch(f)).json())), box = document.getElementById('film'), made = {}; await ready();
+const make = (name) => (made[name] ||= film(name, plans[name], scripts[name], times[name])); for (const light of ['morning', 'noon', 'evening', 'night']) await load(light); let on = '';
+window.frame = (name, t) => { if (on !== name) { stage(box, make(name)); on = name; } draw(t); return true; };
+window.info = (name) => { const { length, voice, sounds, cues, poster, under } = make(name); return { length, voice, sounds, cues, poster, under }; };
+window.films = Object.keys(plans);
+const p = new URLSearchParams(location.search); if (p.get('film')) { const from = performance.now() - 1000 * (+p.get('t') || 0), go = () => { frame(p.get('film'), ((performance.now() - from) / 1000) % info(p.get('film')).length); requestAnimationFrame(go); }; go(); }
+</script></html>

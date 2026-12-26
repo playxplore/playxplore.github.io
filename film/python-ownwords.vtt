@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:02.060 --> 00:00:04.660
+The same four lines, three times.
+
+00:00:04.660 --> 00:00:08.218
+If there’s a mistake in them, you have to repair it three times.
+
+00:00:08.928 --> 00:00:10.508
+Put them into a function.
+
+00:00:10.508 --> 00:00:12.430
+That’s a block of code with a name.
+
+00:00:13.190 --> 00:00:14.460
+Def defines it.
+
+00:00:14.460 --> 00:00:16.924
+The names in the brackets are its parameters.
+
+00:00:17.624 --> 00:00:20.624
+When you call the function, you hand in the arguments.
+
+00:00:20.624 --> 00:00:23.500
+Python jumps into the block, and comes back.
+
+00:00:24.210 --> 00:00:27.090
+With return, a function gives back a value.
+
+00:00:27.090 --> 00:00:28.784
+If you forget it, you get None.
+
+00:00:29.564 --> 00:00:33.199
+So you define a function once, and call it as often as you like.

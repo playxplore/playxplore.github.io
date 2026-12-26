@@ -10,6 +10,7 @@ import { STATIONS as ICE } from './agents/stations.js';
 import { STATIONS as RING } from './evals/stations.js';
 import { STATIONS as NEWS } from './news/stations.js';
 import { STATIONS as CONTEXT } from './context/stations.js';
+import { STATIONS as SNAKE } from './python/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -138,5 +139,18 @@ export const COURSES = [
     sections: [['What the model sees', 4], ['Instructions', 4], ['Dynamic filters', 4], ['Memory', 4], ['Making room', 4], ['In real operation', 4]],
     stations: CONTEXT,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Build the whole context for one long evening.', key: 'context-boss', won: 'finalrole-boss' },
+  },
+  {
+    id: 'python', clear: true, css: 'css/python.css', snake: true, hidden: true,      // snake: its course page is js/python/way.js. hidden: until it's finished
+    name: 'Python basics',
+    line: 'Write your first programs.',
+    time: 320,
+    question: 'How do you write a program?',
+    ask: 'How do you tell a python what to do?',
+    intro: 'Python is a programming language that’s easy to read, and one of the most used in the world: for websites, for data, and for AI. Here you start from zero. You write real Python right on the page, and a real python shows what your program does.',
+    folder: 'python',
+    sections: [['Values and text', 4], ['Decide and repeat', 4], ['Functions and collections', 4], ['Real programs', 4]],
+    stations: SNAKE,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'Write one program that needs everything you learned.', owner: 'Ghanshyam', games: ['A whole program of your own, built in six steps'], key: 'python-boss', won: 'jobtalk-boss' },
   },
 ];
