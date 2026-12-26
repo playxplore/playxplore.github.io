@@ -132,5 +132,40 @@ export const CLEAR = {
     how: 'Check types, required fields, ranges, **unique** ids, number of rows and **freshness**. Take the limits from the past. Stop for big problems, put single bad rows into **quarantine**.',
     asked: [{ q: 'How do you make sure that data stays good?', a: ['With automatic checks on each delivery: schema, required fields, allowed ranges, unique keys, number of rows and freshness. Serious problems stop the pipeline. Single bad rows go into quarantine, and smaller changes only raise a note.', 'I set the limits from past data, and I watch the number of false alarms, because a check that always rings gets ignored. With the team that delivers the data, I agree on a data contract, so changes are announced before they break something.'], words: ['schema', 'uniqueness', 'freshness', 'quarantine', 'data contract'] }],
   },
+  //encodecats
+  encodecats: {
+    what: '**Encoding** turns words such as “red” or “M” into numbers, because most models can only calculate with numbers.',
+    why: 'The wrong way tells the model something that isn’t true. If red is 2 and blue is 1, it believes that red is twice as much as blue.',
+    how: 'With a natural order: one number (**ordinal**). Without an order: a column for each value (**one-hot**). With very many values: group the rare ones, or use **target encoding**.',
+    asked: [{ q: 'How do you encode categories?', a: ['If there’s a natural order, such as S, M, L, I use numbers in that order. Without an order, I use one-hot encoding. With thousands of values, one-hot gets huge and the model learns single cases by heart, so I group rare values or use target encoding.', 'With target encoding, a row must never see its own target, so I calculate it out-of-fold and pull small groups towards the overall average. I also decide what happens with values that the model has never seen. Tree models are less sensitive, and some handle categories themselves.'], words: ['ordinal', 'one-hot', 'cardinality', 'target encoding', 'unknown values'] }],
+  },
+  //rescale
+  rescale: {
+    what: '**Scaling** brings columns to a similar range, for example average 0 and spread 1. **Transforming**, for example with a logarithm, also changes the shape.',
+    why: 'Many methods compare distances or learn in small steps. Then a column in euros drowns out a column in years, only because its numbers are bigger.',
+    how: '**Standardise**: subtract the average, divide by the standard deviation. For long tails, take a **logarithm**. Learn the average and the spread only from the training data.',
+    asked: [{ q: 'When do you need scaling?', a: ['For methods that use distances or gradients: nearest neighbours, clustering, PCA, neural networks, and regularised linear models. Decision trees and boosting don’t need it, because they only compare each column with a limit.', 'I usually standardise. Min-max is sensitive to a single extreme value. For very skewed values, such as prices, I take a logarithm first. The scaler learns only from the training data, best in a pipeline, and then the test data is transformed with the same numbers.'], words: ['standardisation', 'min-max', 'distance-based', 'log transform', 'pipeline'] }],
+  },
+  //newfeatures
+  newfeatures: {
+    what: '**Feature engineering** means making new columns from old ones, such as the age of a bike from two dates.',
+    why: 'A model can only use what stands in the table. A good column says directly what it would hardly find by itself, and for tables, that often helps more than a bigger model.',
+    how: 'Think about the subject: differences, **ratios**, parts of a date, averages of groups. Every feature has to be known at the moment of the prediction, and it stays only if it helps on **unseen** data.',
+    asked: [{ q: 'Give an example of feature engineering.', a: ['From the date of purchase and the date of the advert, I make the age of a bike, and from that the kilometres per year. Both say more about the price than the raw dates and numbers. The ideas come from knowing the subject, so I talk to people who do.', 'I test each feature on validation data, because even a random column makes the training error a bit smaller. I also check that it’s available at prediction time, and I use the same function in training and in production.'], words: ['domain knowledge', 'ratio', 'aggregation', 'validation', 'training-serving skew'] }],
+  },
+  //imbalance
+  imbalance: {
+    what: 'Classes are **imbalanced** if one kind is much rarer than the other, such as fraud, illness or stolen bikes.',
+    why: '**Accuracy** lies then. If 99 of 100 cases are harmless, a program that always says “harmless” is 99% right, and useless.',
+    how: 'Measure **precision** and **recall**. Choose the limit by what the mistakes cost. Give rare cases more weight, but only in the **training** data.',
+    asked: [{ q: 'What do you do with imbalanced classes?', a: ['First I change the measure: precision, recall or the precision-recall curve instead of accuracy. Then I choose the threshold by the costs of the two kinds of mistakes. Often that’s already enough.', 'If the model ignores the rare class, I use class weights, or I resample, but only the training data and only after the split. The test keeps the real distribution, otherwise the precision isn’t true. And I try to collect more real rare cases.'], words: ['precision', 'recall', 'threshold', 'class weights', 'stratified split'] }],
+  },
+  //leakage
+  leakage: {
+    what: '**Data leakage** means that a model gets information in the training that it won’t have in real life. A **split** divides the data into training and test, so you can measure honestly.',
+    why: 'With a leak, the test looks fantastic, and the model fails as soon as somebody uses it. It’s one of the most common mistakes, also in published studies.',
+    how: '**Split first.** Learn medians, scaling and the choice of columns only from the training data. Keep what belongs together in one part. With time, the test comes after the training.',
+    asked: [{ q: 'What is data leakage, and how do you avoid it?', a: ['The model gets information that it won’t have later. Typical cases: a column that’s only filled in after the event, scaling or choosing columns before the split, the same customer in training and test, or a random split for data over time.', 'I check for every column when its value is known. I split first, by group or by time if needed, and put all steps that learn something into a pipeline. If a result is surprisingly good, or one feature is far stronger than all others, I search for a leak before I tell anybody.'], words: ['train/test split', 'pipeline', 'group split', 'time split', 'too good to be true'] }],
+  },
   ///last
 };
