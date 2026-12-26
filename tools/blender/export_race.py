@@ -43,7 +43,8 @@ def save(_=None):
     world = collect(lambda o: o.data.name.startswith('strip') or (o.data.materials and o.data.materials[0].name == 'grass'))
 _fresh = K.fresh; K.fresh = lambda **k: _fresh(engine='BLENDER_EEVEE'); K.shoot = save; K.point = lambda *a, **k: None; sys.argv = sys.argv[:sys.argv.index('--') + 1] + [os.path.dirname(OUT) or '.', 'wide', 'night']; runpy.run_path(f'{HERE}/map.py', run_name='__main__')
 head = json.dumps({'meshes': meshes, 'car': cars['body'], 'numbers': numbers, 'world': world}, separators=(',', ':')).encode(); head += b' ' * (-len(head) % 4)
-with open(OUT, 'wb') as f:
+import gzip      # packed, because the web server doesn't pack this kind of file. The browser unpacks it
+with gzip.open(OUT, 'wb') as f:
     f.write(struct.pack('<I', len(head))); f.write(head)
     for u, inv in blobs: a = np.zeros(len(u), np.dtype([('p', '<f4', 3), ('n', 'i1', 4)])); a['p'] = u[:, :3]; a['n'][:, :3] = u[:, 3:]; f.write(a.tobytes()); f.write(inv.astype('<u4').tobytes())
 tri = sum(meshes[k]['i'] // 3 for k, _ in world); print('EXPORT', len(meshes), 'shapes', len(world), 'things', tri, 'triangles in the world', sum(meshes[k]['i'] // 3 for k, _ in cars['body']), 'in a car', os.path.getsize(OUT) // 1024, 'KB')
