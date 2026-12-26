@@ -35,7 +35,7 @@ export const COURSES = [
   },
   {
     id: 'python2', clear: true, css: 'css/python2.css', well: true,      // well: its course page is js/python2/well.js
-    name: 'Python, part 2',
+    name: 'Python, part 2', poster: 'Python Intermediate',      // poster: another name, only for its poster on the home page
     line: 'Go on after the basics.',
     time: 365,
     question: 'What comes after the basics?',
