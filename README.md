@@ -89,6 +89,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/` | The code of the films |
 | `film/` | The finished videos, with their pictures and captions. They aren't in this repository, but in [playxplore/film](https://github.com/playxplore/film): see "The films" |
+| `film2/` | The same for newer courses, in [playxplore/film2](https://github.com/playxplore/film2). `js/lib/filmhouse.js` knows which film is where |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); EB Garamond (OFL); Pyodide 314.0.8 (MPL 2.0) with Python 3.14 (PSF licence) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
@@ -112,14 +113,15 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 
 ## The films
 
-**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same.
+**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same. It's nearly full, so newer courses have their films in a second one, [playxplore/film2](https://github.com/playxplore/film2).
 On your own computer, get them once, into the folder `film/` of this repository (git ignores it here):
 
 ```
 git clone https://github.com/playxplore/film.git film
+git clone https://github.com/playxplore/film2.git film2
 ```
 
-New films are written into the same folder. Commit and push them **there**: `cd film`, then `git add`, `git commit`, `git push`. Do that before the course goes online.
+New films are written into the same folder. Commit and push them **there**: `cd film` (or `cd film2`), then `git add`, `git commit`, `git push`. Do that before the course goes online.
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm and have no music, only the voice and quiet effects (`films/quiet.mjs`).

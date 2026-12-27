@@ -125,7 +125,7 @@ After 40 seconds, people can say what the thing is and what it's good for. One f
 | Movement | An even rhythm and smooth curves. Nothing trembles. No quick flashes one after the other |
 | Files | 1280 × 720, with captions (`.vtt`) and a first picture (`.jpg`), about 3 to 5 MB |
 
-**Where they go:** the finished films (`.mp4`, `.jpg`, `.vtt`) belong into the repository [playxplore/film](https://github.com/playxplore/film), not into this one. It lies in the folder `film/`, see the [README](README.md). Push the films first, then the course.
+**Where they go:** the finished films (`.mp4`, `.jpg`, `.vtt`) belong into a repository of their own, not into this one. [playxplore/film](https://github.com/playxplore/film) (folder `film/`) is nearly full, so new courses use [playxplore/film2](https://github.com/playxplore/film2) (folder `film2/`): add the first word of your films in `js/lib/filmhouse.js`. See the [README](README.md). Push the films first, then the course.
 
 **Before you make all of them:** make one, show it, and wait for a yes. Look at a strip of pictures from each film, and check it for single white or wrong pictures. How to make films with each of our tools is in the [README](README.md#the-films).
 
