@@ -73,7 +73,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
   {
-    id: 'models', hidden: 'here', clear: true, css: 'css/models.css', gears: true,      // gears: its course page is js/models/train.js
+    id: 'models', clear: true, css: 'css/models.css', gears: true,      // gears: its course page is js/models/train.js
     name: 'Machine learning, part 2',
     line: 'Build models for real jobs.',
     time: 240,
