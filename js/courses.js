@@ -81,7 +81,7 @@ export const COURSES = [
     folder: 'rain',
     sections: [['Plan and collect', 7], ['Store and look', 5], ['Clean', 6], ['Prepare for a model', 5], ['Labels, text and pictures', 6], ['Keep it running', 5]],
     stations: RAIN,
-    boss: { id: 'boss', name: 'The final boss', teaches: 'A flood of raw data hits the city. Slow down time, read each row, and let through only what’s right.', owner: 'Raunak', games: ['Clean the data while running'], key: 'data-boss', won: 'datatalk-boss' },
+    boss: { id: 'boss', name: 'The final boss', teaches: 'A flood of raw data hits the city. Slow down time, read each row, and let through only what’s right.', owner: 'Raunak', games: ['The flood'], key: 'data-boss', won: 'datatalk-boss' },
   },
   {
     id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station

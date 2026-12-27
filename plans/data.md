@@ -156,7 +156,7 @@ The words rain, code city, agent and matrix are the story here, so they don't ap
 
 ## The final boss
 
-A race on foot through the code city, in three rounds. Rows fly towards you, faster and faster. **You can slow down time** for a moment: then you read the row, and choose the right action before it hits you: let it through, repair it, or throw it out. The time you slow down is limited, so experts do the easy ones at full speed.
+**"The flood": built** (`js/rain/flood/`). A ride on the course's bike through the code city, in three rounds of about 50 seconds. Rows come towards you, faster and faster. **You can slow down time** for a moment: then you read the row, and choose the right action before it hits you: let it through, repair it, or throw it out. The time you slow down is limited, so experts do the easy ones at full speed.
 
 - Round 1: cleaning. Types, spellings, duplicates, missing values.
 - Round 2: the good and the strange. Outliers that are true, near duplicates, personal data.

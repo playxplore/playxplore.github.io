@@ -357,7 +357,7 @@ export const LOADS = {
 "rail/wire": ["js/rail/wire.js", "js/rail/wire/page.js", "js/rail/words.js", "js/lib/questions.js", "js/rail/mcp.js", "js/rail/kit.js", "js/rail/aitool/page.js", "js/rail/scene.js", "js/rail/wire/serve.js", "js/rail/railway.js", "js/lib/film.js", "js/rail/aitool/signs.js", "js/rail/paint.js", "js/lib/game.js", "js/rail/aitool/match.js", "js/lib/guide.js"],
 "rail/words": ["js/rail/words.js"],
 "rain/askfirst": ["js/rain/askfirst.js", "js/rain/askfirst/page.js", "js/rain/words.js", "js/rain/kit.js", "js/lib/film.js", "js/lib/game.js", "js/lib/questions.js", "js/python/desk.js", "js/rain/lab.js", "js/lib/guide.js", "js/python/py.js"],
-"rain/boss": ["js/rain/boss.js"],
+"rain/boss": ["js/rain/boss.js", "js/rain/words.js", "js/boss/gate.js", "js/rain/kit.js", "js/lib/film.js", "js/lib/game.js", "js/lib/questions.js", "js/python/desk.js", "js/rain/lab.js", "js/lib/guide.js", "js/python/py.js"],
 "rain/city": ["js/rain/city.js", "js/lib/cine.js"],
 "rain/cleantext": ["js/rain/cleantext.js", "js/rain/cleantext/page.js", "js/rain/words.js", "js/rain/kit.js", "js/lib/film.js", "js/lib/game.js", "js/lib/questions.js", "js/python/desk.js", "js/rain/lab.js", "js/lib/guide.js", "js/python/py.js"],
 "rain/clear": ["js/rain/clear.js"],
