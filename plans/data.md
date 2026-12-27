@@ -1,6 +1,6 @@
 # Plan: Data collection and preparation
 
-Name: **Data collection and preparation**. Status (26 December 2026): Raunak said yes to this plan and to the look. Built so far: the course page, and level 16, "Missing values", with its game and film. The course is hidden (`js/courses.js`).
+Name: **Data collection and preparation**. Status (27 December 2026): Raunak said yes to this plan, to the look and to the level "Missing values". Built since then: all 33 levels with their games and films, the practice interview, the final boss "The flood" and the poster. The course is still `hidden: 'here'` in `js/courses.js`: only your own computer shows it. Still to do by a human: listening to the films, and trying it on a real phone and in Firefox.
 Theme, chosen by Raunak: **Matrix style**, so green code rain on black.
 
 ## Goal
