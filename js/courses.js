@@ -185,7 +185,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'Race night', teaches: 'A new helper, one hour, one tank, and messages nobody has seen.', key: 'evals-boss', won: 'paddock-boss' },
   },
   {
-    id: 'tune', hidden: 'here', clear: true, css: 'css/tune.css', garden: true,      // garden: its course page is js/tune/garden.js
+    id: 'tune', clear: true, css: 'css/tune.css', garden: true,      // garden: its course page is js/tune/garden.js
     name: 'How fine-tuning works',
     line: 'Teach a finished model a new job.',
     time: 290,
