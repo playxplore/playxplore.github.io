@@ -42,7 +42,7 @@ async function words(c) {
 const sec = (t) => t.split(':').reduce((a, x) => a * 60 + +x, 0), ff = (...a) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...a], { encoding: 'utf8' });
 // what stands in the pictures of a film: the "terms" in films/*.json and films/terms.js, and the words in the code that draws it
 const CLEARS = {}, sources = [], signs = (id) => {
-  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice', 'films/python', 'films/python2', 'films/cloud', 'films/ship', 'films/tune']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
+  if (!sources.length) for (const dir of ['films', 'films/scenes', 'films/forest', 'films/rail', 'films/ice', 'films/python', 'films/python2', 'films/cloud', 'films/ship', 'films/tune', 'films/models']) if (has(dir)) for (const f of fs.readdirSync(at(dir))) if (/\.(js|json)$/.test(f) && !/times|scripts|hyperframes/.test(f)) sources.push([f, read(dir, f)]);
   const part = short(id), out = []; for (const [f, t] of sources) { if (f === `${id}.js`) out.push(t); for (const m of t.matchAll(new RegExp(`(?:export (?:const|function) ${part}\\b[\\s\\S]*?(?=\\nexport |$)|["']?\\b${part}["']?: ?(?:\\{[\\s\\S]*?"lines"|\\[\\[.*))`, 'g'))) out.push(m[0]); } return out.join(' ');
 };
 const short = (f) => f.replace(/^[a-z]+\d*-/, '');
@@ -52,7 +52,7 @@ function films(c) {
   const every = fs.readdirSync(at('film')).filter((f) => f.endsWith('.mp4')).map((f) => f.slice(0, -4)), first = {}, ear = !ff('-version').error; if (!ear) hm('ffmpeg is missing, so nobody listens to the films');
   for (const f of every) if (c.stations.some((s) => short(f) === s.id)) { const k = f.includes('-') ? f.split('-')[0] : ''; first[k] = (first[k] || 0) + 1; } const word = Object.entries(first).sort((a, b) => b[1] - a[1])[0]?.[0], all = every.filter((f) => (f.includes('-') ? f.split('-')[0] : '') === word); let heard = 0, compared = 0;
   for (const s of c.stations.filter((x) => !x.soon)) {
-    const page = [`js/${c.folder}/${s.id}/page.js`, `js/${c.folder}/${s.id}.js`].filter((f) => has(f)).map((f) => read(f)).join('\n'), call = (f) => page.match(new RegExp(`(?:(?:cinema|movie|film)\\(|\\[)'(?:${f}|${short(f)})'(?:, '[^']*')?, (\\d+)[\\])]`)), id = all.find((f) => call(f)) || all.find((f) => short(f) === s.id), said = id && call(id);
+    const page = [`js/${c.folder}/${s.id}/page.js`, `js/${c.folder}/${s.id}.js`].filter((f) => has(f)).map((f) => read(f)).join('\n'), call = (f) => page.match(new RegExp(`(?:(?:cinema|movie|film)\\(|\\[)'(?:${f}|${short(f)})'(?:, '[^']*')?, (\\d+)[\\])]`)), id = all.find((f) => call(f)) || all.find((f) => short(f) === s.id), said = id && (call(id) || page.match(/\bfilm: \['[^']*', (\d+)\]/));
     if (!id) { if (s !== c.stations.at(-1)) no(`${s.id}: no film`); continue; }
     for (const e of ['vtt', 'jpg']) if (!has('film', `${id}.${e}`)) no(`film/${id}.${e} is missing`); if (!has('film', `${id}.vtt`) || !ear) continue;
     const vtt = read('film', `${id}.vtt`), text = vtt.split(/\r?\n/).filter((l) => l && !/-->|^WEBVTT/.test(l)).join(' '), out = ff('-i', at('film', `${id}.mp4`), '-vn', '-af', 'silencedetect=noise=-42dB:d=0.3,ebur128', '-f', 'null', '-').stderr, long = sec(out.match(/Duration: ([\d:.]+)/)?.[1] || '0'), quiet = (out.match(/silence_end/g) || []).length, loud = +(out.match(/I:\s+(-[\d.]+) LUFS/g)?.pop().match(/-[\d.]+/)[0] ?? 0), pace = text.split(/\s+/).length / long;

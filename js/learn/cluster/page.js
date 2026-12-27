@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 8: groups without names. The machine is js/learn/groups.js (k-means), and it works live.
+// Machine learning, part 1: groups without names. The machine is js/learn/groups.js (k-means), and it works live.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';

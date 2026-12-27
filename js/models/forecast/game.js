@@ -1,0 +1,24 @@
+// The game of Forecasts: plan a week by hand, put the test in the right place, then stock the shop for the week before the holidays.
+import { h, game, frame, facts, slide, bars, picks, btn } from '../kit.js';
+import { sold, CUT, model, off, DAYS } from '../sales.js';
+import { mean } from '../ml.js';
+import { plot } from './page.js';
+export const ahead = () => game({
+  id: 'forecast-week', title: 'Plan the next week', how: 'Draw next week with your own hands, and try to beat the naive forecast. Then test the right way, and decide how many watches to build.',
+  start(api) {
+    const f = frame(api, 3), D0 = 133, naive = off((d) => sold[d - 7], D0, 140);
+    const one = () => {
+      f.part(1, `You see seven weeks. Set the seven days of the next one. The naive forecast (same as last week) is off by ${naive.toFixed(1)}. Get to 14 or less.`); const mine = DAYS.map(() => 260), c = plot(84, 280), t = facts([['Your week', '…']]), show = () => c.line('m', mine.map((v, i) => [D0 + i, v]), 'k2'); c.line('a', sold.slice(84, D0).map((v, i) => [84 + i, v]), ''); show(); f.show(c.box, t, h('div', { class: 'wm-week' }, DAYS.map((d, i) => slide(d, 120, 420, 5, 260, String, (v) => { mine[i] = v; show(); }))));
+      f.next('Wait a week', () => { const e = mean(mine.map((v, i) => Math.abs(v - sold[D0 + i]))); c.line('r', sold.slice(D0).map((v, i) => [D0 + i, v]), 'dash'); t.set([['You’re off by', `${e.toFixed(1)} orders a day`, e <= 14 ? 'good' : 'bad']]); if (e > 14) { const w = mine.map((v, i) => Math.abs(v - sold[D0 + i])), k = w.indexOf(Math.max(...w)); return f.lose(`The biggest miss is on ${DAYS[k]}: you said ${mine[k]}, and ${sold[D0 + k]} came. The dashed line is what really happened.`); } f.win(`Off by ${e.toFixed(1)}. You used the week’s shape and the slow growth. The model does the same, and gets ${off(model({ until: D0 }), D0, 140).toFixed(1)}.`); f.next('Test it properly', two); });
+    };
+    const two = () => {
+      f.part(2, 'You have 20 weeks of data. You’ll later forecast four weeks ahead. Which weeks are the test? Tap four of them.'); const on = new Set(), all = Array.from({ length: 20 }, (_, i) => h('button', { type: 'button', class: 'wm-foldb', 'aria-pressed': 'false', 'aria-label': `Week ${i + 1}`, text: String(i + 1), onclick: () => { if (on.has(i)) on.delete(i); else if (on.size < 4) on.add(i); else return f.say('Only four. Take one out first.'); all[i].classList.toggle('test', on.has(i)); all[i].setAttribute('aria-pressed', String(on.has(i))); } })); f.show(h('div', { class: 'wm-ten10' }, all));
+      f.next('Test here', () => { const s = [...on].sort((a, b) => a - b); if (s.length < 4) return f.say('Choose four weeks.'); if (s[0] !== 16) return f.lose(s[3] - s[0] > 3 ? 'The training would contain weeks between and after the test weeks. The model would know the future.' : 'After your test, there are later weeks that would go into the training. That’s the future.'); f.win('The last four weeks. The model learns from weeks 1 to 16 and knows nothing about the rest, just like in real life.'); f.next('How many to build?', three); });
+    };
+    const three = () => {
+      const m = model(), guess = Math.round(m(138)), CASES = [186, 187, 193, 196, 201, 205, 212, 188, 199, 207]; f.part(3, `Next Sunday, the forecast says ${guess} orders, and it’s usually off by about 10. A watch that’s missing costs you 80, one that’s left over costs 10. How many do you build?`); const cost = (n) => mean(Array.from({ length: 41 }, (_, i) => { const x = guess + (i - 20) * 1.2, w = Math.exp(-(((i - 20) * 1.2) ** 2) / 288); return [w, w * (x > n ? (x - n) * 80 : (n - x) * 10)]; }).map((q) => q[1])) / mean(Array.from({ length: 41 }, (_, i) => Math.exp(-(((i - 20) * 1.2) ** 2) / 288))), best = Math.min(...Array.from({ length: 60 }, (_, i) => cost(guess - 20 + i))); let n = guess; const t = facts([['Build', String(n)], ['Expected cost', '?']]); f.show(slide('Watches to build', guess - 20, guess + 40, 1, guess, String, (v) => { n = v; t.set([['Build', String(n)], ['Expected cost', '?']]); }), t);
+      f.next('Decide', () => { const c = cost(n); t.set([['Build', String(n)], ['Expected cost', String(Math.round(c)), c < best * 1.15 ? 'good' : 'bad']]); if (c >= best * 1.15) return f.lose(n <= guess + 4 ? 'That’s close to the forecast itself. But a missing watch costs eight times as much as one too many. Build some extra.' : n < guess ? 'Fewer than expected? Every missing one costs 80.' : 'A bit too careful. Now too many are left over.'); f.win(`${n} watches: ${n - guess} more than the forecast says. A forecast is one number with an uncertainty around it, and the costs decide which side you’d rather be on.`); f.next('See the result', () => f.end('You planned ahead', 'A time series has a trend, a seasonality and some chance. Compare with a naive forecast, always test on the time after the training, and plan with the uncertainty, not only with the one number.')); });
+    };
+    one();
+  },
+});

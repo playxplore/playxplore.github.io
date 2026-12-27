@@ -1,4 +1,4 @@
-// "How supervised and unsupervised learning work" in plain words and for an interview, without the flowers. js/lib/clear.js puts this into the levels.
+// "Machine learning, part 1" in plain words and for an interview, without the flowers. js/lib/clear.js puts this into the levels.
 export const CLEAR = {
   theme: ['iris', 'petal', 'sepal', 'flower', 'bee', 'jaguar', 'leaf', 'jungle'],      // the words of the story. They must not be needed in here: tools/check_course.mjs
   narrow: true,
@@ -17,6 +17,23 @@ export const CLEAR = {
     how: 'Write your examples as a table: one row for each example, one column for each feature. The right answer, if there is one, is the **label**.',
     asked: [{ q: 'What are features and labels?', a: ['Features are the input variables that describe an example, for example size, age and location of a house. The label is the value that the model should predict, for example the price. Turning raw data into useful features is called feature engineering. It often has a bigger effect than the choice of the algorithm.'], words: ['input variable', 'target', 'feature engineering'] }],
   },
+  regress: {
+    name: 'Regression',
+    what: '**Regression** predicts a number: a price, a temperature, how many days something takes. It’s supervised learning, too.',
+    why: 'Not every question has a yes or a no as an answer. Often you want to know how much, how long or how many.',
+    how: 'In **linear regression** you look for the line that fits the examples best. The **error** measures how far it misses. The line with the smallest error is the finished model. To make a prediction, you read the answer off the line.',
+    asked: [{ q: 'What’s the difference between classification and regression?', a: ['Both are supervised learning. Classification predicts a category, for example “spam”. Regression predicts a continuous number, for example a price. So they need different metrics: for example accuracy for classification, and the mean absolute or mean squared error for regression.'], words: ['category', 'continuous value', 'mean squared error'] }],
+  },
+  descent: {
+    name: 'Gradient descent',
+    what: '**Gradient descent** is the way most models learn. It changes the numbers of the model step by step, so that the error gets smaller.',
+    why: 'A model can have millions of numbers. Nobody can try all combinations. But at any point, you can calculate in which direction the error goes down.',
+    how: 'Calculate the **gradient**: how the error changes if you turn each number a little. Move every number a small step against it. The **learning rate** says how big the step is. Repeat until the error stops falling.',
+    asked: [
+      { q: 'Explain gradient descent.', a: ['Gradient descent minimizes a loss function. I calculate the gradient of the loss with respect to the parameters, and update them in the opposite direction, scaled by the learning rate. I repeat this until the loss stops improving.', 'In practice I use mini-batches, so each step only looks at a small random part of the data. That’s stochastic gradient descent. It’s noisier, but much faster.'], words: ['loss function', 'gradient', 'learning rate', 'mini-batch', 'SGD'] },
+      { q: 'What happens if the learning rate is too high or too low?', a: ['If it’s too high, the updates jump past the minimum. The loss goes up and down, or even grows. If it’s too low, training takes very long, or it seems to be stuck. I plot the loss, try a few values on a logarithmic scale, and often lower the rate during training.'], words: ['divergence', 'convergence', 'learning rate schedule'] },
+    ],
+  },
   classify: {
     name: 'Classification',
     what: '**Classification** means sorting something into one of several groups: spam or not spam, cat or dog. It’s **supervised learning**, because every example comes with the right answer.',
@@ -27,12 +44,15 @@ export const CLEAR = {
       { q: 'How does k-nearest neighbours work?', a: ['For a new example, the algorithm calculates the distance to all known examples and takes the k closest ones. The most frequent class among them is the prediction. A small k reacts to noise, a large k blurs the borders. The features should have a similar scale, because large numbers would dominate the distance.'], words: ['distance', 'majority vote', 'feature scaling'] },
     ],
   },
-  regress: {
-    name: 'Regression',
-    what: '**Regression** predicts a number: a price, a temperature, how many days something takes. It’s supervised learning, too.',
-    why: 'Not every question has a yes or a no as an answer. Often you want to know how much, how long or how many.',
-    how: 'In **linear regression** you look for the line that fits the examples best. The **error** measures how far it misses. The line is moved a little, again and again, until the error stops getting smaller. That’s **gradient descent**.',
-    asked: [{ q: 'What’s the difference between classification and regression?', a: ['Both are supervised learning. Classification predicts a category, for example “spam”. Regression predicts a continuous number, for example a price. So they need different metrics: accuracy, precision and recall for classification, and the mean absolute or mean squared error for regression.'], words: ['category', 'continuous value', 'mean squared error'] }],
+  logistic: {
+    name: 'Logistic regression',
+    what: '**Logistic regression** answers a yes-or-no question with a **probability**: how likely is a yes? In spite of its name, it’s a method for classification.',
+    why: 'Often you need to know how sure the model is. 51% and 99% are both a yes, but you’d treat them differently. It’s also fast and easy to explain, so many teams start with it.',
+    how: 'Multiply each feature by a **weight** and add everything up. The **sigmoid** function turns the sum into a number between 0 and 1. Above 50% it’s a yes. The weights are learned with gradient descent, by making the **log loss** small.',
+    asked: [
+      { q: 'How does logistic regression work, and why is it called regression?', a: ['It calculates a weighted sum of the features, like linear regression, and passes it through the sigmoid function. The result is a probability between 0 and 1, and I compare it with a threshold to get a class. It’s trained by minimizing the log loss. The name comes from the linear model inside, but I use it for classification.'], words: ['weighted sum', 'sigmoid', 'log loss', 'decision boundary'] },
+      { q: 'When would you choose logistic regression?', a: ['I like it as a first model for classification. It trains fast, it gives probabilities, and I can read the weights to see which features push the result up or down. Its limit is the linear decision boundary. If the classes can’t be separated like that, I need better features or a model such as a tree ensemble.'], words: ['baseline', 'interpretable', 'linear decision boundary'] },
+    ],
   },
   tree: {
     name: 'Decision trees',
@@ -41,19 +61,29 @@ export const CLEAR = {
     how: 'The machine tries every question on the examples and takes the one that separates the groups best. Then it does the same with each half. If the tree gets too deep, it only learns the examples by heart.',
     asked: [{ q: 'How does a decision tree learn, and what’s its weakness?', a: ['At every node, the algorithm chooses the feature and the threshold that split the data best, for example measured by Gini impurity. It repeats this for each branch. Trees are easy to explain, but a single deep tree overfits quickly.', 'That’s why people often use many trees together, for example a random forest or gradient boosting.'], words: ['split', 'Gini impurity', 'overfitting', 'random forest'] }],
   },
+  fairtest: {
+    name: 'Training set and test set',
+    what: 'Before the machine learns, you put some examples aside. That’s the **test set**. It learns from the rest, the **training set**.',
+    why: 'If you test with the same examples that it learned from, you only check its memory. It’s like an exam with questions that everybody knows already.',
+    how: 'Mix the data, keep about 20% for the test, and train with the rest. The model must never see the test set while it learns. A very small test set can be lucky, so keep enough examples in it.',
+    asked: [{ q: 'Why do you split data into training, validation and test sets?', a: ['The model learns from the training set. The validation set is for comparing models and settings. The test set is used only once, at the end, for an honest estimate on unseen data. If I look at the test set again and again while improving the model, I slowly fit the model to it, and the result gets too optimistic. That’s overfitting to the test set.'], words: ['validation set', 'unseen data', 'overfitting to the test set'] }],
+  },
   overfit: {
     name: 'Overfitting and underfitting',
     what: '**Overfitting**: the model has learned the examples by heart and fails with new ones. **Underfitting**: the model is too simple and is bad at both.',
     why: 'A model is only useful if it works with data that it has never seen. That’s called **generalisation**. A perfect score on the training data proves nothing.',
     how: 'Compare the result on the training data with the result on new data. A big gap means overfitting. What helps: more data, a simpler model, or stopping earlier.',
-    asked: [{ q: 'What is overfitting, and how do you deal with it?', a: ['Overfitting means that a model fits the training data too closely, including noise, and performs badly on new data. I notice it when the training score is much better than the validation score.', 'To reduce it, I use more data, a simpler model, regularization, early stopping or cross-validation. Underfitting is the opposite: the model is too simple, and both scores are bad.'], words: ['generalization', 'validation set', 'regularization', 'early stopping', 'bias and variance'] }],
+    asked: [{ q: 'What is overfitting, and how do you deal with it?', a: ['Overfitting means that a model fits the training data too closely, including noise, and performs badly on new data. I notice it when the training score is much better than the validation score.', 'To reduce it, I use more data, a simpler model, regularization or early stopping. Underfitting is the opposite: the model is too simple, and both scores are bad.'], words: ['generalization', 'validation set', 'regularization', 'early stopping', 'bias and variance'] }],
   },
-  fairtest: {
-    name: 'Training set and test set',
-    what: 'Before the machine learns, you put some examples aside. That’s the **test set**. It learns from the rest, the **training set**.',
-    why: 'If you test with the same examples that it learned from, you only check its memory. It’s like an exam with questions that everybody knows already.',
-    how: 'Mix the data, keep about 20% for the test, and train with the rest. One split can be lucky. With **cross-validation**, you repeat it with other parts and take the average.',
-    asked: [{ q: 'Why do you split data into training, validation and test sets?', a: ['The model learns from the training set. The validation set is for comparing models and settings. The test set is used only once, at the end, for an honest estimate on unseen data. If I look at the test set again and again while improving the model, I slowly fit the model to it, and the result gets too optimistic. That’s overfitting to the test set.'], words: ['validation set', 'cross-validation', 'unseen data', 'overfitting to the test set'] }],
+  precision: {
+    name: 'Precision and recall',
+    what: '**Precision**: of all the cases that the model called positive, how many really are? **Recall**: of all the cases that really are positive, how many did it find?',
+    why: 'A false alarm and a miss have different costs. For a spam filter, a false alarm is worse. For a test for an illness, a miss is worse. Accuracy mixes both into one number.',
+    how: 'Count four kinds of answers: true positives, false positives, false negatives and true negatives. This table is the **confusion matrix**. Precision is TP / (TP + FP). Recall is TP / (TP + FN). The **F1 score** combines both, and is only high if both are high.',
+    asked: [
+      { q: 'What’s the difference between precision and recall?', a: ['Precision tells me how many of the predicted positives are correct. Recall tells me how many of the actual positives the model found. There’s usually a trade-off: if the model says yes more often, recall rises and precision falls.', 'Which one matters depends on the cost of the mistakes. For fraud or medical screening I care more about recall. For a filter that deletes mails, I care more about precision.'], words: ['true positive', 'false positive', 'false negative', 'trade-off'] },
+      { q: 'When do you use the F1 score?', a: ['I use F1 when I need one number and both kinds of mistakes matter about equally. It’s the harmonic mean of precision and recall, so it’s low as soon as one of them is low. If the costs are different, I don’t hide them in one number. I set a minimum for one metric, and improve the other one.'], words: ['harmonic mean', 'F1 score', 'cost of errors'] },
+    ],
   },
   cluster: {
     name: 'Clustering',
@@ -82,5 +112,12 @@ export const CLEAR = {
     why: 'Labels made by people are slow and expensive. But there are billions of texts and pictures without labels. This way, a machine can learn from them.',
     how: 'Cover a word in a sentence, let the model guess, and compare. Language models such as GPT learned like this: they always guess the next word.',
     asked: [{ q: 'What is self-supervised learning, and why is it important for language models?', a: ['The training signal comes from the data itself: a part of the input is hidden, and the model predicts it. GPT-style models predict the next token, BERT-style models predict masked tokens. No manual labels are needed, so models can be trained on enormous amounts of text. Afterwards they can be fine-tuned for a task with much less labelled data.'], words: ['next-token prediction', 'masked language modelling', 'pretraining', 'fine-tuning'] }],
+  },
+  whichkind: {
+    name: 'Which kind do I need?',
+    what: '**Problem framing** means finding out which kind of learning fits a problem. What you have to learn from decides it, not your favourite method.',
+    why: 'Many projects fail because the question was wrong at the start: there were no labels, or a simple rule would have been enough.',
+    how: 'Ask three things. Could I write the rule myself? Then do that. Do I have **labels**? Then it’s supervised: **classification** for categories, **regression** for numbers. No labels? Then it’s **clustering**, **reinforcement learning** or **self-supervised learning**, depending on what you have.',
+    asked: [{ q: 'How do you decide which kind of machine learning a problem needs?', a: ['First I check whether machine learning is needed at all, because a known rule is cheaper and easier to test. Then I look at the data. With labels, it’s supervised learning: classification for categories, regression for numbers. Without labels, I use clustering or dimensionality reduction to find structure.', 'If an agent has to act and gets feedback, it’s reinforcement learning. If I have a lot of raw text or images, self-supervised pretraining makes sense, and then I fine-tune with a few labels.'], words: ['labelled data', 'target variable', 'problem framing', 'pretraining'] }],
   },
 };

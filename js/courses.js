@@ -15,6 +15,7 @@ import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
 import { STATIONS as SHIP } from './ship/stations.js';
 import { STATIONS as TUNE } from './tune/stations.js';
+import { STATIONS as MODELS } from './models/stations.js';
 
 // clear: its levels say in plain words what, why and how, and have interview answers (js/lib/clear.js; true: the words are in js/<folder>/clear.js).
 // time: how many minutes the whole course takes, worked out from its words, films, games and questions (tools/course_times.py). The course page says it.
@@ -60,16 +61,28 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The case of suite 312', teaches: 'One night, all the tables, and only your own queries.', key: 'hotel-boss', won: 'frontdesk-boss' },
   },
   {
-    id: 'learning', clear: true, time: 135, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
-    name: 'How supervised and unsupervised learning work',
-    line: 'And learning from rewards.',
-    question: 'How do supervised and unsupervised learning work?',
+    id: 'learning', clear: true, time: 180, css: 'css/learn.css', stem: true,      // stem: its course page is js/learn/stem.js
+    name: 'Machine learning, part 1',
+    line: 'Supervised and unsupervised learning.',
+    question: 'How does a machine learn from examples?',
     ask: 'Which kind of iris is this?',      // this question travels through the course
     intro: 'Machines can find a rule themselves if you show them examples. With name tags on the examples, it’s supervised learning. Without them, it’s unsupervised. You’ll try both with 150 real flowers, and then two more ways: with rewards, and with a part hidden.',
     folder: 'learn',
-    sections: [['First steps', 2], ['Supervised learning', 5], ['Unsupervised learning and more', 5]],
+    sections: [['First steps', 2], ['Predict something', 5], ['Is it any good?', 3], ['Learning without answers', 2], ['Other ways to learn', 4]],
     stations: LEARN,
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
+  },
+  {
+    id: 'models', hidden: 'here', clear: true, css: 'css/models.css', gears: true,      // gears: its course page is js/models/train.js
+    name: 'Machine learning, part 2',
+    line: 'Build models for real jobs.',
+    time: 240,
+    question: 'How do you build a model that works in a real job?',
+    intro: 'You know how a machine learns. Now build models like in a real company: prepare the data, measure honestly, make them better, and keep them running.',
+    folder: 'models',
+    sections: [['Set up the project', 3], ['Measure it properly', 3], ['Get better results', 4], ['Neural networks', 2], ['Can you trust it?', 2], ['Typical jobs', 3], ['Use it', 3]],
+    stations: MODELS,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'One day, one workshop, and all of your models at work.', owner: 'Ghanshyam', games: ['The big order'], key: 'models-boss', won: 'mltalk-boss' },
   },
   {
     id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station

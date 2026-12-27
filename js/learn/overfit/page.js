@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 6: learning by heart. Same machine as in level 3 (js/learn/near.js), tested on seen and on new flowers (js/learn/halves.js).
+// Machine learning, part 1: learning by heart. Same machine as in level 3 (js/learn/near.js), tested on seen and on new flowers (js/learn/halves.js).
 import '../words.js';
 import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';

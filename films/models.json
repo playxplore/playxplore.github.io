@@ -1,0 +1,230 @@
+{
+ "baseline": {
+  "n": 1,
+  "title": "Start with a simple model",
+  "lines": [
+   "How long does this watch run, once it’s wound? A model says forty-one hours.",
+   "Is that a good model? One number alone can’t tell you.",
+   "So you need a baseline. That’s the simplest guess you can think of.",
+   "Here, it’s the average of all watches. It’s off by two point nine hours.",
+   "A straight line is off by one point nine. So it has really learned something.",
+   "Always write down the baseline first. Then every other number has a meaning."
+  ]
+ },
+ "prepfeat": {
+  "n": 2,
+  "title": "Prepare the features",
+  "lines": [
+   "A model can only calculate. But this table has words, gaps, and very different numbers.",
+   "The kind of watch is a word. One-hot encoding makes three columns out of it.",
+   "Each column asks one question, and a one means yes.",
+   "Then the scaling. The spring is around four hundred, and the oil around two.",
+   "After scaling, both are around zero, and equally wide.",
+   "And the gaps? Fill in the median, and add a column that says: this was empty."
+  ]
+ },
+ "pipeline": {
+  "n": 3,
+  "title": "Pipelines and data leakage",
+  "lines": [
+   "Before the training, you scale your data. It’s one harmless line of code.",
+   "But if you scale before you split, the test data has already helped.",
+   "This is called data leakage, and your score looks better than it is.",
+   "A pipeline puts the preparation and the model into one box.",
+   "In the training, the whole box learns. In the test, it only applies what it knows.",
+   "And one question finds the worst leaks: do I have this value when I predict?"
+  ]
+ },
+ "crossval": {
+  "n": 4,
+  "title": "Cross-validation",
+  "lines": [
+   "You test your model once, and it’s off by one point nine hours.",
+   "With another split, it’s two point one. Which number is right?",
+   "Cross-validation doesn’t choose. It cuts the data into five folds.",
+   "Each fold is the test once, and the other four are the training.",
+   "So you get five numbers. Look at the average, and at how far they jump.",
+   "If two models are closer together than these jumps, you can’t tell which one is better."
+  ]
+ },
+ "rocauc": {
+  "n": 5,
+  "title": "Thresholds, ROC and AUC",
+  "lines": [
+   "This model gives every watch a score. A high score means: probably faulty.",
+   "Where do you draw the line? That line is the threshold.",
+   "Move it down, and you find more faults. But you also get more false alarms.",
+   "Draw both for every threshold, and you get the ROC curve.",
+   "The area under it is the AUC. One is perfect, and a half is a coin.",
+   "The curve shows what’s possible. You choose the threshold, from what each mistake costs."
+  ]
+ },
+ "rarecases": {
+  "n": 6,
+  "title": "Rare cases",
+  "lines": [
+   "Four of a hundred watches are faulty. This model says: every watch is fine.",
+   "It’s right ninety-six times out of a hundred. And it’s useless.",
+   "That’s the trap with imbalanced classes. Don’t look at the accuracy.",
+   "Precision asks: how many of the alarms are real? Recall asks: how many faults did we find?",
+   "A class weight helps in the training. A missed fault then counts much more.",
+   "And if you copy rare cases, do it after the split, and never in the test."
+  ]
+ },
+ "ridge": {
+  "n": 7,
+  "title": "Regularization",
+  "lines": [
+   "Twelve points, and a very flexible curve. It goes through nearly all of them.",
+   "But between the points, it jumps up and down. It has learned the chance.",
+   "Regularization adds a price to the loss: big weights cost extra.",
+   "The price is called alpha. A little of it, and the curve gets calm.",
+   "Too much, and it’s nearly flat. It doesn’t follow the data any more.",
+   "Ridge makes all weights smaller. Lasso sets some of them to zero."
+  ]
+ },
+ "forest": {
+  "n": 8,
+  "title": "Random forests",
+  "lines": [
+   "One decision tree is easy to read. But change a few rows, and you get another tree.",
+   "So don’t trust one tree. Plant many.",
+   "In a random forest, each tree gets its own random rows, and its own random features.",
+   "So the trees make different mistakes.",
+   "Each one makes a guess, and the forest takes the average.",
+   "Too high and too low cancel out. That’s why the crowd is better than one tree."
+  ]
+ },
+ "boosting": {
+  "n": 9,
+  "title": "Gradient boosting",
+  "lines": [
+   "A random forest plants all its trees at the same time. There’s another way.",
+   "Begin with the average. For each watch, a mistake is left.",
+   "In gradient boosting, the next small tree learns exactly these mistakes.",
+   "Add a bit of its answer, and look at what’s still wrong. Then comes the next tree.",
+   "The learning rate says how big this bit is.",
+   "At some point, the error on new data stops falling. Then stop, too. That’s early stopping."
+  ]
+ },
+ "tuneup": {
+  "n": 10,
+  "title": "Tuning the settings",
+  "lines": [
+   "A model learns its weights by itself. But some settings are up to you.",
+   "How deep are the trees? How fast do they learn? These are hyperparameters.",
+   "A grid search tries every combination. That gets expensive very quickly.",
+   "A random search tries random ones. With nine tries, it sees nine different values of each setting.",
+   "Compare them with cross-validation, and never with the test data.",
+   "At the very end, the winner meets the test. Once."
+  ]
+ },
+ "neuron": {
+  "n": 11,
+  "title": "A first neural network",
+  "lines": [
+   "Red watches are faulty, blue ones are fine. No straight line can separate them.",
+   "An artificial neuron takes some inputs, and gives each one a weight.",
+   "It adds them up, and an activation function bends the result.",
+   "One neuron can only draw one border. So put several of them into a layer.",
+   "A second layer combines their borders. Now the network can close a shape.",
+   "That’s a neural network: many simple parts, and the training finds all of the weights."
+  ]
+ },
+ "backprop": {
+  "n": 12,
+  "title": "Backpropagation",
+  "lines": [
+   "The network has made a guess, and it’s wrong. Which weight was it?",
+   "First the forward pass. The numbers go through the network, and the loss tells you how wrong it is.",
+   "Then comes backpropagation. It sends the error back, layer by layer.",
+   "At each step, it multiplies by the slope. That’s the chain rule.",
+   "So every weight gets its own gradient, in one single pass.",
+   "Gradient descent moves each weight a little. Then the next guess is better."
+  ]
+ },
+ "explainit": {
+  "n": 13,
+  "title": "Explain a prediction",
+  "lines": [
+   "Your model is right most of the time. But what does it look at?",
+   "Take one column, and mix it up. Every watch gets the value of another one.",
+   "This is permutation importance. If the score falls a lot, the model needs this column.",
+   "If nothing happens, it doesn’t use it.",
+   "And why did this one watch get a high score? SHAP splits it into the push of each feature.",
+   "But be careful. Important for the model doesn’t mean that it’s the cause."
+  ]
+ },
+ "fairmodel": {
+  "n": 14,
+  "title": "Is it fair?",
+  "lines": [
+   "This model decides who may pay later. It learned from old decisions.",
+   "On average, it looks fine. So look at each group separately.",
+   "Of the good customers in the old shop, nine out of ten get a yes. In the new shop, it’s one in four.",
+   "The old decisions were unfair, and the model has copied them. That’s label bias.",
+   "Delete the shop, and it finds another column that gives it away. That’s a proxy.",
+   "The real repair is a better label: not who got a yes, but who paid back."
+  ]
+ },
+ "recommend": {
+  "n": 15,
+  "title": "Recommendations",
+  "lines": [
+   "You’ve rated three watches. Which one could you like next?",
+   "Somebody else has rated the same ones, and nearly like you.",
+   "Collaborative filtering looks for people with a similar taste.",
+   "They all like a watch that you don’t know yet. So that’s your recommendation.",
+   "It works without knowing anything about the watch itself.",
+   "But a new customer has no ratings. That’s the cold start. Begin with what’s popular."
+  ]
+ },
+ "forecast": {
+  "n": 16,
+  "title": "Forecasts",
+  "lines": [
+   "How many watches will be ordered next week? The past gives you a clue.",
+   "This is a time series: one number for each day.",
+   "It goes up slowly. That’s the trend. And every Saturday, there’s a peak. That’s the seasonality.",
+   "The naive forecast just repeats last week. Every model has to beat it.",
+   "And for the test, never mix the days. Train on the past, and test on what comes after it.",
+   "A forecast is never exact. So plan for a little more, or a little less."
+  ]
+ },
+ "anomaly": {
+  "n": 17,
+  "title": "Finding unusual cases",
+  "lines": [
+   "Something is wrong with this machine. But there are hardly any examples of a fault.",
+   "So don’t learn the faults. Learn what’s normal.",
+   "That’s anomaly detection. It reports what’s far away from everything normal.",
+   "This power is normal, and this temperature, too. But they don’t fit together.",
+   "So look at both at once, and draw the border around the whole cloud.",
+   "And don’t raise too many alarms. Otherwise, nobody looks any more."
+  ]
+ },
+ "serve": {
+  "n": 18,
+  "title": "Put a model to work",
+  "lines": [
+   "Your model works. But only on your laptop.",
+   "To use it, others need a way to ask it. That’s deployment.",
+   "Save the whole pipeline in a file, with a version number.",
+   "A small service loads it, and waits at an endpoint. A request comes in, and a prediction goes out.",
+   "Check every request first. A wrong unit makes a nice-looking, wrong answer.",
+   "Give a new version only a few requests at first. If it fails, go back. That’s a rollback."
+  ]
+ },
+ "driftml": {
+  "n": 19,
+  "title": "Notice when it gets worse",
+  "lines": [
+   "Your model was good in January. Nobody has touched it since then.",
+   "But the world has changed. A new supplier, and the drops of oil are bigger.",
+   "That’s data drift. The model gets inputs that it has hardly ever seen.",
+   "It doesn’t show an error. It just gets worse, month by month.",
+   "So compare the new inputs with the training data, and set an alarm.",
+   "Find the cause, train again with new data, and test before you switch."
+  ]
+ }
+}

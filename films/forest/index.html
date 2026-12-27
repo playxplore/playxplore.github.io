@@ -12,7 +12,8 @@
 import { ready, film, stage, draw } from './kit.js';
 import * as a from './supervised.js';
 import * as b from './others.js';
-const [scripts, times, { flowers }, problem] = await Promise.all(['../scripts.json', './times.json', '../../data/iris.json', '../../data/problem.json'].map(async (f) => (await fetch(f)).json())), box = document.getElementById('film'), plans = { ...a, ...b }, made = {}; await ready();
+import * as c from './newer.js';
+const [scripts, times, { flowers }, problem] = await Promise.all(['../scripts.json', './times.json', '../../data/iris.json', '../../data/problem.json'].map(async (f) => (await fetch(f)).json())), box = document.getElementById('film'), plans = { ...a, ...b, ...c }, made = {}; await ready();
 const make = (name) => (made[name] ||= film(name, plans[name](times[`learn-${name}`], flowers, problem), scripts[`learn-${name}`].lines, times[`learn-${name}`])); let on = '';
 window.frame = (name, t) => { if (on !== name) { stage(box, make(name)); on = name; } draw(t); return true; };
 window.info = (name) => { const { length, voice, sounds, cues, poster } = make(name); return { length, voice, sounds, cues, poster }; };
