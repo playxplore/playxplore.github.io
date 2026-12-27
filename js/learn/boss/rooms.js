@@ -1,4 +1,4 @@
-// The final boss of "How supervised and unsupervised learning work": six rooms. In each one, choose the way of learning that fits, then set up the machine until its result is good enough.
+// The final boss of "Machine learning, part 1": six rooms. In each one, choose the way of learning that fits, then set up the machine until its result is good enough.
 import { h, btn } from '../../lib/ui.js';
 import { game } from '../../lib/game.js';
 import { load } from '../../lib/data.js';

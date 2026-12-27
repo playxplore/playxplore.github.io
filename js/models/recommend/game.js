@@ -1,0 +1,21 @@
+// The game of Recommendations: fill the shelf for five customers, find a neighbour in taste, and handle a customer without a history.
+import { h, game, frame, facts, bars, picks } from '../kit.js';
+import { people, nearest, guess, alike, popular, stars, WATCHES } from '../shelf.js';
+const row = (seen) => h('dl', { class: 'wm-stars' }, WATCHES.map((w, j) => h('div', { class: seen[j] == null ? 'none' : null }, h('dt', { text: w }), h('dd', { 'aria-label': seen[j] == null ? 'not rated' : `${seen[j]} stars`, text: stars(seen[j]) }))));
+export const shelf = () => game({
+  id: 'recommend-shelf', title: 'Fill the shelf', how: 'Find the neighbour in taste. Then choose one watch for each of five customers. The last one is completely new.',
+  start(api) {
+    const f = frame(api, 3);
+    const one = () => {
+      const me = people.findIndex((p) => p.seen.filter((v) => v != null).length >= 4), near = nearest(people[me].seen, 40, me), good = near[0][1], bad = near.at(-1)[1], mid = near[Math.floor(near.length * 0.7)][1]; f.part(1, 'This is Kim. Which of the three has the most similar taste? Compare only watches that both have rated.'); f.show(h('div', { class: 'wm-panel' }, h('h3', { text: 'Kim' }), row(people[me].seen)));
+      f.choose([[mid, 'Alex'], [good, 'Noor'], [bad, 'Robin']].map(([i, n]) => [n, row(people[i].seen), i === good, i === good ? `Right. On the watches that both know, the stars differ least: ${Math.round(alike(people[me].seen, people[i].seen) * 100)}% alike.` : `Only ${Math.round(alike(people[me].seen, people[i].seen) * 100)}% alike. Look at the watches where both have stars.`]), () => f.next('Five customers', two), 'wm-wide');
+    };
+    const five = people.map((p, i) => ({ p, i, open: p.seen.map((v, j) => (v == null ? j : -1)).filter((j) => j >= 0) })).filter((q) => q.open.length >= 2 && q.open.length <= 4 && (() => { const g = q.open.map((j) => guess(q.p.seen, j, q.i)).sort((a, b) => b - a); return g[0] - g[1] > 0.7; })()).slice(0, 5), NAMES = ['Sam', 'Toni', 'Jamie', 'Kit', 'Charlie'];
+    const two = (k = 0, happy = 0) => {
+      if (!k) f.part(2, ''); f.say(''); f.buttons(); const { p, i, open } = five[k], g = open.map((j) => guess(p.seen, j, i)), best = open[g.indexOf(Math.max(...g))]; f.task(`Customer ${k + 1} of ${five.length}: ${NAMES[k]}. Below are the four most similar people. Which unknown watch do you suggest?`); f.show(h('div', { class: 'wm-panel' }, h('h3', { text: NAMES[k] }), row(p.seen)), h('div', { class: 'wm-cards wm-wide' }, nearest(p.seen, 4, i).map(([s, q]) => h('div', { class: 'wm-card' }, h('b', { text: `${Math.round(s * 100)}% alike` }), row(people[q].seen)))));
+      let done = false; const ch = picks('Suggest', open.map((j) => WATCHES[j]), (c) => { if (done) return; const j = open[c], ok = j === best; if (!ok) { ch.set(-1); return f.lose(`${NAMES[k]} would give the ${WATCHES[j]} only ${p.all[j]} ${p.all[j] === 1 ? 'star' : 'stars'}. What do the similar people like?`); } done = true; ch.lock(true); const w = `${NAMES[k]} gives it ${p.all[j]} stars. The guess was ${guess(p.seen, j, i).toFixed(1)}.`; if (k < five.length - 1) { f.right(); f.say(w, 'yes'); f.next('Next customer', () => two(k + 1)); } else { f.win(w); f.next('Somebody new', three); } }, -1); f.stage.append(ch);
+    };
+    const three = () => { const top = WATCHES.map((w, j) => [w, popular(j)]).sort((a, b) => b[1] - a[1]); f.part(3, 'Now somebody comes in who has never bought anything here. No stars at all. What do you do?'); f.choose([['Compare them with everybody', 'And take the five most similar', false, 'There’s nothing to compare. Everybody is equally far away.'], ['Ask one question, and start with popular watches', '“Rather sporty or rather elegant?”', true, `One answer already puts them near many others. Until then, the most popular watches are a fair start, such as the ${top[0][0]}.`], ['Show all watches in the order of the alphabet', 'Fair for every watch', false, 'With six watches, that works. With 10,000, nobody finds anything.']], () => f.next('See the result', () => f.end('The shelf is full', 'Collaborative filtering finds users with similar ratings and suggests what they liked. It needs no information about the products. For new users, there’s no data yet: that’s the cold start, and popular things or one question help.'))); };
+    one();
+  },
+});

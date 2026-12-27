@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, stop 13: the final boss, on its own page. Shut until the interview went perfectly (js/boss/gate.js). The game is in the boss/ folder.
+// Machine learning, part 1: the final boss, on its own page. Shut until the interview went perfectly (js/boss/gate.js). The game is in the boss/ folder.
 import './words.js';
 import { h, P } from '../lib/ui.js';
 import { gate } from '../boss/gate.js';

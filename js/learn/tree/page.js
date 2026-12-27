@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 5: a decision tree. The machine is js/learn/branch.js, and it grows live.
+// Machine learning, part 1: a decision tree. The machine is js/learn/branch.js, and it grows live.
 import '../words.js';
 import { h, P, block } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -32,7 +32,7 @@ export async function build(root) {
     block('Three quick questions', null, questions('tree', [
       { q: 'What’s a good first question?', a: 1, pic: pic('One group splits into two clean groups', '<path class="gh-cut" d="M160 40L90 96M160 40L230 96"/>' + at(90, 118, flower(a, 9)) + at(230, 118, flower(c, 6))), o: ['One that every flower answers with yes', 'One that leaves the least mixture on both sides', 'The longest one'], why: 'When all flowers answer the same, you’ve learned nothing.' },
       { q: 'Who finds the questions in a decision tree?', a: 0, pic: pic('A question mark', '<rect class="gh-cover" x="124" y="50" width="72" height="72" rx="10"/><text class="gh-ask" x="160" y="95" text-anchor="middle">?</text>'), o: ['The machine, from the examples', 'A botanist writes them down', 'They’re always the same'], why: 'With other examples, you get other questions. That’s what makes it machine learning.' },
-      { q: 'A tree with many questions gets all 150 right. Is it the best one?', a: 2, pic: pic('Three flowers, each in its own box', [a, b, c].map((f, i) => `<rect class="gh-tag" x="${40 + i * 84}" y="50" width="72" height="72" rx="6"/>` + at(76 + i * 84, 86, flower(f, 4.4))).join('')), o: ['Yes, 150 is the maximum', 'No, trees can’t be right', 'Maybe not: it could have learned these flowers by heart'], why: 'Some of its questions are only there for one single flower. Level 6 shows why that’s a problem.' },
+      { q: 'A tree with many questions gets all 150 right. Is it the best one?', a: 2, pic: pic('Three flowers, each in its own box', [a, b, c].map((f, i) => `<rect class="gh-tag" x="${40 + i * 84}" y="50" width="72" height="72" rx="6"/>` + at(76 + i * 84, 86, flower(f, 4.4))).join('')), o: ['Yes, 150 is the maximum', 'No, trees can’t be right', 'Maybe not: it could have learned these flowers by heart'], why: 'Some of its questions are only there for one single flower. Level 9 shows why that’s a problem.' },
     ])),
     P('The flowers are real (Edgar Anderson and R. A. Fisher, 1936). The tree on this page always splits the most mixed group next. All results are counted on the flowers it learned from.', 'source')));
 }

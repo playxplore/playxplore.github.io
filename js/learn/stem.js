@@ -1,4 +1,4 @@
-// The course page of "How supervised and unsupervised learning work": a rainforest, from the treetops down to the forest floor. A liana hangs from the big iris, and every level is a
+// The course page of "Machine learning, part 1": a rainforest, from the treetops down to the forest floor. A liana hangs from the big iris, and every level is a
 // monstera leaf on it. A level you've finished has a real flower, drawn from its measurements (data/iris.json).
 import { load } from '../lib/data.js';
 import { flower, bud } from './flower.js';
@@ -7,7 +7,7 @@ import { P, swing, tuft, lone, onTwig, whole } from './liana.js';
 import { monstera } from './monstera.js';
 
 const art = (h, html, cls) => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = html; return s; };
-const PICK = [3, 62, 120, 14, 77, 108, 33, 86, 131, 18, 95, 143, 117];      // which flower grows at which level: every third one is a setosa
+const PICK = [3, 62, 120, 14, 77, 108, 33, 86, 131, 18, 95, 143, 41, 66, 104, 27, 117];      // which flower grows at which level: every third one is a setosa
 
 export async function chart({ c, h, crumbs, seen, next, opened, boss, days, goOn }) {
   const { flowers } = await load('iris'), n = opened(c.stations), here = Math.max(next ? c.stations.indexOf(next) : -1, c.stations.findLastIndex(seen)), more = next || !c.stations.some((s) => s.soon), levels = [];      // here: how far the liana is awake

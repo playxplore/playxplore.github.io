@@ -25,7 +25,7 @@ export const words = (...list) => h('p', { class: 'words' }, h('b', { text: 'New
 /* ---------- a page: something to try at the top, then the reading part ---------- */
 export const opening = (title, lede, controls, right) => h('section', { class: 'gh-open' }, canopy(), h('div', {}, h('h1', { text: title }), P(lede, 'lede'), controls), h('div', {}, right));
 // the film of a level (films/forest), the first thing after the opening
-export const cinema = (id, name, seconds) => film(`learn-${id}`, name, seconds, '?v=1');
+export const cinema = (id, name, seconds) => film(`learn-${id}`, name, seconds, '?v=2');
 export const sheet = (...kids) => h('div', { class: 'gh-sheet' }, kids);
 export function dial(name, lo, hi, step, value, says, oninput) {
   const v = h('b', { text: says(value) }), r = h('input', { type: 'range', min: lo, max: hi, step, 'aria-label': name, oninput: () => { v.textContent = says(+r.value); r.setAttribute('aria-valuetext', says(+r.value)); oninput(+r.value); } }); r.value = value; r.setAttribute('aria-valuetext', says(value));

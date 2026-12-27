@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 10: learning from rewards. The machine is js/learn/bee.js (Q-learning), and it learns live.
+// Machine learning, part 1: learning from rewards. The machine is js/learn/bee.js (Q-learning), and it learns live.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';

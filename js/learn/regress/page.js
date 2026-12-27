@@ -1,4 +1,4 @@
-// How supervised and unsupervised learning work, level 4: supervised learning with a number as the answer. The machine is js/learn/fit.js, and it learns live.
+// Machine learning, part 1: supervised learning with a number as the answer. The machine is js/learn/fit.js, and it learns live.
 import '../words.js';
 import { h, P, block, btn } from '../../lib/ui.js';
 import { questions } from '../../lib/questions.js';
@@ -13,18 +13,18 @@ export async function build(root) {
   const { flowers } = await load('iris'), c = flowers[120], dots = [[70, 128], [104, 112], [138, 104], [176, 78], [214, 66], [252, 40]].map(([x, y]) => `<circle class="gh-stopper" cx="${x}" cy="${y}" r="6"/>`).join('');
   const line = '<path class="gh-cut" d="M46 142L286 24"/>', axis = '<path class="gh-axis-line" d="M34 14V152H306"/>', gaps = '<path class="gh-gap" d="M70 128V130M104 112V113.500M138 104V97M176 78V78.500M214 66V59.500M252 40V41"/>';
   root.append(start(flowers), sheet(
-    cinema('regress', 'How big will it be?', 41),
-    words('regression', 'error', 'training loop', 'outlier'),
-    block('When the answer is a number', 'In level 3, the machine chose a name. Here it says how many centimetres. That’s called [[regression]]. It’s still supervised learning, because every example comes with the right number.',
+    cinema('regress', 'How big will it be?', 43),
+    words('supervised', 'regression', 'error', 'outlier'),
+    block('When the answer is a number', 'Every flower in our list comes with the right answer: how wide its petal really is. Learning from such examples is called [[supervised|supervised learning]]. When the answer is a number, it’s [[regression]].',
       flow('How a line learns in three pictures', [['Start with any line', pic('Dots and a flat line', axis + '<path class="gh-cut" d="M46 92H286"/>' + dots)], ['Measure how far it misses', pic('Gaps between the dots and the line', axis + '<path class="gh-cut" d="M46 92H286"/><path class="gh-gap" d="M70 92V128M104 92V112M138 92V104M176 92V78M214 92V66M252 92V40"/>' + dots)], ['Move it a little, and repeat', pic('The line now fits the dots', axis + line + gaps + dots)]])),
     h('div', { class: 'block' }, ruler(flowers)),
-    block('This is how the big ones learn, too', 'Our line has only two numbers: how steep it is, and how high. The machine changes both a little, again and again, so that the [[error]] shrinks. GPT-2 learned with the same idea, but it changed 124 million numbers.'),
+    block('A model is a handful of numbers', 'Our line has only two numbers: how steep it is, and how high. That’s the whole model. Learning means finding the two numbers with the smallest [[error]]. How the machine knows in which direction to move them is the next level.'),
     block('Three quick questions', null, questions('regress', [
       { q: 'Which question needs regression?', a: 2, pic: pic('A ruler', '<path class="gh-cut" d="M50 86H270M50 70V102M94 76V96M138 76V96M182 76V96M226 76V96M270 70V102"/>'), o: ['Is this a cat or a dog?', 'Which language is this text in?', 'How many minutes late is the train?'], why: 'The answer is a number. The other two answers are names, so they need classification.' },
       { q: 'What does the machine try to make small?', a: 0, pic: pic('Gaps between dots and a line', axis + line + '<path class="gh-gap" d="M100 116V76M170 81V120M230 52V84"/><circle class="gh-stopper" cx="100" cy="76" r="6"/><circle class="gh-stopper" cx="170" cy="120" r="6"/><circle class="gh-stopper" cx="230" cy="84" r="6"/>'), o: ['Its error: how far the guesses are from the truth', 'The number of examples', 'The line itself'], why: 'Less error means better guesses. That’s all “learning” means here.' },
       { q: 'Our line gives a petal of 0.5 cm a width below zero. What went wrong?', a: 1, pic: pic('A very small flower', at(160, 86, flower([1.6, 0.9, 0.5, 0.2, c[4]], 14))), o: ['The computer can’t subtract', 'It never saw petals that small', 'The flower is broken'], why: 'The smallest petal in our list is 1.0 cm. Outside its examples, a machine just continues its line, even into nonsense.' },
     ])),
-    P('The flowers are real (Edgar Anderson and R. A. Fisher, 1936). The line that learns takes 90 small steps and makes the squared misses as small as possible. We show the average miss in centimetres, because it’s easier to picture. The size of GPT-2 is from OpenAI, 2019.', 'source')));
+    P('The flowers are real (Edgar Anderson and R. A. Fisher, 1936). The line that learns takes 90 small steps and makes the squared misses as small as possible. We show the average miss in centimetres, because it’s easier to picture.', 'source')));
 }
 
 const V = [0.5, 7.2, -0.2, 2.8];
