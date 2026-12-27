@@ -3,6 +3,7 @@
 import { h, calm } from '../lib/ui.js';
 
 const ART = (name) => new URL(`art/rain/${name}.webp`, document.baseURI).href;
+// (on a tablet, the price would lie on the text, so it stays away)
 // the labels on the bike look like cells of a table: the column on top, the value below.
 // [column, value, the place on the bike, how far away the label stands, where the line meets it (its top, bottom, left or right side), wrong?]
 const TAGS = { wide: [['year', '2021', [-0.13, 0.485, 0], [-6, 104], 'top'], ['price_eur', '480.00', [-0.36, 1.0, 0.1], [-62, -74], 'right'], ['frame_cm', '54', [-0.03, 0.832, 0], [16, -104], 'bottom'], ['km', 'NaN', [0.6, 0.62, 0], [44, -104], 'left', true]], tall: [['price_eur', '480.00', [-0.36, 1.0, 0.1], [-24, -50], 'bottom'], ['km', 'NaN', [0.55, 0.66, 0], [30, -58], 'bottom', true]] };
@@ -15,8 +16,8 @@ function live(box, tags) {
   const io = new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; if (seen && city && !raf && !calm()) raf = requestAnimationFrame(loop); }); io.observe(box);
   // the signs on the bike
   const signs = (w, H, phone) => {
-    let s = ''; const kids = TAGS[phone ? 'tall' : 'wide'].map(([k, v, at, [dx, dy], dock, no]) => {
-      const [x, y] = city.spot(...at), X = x + dx, Y = y + dy, side = dock === 'left' || dock === 'right', line = side ? `M${x} ${y}L${X - Math.sign(dx) * 26} ${Y}H${X}` : `M${x} ${y}L${X} ${Y - Math.sign(dy) * 26}V${Y}`, value = h('span', { text: v });
+    let s = ''; const kids = TAGS[phone ? 'tall' : 'wide'].filter(([k]) => phone || w > 1150 || k !== 'price_eur').map(([k, v, at, [dx, dy], dock, no]) => {
+      const [x, y] = city.spot(...at), X = Math.min(x + dx, w - (dock === 'left' ? 76 : 0)), Y = dock === 'top' ? Math.min(y + dy, H - 90) : y + dy, side = dock === 'left' || dock === 'right', line = side ? `M${x} ${y}L${X - Math.sign(dx) * 26} ${Y}H${X}` : `M${x} ${y}L${X} ${Y - Math.sign(dy) * 26}V${Y}`, value = h('span', { text: v });
       s += `<g class="${no ? 'no' : ''}"><path class="wide" d="${line}"/><path class="thin" d="${line}" ${no ? '' : 'pathLength="1"'}/><circle class="wide" cx="${x}" cy="${y}" r="10"/><circle class="thin" cx="${x}" cy="${y}" r="5"/></g>`; settle(value, v, no); return h('div', { class: `rn-tag ${no ? 'no' : ''}`, style: `left:${X}px;top:${Y}px;transform:translate(${DOCK[dock]})` }, h('b', { text: k }), value); });
     const svg = h('span'); svg.innerHTML = `<svg viewBox="0 0 ${w} ${H}" aria-hidden="true">${s}</svg>`; tags.replaceChildren(svg.firstChild, ...kids);
   };
