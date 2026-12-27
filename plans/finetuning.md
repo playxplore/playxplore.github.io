@@ -1,6 +1,6 @@
 # Plan: How fine-tuning works
 
-Name: **How fine-tuning works**. Status (26 December 2026): all 24 levels, the final boss and the films are built, and stay hidden from the home page until they've been looked at. Ghanshyam said yes to the 24 levels and chose the look **B, the bonsai garden**.
+Name: **How fine-tuning works**. Status (26 December 2026): all 24 levels, the final boss and the films are built. Raunak said yes on 27 December 2026, so the home page shows the course. Ghanshyam said yes to the 24 levels and chose the look **B, the bonsai garden**.
 
 ## Goal
 
