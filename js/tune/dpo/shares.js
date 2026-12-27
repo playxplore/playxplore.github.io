@@ -1,0 +1,4 @@
+// three bars that follow a DPO training: the better answer, the worse one, and neither of them
+import { h } from '../../lib/ui.js';
+export const nice = (t) => t.replace(/ ([.,!:])/g, '$1');
+export function shares() { const row = (t, c) => { const b = h('b', {}, '–'), i = h('i', { style: `width:0;background:${c}` }); return { el: h('div', {}, h('span', { text: t }), h('span', { class: 'ft-meter', 'aria-hidden': 'true' }, i), b), put: (v) => { b.textContent = String(v); i.style.width = `${v}%`; } }; }, G = row('The better answer', 'var(--green)'), B = row('The worse answer', 'var(--red)'), X = row('Neither of them', '#8b8a70'); return { el: h('div', { class: 'ft-duo' }, G.el, B.el, X.el), put: (r) => { if (r.good === undefined) return; G.put(r.good); B.put(r.bad); X.put(100 - r.good - r.bad); } }; }

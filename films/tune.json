@@ -1,0 +1,299 @@
+{
+ "whatsft": {
+  "n": 1,
+  "title": "What is fine-tuning?",
+  "lines": [
+   "A language model can already do a lot. But it answers in its own way.",
+   "This shop wants a short ticket, and gets a polite letter.",
+   "With fine-tuning, the finished model is trained a little further, on your own examples.",
+   "Each example has an input, and the answer that you want.",
+   "The weights move a little, again and again, until these answers become likely.",
+   "Then you test it, with messages that it has never seen.",
+   "Fine-tuning changes how a model behaves. For facts, there are better ways."
+  ]
+ },
+ "ftorrag": {
+  "n": 2,
+  "title": "Prompt, RAG or fine-tuning?",
+  "lines": [
+   "The answers of your model aren’t good enough. There are three ways to repair that.",
+   "Begin with the prompt. It gives the model clear instructions, and it costs almost nothing.",
+   "Is knowledge missing, like today’s prices? Then use RAG. It looks them up, and puts them into the prompt.",
+   "Does it know enough, but still behave the wrong way? Then fine-tuning can help.",
+   "The order matters: prompt first, then RAG, and then fine-tuning.",
+   "And before all three, you need an eval. Without it, you can’t see what helped."
+  ]
+ },
+ "basemodel": {
+  "n": 3,
+  "title": "Choosing the base model",
+  "lines": [
+   "Fine-tuning starts with a model that somebody else has trained.",
+   "This is the base model, and training can’t repair a wrong choice.",
+   "First, read the licence. Does it allow your product?",
+   "Then the languages, and the context length: how much text fits in?",
+   "Then the memory. Eight billion parameters, with two bytes each, need sixteen gigabytes.",
+   "Many models come in two kinds. Base continues a text. Instruct has learned to answer.",
+   "Take the smallest one that nearly does the job with a good prompt."
+  ]
+ },
+ "pairdata": {
+  "n": 4,
+  "title": "Training examples",
+  "lines": [
+   "A model learns only from what you show it.",
+   "One training example is an input, together with the answer that you want.",
+   "Usually, it’s a small conversation, saved as one line in a JSONL file.",
+   "Each message has a role: system, user, or assistant. The last one is the answer.",
+   "One broken line can stop the whole training, so a small program checks them all.",
+   "And show the difficult cases, too. What never appears here, the model can’t learn."
+  ]
+ },
+ "chattemplate": {
+  "n": 5,
+  "title": "Chat templates",
+  "lines": [
+   "You send a list of messages. But a model reads only one long row of tokens.",
+   "The chat template turns the list into this row.",
+   "Special tokens mark who is speaking, and where each message ends.",
+   "At the end, it opens the turn of the assistant. Now the model knows that it should answer.",
+   "Our tiny model learned with one template, and got one hundred of one hundred right.",
+   "Without the token that opens the answer: zero. And there’s no error message.",
+   "So always use the template of the tokenizer, in training and in use."
+  ]
+ },
+ "cleandata": {
+  "n": 6,
+  "title": "Data quality",
+  "lines": [
+   "Sixty examples for a training. Can you trust them?",
+   "The model copies everything, also the mistakes. That’s why data quality counts.",
+   "Remove the duplicates. They count twice, and teach nothing new.",
+   "Repair wrong labels. In our test, with half of them wrong, only fifty-four of one hundred answers were right.",
+   "Decide on one style. Two styles teach the model to guess.",
+   "And set the test set aside first. A test example in the training data is a leak.",
+   "Then your score looks great, and it’s worth nothing."
+  ]
+ },
+ "syntheticdata": {
+  "n": 7,
+  "title": "Synthetic data",
+  "lines": [
+   "You need three hundred examples, and you have only ten.",
+   "A bigger model can write the rest. That’s synthetic data.",
+   "But ask it the same thing again and again, and it writes nearly the same example.",
+   "So give it variety: other things, other problems, another tone.",
+   "Then filter. Rules check the form, and a judge checks the content.",
+   "Copies and mistakes go out, because your model would learn them, too.",
+   "Only the test set stays real."
+  ]
+ },
+ "lossmask": {
+  "n": 8,
+  "title": "The loss, and what counts",
+  "lines": [
+   "In training, the model guesses each next token.",
+   "The loss says how surprised it was by the right one.",
+   "But the question comes from the customer. The model shouldn’t learn to write that.",
+   "So a loss mask covers it. The model reads these tokens, but they don’t count.",
+   "Only the answer counts, and the token that ends it.",
+   "Forget this end token, and the model never learns to stop.",
+   "The loss still goes down nicely. So look at the mask before you train."
+  ]
+ },
+ "trainknobs": {
+  "n": 9,
+  "title": "Learning rate, epochs and loss curves",
+  "lines": [
+   "Training moves the weights in many small steps.",
+   "The learning rate says how big each step is. Too small, and almost nothing happens.",
+   "Too big, and the model breaks.",
+   "One pass through all examples is an epoch.",
+   "Keep some examples aside, and measure the loss on them, too. That’s the validation loss.",
+   "When it rises again, the model is learning its examples by heart. This is overfitting.",
+   "Then stop, and take the checkpoint from before."
+  ]
+ },
+ "fullft": {
+  "n": 10,
+  "title": "Full fine-tuning and memory",
+  "lines": [
+   "A model with seven billion parameters fits on this card. Its training doesn’t.",
+   "In full fine-tuning, every weight is trained, and that needs memory.",
+   "Each weight gets a gradient. It says in which direction it should move.",
+   "The optimizer, Adam, keeps two more numbers for each weight.",
+   "And the activations, the results in between, grow with the batch.",
+   "Together, that’s about one hundred gigabytes.",
+   "Smaller batches save some of it. Training fewer weights saves most of it."
+  ]
+ },
+ "lora": {
+  "n": 11,
+  "title": "LoRA",
+  "lines": [
+   "A company wants its model to write short tickets. But full fine-tuning changes every weight.",
+   "LoRA leaves all these weights as they are. They’re frozen.",
+   "Beside a big matrix, it puts two small ones, A and B.",
+   "The input takes both ways. Matrix A makes it narrow, matrix B makes it wide again, and the results are added.",
+   "How narrow? That’s the rank. Here, the rank is four.",
+   "The training changes only A and B, so the file that you save is small. It’s called an adapter.",
+   "Switch it off, and the old model is back. Or merge it into the weights."
+  ]
+ },
+ "loraknobs": {
+  "n": 12,
+  "title": "Rank, alpha and target modules",
+  "lines": [
+   "A LoRA has three settings that matter most.",
+   "The rank says how wide the two small matrices are, and how much they can learn.",
+   "Alpha says how strongly the LoRA counts. The correction is multiplied by alpha, divided by the rank.",
+   "In our test, a small alpha learned too little, and a very big one broke the model.",
+   "The target modules are the layers that get a LoRA.",
+   "On the wrong layers, it learned nothing at all.",
+   "So start small, change one setting at a time, and measure."
+  ]
+ },
+ "qlora": {
+  "n": 13,
+  "title": "QLoRA",
+  "lines": [
+   "In a LoRA training, the frozen weights need the most memory.",
+   "Normally, each number has sixteen bits. QLoRA stores it with only four.",
+   "This rounding is called quantization. Four bits can hold sixteen different levels.",
+   "So the weights need only a quarter of the space.",
+   "The two small matrices stay precise, because they learn in tiny steps.",
+   "In our tiny model, four bits were still fine. With two bits, its answers fell apart.",
+   "So round, and then measure again."
+  ]
+ },
+ "forgetting": {
+  "n": 14,
+  "title": "Catastrophic forgetting",
+  "lines": [
+   "This model can answer questions about a thing. Now it learns to write tickets.",
+   "After the training, nearly all the tickets are right.",
+   "But ask the old question, and it writes a ticket. The old skill is gone.",
+   "That’s catastrophic forgetting. The training only rewards the new examples.",
+   "The remedy is simple: mix in some examples of the old skill.",
+   "In our test, one in ten was enough to keep it.",
+   "And test the old skills after every training, or your users will."
+  ]
+ },
+ "rlhf": {
+  "n": 15,
+  "title": "Preference data and RLHF",
+  "lines": [
+   "Nobody can write the perfect answer to everything. But which of these two is better?",
+   "That’s easy to say. Many such choices are preference data.",
+   "A reward model learns from them. It gives points to any answer.",
+   "Then the language model tries out answers, and learns to get more points.",
+   "This is RLHF: reinforcement learning from human feedback.",
+   "But the reward model has gaps. Without a limit, the model collects points with nonsense.",
+   "So a penalty keeps it close to the original."
+  ]
+ },
+ "dpo": {
+  "n": 16,
+  "title": "DPO",
+  "lines": [
+   "RLHF needs a reward model in between. Can we leave it out?",
+   "DPO can. It learns directly from pairs of answers.",
+   "The better one is called chosen, the worse one rejected.",
+   "With each step, the chosen answer becomes more likely, and the rejected one less likely.",
+   "A frozen copy of the model is the reference. Beta says how far the model may move away from it.",
+   "Go on for too long, and the language breaks.",
+   "So watch the answers, and stop in time."
+  ]
+ },
+ "rft": {
+  "n": 17,
+  "title": "Reinforcement fine-tuning",
+  "lines": [
+   "Sometimes, a good answer is hard to write, but easy to check.",
+   "Then a program can be the teacher. It’s called a grader.",
+   "In reinforcement fine-tuning, the model tries out several answers to one question.",
+   "The grader gives points to each of them.",
+   "Answers above the average become more likely, the others less likely.",
+   "But if the grader only counts the right words, the model just repeats them.",
+   "That’s reward hacking. So make the grader strict, and read the answers yourself."
+  ]
+ },
+ "distill": {
+  "n": 18,
+  "title": "Distillation",
+  "lines": [
+   "A big model does the job well. But it’s slow, and each answer costs money.",
+   "In distillation, a small model learns from it.",
+   "The big one is the teacher. It answers many real inputs.",
+   "The small one is the student. It’s trained on these answers.",
+   "Our student has only a small part of the teacher’s weights.",
+   "With thirty examples, it learned almost nothing. With three hundred, it was nearly as good.",
+   "But it learns the teacher’s mistakes, too. So check the answers first."
+  ]
+ },
+ "ftevals": {
+  "n": 19,
+  "title": "Is it really better?",
+  "lines": [
+   "The training is over, and the loss is low. Is the new model better?",
+   "The loss can’t tell you that. An eval can.",
+   "Give the same test set to the new model, to the old one, and to your best prompt.",
+   "None of them has seen these examples before.",
+   "Check the old skills, too, and the safety, the cost and the speed.",
+   "With twenty examples, a small difference can be luck. With three hundred, you see more.",
+   "If a good prompt is just as good, you may not need the training."
+  ]
+ },
+ "ftsafety": {
+  "n": 20,
+  "title": "Safety and private data",
+  "lines": [
+   "Somewhere in the training data, there’s a private text.",
+   "If it’s there several times, the model can learn it by heart. That’s memorization.",
+   "A stranger types only the beginning, and the model goes on.",
+   "You can’t simply delete one text from the weights.",
+   "So remove private data before the training, and the repeated lines, too.",
+   "Fine-tuning can also weaken the safety rules that the model had learned.",
+   "So attack your own model, before somebody else does."
+  ]
+ },
+ "adapters": {
+  "n": 21,
+  "title": "Merging and serving adapters",
+  "lines": [
+   "Ten customers, and each one wants a model of their own.",
+   "Ten full models need ten times the memory.",
+   "But a LoRA is only a small file, an adapter. So all of them share one base model.",
+   "Each request says which adapter it needs, and the server puts it in.",
+   "Is there only one job? Then merge the adapter into the weights.",
+   "The extra step is gone, and it’s one normal model again.",
+   "After merging, run your eval once more."
+  ]
+ },
+ "ftembed": {
+  "n": 22,
+  "title": "Fine-tuning an embedding model",
+  "lines": [
+   "A search finds the wrong page, and the best language model can’t repair that.",
+   "An embedding model turns each text into a point. Similar texts lie close together.",
+   "But it doesn’t know the special words of your field.",
+   "So you train it with pairs: a question, and its right passage.",
+   "The training pulls them together, and pushes the other passages away.",
+   "Hard negatives help the most. They look right, but they aren’t.",
+   "Afterwards, turn all your documents into vectors again."
+  ]
+ },
+ "ftcosts": {
+  "n": 23,
+  "title": "Costs, providers and training again",
+  "lines": [
+   "What does a fine-tuned model cost? Most people think of the training.",
+   "But that’s often the smallest part of the bill.",
+   "Somebody has to write and check the data.",
+   "A server has to run, every day, also when nobody asks.",
+   "And after some months, you train again, because your inputs change, or the base model gets old.",
+   "So add up a whole year, and compare it with a big model and a long prompt.",
+   "And if the provider stops? Then you need your own data, and your own eval."
+  ]
+ }
+}
