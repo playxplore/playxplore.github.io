@@ -57,6 +57,9 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
 | `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
 | `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
+| `js/rain/` | The course "Data collection and preparation", in a night city made of falling data. `stations.js` is its plan, `street.js` the course page, and `city.js` the moving city (three.js, no picture files). `kit.js` has what every level is made of, `wall.js` the wall of bikes. `lab.js`, `worker.js` and `lab.py.js` run real pandas in the visitor's browser (`vendor/pyodide/packages/`) |
+| `js/rain/flood/` | Its final boss, "The flood": a ride through the city, where rows come towards you. `rules.js` has the rounds, the mistakes and the price model at the end (no graphics, so a test player can play it in node), `world.js` draws the city, the rider and the rows with `js/lib/cine.js`, `game.js` holds everything together, and `css/flood.css` is its display |
+| `tools/make_bikes.py` | Makes the used bikes of this course, `data/rain/*.csv`. They're made up, so we know the truth behind every gap |
 | `js/tune/` | The course "How fine-tuning works", in a bonsai garden. `stations.js` is its plan, `garden.js` the course page, `kit.js` what every level is made of. `brain.js` is a tiny transformer that really trains in the visitor's browser, `worker.js` gives it a thread of its own, and `shop.js` is its small world of words. Its first training and its adapters come from `tools/tune/` (`node tools/tune/pretrain.mjs 1500`, then `node tools/tune/adapters.mjs`), and lie in `data/tune-*`. The saved answers of a big model and the four models of level 19 come from `record.mjs` and `candidates.mjs` in the same folder |
 | `js/tune/storm/` | Its final boss, a real-time game with a real training: `deck.js` makes the slips that the storm brings, new every time, and `game.js` is the game itself. Its picture `art/tune/storm.webp` comes from `tools/tune/storm_art.py` |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
@@ -86,6 +89,7 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `tools/make_broken.py` | Breaks GPT-2 small in six ways for station 11 and writes `broken.json` |
 | `films/` | The code of the films |
 | `film/` | The finished videos, with their pictures and captions. They aren't in this repository, but in [playxplore/film](https://github.com/playxplore/film): see "The films" |
+| `film2/` | The same for newer courses, in [playxplore/film2](https://github.com/playxplore/film2). `js/lib/filmhouse.js` knows which film is where |
 | `vendor/`, `fonts/` | three.js and Tone.js (MIT); Barlow, Outfit and Harbour, which is Hammersmith One under a new name (all OFL), with their licences; sql.js 1.17.0 (MIT); Josefin Sans (OFL); EB Garamond (OFL); Pyodide 314.0.8 (MPL 2.0) with Python 3.14 (PSF licence) |
 
 Addresses: `#home` lists the courses, `#transformer` is a course, `#transformer/attention` is a station.
@@ -109,14 +113,15 @@ Write `[[term]]` in a text to link a word to its explanation in `js/lib/glossary
 
 ## The films
 
-**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same.
+**The finished films have their own repository,** [playxplore/film](https://github.com/playxplore/film), because a site on GitHub Pages may have 1 GB at most. Its page is `playxplore.github.io/film/`, so all links stay the same. It's nearly full, so newer courses have their films in a second one, [playxplore/film2](https://github.com/playxplore/film2).
 On your own computer, get them once, into the folder `film/` of this repository (git ignores it here):
 
 ```
 git clone https://github.com/playxplore/film.git film
+git clone https://github.com/playxplore/film2.git film2
 ```
 
-New films are written into the same folder. Commit and push them **there**: `cd film`, then `git add`, `git commit`, `git push`. Do that before the course goes online.
+New films are written into the same folder. Commit and push them **there**: `cd film` (or `cd film2`), then `git add`, `git commit`, `git push`. Do that before the course goes online.
 
 Each film is code: what the narrator says is in `films/scripts.json`, what happens is in `films/scenes/<id>.js`.
 The concept comes first in every film: it says the real term, and what the thing does. The theme only gives the pictures. The films are calm and have no music, only the voice and quiet effects (`films/quiet.mjs`).
@@ -238,6 +243,7 @@ The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in th
 
 The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
 
+The films of "Data collection and preparation" (`rain-…`) are made in the same way, with `SET=rain` and `node films/render.mjs rain …`: `films/rain.json` has the words, `films/rain/kit.js` the code rain, tables and walls, `films/rain/parts.js` everything small (a bike, an arrow, a table), and `films/rain/part1.js` to `part3.js` say what happens. On Windows, set `PYTHON=python`.
 The films of "How fine-tuning works" (`tune-…`) are made in the same way, with `SET=tune` and `node films/render.mjs tune …`: `films/tune.json` has the words, `films/tune/kit.js` the stage, and `films/tune/scenes.js` (with `scenes-1.js` and `scenes-2.js`) says what happens. Their matrices show the real numbers of the tiny model.
 
 The films of "Machine learning, part 2" (`models-…`) are made in the same way, with `SET=models` and `node films/render.mjs models …`: `films/models.json` has the words, `films/models/kit.js` the stage, and `films/models/scenes.js` (with `scenes-2.js` to `scenes-4.js`) says what happens. Every number in them comes from the models of the course.

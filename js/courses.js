@@ -14,6 +14,7 @@ import { STATIONS as SNAKE } from './python/stations.js';
 import { STATIONS as WELL } from './python2/stations.js';
 import { STATIONS as DOCK } from './cloud/stations.js';
 import { STATIONS as SHIP } from './ship/stations.js';
+import { STATIONS as RAIN } from './rain/stations.js';
 import { STATIONS as TUNE } from './tune/stations.js';
 import { STATIONS as MODELS } from './models/stations.js';
 
@@ -83,6 +84,18 @@ export const COURSES = [
     sections: [['Set up the project', 3], ['Measure it properly', 3], ['Get better results', 4], ['Neural networks', 2], ['Can you trust it?', 2], ['Typical jobs', 3], ['Use it', 3]],
     stations: MODELS,
     boss: { id: 'boss', name: 'The final boss', teaches: 'One day, one workshop, and all of your models at work.', owner: 'Ghanshyam', games: ['The big order'], key: 'models-boss', won: 'mltalk-boss' },
+  },
+  {
+    id: 'data', clear: true, css: 'css/rain.css', rain: true,      // rain: its course page is js/rain/street.js
+    name: 'Data collection & preparation',
+    line: 'Turn a messy pile into a clean table.',
+    time: 390,
+    question: 'Where does good data come from?',
+    intro: 'Find the right data, collect it, and turn a messy pile into a clean table that a model can learn from. You work with real pandas, right on the page.',
+    folder: 'rain',
+    sections: [['Plan and collect', 7], ['Store and look', 5], ['Clean', 6], ['Prepare for a model', 5], ['Labels, text and pictures', 6], ['Keep it running', 5]],
+    stations: RAIN,
+    boss: { id: 'boss', name: 'The final boss', teaches: 'A flood of raw data hits the city. Slow down time, read each row, and let through only what’s right.', owner: 'Raunak', games: ['The flood'], key: 'data-boss', won: 'datatalk-boss' },
   },
   {
     id: 'transformer', clear: 'transformer', time: 205, css: 'css/transformer.css',                       // its address: #transformer, and #transformer/<station> for a station

@@ -1,0 +1,57 @@
+// Level 10: exploratory data analysis. Look before you change anything
+import '../words.js';
+import { lesson, desk, live, facts, trio, run, files, grid, dice, mixup, play, INKS, h, btn, pic, label, mini } from '../kit.js';
+
+/* ---------- a table with hidden problems. Each one shows up in certain looks ---------- */
+// name, what it is, plant(rows, r), seen(look, row name, column, value): is this cell the sign of it?
+const TROUBLE = [
+  ['price', 'A placeholder: 999999 stands for “no price”. It ruins every average.', (t, r) => { for (let i = 0; i < 4; i++) t[Math.floor(r(t.length))].price_eur = 999999; }, (look, i, c, v) => c === 'price_eur' && /^999999/.test(v) && !/%|mean|std/.test(i)],
+  ['year', 'A bike from the future: 2062 is probably a typing mistake for 2026.', (t, r) => { t[Math.floor(r(t.length))].year = 2062; }, (look, i, c, v) => c === 'year' && /^2062/.test(v)],
+  ['zero', 'Many bikes have exactly 0 km. That’s hardly true: 0 means “I don’t know” here.', (t, r) => { mixup(t, r).slice(0, 31).forEach((x) => { x.km = 0; }); }, (look, i, c, v) => (look === 'km' && /^0(\.0)?$/.test(i)) || (look === 'describe' && c === 'km' && /min|25%/.test(i) && /^0/.test(v))],
+  ['spelling', 'The same city in two spellings: every report counts it as two cities.', (t) => { t.filter((x) => x.city === 'Porto').forEach((x, i) => { if (i % 2) x.city = 'porto '; }); }, (look, i) => look === 'city' && /porto/i.test(i)],
+  ['double', 'One id is there several times, although each bike should have its own.', (t, r) => { const id = t[Math.floor(r(100))].id; for (let i = 0; i < 3; i++) t[110 + i * 9].id = id; }, (look, i, c, v) => look === 'id' && +v > 1],
+  ['inch', 'Some frames are 19 to 22 cm high. No bike is that small: these are inches.', (t, r) => { mixup(t, r).slice(0, 14).forEach((x) => { x.frame_cm = 19 + Math.floor(r(4)); }); }, (look, i, c, v) => look === 'describe' && c === 'frame_cm' && /min/.test(i) && +v < 30],
+  ['gaps', 'The type is missing, and only in the adverts of one source. So it’s not by chance: something is broken there.', (t) => { t.filter((x) => x.source === 'shop').forEach((x, i) => { if (i % 3) x.type = ''; }); }, (look, i, c, v) => (look === 'isna' && i === 'type' && +v > 0) || (look === 'source' && /shop/.test(i) && +v > 0)],
+];
+const LOOKS = [['head', 'The first rows', 't.head(6)'], ['describe', 'describe()', 't[["year", "km", "frame_cm", "price_eur"]].describe().round(0)'], ['isna', 'Count the gaps', 't.isna().sum()'], ['city', 'Count the cities', 't["city"].value_counts()'], ['id', 'Count the ids', 't["id"].value_counts().head(6)'], ['km', 'Most common km', 't["km"].value_counts().head(5)'], ['source', 'Gaps for each source', 't["type"].isna().groupby(t["source"]).sum()'], ['type', 'Count the types', 't["type"].value_counts()']];
+function table(which, r) { const C = ['Lisbon', 'Porto', 'Turin', 'Delft', 'Ghent'], K = ['city', 'touring', 'race', 'e-bike'], t = Array.from({ length: 180 }, (_, i) => ({ id: 4000 + i, source: ['web', 'app', 'shop'][Math.floor(r(3))], type: K[Math.floor(r(4))], city: C[Math.floor(r(5))], year: 2014 + Math.floor(r(12)), km: Math.round(r(900, 40)) * 10, frame_cm: 48 + Math.floor(r(14)), price_eur: Math.round(r(400, 18)) * 5 })); which.forEach((k) => TROUBLE.find((x) => x[0] === k)[2](t, r)); const keys = Object.keys(t[0]); return `${keys.join()}\n${t.map((x) => keys.map((k) => x[k]).join()).join('\n')}\n`; }
+const dark = (count, looks, say, good) => (f, n, won) => {
+  const which = mixup(TROUBLE.map((x) => x[0])).slice(0, count), csv = table(which, dice()), found = new Set(); let left = looks, busy = false, over = false, now = null; f.part(n, say);
+  const info = h('div', {}), out = h('div', { class: 'rn-result rn-tap', 'aria-live': 'polite' }, h('p', { class: 'soft', text: 'Choose a look. pandas shows you a part of the table.' })), list = h('ul', { class: 'rn-heard' }), bs = LOOKS.map(([id, name, code]) => h('button', { type: 'button', class: 'rn-pick', 'aria-pressed': 'false', text: name, onclick: () => look(id, code) }));
+  const draw = () => { info.replaceChildren(facts([`${found.size} of ${count}`, 'problems found', found.size === count ? 'yes' : ''], [String(left), left === 1 ? 'look left' : 'looks left', left ? '' : 'no'])); bs.forEach((b, i) => { b.disabled = over || (!left && now !== LOOKS[i][0]); }); };
+  async function look(id, code) { if (busy || over || (!left && now !== id)) return; busy = true; play('tap'); if (now !== id) left--; now = id; bs.forEach((b, i) => b.setAttribute('aria-pressed', String(LOOKS[i][0] === id))); draw(); const r = await run(`import pandas as pd\nt = pd.read_csv("adverts.csv", dtype={"city": str})\n${code}`, { files: { 'adverts.csv': csv } }); busy = false; if (!out.isConnected) return; if (!r.shown.length) return out.replaceChildren(h('p', { class: 'soft', text: 'pandas didn’t answer. Please try again.' })); const t = r.shown[0], g = grid(t, { most: 10, types: false }); out.replaceChildren(h('pre', { class: 'rn-print', text: code }), g);
+    [...g.querySelectorAll('tbody tr')].forEach((tr, i) => [...tr.children].forEach((td, k) => { td.classList.add('rn-touch'); td.tabIndex = 0; const go = () => touch(td, t.index[i], k ? t.cols[k - 1] : '', k ? t.rows[i][k - 1] : t.index[i]); td.addEventListener('click', go); td.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }); })); if (id === 'city') g.querySelectorAll('tbody th').forEach((x) => { x.style.whiteSpace = 'pre'; }); if (!left) end(); }
+  function touch(td, row, col, v) { if (over) return; const hit = TROUBLE.find(([k, , , seen]) => which.includes(k) && !found.has(k) && (seen(now, String(row), col, String(v ?? '')) || (!col && seen(now, String(row), '', '9')))); if (!hit) { f.say('Nothing special about this one. What would surprise somebody who knows bikes?', 'no'); play('bad'); return; } found.add(hit[0]); td.classList.add('rn-found'); play('good'); list.append(h('li', {}, hit[1])); f.say(''); draw(); if (found.size === count) { over = true; draw(); won(good); } }
+  function end() { if (found.size < count) f.say('That was your last look. Is there something in it? If not, begin again with a new table.', ''), f.next(['New table', () => dark(count, looks, say, good)(f, n, won)]); }
+  f.show(info, h('div', { class: 'rn-tools no-voice', role: 'group', 'aria-label': 'Looks' }, bs), out, list); draw(); f.solve(() => { which.forEach((k) => { found.add(k); list.append(h('li', {}, TROUBLE.find((x) => x[0] === k)[1])); }); over = true; draw(); won(good); });
+};
+const game = () => trio({ id: 'explore-dark', title: 'A table in the dark', how: '180 adverts, and some of them have problems. You only see what pandas shows you, and your looks are limited. If something seems strange, tap on it.', parts: [
+  dark(2, 4, 'Two problems are hidden in this table. You have four looks.', '`describe()` and `isna().sum()` show most problems at once. That’s why nearly everybody begins with them.'),
+  dark(3, 5, 'A new table with three problems. Five looks.', 'Smallest, largest, most common: that’s where mistakes hide. The average hides them.'),
+  dark(4, 6, 'Four problems, six looks. Choose well.', 'For numbers, look at the edges. For words, count them. For ids, look for doubles. For gaps, ask where they are.'),
+], end: ['Look first, then repair', 'A few real rows, the types, the gaps, the smallest and the largest values, and the counts of all categories. That takes five minutes, and saves days. Ask somebody who knows the subject about everything strange.'] });
+const CODE = 'import pandas as pd\n\nadverts = pd.read_csv("adverts.csv")\n';
+const LOOK2 = [
+  ['Rows and columns', 'print(adverts.shape)\nadverts.dtypes', 'Is the number of rows plausible? And does every column have the type you expect? `price` is text here. That will need work.'],
+  ['Some rows from the middle', 'adverts.sample(5, random_state=8)', 'The first rows are often special, for example the oldest ones. `sample` shows random ones. Read them like a human being.'],
+  ['The edges', 'adverts["year"].describe()', '`min` and `max` show impossible values. If the average and the median (`50%`) are far apart, a few values are very large.'],
+  ['Categories', 'adverts["type"].value_counts()', 'Here you see different spellings, and which types are rare.'],
+  ['Two columns together', 'adverts.groupby("source")["km"].apply(lambda k: k.isna().mean().round(2))', 'Problems often come from one source only. So compare the sources with each other.'],
+];
+export const build = (root) => lesson(root, {
+  id: 'explore', title: 'Exploratory data analysis', lede: 'Somebody gives you a file and says: “It’s clean.” What do you do first?',
+  desk: desk({ code: `${CODE}adverts.info()`, from: ['adverts.csv'], keep: 5, quests: [
+    { say: 'Press **Run**. `info()` shows all columns at once: their type, and how many values aren’t missing.', ok: (r) => /Non-Null/.test(JSON.stringify(r.shown)) },
+    { say: 'Now look at five **random** rows, not only at the first ones.', put: `${CODE}adverts.sample(5)`, ok: (r) => r.shown.some((t) => t.k === 'table' && !t.one && t.n === 5) },
+    { say: 'And count what’s in a column of words. How many different cities do you see?', put: `${CODE}adverts["city"].value_counts()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.n > 15) },
+  ], fin: 'After three lines, you know: `price` and `km` are text, many kilometres are missing, and the cities are a mess. You haven’t changed anything yet, and that’s exactly right.' }),
+  words: ['eda', 'describe', 'distribution', 'value counts', 'domain expert'], film: 36,
+  blocks: [['Five looks that always help', 'Real pandas answers, about our raw adverts.', live(LOOK2, { pre: 'import pandas as pd\nadverts = pd.read_csv("adverts.csv")', from: ['adverts.csv'], label: 'Five looks' })], ['Look, don’t repair', 'It’s tempting to throw out a strange value at once. Better: write a list. What’s strange, how often, and where does it come from? Then ask somebody who knows the data. “0 km? Oh, that’s what the old form wrote when people left the field empty.” Only then do you know the right repair.']],
+  game: [1, game()],
+  quick: [
+    { q: 'The average price is 4,200 €, the median is 520 €. What do you suspect?', a: 0, pic: pic('Many small bars and one huge one', [18, 26, 34, 28, 20].map((v, i) => `<rect x="${40 + i * 30}" y="${150 - v}" width="22" height="${v}" fill="#2fd873"/>`).join('') + '<rect x="262" y="26" width="22" height="124" fill="#ffb13d"/>'), o: ['A few extremely high values', 'Half of the prices are missing', 'The prices are perfectly normal'], why: 'Single huge values pull the average up. The median hardly moves.' },
+    { q: 'Which look shows different spellings of the same city?', a: 1, pic: pic('A list of cities with numbers', mini(70, 36, [110, 60], [['Porto', '31'], ['porto', '12'], ['Oporto', '7'], ['Turin', '40']], { high: 28 })), o: ['`describe()` on the numbers', '`value_counts()` on the city', '`head()`'], why: 'It lists every spelling with its number.' },
+    { q: 'You find 31 bikes with exactly 0 km. What next?', a: 2, pic: pic('A big zero', label(160, 112, '0 km × 31', 40, '#ffc870')), o: ['Delete them', 'Replace 0 with the average', 'Find out what 0 means here'], why: 'They could be new bikes, or empty fields. Only somebody who knows the source can tell you.' },
+  ],
+  real: 'pandas is real. The tables in the game are made up, new ones each time, and the problems are ones that happen all the time in real data.',
+}); void INKS;

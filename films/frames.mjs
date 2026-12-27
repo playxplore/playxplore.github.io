@@ -4,13 +4,13 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const BIN = process.env.CHROMIUM || `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1140/chrome-mac/Chromium.app/Contents/MacOS/Chromium`, opened = [];
+const WIN = process.platform === 'win32', BIN = process.env.CHROMIUM || (WIN ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1140/chrome-mac/Chromium.app/Contents/MacOS/Chromium`), opened = [];
 export const SITE = process.env.SITE || 'http://localhost:8771';
 // every worker has a browser of its own: tabs in one browser wait for each other. The old headless mode of Chromium 130, together with the graphics chip,
 // is about six times faster than the new one, and the pictures are the same
-const CHIP = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--disable-gpu'];
+const CHIP = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : WIN ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--disable-gpu'];
 async function browse() {
-  const dir = mkdtempSync(join(tmpdir(), 'film-')), browser = spawn(BIN, ['--headless=old', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', ...CHIP, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const dir = mkdtempSync(join(tmpdir(), 'film-')), browser = spawn(BIN, [WIN ? '--headless=new' : '--headless=old', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', ...CHIP, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   opened.push([browser, dir]);
   return new Promise((ok, no) => { let s = ''; setTimeout(() => no(new Error(`no browser: ${s}`)), 20000).unref(); browser.stderr.on('data', (d) => { s += d; const m = s.match(/ws:\/\/[^:]+:(\d+)/); if (m) ok(m[1]); }); });
 }
@@ -22,7 +22,8 @@ export async function open(path) {
   const send = (method, params = {}) => new Promise((ok) => { wait.set(++id, ok); c.send(JSON.stringify({ id, method, params })); });
   const ask = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text); return r.result.result.value; };
   await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false }); await send('Page.navigate', { url: `${SITE}/${path}` });
-  for (let i = 0; !(await ask('!!window.films').catch(() => false)); i++) { if (i > 400) throw new Error("the film page did not start"); await new Promise((ok) => setTimeout(ok, 100)); }
+  // a small local server can drop a file when many browsers ask at once: then the page is loaded again
+  for (let i = 0; !(await ask('!!window.films').catch(() => false)); i++) { if (i > 400) throw new Error('the film page did not start'); if (i % 90 === 89) await send('Page.reload'); await new Promise((ok) => setTimeout(ok, 100)); }
   return { ask, shoot: async (film, at) => { await ask(`frame('${film}', ${at})`); return Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 95 })).result.data, 'base64'); } };
 }
 export const ffmpeg = (args) => { const p = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] }); return [p, new Promise((ok, no) => p.on('close', (n) => (n ? no(new Error(`ffmpeg ${n}`)) : ok())))]; };

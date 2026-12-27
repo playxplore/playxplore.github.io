@@ -1,0 +1,58 @@
+// Level 3: where data comes from, and what each source costs, covers and allows
+import '../words.js';
+import { lesson, desk, choices, facts, trio, paint, write, dice, mixup, INKS, h, btn, play, pic, label, mini, arrow } from '../kit.js';
+
+const TOWNS = ['Lisbon', 'Turin', 'Ghent', 'Delft'], COLS = ['type', 'year', 'km', 'price', 'photo'];
+const KINDS = [['Own website', 'the adverts of your own users'], ['Open data', 'published by a city'], ['API of a partner', 'fetched every night'], ['Bought data', 'from a data dealer'], ['Survey', 'you ask 500 people'], ['Web scraping', 'read from another website'], ['Server logs', 'what the server writes down'], ['Student project', 'found on the internet']];
+const BLOCKED = ['only for private use', 'the terms forbid it', 'no licence at all'];
+// makes sources with at least one way to cover the wall. level 1: money, 2: also days, 3: also rights
+function puzzle(level) {
+  for (let n = 0; n < 4000; n++) {
+    const r = dice(), all = []; TOWNS.forEach((t, i) => COLS.forEach((c, j) => all.push(`${i}${j}`))); const list = mixup(KINDS, r).slice(0, 7).map(([name, more], k) => { const cells = new Set(), rows = 1 + Math.floor(r(3.4)), from = Math.floor(r(4)), wide = 2 + Math.floor(r(4)), left = Math.floor(r(6 - wide)); for (let i = 0; i < rows; i++) for (let j = 0; j < wide; j++) cells.add(`${(from + i) % 4}${left + j}`); return { id: k, name, more, cells, cost: Math.round(cells.size * r(75, 22) / 10) * 10, days: 1 + Math.floor(r(9)), no: level > 2 && k < 2 ? BLOCKED[Math.floor(r(3))] : '' }; });
+    if (level > 2) list.slice(0, 2).forEach((s) => { s.cost = Math.round(s.cost * 0.4 / 10) * 10; }); let best = null, count = 0; const budget = 900, time = 9;
+    for (let m = 1; m < 128; m++) { const on = list.filter((_, i) => m >> i & 1), cost = on.reduce((a, s) => a + s.cost, 0), days = on.reduce((a, s) => a + s.days, 0), got = new Set(on.flatMap((s) => [...s.cells])); if (got.size < all.length || on.some((s) => s.no) || cost > budget || (level > 1 && days > 20)) continue; count++; if (!best || cost < best.cost) best = { on: on.map((s) => s.id), cost, days }; }
+    void time; if (best && count <= 3 && best.on.length >= 3) return { list, best, budget: Math.min(budget, best.cost + 60), time: level > 1 ? best.days + 2 : 0 };
+  }
+  return null;
+}
+const part = (level, say, good) => (f, n, won) => {
+  const p = puzzle(level); f.part(n, `${say} You have ${p.budget} €${p.time ? ` and ${p.time} working days` : ''}.`); const on = new Set(); let glow = 0;
+  const wall = paint((g, W, H, t) => { const x0 = W < 560 ? 70 : 96, cw = (W - x0) / 5, ch = 44; COLS.forEach((c, j) => write(g, x0 + (j + 0.5) * cw, 16, c, { size: W < 560 ? 14 : 16, a: 'center' })); TOWNS.forEach((c, i) => { write(g, 0, 34 + (i + 0.5) * ch, c, { size: W < 560 ? 14 : 16 }); COLS.forEach((_, j) => { const by = p.list.filter((s) => on.has(s.id) && s.cells.has(`${i}${j}`)), x = x0 + j * cw + 3, y = 34 + i * ch + 3; g.fillStyle = by.length ? '#0d5230' : '#160d00'; g.fillRect(x, y, cw - 6, ch - 6); if (by.length) for (let k = 0; k < Math.floor((cw - 14) / 11); k++) write(g, x + 8 + k * 11, y + ch / 2 - 3, String((i * 7 + j * 3 + k * 5 + Math.floor(t * 2 + k * 0.7)) % 10), { size: 14, f: by.length > 1 ? '#8fd8ae' : INKS.bright }); else { g.strokeStyle = INKS.gap; g.setLineDash([4, 4]); g.strokeRect(x + 0.5, y + 0.5, cw - 7, ch - 7); g.setLineDash([]); } }); }); void H; return on.size > 0; }, { height: 214, label: 'Four cities and five columns. Dark fields have no data yet' });
+  const sum = h('div', {}), draw = () => { const l = p.list.filter((s) => on.has(s.id)), cost = l.reduce((a, s) => a + s.cost, 0), days = l.reduce((a, s) => a + s.days, 0), got = new Set(l.flatMap((s) => [...s.cells])).size; sum.replaceChildren(facts([`${got} of 20`, 'fields covered', got === 20 ? 'yes' : ''], [`${cost} €`, `of ${p.budget} €`, cost > p.budget ? 'no' : ''], p.time && [`${days}`, `of ${p.time} days`, days > p.time ? 'no' : ''])); wall.say(`${got} of 20 fields have data`); wall.again(); return { l, cost, days, got }; };
+  const cards = p.list.map((s) => { const b = h('button', { type: 'button', class: 'rn-card', 'aria-pressed': 'false', onclick: () => { play('tap'); on.has(s.id) ? on.delete(s.id) : on.add(s.id); b.setAttribute('aria-pressed', String(on.has(s.id))); draw(); } }, h('b', { text: s.name }), h('span', { text: s.more }), h('small', { text: `${s.cost} €${p.time ? `, ${s.days} ${s.days > 1 ? 'days' : 'day'}` : ''}${level > 2 ? `, licence: ${s.no || 'free to use'}` : ''}` })); return b; }), go = btn('Use these sources', () => send(), 'go'); void glow;
+  f.show(wall.el, sum, h('div', { class: 'rn-cardgrid no-voice' }, cards), h('div', { class: 'row' }, go)); draw(); f.solve(() => { p.list.forEach((s, i) => { if (on.has(s.id) !== p.best.on.includes(s.id)) cards[i].click(); }); send(); });
+  function send() { const s = draw(), bad = s.l.filter((x) => x.no); if (s.got < 20) return f.lose(`${20 - s.got} ${s.got === 19 ? 'field is' : 'fields are'} still dark. For these bikes, you’d know nothing.`); if (bad.length) return f.lose(`“${bad[0].name}” is cheap, but ${bad[0].no}. You’d have to throw everything away later, or worse.`); if (s.cost > p.budget) return f.lose(`${s.cost} € is more than you have. Do two of your sources cover the same fields?`); if (p.time && s.days > p.time) return f.lose(`That takes ${s.days} days. Look for sources that cover a lot in a short time.`); won(good); }
+};
+const game = () => trio({ id: 'datasources-cover', title: 'Cover the wall', how: 'You need five columns for bikes in four cities. Each source covers a part of the wall, and has its price. Choose sources until no field is dark.', parts: [
+  part(1, 'Watch the money.', 'Two sources that cover the same fields cost twice, but bring little. Look at what’s still **missing**, not at what’s cheap.'),
+  part(2, 'Now there’s a deadline, too.', 'A source also costs time: reading its documentation, writing code, waiting for an answer. That’s often more expensive than the data itself.'),
+  part(3, 'And now look at the licences.', 'Whether you may use a source comes **first**. A free data set that you may not use is worth nothing.'),
+], end: ['Fit, quality, freshness, price, rights', 'No source covers everything. Compare what each one covers, how good and how fresh it is, what it costs, and whether you may use it. Test a small piece before you decide.'] });
+const S = (good, bad, ask) => (p) => { p.append(h('div', { class: 'rn-two' }, h('div', {}, h('b', { text: 'Good' }), h('p', { text: good })), h('div', {}, h('b', { text: 'Be careful' }), h('p', { text: bad })))); return `**Ask first:** ${ask}`; };
+const KIND = [
+  ['Your own data', S('It fits your question best, it’s fresh, and it costs nothing extra.', 'It only shows people who are already with you. And it was saved for another purpose.', 'who isn’t in this data?')],
+  ['Open data', S('Free, documented, and often from offices that measure carefully: weather, maps, population.', 'Often a year old, or only totals for each region.', 'what does the licence say, and do I have to name the source?')],
+  ['APIs', S('Structured, up to date, and officially allowed. You get exactly the fields you ask for.', 'There are rate limits, prices, and terms. The provider can change or close it.', 'may I store the answers, and for how long?')],
+  ['Web scraping', S('Reaches what has no API and no export.', 'Breaks when a page changes, and isn’t allowed everywhere.', 'is there an official way? What do the terms and `robots.txt` say?')],
+  ['Logs and sensors', S('Written automatically, complete, and with exact times.', 'Huge, technical, and full of machines and bots.', 'what does one line mean, and who made it: a person or a program?')],
+  ['Surveys', S('The only way to learn what people think or plan.', 'People who answer are different from people who don’t. And they don’t always say what they do.', 'who won’t answer?')],
+  ['Bought data', S('Quick, large, and already cleaned.', 'You can’t see how it was made. And your competitors can buy it, too.', 'can I test a sample? Did the people in it agree?')],
+];
+const CODE = 'import pandas as pd\n\nadverts = pd.read_csv("adverts.csv")\n';
+export const build = (root) => lesson(root, {
+  id: 'datasources', title: 'Data sources', lede: 'Our adverts come from three places. Are they equally good?',
+  desk: desk({ code: `${CODE}adverts.groupby("source").size()`, from: ['adverts.csv'], keep: 5, quests: [
+    { say: 'Press **Run**. How many adverts does each source bring?', ok: (r) => r.shown.some((t) => t.k === 'table' && t.index.includes('shop')) },
+    { say: 'Compare the **quality**: in which source are the kilometres missing most often?', put: `${CODE}adverts["km"].isna().groupby(adverts["source"]).mean()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.index.includes('shop') && t.rows.every((x) => +x[0] < 1)) },
+    { say: 'And how **fresh** are they? Count the adverts of each source by the last four signs of the date.', put: `${CODE}adverts.groupby("source")["posted"].apply(lambda d: list(d.head(3)))`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.rows.some((x) => /\d/.test(x[0] || ''))) },
+  ], fin: 'Three sources, three ways to write a date. Before you mix sources, compare them: number, gaps, age, format. And keep a column that says where each row comes from.' }),
+  words: ['first-party data', 'open data', 'api', 'licence', 'coverage', 'freshness'], film: 38,
+  blocks: [['Seven places to look', 'Most projects mix two or three of them. Choose one, and see what it’s good for.', choices(KIND, { label: 'Kinds of sources' })], ['A small test before the big decision', 'Take 100 rows from a new source. Compare them with something you know: are the prices plausible, how many gaps are there, does the date fit? An hour of testing saves weeks. For bought data, ask for a sample before you sign.']],
+  game: [1, game()],
+  quick: [
+    { q: 'Which source shows only people who already use your product?', a: 0, pic: pic('People inside a circle, others outside', '<circle cx="120" cy="90" r="58" fill="#0d5230"/>' + [[95, 75], [135, 70], [115, 112], [150, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#4dff97"/>`).join('') + [[222, 50], [262, 90], [226, 134]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#ffb13d" stroke-width="3"/>`).join('')), o: ['Your own data', 'Open data', 'A survey in the street'], why: 'People who never came, or who left, aren’t in it.' },
+    { q: 'You find the perfect data set on the internet, but it has no licence. What does that mean?', a: 2, pic: pic('A file with a question mark', mini(90, 40, [140], [['bikes.csv'], ['licence: ?']], { size: 18, high: 44 })), o: ['Everybody may use it', 'You may use it for a company, but not privately', 'You have no permission until you ask'], why: 'Without a licence, all rights stay with the author. Ask, or look for another source.' },
+    { q: 'What do you do before you buy a big data set?', a: 1, pic: pic('A small piece of a big table', mini(40, 40, [60, 60, 60], [['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']]) + '<rect x="37" y="37" width="121" height="50" fill="none" stroke="#ffb13d" stroke-width="4"/>' + arrow(236, 62, 30)), o: ['Buy it quickly, before the price rises', 'Test a sample', 'Ask for more columns'], why: 'A sample shows gaps, old values and strange formats before you’ve paid.' },
+  ],
+  real: 'The adverts are made up, and so are the sources, prices and days in the game. The descriptions of the kinds of sources are general. What you may do with a source depends on its licence and on the law in your country.',
+});

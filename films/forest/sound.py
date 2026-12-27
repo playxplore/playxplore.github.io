@@ -75,7 +75,7 @@ plan = json.load(open(sys.argv[1])); n = round(plan["length"] * SR); say, play =
 for path, at in plan["voice"]: a = read(path); i = round(at * SR); say[i:i + len(a)] += a[: n - i]
 # under: how many dB the small sounds stay below the voice, each one measured as the ear hears it (GUIDE.md: about 18)
 def heard(a):
-    f = np.fft.rfftfreq(len(a) + SR, 1 / SR); b = np.fft.irfft(np.fft.rfft(a, len(a) + SR) * f ** 2 / (f ** 2 + 60 ** 2) * (1 + 0.58 * f ** 2 / (f ** 2 + 1700 ** 2)), len(a) + SR); m = int(0.4 * SR); return np.sqrt(np.convolve(b ** 2, np.ones(m) / m).max())
+    f = np.fft.rfftfreq(len(a) + SR, 1 / SR); b = np.fft.irfft(np.fft.rfft(a, len(a) + SR) * f ** 2 / (f ** 2 + 60 ** 2) * (1 + 0.58 * f ** 2 / (f ** 2 + 1700 ** 2)), len(a) + SR); m = int(0.4 * SR); c = np.concatenate(([0.0], np.cumsum(b ** 2))); return np.sqrt((c[m:] - c[:-m]).max() / m)      # the loudest 0.4 seconds
 under = plan.get("under"); level = 10 ** (-under / 20) * np.median([heard(read(p)) for p, _ in plan["voice"]]) if under else 0
 for name, at, v, *more in plan["sounds"]:
     if name not in MADE: raise SystemExit(f"no sound {name}")
@@ -84,5 +84,5 @@ for name, at, v, *more in plan["sounds"]:
     i = max(0, round(at * SR)); play[i:i + len(a)] += a[: max(0, n - i)]
 x = t(1.3); room = band(rng.standard_normal(len(x)), 250, 4200) * np.exp(-x / 0.26); room /= np.sqrt((room ** 2).sum()); m = 1 << int(np.ceil(np.log2(n + len(room)))); wet = np.fft.irfft(np.fft.rfft(play, m) * np.fft.rfft(room, m), m)[:n]
 # the small sounds stay well under the voice, and step back while it speaks
-loud = np.sqrt(np.convolve(say ** 2, np.ones(4800) / 4800, "same")); mix = say + play + 0.35 * wet if under else say / np.abs(say).max() * 0.8 + (play + 0.35 * wet) * 0.34 * (1 - 0.45 * np.clip(loud / 0.05, 0, 1)); mix /= max(1, np.abs(mix).max() / 0.95)
+loud = 0 if under else np.sqrt(np.convolve(say ** 2, np.ones(4800) / 4800, "same")); mix = say + play + 0.35 * wet if under else say / np.abs(say).max() * 0.8 + (play + 0.35 * wet) * 0.34 * (1 - 0.45 * np.clip(loud / 0.05, 0, 1)); mix /= max(1, np.abs(mix).max() / 0.95)
 with wave.open(sys.argv[2], "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())
