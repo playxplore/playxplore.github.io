@@ -17,6 +17,10 @@ export async function ready() {
 export const fade = (o, f) => { if (o <= 0.004) return; const was = g.globalAlpha; g.globalAlpha = was * Math.min(1, o); f(); g.globalAlpha = was; };
 // f is drawn with (x, y) as its middle, k times as big
 export const at = (x, y, k, f) => { if (k <= 0.01) return; g.save(); g.translate(x, y); g.scale(k, k); f(); g.restore(); };
+// only what's inside of the box can be seen
+export const inside = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
+// f is turned by some degrees, and mirrored if side is -1
+export const spin = (deg, side, f) => { g.save(); g.rotate(deg * Math.PI / 180); g.scale(side, 1); f(); g.restore(); };
 export const text = (x, y, s, { size = 30, w = 600, f = INK, a = 'center', font = SANS, o = 1 } = {}) => fade(o, () => { g.font = `${w} ${size}px ${font}`; g.textAlign = a; g.textBaseline = 'alphabetic'; g.fillStyle = f; g.fillText(s, x, y); });
 export const width = (s, size, w = 600, font = SANS) => { const [, q] = (width.pen ||= room(4, 4)); q.font = `${w} ${size}px ${font}`; return q.measureText(s).width; };
 export const box = (x, y, w, h, f, { line = '', thick = 2, deep = 0, dash = null } = {}) => { g.save(); if (deep) { g.shadowColor = '#000c'; g.shadowBlur = deep; g.shadowOffsetY = deep / 3; } g.beginPath(); g.rect(x, y, w, h); if (f) { g.fillStyle = f; g.fill(); } g.restore(); if (line) { g.save(); if (dash) g.setLineDash(dash); g.strokeStyle = line; g.lineWidth = thick; g.stroke(); g.restore(); } };

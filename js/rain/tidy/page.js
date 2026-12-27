@@ -31,7 +31,7 @@ export const build = (root) => lesson(root, {
     { say: '`melt` turns the table: each city and month gets a row of its own.', put: `${WIDE}long = report.melt(id_vars="city", var_name="month", value_name="sold")\nlong`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.cols.includes('month') && t.n === 9) },
     { say: 'And now every question is one short line, with 3 months or with 300.', put: `${WIDE}long = report.melt(id_vars="city", var_name="month", value_name="sold")\nlong.groupby("month")["sold"].sum()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.index.includes('mar')) },
   ], fin: 'Same numbers, another shape. The wide table is good for a slide. The long one is good for working: that’s what people call **tidy data**.' }),
-  words: ['tidy data', 'variable', 'observation', 'wide', 'long', 'melt', 'pivot'], film: 38,
+  words: ['tidy data', 'variable', 'observation', 'wide', 'long', 'melt', 'pivot'], film: 34,
   blocks: [['Four signs of an untidy table', 'You’ll meet all of them in real spreadsheets.', choices(BAD, { label: 'Signs' })], ['The two most important commands', null, notes('long = report.melt(\n    id_vars="city",\n    var_name="month",\n    value_name="sold",\n)\n\nwide = long.pivot(\n    index="city",\n    columns="month",\n    values="sold",\n)', [[2, '`id_vars` stays as it is. All other columns get turned into rows.'], [3, 'The old names of the columns go into this new column …'], [4, '… and the values into this one.'], [7, '`pivot` goes the other way. If two rows want into the same cell, it stops with an error. `pivot_table` takes the average of them instead.']])]],
   game: [1, game()],
   quick: [

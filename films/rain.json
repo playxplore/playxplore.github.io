@@ -1,4 +1,202 @@
 {
+ "datawork": {
+  "n": 1,
+  "title": "From raw data to a data set",
+  "terms": [["Raw data", 0, 0], ["Data set", 0, 0]],
+  "lines": [
+   "Somebody wants to know what a used bike is worth. So you collect adverts.",
+   "What comes in is raw data: from several places, with gaps, mistakes and different spellings.",
+   "Nobody can calculate with that. It needs the same steps each time.",
+   "Collect. Look. Clean. Prepare. Check. And document.",
+   "What comes out is a data set: one table with a clear meaning, that others can rely on.",
+   "Don’t do it by hand. Write the steps as code, so you can repeat them when new data comes."
+  ]
+ },
+ "askfirst": {
+  "n": 2,
+  "title": "Start with the question",
+  "terms": [["One row", 0, 0], ["Target", 0, 0]],
+  "lines": [
+   "Here’s everything a bike shop knows: customers, sales and repairs.",
+   "Which table do you need? That depends on the question.",
+   "What will this bike sell for? Then one row is one bike, and the target is its price.",
+   "Which customer comes back? Then one row is one customer, and the target is yes or no.",
+   "Now look at each column. Do you know it at the moment of the prediction?",
+   "The date of the sale isn’t known before the sale. So it stays out.",
+   "First the question, then the row, then the columns."
+  ]
+ },
+ "datasources": {
+  "n": 3,
+  "title": "Data sources",
+  "terms": [["Data source", 0, 0], ["Open data", 0, 0], ["API", 0, 0], ["Survey", 0, 0]],
+  "lines": [
+   "Where does data come from? Each place is called a data source.",
+   "Your own system knows your customers. Open data is free for everybody. An API delivers fresh data. A survey asks people.",
+   "No source shows the whole world. Your own shop only knows the people who came in.",
+   "So compare them. Does it fit the question? Is it complete, and fresh? What does it cost, and may you use it?",
+   "Then take a small piece first, and look at it.",
+   "A cheap source that doesn’t fit is still too expensive."
+  ]
+ },
+ "sampling": {
+  "n": 4,
+  "title": "Sampling and selection bias",
+  "terms": [["Population", 0, 0], ["Sample", 0, 0], ["Selection bias", 0, 0], ["Random sample", 0, 0]],
+  "lines": [
+   "How do people in this city travel? You can’t ask all of them.",
+   "Everybody together is the population. The ones you ask are the sample.",
+   "Ask only in front of a bike shop, and nearly all of them ride a bike.",
+   "That’s selection bias. More people won’t help, because it’s the wrong place.",
+   "Now choose at random, from the whole city. Even a small random sample gives a good answer.",
+   "So ask first how somebody got into your data. And who can never get in."
+  ]
+ },
+ "pullapi": {
+  "n": 5,
+  "title": "Collecting data from an API",
+  "terms": [["Pagination", 0, 0], ["Rate limit", 0, 0], ["429", 0, 0], ["Upsert", 0, 0]],
+  "lines": [
+   "An API has a thousand adverts, but it hands out only a hundred at a time.",
+   "So your program asks for page one, page two, and so on, until there’s no next page. That’s pagination.",
+   "Don’t ask too fast. There’s a rate limit, and then you get an error: too many requests.",
+   "So wait a moment, and wait longer each time.",
+   "If the connection breaks, begin where you stopped. That’s why you save your position.",
+   "Tomorrow, fetch only what has changed. A known advert gets updated, a new one gets added. That’s an upsert."
+  ]
+ },
+ "scraping": {
+  "n": 6,
+  "title": "Web scraping",
+  "terms": [["HTML", 0, 0], ["CSS selector", 0, 0], ["Web scraping", 0, 0], ["robots.txt", 0, 0]],
+  "lines": [
+   "Some data only stands on a web page, made for people to read.",
+   "Behind the page is HTML: text with marks around it.",
+   "With a CSS selector, your program points at one kind of mark. For example, every price.",
+   "So the page becomes a table. That’s web scraping.",
+   "Before you begin: is there an API? And what do the terms of the website say?",
+   "One day, the page changes. The selector finds nothing, without any error. So count the rows each time."
+  ]
+ },
+ "lawfuldata": {
+  "n": 7,
+  "title": "Privacy, consent and licences",
+  "terms": [["Personal data", 0, 0], ["Legal basis", 0, 0], ["Licence", 0, 0]],
+  "lines": [
+   "You can read it on the internet. Does that mean you may use it? No.",
+   "A name, an address, a phone number: that’s personal data. It belongs to somebody.",
+   "For that, you need a legal basis, for example consent, and a clear purpose.",
+   "Even without names, the postcode, the birthday and the bike together can point to one person.",
+   "For other people’s data, read the licence. It says what you may do with it.",
+   "And take only what you need. What you don’t have can’t leak."
+  ]
+ },
+ "fileformats": {
+  "n": 8,
+  "title": "CSV, JSON and Parquet",
+  "terms": [["CSV", 0, 0], ["JSON", 0, 0], ["Parquet", 0, 0]],
+  "lines": [
+   "The same table can be saved in different ways.",
+   "CSV is simple text, with commas in between. Everybody can open it, but it forgets the types.",
+   "A postcode begins with a zero. After reading it again, the zero is gone, because it became a number.",
+   "JSON can hold lists inside a row. It’s what most APIs send.",
+   "Parquet saves column by column, and remembers each type. If you need only the prices, it reads only the prices.",
+   "So: CSV to share, JSON from an API, Parquet for large tables."
+  ]
+ },
+ "rawlayer": {
+  "n": 9,
+  "title": "Keep the raw data",
+  "terms": [["Raw", 0, 0], ["Cleaned", 0, 0], ["Ready", 0, 0], ["Idempotent", 0, 0]],
+  "lines": [
+   "You clean a table, and save it over the old one. Weeks later, you find a mistake in your cleaning.",
+   "The original is gone, and nobody can get it back.",
+   "So keep three places apart. Raw: exactly as it came. Cleaned: made by your code. And ready: the tables for others.",
+   "Each step reads from one place, and writes to the next.",
+   "Now a mistake is no problem. Repair the code, and run it again.",
+   "If running it twice gives the same result, it’s idempotent. And nobody ever writes into raw."
+  ]
+ },
+ "explore": {
+  "n": 10,
+  "title": "Exploratory data analysis",
+  "terms": [["Exploratory data analysis", 0, 0]],
+  "lines": [
+   "New data has arrived. Don’t repair anything yet. Look first.",
+   "That’s called exploratory data analysis.",
+   "Look at some random rows, not only the first five.",
+   "How many values are missing in each column? What’s the smallest price, and the largest?",
+   "Which words come up most often? Here, one city is written in three ways.",
+   "A price of zero, a year in the future: each strange thing becomes a question.",
+   "Write your questions down, and ask somebody who knows the data."
+  ]
+ },
+ "tidy": {
+  "n": 11,
+  "title": "Tidy data",
+  "terms": [["Tidy data", 0, 0], ["Observation", 0, 0], ["Variable", 0, 0], ["melt", 0, 0]],
+  "lines": [
+   "This table has a column for each year. It’s easy to read, but hard to calculate with.",
+   "In tidy data, one row is one observation, one column is one variable, and one cell is one value.",
+   "The year is a variable. So it needs its own column.",
+   "In pandas, melt does that. The wide table becomes a long one.",
+   "And if two values stand in one cell, split them.",
+   "Now every question works in the same way: filter, group, draw."
+  ]
+ },
+ "merging": {
+  "n": 12,
+  "title": "Combining data sets",
+  "terms": [["concat", 0, 0], ["merge", 0, 0], ["Key", 0, 0], ["Left join", 0, 0]],
+  "lines": [
+   "Two tables with the same columns? Put one below the other. That’s concat.",
+   "Two tables about the same bikes? Put them side by side. That’s a merge, or a join.",
+   "For that, both need a key. Here, it’s the number of the bike.",
+   "If a key is there twice on the right, the bike appears twice, and so does its price.",
+   "And if a key is missing on the right, a left join keeps the bike, with a gap.",
+   "So count the rows before and after. And check that the key is unique."
+  ]
+ },
+ "datatypes": {
+  "n": 13,
+  "title": "Data types and parsing",
+  "terms": [["Data type", 0, 0], ["Parsing", 0, 0]],
+  "lines": [
+   "This looks like a price. For the computer, it’s only text.",
+   "Add two of them, and you get one long text, not a sum.",
+   "Each column needs a data type: text, number, date, or yes and no.",
+   "Turning text into a number is called parsing. But in Germany, this means one thousand two hundred. In England, it’s one point two.",
+   "So don’t let the computer guess. Say how each source writes its numbers.",
+   "What can’t be read becomes a gap. Count the gaps, and look at them."
+  ]
+ },
+ "sameword": {
+  "n": 14,
+  "title": "Inconsistent values",
+  "terms": [["Inconsistent values", 0, 0], ["Mapping table", 0, 0], ["Fuzzy matching", 0, 0]],
+  "lines": [
+   "How many of these bikes are in Porto? The program finds two. But there are six.",
+   "A small letter, a space at the end, another name for the city. For a program, these are all different.",
+   "They’re called inconsistent values.",
+   "Simple rules first: cut the spaces, and use small letters.",
+   "Then a mapping table. It says which word stands for which city.",
+   "For typing mistakes, fuzzy matching finds words that look alike. But a person decides.",
+   "And a new spelling gets reported, not guessed."
+  ]
+ },
+ "twins": {
+  "n": 15,
+  "title": "Duplicates and record linkage",
+  "terms": [["Duplicate", 0, 0], ["Similarity", 0, 0], ["Threshold", 0, 0], ["Record linkage", 0, 0]],
+  "lines": [
+   "One bike, two adverts, on two websites. In your table, it counts twice.",
+   "If both rows are exactly the same, one command removes the duplicate.",
+   "But here, the fields are a little different. So compare several of them: the brand, the city, the year, the price.",
+   "Each comparison gives points, and together they make a similarity.",
+   "Above the threshold, it’s the same bike. Far below, it’s not. In the middle, a person looks.",
+   "Finding rows that belong together is called record linkage."
+  ]
+ },
  "missing": {
   "n": 16,
   "title": "Missing values",
@@ -11,6 +209,227 @@
    "Then you decide. Leave the gap, drop the row, or fill it.",
    "The usual mistake: every gap gets the average. It looks tidy, but the numbers are invented.",
    "So find the reason first. And mark what you’ve filled in."
+  ]
+ },
+ "outliers": {
+  "n": 17,
+  "title": "Outliers",
+  "terms": [["Outlier", 0, 0], ["Median", 0, 0]],
+  "lines": [
+   "Most bikes here cost a few hundred euros. One costs nine thousand.",
+   "That’s an outlier: a value far away from the others.",
+   "It pulls the average up. The median, the value in the middle, hardly moves.",
+   "Is it a mistake? Look at the row. A new racing bike can really cost that much.",
+   "And this one costs one euro. The seller only wanted to be at the top of the list.",
+   "So repair or remove mistakes, and keep what’s true. An outlier is a question, not an error."
+  ]
+ },
+ "datavalid": {
+  "n": 18,
+  "title": "Data validation",
+  "terms": [["Validation", 0, 0], ["Quarantine", 0, 0]],
+  "lines": [
+   "Every night, new data arrives. Last night, the prices came in cents, and nobody said a word.",
+   "Validation checks each delivery before anybody uses it.",
+   "Are all columns there? Is every number unique? Are the prices in a normal range? Is the data from today?",
+   "If a single row is wrong, it goes into quarantine, and the others go on.",
+   "If everything is wrong, stop the delivery, and call somebody.",
+   "Better no new numbers for a day than wrong ones that nobody notices."
+  ]
+ },
+ "encodecats": {
+  "n": 19,
+  "title": "Encoding categories",
+  "terms": [["Encoding", 0, 0], ["Ordinal encoding", 0, 0], ["One-hot encoding", 0, 0]],
+  "lines": [
+   "A model can only calculate with numbers. What does it do with the word red?",
+   "Turning words into numbers is called encoding.",
+   "Small, medium and large have an order. So they become one, two and three. That’s ordinal encoding.",
+   "Colours have no order. If blue is one and red is two, the model believes that red is more than blue.",
+   "So each colour gets its own column, with a one or a zero. That’s one-hot encoding.",
+   "With thousands of values, that’s too many columns. Then put the rare ones together."
+  ]
+ },
+ "rescale": {
+  "n": 20,
+  "title": "Scaling and transforming",
+  "terms": [["Scaling", 0, 0], ["Standardise", 0, 0], ["Standard deviation", 0, 0]],
+  "lines": [
+   "Which of these two bikes is more like yours? One is much older. The other has a few more kilometres.",
+   "A model measures the distance. But kilometres are big numbers, and years are small ones. So only the kilometres count.",
+   "Scaling brings both to the same range.",
+   "To standardise, subtract the average, and divide by the standard deviation.",
+   "Now the years count, too, and another bike is the nearest.",
+   "Learn the average only from the training data. The test data has to stay unseen."
+  ]
+ },
+ "newfeatures": {
+  "n": 21,
+  "title": "Feature engineering",
+  "terms": [["Feature engineering", 0, 0], ["Ratio", 0, 0], ["Unseen data", 0, 0]],
+  "lines": [
+   "This table has two years: built, and sold. The model needs something else.",
+   "It needs the age of the bike. Sold minus built, and a new column is there.",
+   "That’s called feature engineering.",
+   "A ratio helps, too. The kilometres for each year show if a bike was used a lot.",
+   "And from a date, you can take the month. Perhaps bikes cost more in spring.",
+   "But only use what’s known before the sale. And keep a feature only if it helps on unseen data."
+  ]
+ },
+ "imbalance": {
+  "n": 22,
+  "title": "Imbalanced classes",
+  "terms": [["Imbalanced classes", 0, 0], ["Accuracy", 0, 0], ["Recall", 0, 0], ["Precision", 0, 0]],
+  "lines": [
+   "Of a hundred adverts, one is for a stolen bike. These classes are imbalanced.",
+   "Here’s a program that always says: not stolen. It’s right in ninety-nine percent of all cases.",
+   "But it doesn’t find the stolen bike. So accuracy tells you nothing here.",
+   "Better questions: how many of the stolen bikes did you find? That’s recall.",
+   "And when you raise the alarm, how often is it true? That’s precision.",
+   "In the training data, you can give the rare cases more weight. The test data stays as it is in real life."
+  ]
+ },
+ "leakage": {
+  "n": 23,
+  "title": "Splits and data leakage",
+  "terms": [["Data leakage", 0, 0], ["Split", 0, 0], ["Training data", 0, 0], ["Test data", 0, 0]],
+  "lines": [
+   "A model predicts prices, and the test looks perfect. That’s suspicious.",
+   "There was a column with the seller’s fee. It’s five percent of the final price.",
+   "But the fee is only known after the sale. In real life, the model won’t have it. That’s data leakage.",
+   "It also happens quietly. You calculate the average from all rows, and the test rows are in it.",
+   "So split first: training on one side, test on the other.",
+   "Learn everything only from the training part. The test is like an exam: nobody sees it before."
+  ]
+ },
+ "labelling": {
+  "n": 24,
+  "title": "Labels and guidelines",
+  "terms": [["Label", 0, 0], ["Guideline", 0, 0], ["Cohen’s kappa", 0, 0]],
+  "lines": [
+   "Is this bike in good condition? A model can only learn it if somebody writes down the answer.",
+   "That’s called labelling, and each answer is a label.",
+   "But two people look at the same scratch. One says good, the other says bad.",
+   "So write a guideline, with examples for the difficult cases.",
+   "Then let both label the same bikes, and measure how often they agree. Cohen’s kappa takes out what would be chance.",
+   "If people don’t agree, the model can’t learn it either."
+  ]
+ },
+ "cleantext": {
+  "n": 25,
+  "title": "Preparing text for a language model",
+  "terms": [["Extraction", 0, 0], ["Filter", 0, 0], ["Sample", 0, 0]],
+  "lines": [
+   "A web page has one good text, and a lot around it: menus, adverts, buttons.",
+   "First, take out the real text. That’s extraction.",
+   "Then filter. Too short? Only signs? The same sentence again and again? Out.",
+   "Remove copies, private data, and questions from tests.",
+   "What’s left is often only a small part of what came in.",
+   "And always read a sample of what you’ve thrown away. Perhaps the filter has removed poems, because their lines are so short."
+  ]
+ },
+ "nearsame": {
+  "n": 26,
+  "title": "Near duplicates with MinHash",
+  "terms": [["Near duplicates", 0, 0], ["Shingles", 0, 0], ["Jaccard similarity", 0, 0], ["MinHash", 0, 0]],
+  "lines": [
+   "Two adverts, nearly the same text. Only one word is different.",
+   "To find near duplicates, cut each text into small pieces of three words. They’re called shingles.",
+   "How many pieces do both texts share? That’s the Jaccard similarity.",
+   "But a million texts make five hundred billion pairs. Nobody can compare them all.",
+   "So MinHash gives each text a short fingerprint. Similar texts get similar fingerprints.",
+   "Then you only compare texts whose fingerprints partly match. That’s fast, and it finds nearly all copies."
+  ]
+ },
+ "redact": {
+  "n": 27,
+  "title": "Finding and removing personal data",
+  "terms": [["Redaction", 0, 0], ["Pattern", 0, 0], ["Named entities", 0, 0], ["Placeholder", 0, 0]],
+  "lines": [
+   "An advert says: call Maria, and then her number. That doesn’t belong in a data set.",
+   "Taking out personal data is called redaction.",
+   "A phone number or an email has a fixed form. A pattern finds it.",
+   "A name has no fixed form. Rose can be a person, or a flower. For that, you need a model that finds named entities.",
+   "Put a placeholder there, so that the sentence still makes sense.",
+   "Then check a sample by hand. What slipped through? One number is already too many."
+  ]
+ },
+ "pictures": {
+  "n": 28,
+  "title": "Pictures and data augmentation",
+  "terms": [["Data augmentation", 0, 0]],
+  "lines": [
+   "Photos come in every size, and some of them lie on their side.",
+   "So first: the same size, the right way up, and no copies.",
+   "There are never enough pictures. So make more from the ones you have: turn them a little, cut them, make them darker.",
+   "That’s called data augmentation.",
+   "But only do what really happens. A mirrored bike is still a bike. A mirrored seven isn’t a seven.",
+   "And only change the training pictures. The test shows real photos."
+  ]
+ },
+ "synthetic": {
+  "n": 29,
+  "title": "Synthetic data",
+  "terms": [["Synthetic data", 0, 0], ["Connections", 0, 0]],
+  "lines": [
+   "You need data, but the real data is private, or there’s too little of it.",
+   "So a program makes some up. That’s synthetic data.",
+   "If it rolls each column on its own, you get an old bike with no kilometres and a high price. Each value is possible, but the row is nonsense.",
+   "So the connections between the columns have to stay: older, more kilometres, cheaper.",
+   "Mark each row that’s made up.",
+   "And always test on real data. A made-up world only knows what its maker knew."
+  ]
+ },
+ "datapipe": {
+  "n": 30,
+  "title": "Data pipelines",
+  "terms": [["Data pipeline", 0, 0], ["Retry", 0, 0], ["Idempotent", 0, 0], ["Backfill", 0, 0]],
+  "lines": [
+   "Every morning, new adverts come in. Nobody wants to clean them by hand each day.",
+   "A data pipeline does it by itself: fetch, clean, join, check.",
+   "Each step begins when the one before is finished.",
+   "If the connection breaks for a moment, it tries again. That’s a retry.",
+   "And if it runs twice? It replaces the whole day, so nothing is there twice. It’s idempotent.",
+   "That’s why you can also run old days again, after you’ve repaired the code. That’s a backfill."
+  ]
+ },
+ "dataversion": {
+  "n": 31,
+  "title": "Versions and lineage",
+  "terms": [["Data versioning", 0, 0], ["Random seed", 0, 0], ["Lineage", 0, 0]],
+  "lines": [
+   "Last week, the average price was four hundred and ten euros. Today, it’s three hundred and eighty. Why?",
+   "Was it the data? The code? Or a setting? Without versions, nobody knows.",
+   "So for each result, write down which data, which code and which settings made it. Also the random seed.",
+   "That’s called data versioning. Now you can make the old result again.",
+   "Lineage shows the way back: from the number to the table, to the step, to the source.",
+   "Large files don’t go into Git. There, you only keep their fingerprint."
+  ]
+ },
+ "driftwatch": {
+  "n": 32,
+  "title": "Data drift",
+  "terms": [["Data drift", 0, 0], ["Concept drift", 0, 0]],
+  "lines": [
+   "The model was good in spring. Nothing in it has changed. But it gets worse and worse.",
+   "The world has changed. Now there are many more electric bikes.",
+   "If new data looks different, that’s data drift.",
+   "If the same bike suddenly costs less, that’s concept drift: the connection itself has changed.",
+   "The model doesn’t notice. It sounds as sure as before.",
+   "So compare new data with the training data, every week. First find the reason, then train again."
+  ]
+ },
+ "datacard": {
+  "n": 33,
+  "title": "Data cards",
+  "terms": [["Data card", 0, 0]],
+  "lines": [
+   "Somebody finds your table, two years from now. You’re not there to ask.",
+   "One bike has ninety-nine thousand nine hundred and ninety-nine kilometres. Is that a record? No, it means: not known.",
+   "What nobody can see in the table belongs in a data card.",
+   "Where does it come from? What is one row? What does each column mean, and in which unit?",
+   "What’s missing? Who may use it? And what is it not made for?",
+   "Write it while you work. Later, you won’t remember."
   ]
  }
 }

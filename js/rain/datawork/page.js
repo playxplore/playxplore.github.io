@@ -37,7 +37,7 @@ export const build = (root) => lesson(root, {
     { say: 'Now calculate the average price: `adverts["price"].mean()`.', put: `${READ}adverts["price"].mean()`, bad: true, ok: (r) => r.error?.type === 'TypeError' || /mean/.test(r.error?.says || '') },
     { say: 'It fails, because the prices are **text**. And the cities? Count them with `adverts["city"].value_counts()`.', put: `${READ}adverts["city"].value_counts()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.n > 15) },
   ], fin: 'There are 8 real cities, but 23 different spellings. That’s what raw data looks like, nearly everywhere. This course makes a clean table out of it.' }),
-  words: ['raw data', 'data set', 'pandas', 'pipeline', 'clean', 'feature'], film: 40,
+  words: ['raw data', 'data set', 'pandas', 'pipeline', 'clean', 'feature'], film: 36,
   blocks: [
     ['Six steps, and often one step back', 'Most data projects go through the same steps. Choose one, and see what happens to the same three adverts.', choices(STEPS, { label: 'The steps' })],
     ['A program, not a mouse', 'You could repair all this by hand in a spreadsheet. But tomorrow, new adverts arrive. So every step is a small function.', notes('def clean(adverts):\n    t = read_prices(adverts)\n    t = read_km(t)\n    t = one_spelling(t)\n    t = drop_strange_prices(t)\n    t = drop_doubles(t)\n    return fill_km(t)\n\nbikes = clean(pd.read_csv("adverts.csv"))', [[1, 'One function for the whole way. It takes the raw table, and gives back a clean one.'], [2, 'Every step gets the table from the step before. The raw table itself never changes.'], [7, 'The gaps come last. They need the right numbers and types from the steps above.'], [9, 'Tomorrow, you run the same line with the new file.']])],

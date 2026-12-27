@@ -40,7 +40,7 @@ export const build = (root) => lesson(root, {
     { say: 'How many people share the same mix of birth year, place and job? A 1 means: this person stands alone.', put: `${CODE}buyers.groupby(["born", "place", "job"]).size()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.rows.some((x) => x[0] === '1')) },
     { say: 'Make it coarser: ten years instead of one, and no job.', put: `${CODE}buyers["decade"] = buyers["born"] // 10 * 10\nbuyers.groupby(["decade", "place"]).size()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.name.includes('decade')) },
   ], fin: 'The baker still stands alone. In small groups, coarser columns aren’t enough: this row has to go. Data without names is **pseudonymous** at best. It’s only **anonymous** if nobody can find the person any more, not even with other data.' }),
-  words: ['personal data', 'gdpr', 'consent', 'data minimisation', 'k-anonymity', 'pseudonymous', 'licence'], film: 40,
+  words: ['personal data', 'gdpr', 'consent', 'data minimisation', 'k-anonymity', 'pseudonymous', 'licence'], film: 35,
   blocks: [
     ['Why may I use it?', 'In the European Union, the **GDPR** asks for a legal basis for personal data. There are six, and these four are the most common ones in companies. Other countries have similar rules.', choices(BASE, { label: 'Legal bases' })],
     ['Public isn’t the same as free', 'A profile that everybody can see is still personal data. And a text on a website still belongs to its author. So there are two questions, and each one can stop you: **Is it about a person?** Then you need a legal basis, a purpose, and a date when you delete it. **Does it belong to somebody?** Then you need a licence. If you’re not sure, ask somebody who knows the law, before you collect.'],

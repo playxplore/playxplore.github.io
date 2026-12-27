@@ -72,10 +72,10 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'Train the right machine for every room of the treetop lab.', key: 'learn-boss', won: 'viva-boss' },
   },
   {
-    id: 'data', clear: true, css: 'css/rain.css', rain: true, hidden: true,      // rain: its course page is js/rain/street.js. hidden: it's still being built
+    id: 'data', clear: true, css: 'css/rain.css', rain: true, hidden: 'here',      // rain: its course page is js/rain/street.js. hidden: until Raunak says yes ('here': your own computer shows it)
     name: 'Data collection & preparation',
     line: 'Turn a messy pile into a clean table.',
-    time: 440,
+    time: 390,
     question: 'Where does good data come from?',
     intro: 'Find the right data, collect it, and turn a messy pile into a clean table that a model can learn from. You work with real pandas, right on the page.',
     folder: 'rain',

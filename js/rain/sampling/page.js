@@ -38,7 +38,7 @@ export const build = (root) => lesson(root, {
     { say: 'Now a **random sample**: only 40 bikes. Run it a few times. It jumps a little around the truth.', put: `${CODE}bikes.sample(40)["price_eur"].mean()`, ok: (r, c) => /sample\(/.test(c) && r.shown.length },
     { say: 'And a sample that’s easy to get: the bikes with a number for the kilometres.', put: `${CODE}bikes[bikes["km"].notna()]["price_eur"].mean()`, ok: (r, c) => /notna/.test(c) && r.shown.length },
   ], fin: 'That one has 161 bikes, four times as many, and it’s nearly always further off. Most city bikes are missing in it, and they’re cheap. This is **selection bias**: more data doesn’t repair it.' }),
-  words: ['population', 'sample', 'random sample', 'selection bias', 'stratified', 'weight'], film: 40,
+  words: ['population', 'sample', 'random sample', 'selection bias', 'stratified', 'weight'], film: 34,
   blocks: [['Four ways to get it wrong', 'They have names, and interviewers like to hear them.', choices(WHO, { label: 'Kinds of bias' })], ['What can you do about it?', 'First describe who’s **missing**. Then you can collect there, or give each group the **weight** it has in reality. If students are 20% of the city, but 60% of your answers, each student counts only a third. That only works for groups you’ve asked at all. And say in your result whom the data speaks for.']],
   game: [1, game()],
   quick: [

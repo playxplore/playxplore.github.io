@@ -45,7 +45,7 @@ export const build = (root) => lesson(root, {
     { say: 'Now look at five **random** rows, not only at the first ones.', put: `${CODE}adverts.sample(5)`, ok: (r) => r.shown.some((t) => t.k === 'table' && !t.one && t.n === 5) },
     { say: 'And count what’s in a column of words. How many different cities do you see?', put: `${CODE}adverts["city"].value_counts()`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.n > 15) },
   ], fin: 'After three lines, you know: `price` and `km` are text, many kilometres are missing, and the cities are a mess. You haven’t changed anything yet, and that’s exactly right.' }),
-  words: ['eda', 'describe', 'distribution', 'value counts', 'domain expert'], film: 38,
+  words: ['eda', 'describe', 'distribution', 'value counts', 'domain expert'], film: 36,
   blocks: [['Five looks that always help', 'Real pandas answers, about our raw adverts.', live(LOOK2, { pre: 'import pandas as pd\nadverts = pd.read_csv("adverts.csv")', from: ['adverts.csv'], label: 'Five looks' })], ['Look, don’t repair', 'It’s tempting to throw out a strange value at once. Better: write a list. What’s strange, how often, and where does it come from? Then ask somebody who knows the data. “0 km? Oh, that’s what the old form wrote when people left the field empty.” Only then do you know the right repair.']],
   game: [1, game()],
   quick: [

@@ -1,4 +1,7 @@
 // The films of "Data collection and preparation": what happens when. T.L(i): line i begins, T.E(i): it ends, T.S(i, word, k): a word is said.
+export * from './part1.js';
+export * from './part2.js';
+export * from './part3.js';
 import { mix, ease, go, pop, between, fade, at, text, box, path, show, term, cell, column, gap, INK, DARK, GREEN, LEAF, SOFT, AMBER, MONO } from './kit.js';
 import { make, mean, KEYS } from '../../js/rain/missing/rules.js';
 

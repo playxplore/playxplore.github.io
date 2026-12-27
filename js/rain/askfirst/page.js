@@ -37,7 +37,7 @@ export const build = (root) => lesson(root, {
     { say: 'For a question about bikes, we need **one row for each bike**. `pivot` turns the events into columns.', put: `${LOG}events.pivot(index="bike", columns="event", values="day")`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.cols.includes('sold') && t.n === 3) },
     { say: 'And how long did it take until a bike was sold? That could be a **target**.', put: `${LOG}days = events.pivot(index="bike", columns="event", values="day")\ndays["sold"] - days["posted"]`, ok: (r) => r.shown.some((t) => t.k === 'table' && t.one && t.n === 3) },
   ], fin: 'Bike 2 has no number, because it isn’t sold yet. Same data, but another question, and so another table. That’s why the question comes first.' }),
-  words: ['row', 'target', 'feature', 'prediction moment', 'leak'], film: 38,
+  words: ['row', 'target', 'feature', 'prediction moment', 'leak'], film: 37,
   blocks: [
     ['One data source, three tables', 'The website stores the same events for everybody. What one row stands for only depends on the question.', choices(QUESTIONS, { label: 'What do you want to know?' })],
     ['How many rows do you need?', 'There’s no magic number. A few hints help: the rare case has to be there often enough, for example at least 50 or 100 times. Every column that you add needs more rows. And you can test it: train with a quarter, with half, and with all rows. If the result still gets better at the end, more data is worth it.'],
