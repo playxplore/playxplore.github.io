@@ -16,7 +16,7 @@ function live(box, tags) {
   const io = new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; if (seen && city && !raf && !calm()) raf = requestAnimationFrame(loop); }); io.observe(box);
   // the signs on the bike
   const signs = (w, H, phone) => {
-    let s = ''; const kids = TAGS[phone ? 'tall' : 'wide'].filter(([k]) => phone || w > 1150 || k !== 'price_eur').map(([k, v, at, [dx, dy], dock, no]) => {
+    let s = ''; const kids = TAGS[phone ? 'tall' : 'wide'].filter(([k]) => phone || w > (k === 'price_eur' ? 1150 : k === 'frame_cm' ? 900 : 0)).map(([k, v, at, [dx, dy], dock, no]) => {
       const [x, y] = city.spot(...at), X = Math.min(x + dx, w - (dock === 'left' ? 76 : 0)), Y = dock === 'top' ? Math.min(y + dy, H - 90) : y + dy, side = dock === 'left' || dock === 'right', line = side ? `M${x} ${y}L${X - Math.sign(dx) * 26} ${Y}H${X}` : `M${x} ${y}L${X} ${Y - Math.sign(dy) * 26}V${Y}`, value = h('span', { text: v });
       s += `<g class="${no ? 'no' : ''}"><path class="wide" d="${line}"/><path class="thin" d="${line}" ${no ? '' : 'pathLength="1"'}/><circle class="wide" cx="${x}" cy="${y}" r="10"/><circle class="thin" cx="${x}" cy="${y}" r="5"/></g>`; settle(value, v, no); return h('div', { class: `rn-tag ${no ? 'no' : ''}`, style: `left:${X}px;top:${Y}px;transform:translate(${DOCK[dock]})` }, h('b', { text: k }), value); });
     const svg = h('span'); svg.innerHTML = `<svg viewBox="0 0 ${w} ${H}" aria-hidden="true">${s}</svg>`; tags.replaceChildren(svg.firstChild, ...kids);
