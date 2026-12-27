@@ -136,7 +136,7 @@
   "title": "Backpropagation",
   "lines": [
    "The network has made a guess, and it’s wrong. Which weight was it?",
-   "First the forward pass. The numbers go through the network, and the loss says how wrong it is.",
+   "First the forward pass. The numbers go through the network, and the loss tells you how wrong it is.",
    "Then comes backpropagation. It sends the error back, layer by layer.",
    "At each step, it multiplies by the slope. That’s the chain rule.",
    "So every weight gets its own gradient, in one single pass.",
