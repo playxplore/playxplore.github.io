@@ -102,4 +102,4 @@ The look stays the rainforest, and all new levels use the same 150 real flowers.
 | The watch company, its customers and its numbers | Made up by a program, and labelled |
 | Code with scikit-learn | The usual way to do it at work. It doesn't run in the page, and the page says so |
 
-scikit-learn isn't installed on the computer where the course was made, so its code has not been run yet. To do: run every listing once.
+All 20 code listings of part 2 were run once on 27 December 2026, on made-up data: scikit-learn 1.10.0, pandas 3.1.2, NumPy 2.5.5, fairlearn 0.16.0, PyTorch 2.11.0, and FastAPI 0.136.1 in the browser.
