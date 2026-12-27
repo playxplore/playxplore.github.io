@@ -14,7 +14,7 @@ def predict(ratings, user, item, k=5):
     distance = gap.sum(axis=1) / np.maximum(both.sum(axis=1), 1)
     distance[(both.sum(axis=1) < 2) | ~known[:, item]] = np.inf
     distance[user] = np.inf
-    near = np.argsort(distance)[:k]
+    near = [u for u in np.argsort(distance)[:k] if distance[u] < np.inf]
     return ratings[near, item].mean()`;
 const errs = (() => { const a = [], b = []; people.forEach((p, i) => p.seen.forEach((v, j) => { if (v == null) { a.push(Math.abs(guess(p.seen, j, i) - p.all[j])); b.push(Math.abs(popular(j) - p.all[j])); } })); return [mean(a), mean(b)]; })();
 function desk() {
@@ -32,7 +32,7 @@ export function build(root) {
     ], source: `The guesses are really calculated from the made-up stars of ${people.length} customers. The code is plain NumPy. It doesn’t run in this page.` },
     block('Your neighbours in taste', 'Compare the stars of two people on everything that both have rated. A small difference means a similar taste. This is [[ml collab|collaborative filtering]].', flow('How collaborative filtering works', [['Find people with a similar taste', pic('One person and two similar ones', face(160, 60, C.gold) + face(90, 130, C.blue) + face(230, 130, C.blue) + path('M142 80L108 102M178 80L212 102', C.steel, 3))], ['See what they gave the unknown one', pic('Two ratings', slab(60, 44, 200, 'alike 95%: ★★★★★') + slab(60, 100, 200, 'alike 90%: ★★★★'))], ['The average is your guess', pic('A guess of four and a half stars', slab(80, 66, 160, '4.5 stars', C.blue, '#fff', 48))]])),
     block('Is it any good?', `We know what the customers would really say, because the data is made up. The guess from similar people is off by ${errs[0].toFixed(1)} stars on average. If everybody gets the same popular watch, it’s ${errs[1].toFixed(1)}.`),
-    block('In a real project', null, notes(CODE, [[5, 'Only products that both have rated can be compared.'], [7, 'The average difference in stars.'], [8, 'Leave out everybody with fewer than two shared products, and those who don’t know this one.'], [10, 'The five most similar users.'], [11, 'Their average is the guess.']])),
+    block('In a real project', null, notes(CODE, [[5, 'Only products that both have rated can be compared.'], [7, 'The average difference in stars.'], [8, 'Leave out everybody with fewer than two shared products, and those who don’t know this one.'], [10, 'The most similar users, five at most.'], [11, 'Their average is the guess.']])),
     play(shelf()),
     block('Three ways to recommend', null, table('Kinds of recommendations', ['Way', 'It uses', 'Weak when'], [['Popular things', 'Sales of everybody', 'Tastes are very different'], ['Content-based', 'Features of the products', 'It only finds more of the same'], ['Collaborative filtering', 'Stars or clicks of similar people', 'Users or products are new'], ['Matrix factorization', 'Short learned vectors for users and products', 'There’s little data']])));
 }

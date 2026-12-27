@@ -4,7 +4,8 @@ import { h, level, play, bench, checks, picks, facts, note, chart, legend, block
 import { sold, CUT, model, off, DAYS } from '../sales.js';
 import { ahead } from './game.js';
 
-const CODE = `from sklearn.linear_model import LinearRegression
+const CODE = `import pandas as pd
+from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 
 sales["day_number"] = range(len(sales))
@@ -34,7 +35,7 @@ export function build(root) {
     ], source: `The forecast is a real linear regression on 112 days, tested on the 28 days after them. ${NOTRUN}` },
     block('What’s inside the curve?', 'A [[ml series|time series]] is often made of three parts. Find the first two, and you have a forecast.', flow('The parts of a time series', [['Trend: where is it going?', pic('A line that rises slowly', path('M34 130L290 60', C.gold, 5))], ['Seasonality: what comes back?', pic('The same shape three times', path('M30 120L60 110L84 50L104 130L134 120L164 110L188 50L208 130L238 120L262 110L284 50', C.blue, 4))], ['The rest: chance', pic('Small random steps', path('M30 92L50 80L70 100L90 88L110 96L130 78L150 98L170 90L190 104L210 84L230 92L250 80L270 98L290 90', C.steel, 4))]])),
     block('Test like in real life', 'Stand on a day, and look only back. Train on everything before it, and forecast the weeks after it. Then move the day forward, and do it again. So you get several honest scores.', flow('Testing step by step', [1, 2, 3].map((k) => [['Train to week 8, test 9 to 12', 'Train to week 12, test 13 to 16', 'Train to week 16, test 17 to 20'][k - 1], pic('Training grows, the test moves', slab(24, 70, 60 + k * 50, 'training', C.blue, '#fff') + slab(90 + k * 50, 70, 50, 'test', C.gold))]))),
-    block('In a real project', null, notes(CODE, [[4, 'The trend: a number that grows every day.'], [5, 'What was sold a week ago? Careful: this only works up to seven days ahead. For later days, you don’t know it yet.'], [6, 'One column for each weekday: the [[ml season|seasonality]].'], [12, '`TimeSeriesSplit` always tests on the time after the training.']])),
+    block('In a real project', null, notes(CODE, [[5, 'The trend: a number that grows every day.'], [6, 'What was sold a week ago? Careful: this only works up to seven days ahead. For later days, you don’t know it yet.'], [7, 'One column for each weekday: the [[ml season|seasonality]].'], [13, '`TimeSeriesSplit` always tests on the time after the training.']])),
     play(ahead()),
     block('Bigger tools', null, table('Methods for forecasts', ['Method', 'Good for'], [['Naive: same day last week', 'A baseline, always'], ['Exponential smoothing, ARIMA', 'One series with a trend and a season'], ['Regression or boosting with calendar features', 'Many series, holidays, prices, weather'], ['Neural networks for time series', 'Very many series with a lot of data']])));
 }
