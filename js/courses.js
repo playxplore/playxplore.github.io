@@ -86,7 +86,7 @@ export const COURSES = [
     boss: { id: 'boss', name: 'The final boss', teaches: 'One day, one workshop, and all of your models at work.', owner: 'Ghanshyam', games: ['The big order'], key: 'models-boss', won: 'mltalk-boss' },
   },
   {
-    id: 'data', clear: true, css: 'css/rain.css', rain: true, hidden: 'here',      // rain: its course page is js/rain/street.js. hidden: until Raunak says yes ('here': your own computer shows it)
+    id: 'data', clear: true, css: 'css/rain.css', rain: true,      // rain: its course page is js/rain/street.js
     name: 'Data collection & preparation',
     line: 'Turn a messy pile into a clean table.',
     time: 390,
