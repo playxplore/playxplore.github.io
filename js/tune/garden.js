@@ -1,0 +1,24 @@
+// The course page of "How fine-tuning works": an old pine in a pot, on an autumn morning. Pictures: art/tune/README.txt
+import { h } from '../lib/ui.js';
+
+export const ART = (name) => new URL(`art/tune/${name}.webp`, document.baseURI).href;
+// A strip of paper for every level that has been opened, tied to the undersides of the branches. The places are pixels of art/tune/wide.webp; in tall.webp, the same tree stands somewhere else
+const TIED = [[960, 582], [1010, 588], [1060, 602], [1110, 602], [1165, 598], [1225, 596], [1060, 382], [1110, 396], [1165, 398], [1222, 394], [1560, 482], [1640, 486], [1700, 484], [1755, 476], [1150, 256], [1196, 266], [1246, 264], [1500, 322], [1555, 322], [1610, 314], [1336, 138], [1438, 138], [1484, 194], [1526, 186]], PAPER = ['#fbf4e8', '#e7a27f', '#b9cfd6', '#cfdcae', '#efd08f'];
+function strips(c, seen, last) {
+  const N = 'http://www.w3.org/2000/svg', s = (t, a, ...k) => { const e = document.createElementNS(N, t); for (const x in a) e.setAttribute(x, a[x]); e.append(...k); return e; }; let part = 0, end = c.sections[0][1];
+  const all = c.stations.map((x, i) => { while (i >= end) end += c.sections[++part][1]; if (!seen(x)) return null; const [X, Y] = TIED[i], long = 20 + (i * 7) % 16; return s('g', { transform: `translate(${X} ${Y})` }, s('g', { class: `ft-strip ${x === last ? 'new' : ''}`, style: `--d:${-(i * 0.7) % 5}s` }, s('path', { d: `M0 0V${long}`, stroke: '#5a3a26', 'stroke-width': 2.2 }), s('rect', { x: -16, y: long, width: 32, height: 72, rx: 2, fill: PAPER[part] }), s('path', { d: `M-16 ${long + 9}H16`, stroke: '#26301f', 'stroke-opacity': 0.18, 'stroke-width': 2 }), s('text', { y: long + 47, 'text-anchor': 'middle' }, String(i + 1)))); }).filter(Boolean);
+  const g = s('g', {}, ...all), el = s('svg', { class: 'ft-strips', 'aria-hidden': 'true' }, g);
+  new ResizeObserver(() => { const img = el.previousElementSibling?.querySelector('img'); if (!img) return; const W = img.clientWidth, H = img.clientHeight, tall = matchMedia('(max-width: 760px)').matches, [iw, ih, px, py] = tall ? [900, 1530, 0.5, 1] : [2200, 1237, 0.62, 0.4], k = Math.max(W / iw, H / ih), x = (W - iw * k) * px, y = (H - ih * k) * py + img.offsetTop; g.setAttribute('transform', tall ? `translate(${x - 845.5 * k} ${y + 603 * k}) scale(${0.939 * k})` : `translate(${x} ${y}) scale(${k})`); }).observe(el); return el;
+}
+export async function chart({ c, crumbs, seen, next, opened, boss, days, goOn }) {
+  const n = opened(c.stations), [to, text] = goOn(c), first = c.stations.find((s) => !s.soon); let from = 0;
+  const parts = c.sections.map(([name, count], i) => { const at = from; from += count; return { name, i, at, list: c.stations.slice(at, from) }; });
+  const level = (s, k) => { const now = s === next, been = seen(s); return h('li', { class: now ? 'now' : been ? 'done' : s.soon ? 'soon' : '' }, h('a', { class: 'ft-level', id: `node-${s.id}`, href: `#${c.id}/${s.id}`, 'aria-current': now ? 'step' : null }, h('i', { 'aria-hidden': 'true', text: String(k + 1) }), h('span', {}, h('b', {}, h('span', { class: 'ft-hide' }, `Level ${k + 1}: `), s.name), h('span', { class: 'ft-teach' }, s.teaches), now ? h('em', { class: 'here' }, n ? 'You’re here' : 'Start here') : been ? h('em', {}, 'Opened') : null))); };
+  return [
+    h('header', { class: 'ft-head' }, h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: ART('tall') }), h('img', { src: ART('wide'), alt: 'An old pine in a blue pot on a wooden table. Copper wire holds some of its branches. Behind it, red maples in the mist', fetchpriority: 'high' })), strips(c, seen, next ? c.stations[c.stations.indexOf(next) - 1] : c.stations.at(-1)), crumbs,
+      h('div', { class: 'ft-say' }, h('h1', {}, 'How ', h('span', { class: 'ft-one' }, 'fine-tuning'), ' works'), h('p', { class: 'lede' }, c.intro), h('div', { class: 'ft-go' }, h('a', { class: 'btn go', href: n ? to : `#${c.id}/${first.id}` }, n ? text : `Start with level ${c.stations.indexOf(first) + 1}`), n ? h('p', {}, `${n} of ${c.stations.length} levels opened.${days > 1 ? ` ${days} days in a row.` : ''}`) : null))),
+    h('p', { class: 'ft-lead' }, `${c.stations.length} levels, one small model that learns a job. A tree like this isn’t grown again from a seed. It’s guided with small changes, and so is a model that you fine-tune. For every level that you open, a strip of paper is tied to a branch.`),
+    h('div', { class: 'ft-parts' }, parts.map((p) => h('section', { class: 'ft-part' }, h('h2', {}, h('small', {}, `Part ${p.i + 1}`), p.name), h('ol', { class: 'no-voice', start: p.at + 1 }, p.list.map((s, j) => level(s, p.at + j)))))),
+    h('section', { class: 'ft-last' }, h('div', {}, h('h2', {}, boss.name), h('p', {}, boss.says)), h('a', { class: 'btn go', id: 'node-boss', href: `#${c.id}/boss` }, boss.won ? 'Play it again' : boss.open ? 'To the final boss' : 'Look at the door')),
+  ];
+}

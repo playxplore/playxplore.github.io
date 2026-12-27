@@ -55,6 +55,8 @@ Open http://localhost:8770. There is no build step. Opening `index.html` directl
 | `js/python/boss/` | Its final boss: one program in six steps, about where the money goes in a made-up month |
 | `js/ship/` | The course "How to build and ship an AI app", in the hangar of an airship. `stations.js` is its plan, `hangar.js` the course page, `kit.js` what every level is made of, and `ways.js`, `rounds.js` and `tables.js` the parts of its games. `server.js`, `worker.js` and `server.py.js` run a real FastAPI app in the visitor's browser (`vendor/pyodide/packages/`), and `provider.py.js` plays the provider of the model. The answers of the model are recorded: `data/ship-*.json` |
 | `js/ship/launch/` | Its final boss, a real-time game: `rules.js` are the rules without any picture, `world.js` draws the airship with three.js, `game.js` puts both together |
+| `js/tune/` | The course "How fine-tuning works", in a bonsai garden. Its poster is on the home page only on your own computer (`hidden: 'here'`) until it goes online. `stations.js` is its plan, `garden.js` the course page, `kit.js` what every level is made of. `brain.js` is a tiny transformer that really trains in the visitor's browser, `worker.js` gives it a thread of its own, and `shop.js` is its small world of words. Its first training and its adapters come from `tools/tune/` (`node tools/tune/pretrain.mjs 1500`, then `node tools/tune/adapters.mjs`), and lie in `data/tune-*`. The saved answers of a big model and the four models of level 19 come from `record.mjs` and `candidates.mjs` in the same folder |
+| `js/tune/storm/` | Its final boss, a real-time game with a real training: `deck.js` makes the slips that the storm brings, new every time, and `game.js` is the game itself. Its picture `art/tune/storm.webp` comes from `tools/tune/storm_art.py` |
 | `tools/make_desert.mjs` | Draws the desert of this course at four times of day, `art/python/*.webp`, with the same soft random numbers as `js/python/noise.js` |
 | `js/python2/` | The course "Python, part 2", for people who know the basics, in an old Indian stepwell. `stations.js` is its plan, `well.js` the course page (the way down the stairs, one lamp for each level), `kit.js` what every level is made of, and `places.js` says where things stand in the pictures. The programs run in the same real Python as in part 1 |
 | `js/python2/boss/` | Its final boss: the log of a made-up web shop that stopped at 12:07. `log.js` writes the log, `rooms.js` has the six steps |
@@ -233,6 +235,8 @@ The films of "Python, part 2" (`python2-…`) are made in the same way, with `SE
 The films of "How AWS, Azure and Google Cloud work" (`cloud-…`) are made in the same way, with `SET=cloud` and `films/render.mjs cloud`. The scenes are in `films/cloud/`, one file for each part of the course, and `kit.js` there has the crane, the servers, the signs and the cables.
 
 The films of "How to build and ship an AI app" (`ship-…`) are made in the same way, with `SET=ship` and `node films/render.mjs ship …`: `films/ship.json` has the words, `films/ship/kit.js` and `parts.js` the things in the pictures, and `films/ship/scenes.js` and `one.js` to `four.js` say what happens in each film.
+
+The films of "How fine-tuning works" (`tune-…`) are made in the same way, with `SET=tune` and `node films/render.mjs tune …`: `films/tune.json` has the words, `films/tune/kit.js` the stage, and `films/tune/scenes.js` (with `scenes-1.js` and `scenes-2.js`) says what happens. Their matrices show the real numbers of the tiny model.
 
 ## Work together
 
